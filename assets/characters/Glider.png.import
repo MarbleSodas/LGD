@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7abl6dhrfk6a"
-path="res://.godot/imported/Gilder.png-d1ba6ebdf96696a7383a43e943734e63.ctex"
+path="res://.godot/imported/Glider.png-dcec85671f7c20e61ac069af7a933d68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Gilder.png"
-dest_files=["res://.godot/imported/Gilder.png-d1ba6ebdf96696a7383a43e943734e63.ctex"]
+source_file="res://assets/characters/Glider.png"
+dest_files=["res://.godot/imported/Glider.png-dcec85671f7c20e61ac069af7a933d68.ctex"]
 
 [params]
 

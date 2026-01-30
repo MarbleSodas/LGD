@@ -13,29 +13,29 @@ const SCENE_START_MENU: String = "res://scenes/start_menu/start_menu.tscn"
 
 # Starter resource positions (tile coordinates)
 @export var starter_trees: Array[Vector2i] = [
-	Vector2i(2, 2),
-	Vector2i(18, 3),
-	Vector2i(3, 15),
-	Vector2i(16, 14),
-	Vector2i(10, 9)
+	Vector2i(-20, 43),
+	Vector2i(23, 6),
+	Vector2i(-3, 25),
+	Vector2i(24, 56),
+	Vector2i(8, 2)
 ]:
 	set(value):
 		starter_trees = value
 		queue_redraw()
 
 @export var starter_mushrooms: Array[Vector2i] = [
-	Vector2i(12, 10),
+	Vector2i(24, 30),
 	Vector2i(2, 6),
-	Vector2i(14, 1)
+	Vector2i(-14, -15)
 ]:
 	set(value):
 		starter_mushrooms = value
 		queue_redraw()
 
 @export var starter_stone_deposits: Array[Vector2i] = [
-	Vector2i(8, 5),
-	Vector2i(15, 12),
-	Vector2i(4, 10)
+	Vector2i(14, 5),
+	Vector2i(30, -42),
+	Vector2i(-20, 20)
 ]:
 	set(value):
 		starter_stone_deposits = value

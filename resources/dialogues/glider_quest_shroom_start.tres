@@ -6,12 +6,12 @@
 
 [sub_resource type="Resource" id="Entry1"]
 script = ExtResource("2_entry")
-text = "I see you found a shroom!"
+text = "Now for that home I promised."
 metadata/_custom_type_script = "uid://chjekfnu2fuhc"
 
 [sub_resource type="Resource" id="Entry2"]
 script = ExtResource("2_entry")
-text = "If you bring me 200 of them, I can build a proper base for you."
+text = "Bring me 200 shrooms and I can build a proper base for you."
 metadata/_custom_type_script = "uid://chjekfnu2fuhc"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_main"]

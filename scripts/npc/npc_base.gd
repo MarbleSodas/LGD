@@ -80,11 +80,17 @@ func interact() -> void:
 	else:
 		_open_actions_menu()
 
+## Override in subclasses that offer a chain of quests. The resolved quest is
+## the one shown in the action menu and opened in the deposit panel.
+func _get_offerable_quest() -> QuestResource:
+	return quest
+
 func _get_quest_action() -> Resource:
-	if quest == null:
+	var offerable_quest: QuestResource = _get_offerable_quest()
+	if offerable_quest == null:
 		return null
 	
-	var state = QuestManager.get_quest_state(quest.id)
+	var state = QuestManager.get_quest_state(offerable_quest.id)
 	if state == QuestManager.QuestState.LOCKED or state == QuestManager.QuestState.COMPLETED:
 		return null
 	
@@ -170,19 +176,7 @@ func handle_action(action_id: String) -> void:
 	print("Action: ", action_id)
 	
 	if action_id == "quest_action":
-		_close_menu()
-		var panel_scene = load("res://ui/components/quest_deposit_panel.tscn")
-		_quest_panel = panel_scene.instantiate()
-		
-		var ui_layer = get_tree().get_first_node_in_group("ui_layer")
-		if ui_layer:
-			ui_layer.add_child(_quest_panel)
-		else:
-			get_tree().root.add_child(_quest_panel)
-			
-		_quest_panel.setup(quest)
-		_quest_panel.quest_submitted.connect(_on_quest_submitted)
-		_quest_panel.panel_closed.connect(func(): _quest_panel.queue_free())
+		_handle_quest_action()
 		return
 	
 	# Default behavior: Close menu after action
@@ -192,6 +186,43 @@ func handle_action(action_id: String) -> void:
 		# If action triggers more dialogue, the child class handles it
 		pass
 
+func _handle_quest_action() -> void:
+	var offerable_quest: QuestResource = _get_offerable_quest()
+	if offerable_quest == null:
+		push_warning("NPCBase: Quest action selected but no offerable quest exists.")
+		_end_interaction()
+		return
+
+	var state: int = QuestManager.get_quest_state(offerable_quest.id)
+	if state == QuestManager.QuestState.UNLOCKED:
+		QuestManager.activate_quest(offerable_quest.id)
+		state = QuestManager.get_quest_state(offerable_quest.id)
+
+	if state != QuestManager.QuestState.ACTIVE:
+		push_warning("NPCBase: Quest %s is not active (state %d)." % [offerable_quest.id, state])
+		_end_interaction()
+		return
+
+	_close_menu()
+
+	var panel_scene: PackedScene = load("res://ui/components/quest_deposit_panel.tscn")
+	if panel_scene == null:
+		push_error("NPCBase: Could not load quest deposit panel scene.")
+		_end_interaction()
+		return
+
+	_quest_panel = panel_scene.instantiate()
+	var ui_layer: Node = get_tree().get_first_node_in_group("ui_layer")
+	if ui_layer:
+		ui_layer.add_child(_quest_panel)
+	else:
+		push_warning("NPCBase: UI layer not found; adding quest panel to the scene root.")
+		get_tree().root.add_child(_quest_panel)
+
+	_quest_panel.quest_submitted.connect(_on_quest_submitted)
+	_quest_panel.panel_closed.connect(_on_quest_panel_closed)
+	_quest_panel.setup(offerable_quest)
+
 func _close_menu() -> void:
 	if DialogueManager.is_active():
 		DialogueManager.close_dialogue()
@@ -199,21 +230,56 @@ func _close_menu() -> void:
 		_end_interaction()
 
 func _on_quest_submitted(quest_id: String) -> void:
-	QuestManager.complete_quest(quest_id)
-	
-	if _quest_panel:
-		_quest_panel.queue_free()
-		_quest_panel = null
-	
-	if quest and quest.reward_dialogue_id != "":
-		var d_path = "res://resources/dialogues/" + quest.reward_dialogue_id + ".tres"
-		if FileAccess.file_exists(d_path):
-			var res = load(d_path)
-			_start_dialogue(res)
+	# The completed quest ID owns the reward dialogue, never the NPC's export.
+	var completed_quest: QuestResource = QuestManager.get_quest(quest_id)
+	if not QuestManager.complete_quest(quest_id):
+		push_warning("NPCBase: Quest %s could not be completed." % quest_id)
+		if is_instance_valid(_quest_panel) and _quest_panel.has_method("notify_completion_failed"):
+			_quest_panel.notify_completion_failed("Requirements are not met yet.")
+		return
+
+	_close_quest_panel()
+	_resume_interaction_for_dialogue()
+
+	if completed_quest and completed_quest.reward_dialogue_id != "":
+		var d_path: String = "res://resources/dialogues/" + completed_quest.reward_dialogue_id + ".tres"
+		if ResourceLoader.exists(d_path):
+			var res: DialogueResource = load(d_path) as DialogueResource
+			if res:
+				_start_dialogue(res)
+			else:
+				push_error("NPCBase: Reward dialogue is not a DialogueResource: " + d_path)
+				_end_interaction()
 		else:
+			push_error("NPCBase: Missing reward dialogue: " + d_path)
 			_end_interaction()
 	else:
 		_end_interaction()
+
+func _on_quest_panel_closed() -> void:
+	if is_instance_valid(_quest_panel):
+		_quest_panel.queue_free()
+	_quest_panel = null
+
+func _close_quest_panel() -> void:
+	var panel: Control = _quest_panel
+	_quest_panel = null
+	if not is_instance_valid(panel):
+		return
+	if panel.has_method("close") and panel.get("is_open"):
+		panel.call("close")
+	panel.queue_free()
+
+## The action menu closes the interaction before the panel opens. Restore the
+## talk state so the reward dialogue can finish through the normal path.
+func _resume_interaction_for_dialogue() -> void:
+	is_interacting = true
+	_is_showing_actions = false
+	_show_menu_after_dialogue = false
+	if interact_prompt:
+		interact_prompt.hide_prompt()
+	if state_machine and state_machine.current_state:
+		state_machine._on_transition_requested(state_machine.current_state, "talk")
 
 func _end_interaction() -> void:
 	is_interacting = false

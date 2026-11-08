@@ -15,6 +15,7 @@ signal selected_recipe_changed(recipe: ProcessorRecipe)
 # --- State ---
 enum State { IDLE, PROCESSING, WAITING_OUTPUT }
 var current_state: int = State.IDLE
+var is_interacting: bool = false
 
 # --- Inventory ---
 var input_inventory: ContainerInventory
@@ -72,20 +73,33 @@ func _notification(what: int) -> void:
 # --- Public API ---
 
 func interact() -> void:
+	is_interacting = true
 	var menu = get_tree().get_first_node_in_group("processor_menu")
 	if menu:
 		menu.open(input_inventory, output_inventory, self)
+	else:
+		is_interacting = false
+		push_warning("ProcessorBuilding: Processor menu was not found.")
 
 func close_interaction() -> void:
 	var menu = get_tree().get_first_node_in_group("processor_menu")
 	if menu and menu.is_open and menu.current_building == self:
 		menu.close()
+	else:
+		is_interacting = false
 
 func on_ui_closed() -> void:
-	# Notify InteractionManager that we closed
-	var planting_system = get_tree().get_first_node_in_group("planting_system")
+	is_interacting = false
+	var planting_system: Node = get_tree().get_first_node_in_group("planting_system")
+	if not planting_system:
+		var current_scene: Node = get_tree().current_scene
+		if current_scene:
+			planting_system = current_scene.get_node_or_null("PlantingSystem")
+
 	if planting_system and planting_system.interaction_manager:
 		planting_system.interaction_manager.on_building_closed(self)
+	else:
+		push_warning("ProcessorBuilding: PlantingSystem unavailable; interaction cleanup skipped.")
 
 func get_processing_progress() -> float:
 	if current_state == State.IDLE:

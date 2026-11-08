@@ -1,13 +1,24 @@
-[gd_resource type="Resource" script_class="QuestResource" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="QuestResource" load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/quest_resource.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="QuestCondition_collector_complete"]
+script = ExtResource("1_cond")
+condition_type = 1
+target_id = "quest_shroom_collector"
+required_count = 1
 
 [resource]
-script = ExtResource("1_script")
+script = ExtResource("2_quest")
 id = "build_base"
 title = "A Home for You"
-description = "Glider can build a house for you if you provide the materials."
+description = "Glider can build a house for you if you bring 200 shrooms."
 required_items = {
 "shroom": 200
 }
 rewards = {}
+npc_id = "glider"
+unlock_conditions = Array[Resource]([SubResource("QuestCondition_collector_complete")])
+condition_operator = "AND"
+reward_dialogue_id = "glider_quest_shroom_complete"

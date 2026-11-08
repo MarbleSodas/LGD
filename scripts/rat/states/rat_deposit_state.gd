@@ -26,35 +26,49 @@ func _complete_deposit(rat: RatAssistant) -> void:
 	var obj = rat.target_container
 	if not obj and rat.planting_system:
 		obj = rat.planting_system.get_object_at(rat.target_coords)
-	
+
+	var total_accepted: int = 0
+
 	if obj and obj.has_method("get_container"):
 		var wanted_id: String = ""
 		if obj.has_method("get_wanted_item_id"):
 			wanted_id = obj.get_wanted_item_id()
-			
+
 		var container: Object = obj.get_container()
-		if container and container.has_method("add_item"):
-			var deposited_items: Array = []
-			
-			for item_id in rat.inventory.items:
+		if container:
+			# Snapshot keys because accepted deposits remove entries below.
+			var carried_ids: Array = rat.inventory.items.keys()
+
+			for item_id in carried_ids:
 				# Filter Logic: Only deposit wanted items if specified
 				if wanted_id != "" and item_id != wanted_id:
 					continue
-					
-				var amount: int = rat.inventory.items[item_id]
+
+				var amount: int = int(rat.inventory.items.get(item_id, 0))
 				var item: InventoryItem = Registries.get_item(item_id) if Registries else null
-				
-				if item:
-					container.add_item(item, amount)
-					rat.item_deposited.emit(item_id, amount)
-					deposited_items.append(item_id)
-			
-			# Remove deposited items from rat
-			if wanted_id == "":
-				rat.inventory.clear()
-			else:
-				for id in deposited_items:
-					rat.inventory.remove_item(id, rat.inventory.items[id])
+				if item == null or amount <= 0:
+					continue
+
+				var accepted: int = 0
+				if container.has_method("add_item_quantity"):
+					accepted = container.add_item_quantity(item, amount)
+				elif container.has_method("add_item"):
+					# Legacy fallback: add_item reports a slot index, not an
+					# accepted count. Treat a failed insert as accepting nothing.
+					var slot_index: int = container.add_item(item, amount)
+					accepted = amount if slot_index >= 0 else 0
+
+				if accepted <= 0:
+					continue
+
+				rat.item_deposited.emit(item_id, accepted)
+				rat.inventory.remove_item(item_id, accepted)
+				total_accepted += accepted
+
+	# A failed deposit must not immediately re-target the same full container.
+	if total_accepted <= 0:
+		transition_requested.emit(self, "idle")
+		return
 
 	# Try to get next task immediately without going to idle
 	if rat.home_building and rat.home_building.has_method("assign_next_task"):

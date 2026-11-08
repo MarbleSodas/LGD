@@ -148,6 +148,28 @@ func get_first_empty_slot() -> int:
 func is_full() -> bool:
 	return get_first_empty_slot() == -1
 
+func get_empty_slot_count() -> int:
+	var empty_count: int = 0
+	for i in range(slot_count):
+		if _slots[i] == null:
+			empty_count += 1
+	return empty_count
+
+## Returns how many of `count` this container can actually accept: free space
+## in existing stacks plus whole empty slots, clamped to the requested amount.
+func get_acceptable_count(item: InventoryItem, count: int) -> int:
+	if item == null or count <= 0:
+		return 0
+
+	var capacity: int = 0
+	for i in range(slot_count):
+		var slot = _slots[i]
+		if slot != null and slot.item.id == item.id:
+			capacity += maxi(0, item.max_stack - int(slot.count))
+
+	capacity += get_empty_slot_count() * item.max_stack
+	return mini(count, capacity)
+
 func is_empty() -> bool:
 	for slot in _slots:
 		if slot != null:

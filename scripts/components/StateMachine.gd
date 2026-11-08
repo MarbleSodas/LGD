@@ -18,8 +18,8 @@ func _ready() -> void:
 			child.transition_requested.connect(_on_transition_requested)
 	
 	if initial_state:
-		initial_state.enter()
 		current_state = initial_state
+		initial_state.enter()
 
 func _process(delta: float) -> void:
 	if current_state:
@@ -41,5 +41,5 @@ func _on_transition_requested(from: State, to_state_name: String) -> void:
 	if current_state:
 		current_state.exit()
 	
-	new_state.enter()
 	current_state = new_state
+	new_state.enter()

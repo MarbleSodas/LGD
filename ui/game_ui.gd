@@ -33,6 +33,11 @@ func close_topmost() -> bool:
 		Inventory.return_held_item()
 		return true
 
+	var quest_panel: Node = get_tree().get_first_node_in_group("quest_panel")
+	if quest_panel and quest_panel.get("is_open") == true and quest_panel.has_method("close"):
+		quest_panel.call("close")
+		return true
+
 	if _is_open(container_panel):
 		container_panel.call("close")
 		return true

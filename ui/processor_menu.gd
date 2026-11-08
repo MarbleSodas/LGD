@@ -20,6 +20,7 @@ var output_inventory: ContainerInventory
 var current_building: Node2D = null
 var is_open: bool = false
 var _tween: Tween
+var _game_ui: GameUI
 
 # Recipe selection state
 var selected_recipe: ProcessorRecipe = null
@@ -27,6 +28,7 @@ var _recipe_rows: Dictionary = {}  # ProcessorRecipe -> PanelContainer
 
 func _ready() -> void:
 	add_to_group("processor_menu")
+	_game_ui = get_parent() as GameUI
 	
 	# Initial state: Hidden behind inventory
 	panel.offset_left = -PANEL_WIDTH
@@ -57,6 +59,11 @@ func open(p_input_inventory: ContainerInventory, p_output_inventory: ContainerIn
 	
 	visible = true
 	is_open = true
+
+	if _game_ui:
+		_game_ui.set_modal_presentation(true, SLIDE_DURATION * 0.5)
+	else:
+		push_warning("ProcessorMenu: GameUI was not found; movement will not lock.")
 	
 	# Animate slide out
 	if _tween: _tween.kill()
@@ -84,8 +91,16 @@ func open(p_input_inventory: ContainerInventory, p_output_inventory: ContainerIn
 
 func close() -> void:
 	if not is_open: return
+
+	var building: Node2D = current_building
 	is_open = false
 	current_building = null
+
+	if is_instance_valid(building) and building.has_method("on_ui_closed"):
+		building.on_ui_closed()
+
+	if _game_ui:
+		_game_ui.set_modal_presentation(false, SLIDE_DURATION * 0.5)
 	
 	# Return held item if any
 	if Inventory and Inventory.is_holding_item():

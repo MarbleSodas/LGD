@@ -252,6 +252,9 @@ func _apply_save_data(data: Dictionary) -> void:
 	if data.has("quests"):
 		QuestManager.from_save_data(data["quests"])
 
+	# Quest progression can unlock recipes; reconcile after quests are restored.
+	Registries.reconcile_progression()
+
 	# Apply UI state
 	if data.has("ui_state") and data["ui_state"].has("build_menu_collapsed"):
 		var build_menu: Control = tree.current_scene.find_child("BuildMenu", true, false)

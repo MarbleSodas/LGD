@@ -6,12 +6,12 @@
 
 [sub_resource type="Resource" id="Entry1"]
 script = ExtResource("2_entry")
-text = "I still need 200 shrooms to build your base."
+text = "Keep gathering shrooms. The quest panel tracks what I still need."
 metadata/_custom_type_script = "uid://chjekfnu2fuhc"
 
 [sub_resource type="Resource" id="Entry2"]
 script = ExtResource("2_entry")
-text = "Keep harvesting!"
+text = "Bring them to me when you are ready."
 metadata/_custom_type_script = "uid://chjekfnu2fuhc"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_main"]

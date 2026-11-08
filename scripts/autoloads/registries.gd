@@ -16,6 +16,7 @@ signal registries_reset
 const ITEMS_PATH = "res://resources/items/"
 const BUILDABLES_PATH = "res://resources/buildables/"
 const HOTBAR_SIZE = 10
+const WOOD_TO_ACORN_RECIPE_PATH := "res://resources/recipes/wood_to_acorn.tres"
 
 # --- Data Storage ---
 var _inventory_items: Dictionary = {}
@@ -56,6 +57,7 @@ func _ready() -> void:
 	
 	# Connect to inventory to handle dynamic unlocks
 	call_deferred("_connect_inventory_signals")
+	call_deferred("_connect_progression_signals")
 
 # ------------------------------------------------------------------------------
 # Inventory Item Logic (formerly Registries)
@@ -191,22 +193,44 @@ func is_buildable_a_plant(id: String) -> bool:
 	var item: BuildableItem = _buildable_items[id]
 	return item.buildable_type == BuildableItem.BuildableType.PLANT
 
-func _set_active_buildable(val: BuildableItem) -> void:
-	if active_buildable != val:
-		active_buildable = val
-		active_buildable_changed.emit(active_buildable)
-
 # ------------------------------------------------------------------------------
 # Recipe Unlock Logic
 # ------------------------------------------------------------------------------
 
 func is_recipe_unlocked(recipe_path: String) -> bool:
-	return recipe_path in _unlocked_recipe_ids
+	if recipe_path in _unlocked_recipe_ids:
+		return true
+	# Defensive fallback for saves restored before the persisted unlock existed.
+	return (
+		recipe_path == WOOD_TO_ACORN_RECIPE_PATH
+		and QuestManager != null
+		and QuestManager.is_quest_completed("quest_shroom_collector")
+	)
 
 func unlock_recipe(recipe_path: String) -> void:
 	if not recipe_path in _unlocked_recipe_ids:
 		_unlocked_recipe_ids.append(recipe_path)
 		# We could emit a signal here if needed, e.g. recipe_unlocked
+
+func _connect_progression_signals() -> void:
+	if QuestManager == null:
+		push_warning("Registries: QuestManager is unavailable; recipe progression is disabled.")
+		return
+
+	if not QuestManager.quest_completed.is_connected(_on_quest_completed):
+		QuestManager.quest_completed.connect(_on_quest_completed)
+
+	reconcile_progression()
+
+func _on_quest_completed(quest_id: String) -> void:
+	if quest_id == "quest_shroom_collector":
+		unlock_recipe(WOOD_TO_ACORN_RECIPE_PATH)
+
+## Repairs progression for old saves and for load orders where quests are
+## restored after the registry state.
+func reconcile_progression() -> void:
+	if QuestManager != null and QuestManager.is_quest_completed("quest_shroom_collector"):
+		unlock_recipe(WOOD_TO_ACORN_RECIPE_PATH)
 
 # ------------------------------------------------------------------------------
 # Unlock Logic

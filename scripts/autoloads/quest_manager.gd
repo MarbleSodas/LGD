@@ -82,6 +82,9 @@ func _scan_quests() -> void:
 func get_quest_state(quest_id: String) -> int:
 	return _quest_states.get(quest_id, QuestState.LOCKED)
 
+func get_quest(quest_id: String) -> QuestResource:
+	return _all_quests.get(quest_id)
+
 func unlock_quest(quest_id: String) -> void:
 	if get_quest_state(quest_id) == QuestState.LOCKED:
 		_quest_states[quest_id] = QuestState.UNLOCKED
@@ -90,47 +93,99 @@ func unlock_quest(quest_id: String) -> void:
 
 func activate_quest(quest_id: String) -> void:
 	var state = get_quest_state(quest_id)
-	if state == QuestState.UNLOCKED or state == QuestState.LOCKED:
-		_quest_states[quest_id] = QuestState.ACTIVE
-		if not _quest_deposits.has(quest_id):
-			_quest_deposits[quest_id] = {}
-		
-		quest_activated.emit(quest_id)
-		quest_started.emit(quest_id) # Compatibility
-		quest_updated.emit(quest_id)
-		print("Quest Activated: ", quest_id)
-
-func deposit_item(quest_id: String, item_id: String, count: int) -> void:
-	if get_quest_state(quest_id) != QuestState.ACTIVE:
+	if state == QuestState.ACTIVE:
 		return
+	if state != QuestState.UNLOCKED:
+		push_warning("QuestManager: Cannot activate quest %s from state %d." % [quest_id, state])
+		return
+		
+	_quest_states[quest_id] = QuestState.ACTIVE
+	if not _quest_deposits.has(quest_id):
+		_quest_deposits[quest_id] = {}
+
+	quest_activated.emit(quest_id)
+	quest_started.emit(quest_id) # Compatibility
+	quest_updated.emit(quest_id)
+	print("Quest Activated: ", quest_id)
+
+## Returns how many more of an item the quest still needs.
+func get_remaining_required(quest_id: String, item_id: String) -> int:
+	if not _all_quests.has(quest_id):
+		return 0
+	var quest: QuestResource = _all_quests[quest_id]
+	if not quest.required_items.has(item_id):
+		return 0
+	var deposited: int = _quest_deposits.get(quest_id, {}).get(item_id, 0)
+	return maxi(0, int(quest.required_items[item_id]) - deposited)
+
+## Returns true only when the quest is active and every requirement is met.
+func can_complete_quest(quest_id: String) -> bool:
+	if get_quest_state(quest_id) != QuestState.ACTIVE:
+		return false
+	if not _all_quests.has(quest_id):
+		return false
+	var quest: QuestResource = _all_quests[quest_id]
+	var deposits: Dictionary = _quest_deposits.get(quest_id, {})
+	for req_id in quest.required_items:
+		if int(deposits.get(req_id, 0)) < int(quest.required_items[req_id]):
+			return false
+	return true
+
+## Records an already-consumed deposit. Prefer deposit_from_inventory() for
+## player interactions so the inventory and quest state change transactionally.
+## Returns the amount actually recorded.
+func deposit_item(quest_id: String, item_id: String, count: int) -> int:
+	if get_quest_state(quest_id) != QuestState.ACTIVE or count <= 0:
+		return 0
+	if not _all_quests.has(quest_id):
+		return 0
+
+	var quest: QuestResource = _all_quests[quest_id]
+	if not quest.required_items.has(item_id):
+		return 0
+
+	var accepted: int = mini(count, get_remaining_required(quest_id, item_id))
+	if accepted <= 0:
+		return 0
 		
 	if not _quest_deposits.has(quest_id):
 		_quest_deposits[quest_id] = {}
 		
-	var current = _quest_deposits[quest_id].get(item_id, 0)
-	_quest_deposits[quest_id][item_id] = current + count
+	var current: int = _quest_deposits[quest_id].get(item_id, 0)
+	_quest_deposits[quest_id][item_id] = current + accepted
 	
 	quest_updated.emit(quest_id)
-	print("Quest Deposit: ", quest_id, " | ", item_id, " +", count)
-	
-	if check_quest_completion(quest_id):
-		# We don't auto-complete, we just notify. 
-		# NPC dialogue or explicit call should trigger complete_quest.
-		pass
+	print("Quest Deposit: ", quest_id, " | ", item_id, " +", accepted)
+	return accepted
+
+## Consumes up to requested_count from the player inventory and records the
+## deposit. Returns the accepted count so callers can report failures.
+func deposit_from_inventory(quest_id: String, item_id: String, requested_count: int) -> int:
+	if get_quest_state(quest_id) != QuestState.ACTIVE or requested_count <= 0:
+		return 0
+	if not _all_quests.has(quest_id):
+		return 0
+
+	var quest: QuestResource = _all_quests[quest_id]
+	if not quest.required_items.has(item_id):
+		return 0
+
+	var to_deposit: int = mini(requested_count, get_remaining_required(quest_id, item_id))
+	to_deposit = mini(to_deposit, Inventory.count_item(item_id))
+	if to_deposit <= 0:
+		return 0
+
+	if not Inventory.consume_item(item_id, to_deposit):
+		return 0
+
+	return deposit_item(quest_id, item_id, to_deposit)
 
 func check_quest_completion(quest_id: String) -> bool:
-	if not _all_quests.has(quest_id): return false
-	var quest = _all_quests[quest_id]
-	var deposits = _quest_deposits.get(quest_id, {})
-	
-	for req_id in quest.required_items:
-		if deposits.get(req_id, 0) < quest.required_items[req_id]:
-			return false
-	return true
+	return can_complete_quest(quest_id)
 
-func complete_quest(quest_id: String) -> void:
-	if get_quest_state(quest_id) != QuestState.ACTIVE:
-		return
+func complete_quest(quest_id: String) -> bool:
+	if not can_complete_quest(quest_id):
+		return false
 		
 	_quest_states[quest_id] = QuestState.COMPLETED
 	
@@ -151,6 +206,7 @@ func complete_quest(quest_id: String) -> void:
 	quest_completed.emit(quest_id)
 	quest_updated.emit(quest_id)
 	print("Quest Completed: ", quest_id)
+	return true
 
 func is_quest_active(quest_id: String) -> bool:
 	return get_quest_state(quest_id) == QuestState.ACTIVE

@@ -76,7 +76,11 @@ func _on_line_started(index: int) -> void:
 				QuestManager.start_quest(entry.quest_to_start)
 		if entry.quest_to_complete != "":
 			if QuestManager:
-				QuestManager.complete_quest(entry.quest_to_complete)
+				if not QuestManager.complete_quest(entry.quest_to_complete):
+					push_warning(
+						"DialogueManager: Quest %s could not be completed from dialogue."
+						% entry.quest_to_complete
+					)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_dialogue_active: return

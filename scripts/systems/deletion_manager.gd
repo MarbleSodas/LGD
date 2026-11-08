@@ -125,6 +125,8 @@ func _delete_single(coords: Vector2i) -> void:
 func _refund_object(obj: Node2D) -> void:
 	if not is_instance_valid(obj) or not obj.has_meta("buildable_id"):
 		return
+	if obj.has_meta("no_refund"):
+		return
 		
 	var buildable_id: String = obj.get_meta("buildable_id")
 	var buildable: BuildableItem = Registries.get_buildable(buildable_id)
@@ -204,6 +206,9 @@ func _highlight_plant(plant: Node2D) -> void:
 	plant.modulate = delete_highlight_color
 
 	if refund_panel and plant.has_meta("buildable_id"):
+		if plant.has_meta("no_refund"):
+			refund_panel.hide()
+			return
 		var buildable_id = plant.get_meta("buildable_id")
 		var buildable = Registries.get_buildable(buildable_id)
 		if buildable:

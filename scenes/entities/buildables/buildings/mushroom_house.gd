@@ -242,22 +242,40 @@ func _get_next_valid_output_for_deposit() -> Vector2i:
 	return Vector2i.MAX
 
 func _can_deposit_to(coords: Vector2i) -> bool:
-	if not planting_system: return false
+	if not planting_system or not is_instance_valid(rat_instance): return false
 	var obj = planting_system.get_object_at(coords)
 	if not obj or not obj.has_method("get_container"): return false
 
-	# Check if processor/container wants our items
-	if obj.has_method("get_wanted_item_id"):
-		var wanted = obj.get_wanted_item_id()
-		if wanted == "": return false # Wants nothing
-		if not rat_instance.inventory.has_item(wanted): return false # We don't have it
-
-	# Check if full
 	var container = obj.get_container()
-	if container and container.has_method("is_full") and container.is_full():
+	if not container: return false
+
+	var has_acceptable_helper: bool = container.has_method("get_acceptable_count")
+
+	# Strict wanted-item semantics: an explicit filter must match the carried
+	# item and that item must have real capacity in the target container.
+	if obj.has_method("get_wanted_item_id"):
+		var wanted_id: String = obj.get_wanted_item_id()
+		if wanted_id != "":
+			if not rat_instance.inventory.has_item(wanted_id): return false
+			var wanted_item: InventoryItem = Registries.get_item(wanted_id)
+			if not wanted_item: return false
+			if has_acceptable_helper:
+				return container.get_acceptable_count(
+					wanted_item,
+					rat_instance.inventory.items[wanted_id]
+				) > 0
+			return not container.is_full() if container.has_method("is_full") else false
+
+	# No wanted-item filter: require at least one carried item to fit.
+	if has_acceptable_helper:
+		for item_id in rat_instance.inventory.items:
+			var amount: int = int(rat_instance.inventory.items[item_id])
+			var item: InventoryItem = Registries.get_item(item_id)
+			if item and container.get_acceptable_count(item, amount) > 0:
+				return true
 		return false
 
-	return true
+	return not container.is_full() if container.has_method("is_full") else false
 
 func _try_assign_harvest(force: bool = false) -> bool:
 	var required_item: String = ""
@@ -474,6 +492,9 @@ func get_save_data() -> Dictionary:
 		"output_rr_index": _output_rr_index
 	}
 
+	if has_meta("no_refund"):
+		data["no_refund"] = true
+
 	for s in assigned_sources:
 		data["sources"].append({"x": s.x, "y": s.y})
 
@@ -495,6 +516,11 @@ func load_save_data(data: Dictionary) -> void:
 
 	if data.has("output_rr_index"):
 		_output_rr_index = data["output_rr_index"]
+
+	if bool(data.get("no_refund", false)):
+		set_meta("no_refund", true)
+	else:
+		remove_meta("no_refund")
 
 	if data.has("rat") and rat_instance:
 		rat_instance.load_save_data(data["rat"])

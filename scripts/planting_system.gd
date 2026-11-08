@@ -31,7 +31,10 @@ var interaction_manager: InteractionManager
 const GRASS_CLEAR_SOURCE_ID: int = 1
 
 func _ready() -> void:
+	add_to_group("planting_system")
 	_resolve_dependencies()
+	if ysort_root:
+		ysort_root.add_to_group("world_ysort")
 	_setup_managers()
 	_connect_signals()
 	_scan_existing_objects()
@@ -201,14 +204,34 @@ func get_building_at_tile(coords: Vector2i) -> Node2D:
 
 ## Plant an item at a specific coordinate programmatically
 func plant_item_at(coords: Vector2i, buildable_id: String) -> bool:
-	if is_tile_occupied(coords):
+	if not tile_map or not ysort_root:
+		push_error("PlantingSystem: Cannot plant %s; tile_map or ysort_root is missing." % buildable_id)
 		return false
-		
+
 	var item: BuildableItem = Registries.get_buildable(buildable_id)
 	if not item or not item.scene:
+		push_error("PlantingSystem: Unknown or incomplete buildable '%s'." % buildable_id)
 		return false
-		
+
+	var footprint: Array[Vector2i] = _get_footprint_offsets(item)
+	for offset in footprint:
+		var tile: Vector2i = coords + offset
+		if is_tile_occupied(tile):
+			push_warning("PlantingSystem: Cannot plant %s; tile %s is occupied." % [buildable_id, tile])
+			return false
+
+	if player and is_instance_valid(player):
+		var player_tile: Vector2i = tile_map.local_to_map(player.global_position)
+		for offset in footprint:
+			if player_tile == coords + offset:
+				push_warning("PlantingSystem: Cannot plant %s; the player occupies tile %s." % [buildable_id, player_tile])
+				return false
+
 	var instance: Node2D = item.scene.instantiate() as Node2D
+	if not instance:
+		push_error("PlantingSystem: Failed to instantiate buildable '%s'." % buildable_id)
+		return false
+
 	var pos: Vector2 = tile_map.map_to_local(coords)
 	
 	var final_offset: Vector2 = item.placement_offset
@@ -222,8 +245,7 @@ func plant_item_at(coords: Vector2i, buildable_id: String) -> bool:
 		instance.set_placement_data(coords, false)
 	
 	# Clear ground tiles based on footprint
-	var offsets = _get_footprint_offsets(item)
-	for offset in offsets:
+	for offset in footprint:
 		tile_map.set_cell(coords + offset, GRASS_CLEAR_SOURCE_ID, Vector2i.ZERO)
 	
 	ysort_root.add_child(instance)
@@ -282,10 +304,29 @@ func to_save_data() -> Dictionary:
 		
 	return { "plants": plants_data }
 
+## Frees objects owned by the planting system before restoring a save.
+func _clear_existing_objects() -> void:
+	var to_free: Array[Node] = []
+
+	for obj in occupied_tiles.values():
+		if is_instance_valid(obj) and obj not in to_free:
+			to_free.append(obj)
+
+	if ysort_root:
+		for child in ysort_root.get_children():
+			if child.has_meta("buildable_id") and child not in to_free:
+				to_free.append(child)
+
+	occupied_tiles.clear()
+
+	for obj in to_free:
+		obj.queue_free()
+
 func from_save_data(data: Dictionary) -> void:
 	if not data.has("plants"): return
-	
-	# Usually loading happens on scene start, so let's assume empty or overwrite.
+
+	# Loading into an already-populated world must not duplicate objects.
+	_clear_existing_objects()
 	
 	for entry in data["plants"]:
 		var coords: Vector2i = Vector2i(entry["x"], entry["y"])

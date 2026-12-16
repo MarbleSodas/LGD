@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://c1v8n4x3j5k6m"]
+[gd_scene format=3 uid="uid://c1v8n4x3j5k6m"]
 
 [ext_resource type="Script" uid="uid://cwq4wei2lra7n" path="res://ui/components/action_button.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dqtcmyslgqxwj" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="2_font"]
@@ -29,7 +29,7 @@ texture_margin_bottom = 8.0
 region_rect = Rect2(0, 0, 32, 32)
 modulate_color = Color(0.7, 0.7, 0.7, 1)
 
-[node name="ActionButton" type="Button"]
+[node name="ActionButton" type="Button" unique_id=429534015]
 custom_minimum_size = Vector2(80, 32)
 offset_right = 80.0
 offset_bottom = 32.0

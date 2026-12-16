@@ -1,20 +1,20 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cma5x0ynn64sq"]
 
-[ext_resource type="FontFile" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="1_font"]
-[ext_resource type="Script" path="res://ui/components/floating_text.gd" id="2_script"]
+[ext_resource type="FontFile" uid="uid://dqtcmyslgqxwj" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="1_font"]
+[ext_resource type="Script" uid="uid://cg4in8l4v4nmg" path="res://ui/components/floating_text.gd" id="2_script"]
 
-[node name="FloatingText" type="HBoxContainer"]
+[node name="FloatingText" type="HBoxContainer" unique_id=64430732]
 offset_right = 40.0
 offset_bottom = 23.0
 alignment = 1
 script = ExtResource("2_script")
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=690215566]
 layout_mode = 2
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1372461546]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://5ks8n8w76r2j"]
 
-[ext_resource type="Script" path="res://scripts/systems/placement_manager.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cxlm0stnkl2sb" path="res://scripts/systems/placement_manager.gd" id="1_script"]
 
-[node name="PlacementManager" type="Node2D"]
+[node name="PlacementManager" type="Node2D" unique_id=832356262]
 script = ExtResource("1_script")

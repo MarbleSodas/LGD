@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ctcsvpcsg6arw"]
 
-[ext_resource type="Script" path="res://scripts/systems/interaction_manager.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bn8xnk4gaydeh" path="res://scripts/systems/interaction_manager.gd" id="1_script"]
 
-[node name="InteractionManager" type="Node2D"]
+[node name="InteractionManager" type="Node2D" unique_id=502917130]
 script = ExtResource("1_script")

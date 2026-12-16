@@ -1,25 +1,25 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://cn18vouiotdtm"]
 
-[ext_resource type="Script" path="res://ui/components/hotbar_slot.gd" id="1_slot"]
-[ext_resource type="Texture2D" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_tex"]
-[ext_resource type="Theme" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
+[ext_resource type="Script" uid="uid://bwt8gcvx838xd" path="res://ui/components/hotbar_slot.gd" id="1_slot"]
+[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_tex"]
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_default"]
 atlas = ExtResource("2_tex")
 region = Rect2(16, 16, 16, 16)
 
-[node name="HotbarSlot" type="TextureRect"]
+[node name="HotbarSlot" type="TextureRect" unique_id=2122556061]
 texture_filter = 1
 custom_minimum_size = Vector2(48, 48)
 offset_right = 48.0
 offset_bottom = 48.0
+theme = ExtResource("3_theme")
 texture = SubResource("AtlasTexture_default")
 expand_mode = 1
 stretch_mode = 5
-theme = ExtResource("3_theme")
 script = ExtResource("1_slot")
 
-[node name="ItemIcon" type="TextureRect" parent="."]
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=609641444]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,7 +33,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StackCount" type="Label" parent="."]
+[node name="StackCount" type="Label" parent="." unique_id=1574828439]
 visible = false
 layout_mode = 1
 anchors_preset = 3

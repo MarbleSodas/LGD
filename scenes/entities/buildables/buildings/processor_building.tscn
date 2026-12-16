@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://ca0t3y1tapahi"]
+[gd_scene format=3 uid="uid://ca0t3y1tapahi"]
 
 [ext_resource type="Script" uid="uid://crsg2gpur5sw0" path="res://scenes/entities/buildables/buildings/processor_building.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://b3yb832dl0tgk" path="res://assets/objects/buildings/processor/Processor_Base.png" id="2_o5tk0"]
@@ -114,24 +114,22 @@ _data = {
 &"RESET": SubResource("Animation_hb6uf")
 }
 
-[node name="ProcessorBuilding" type="Node2D"]
+[node name="ProcessorBuilding" type="Node2D" unique_id=1773043819]
 script = ExtResource("1_script")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_miuvi")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1003667891]
+libraries/ = SubResource("AnimationLibrary_miuvi")
 next/Processing_Animation = &"Processing_Animation"
 blend_times = [&"Processing_Animation", &"Processing_Animation", 5.0]
 
-[node name="Layers" type="Node2D" parent="."]
+[node name="Layers" type="Node2D" parent="." unique_id=1564246827]
 
-[node name="BaseLayer" type="Sprite2D" parent="Layers"]
+[node name="BaseLayer" type="Sprite2D" parent="Layers" unique_id=2133640812]
 texture = ExtResource("2_o5tk0")
 
-[node name="ArmsLayer" type="Sprite2D" parent="Layers"]
+[node name="ArmsLayer" type="Sprite2D" parent="Layers" unique_id=1678388930]
 texture = ExtResource("3_rxehl")
 
-[node name="StoneLayer" type="Sprite2D" parent="Layers"]
+[node name="StoneLayer" type="Sprite2D" parent="Layers" unique_id=287402707]
 scale = Vector2(1, 0.99999994)
 texture = ExtResource("5_37trh")

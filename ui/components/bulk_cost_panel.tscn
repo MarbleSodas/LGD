@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c04ddusi03qpm"]
 
-[ext_resource type="Script" path="res://ui/components/bulk_cost_panel.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dfrhhyli5lwoh" path="res://ui/components/bulk_cost_panel.gd" id="1_script"]
 
-[node name="BulkCostPanel" type="PanelContainer"]
+[node name="BulkCostPanel" type="PanelContainer" unique_id=880277550]
 visible = false
 anchors_preset = 7
 anchor_left = 0.5
@@ -17,24 +17,24 @@ grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("1_script")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=711469267]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=968968066]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=962195509]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "Bulk Placement"
 horizontal_alignment = 1
 
-[node name="CostContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="CostContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=102996054]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 8
+alignment = 1

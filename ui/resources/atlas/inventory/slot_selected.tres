@@ -1,4 +1,4 @@
-[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://inventory_slot_selected"]
+[gd_resource type="AtlasTexture" format=3 uid="uid://do8gi41nulkb1"]
 
 [ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="1_tex"]
 

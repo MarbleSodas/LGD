@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://bshrgy3g00p27"]
 
-[ext_resource type="Script" path="res://ui/components/harvest_progress_bar.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c2qjyrhas5vkw" path="res://ui/components/harvest_progress_bar.gd" id="1_script"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0.2, 0.2, 0.2, 0.8)
@@ -16,7 +16,7 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[node name="HarvestProgressBar" type="ProgressBar"]
+[node name="HarvestProgressBar" type="ProgressBar" unique_id=538590652]
 offset_right = 24.0
 offset_bottom = 4.0
 theme_override_styles/background = SubResource("StyleBoxFlat_bg")

@@ -30,25 +30,25 @@ func _ready() -> void:
 
 	if tip_id.is_empty():
 		push_warning("TipIcon has no tip_id assigned.")
-	
+
 	_update_state()
-	
+
 	# Listen for state changes
 	if TipsManager:
 		TipsManager.tip_state_changed.connect(_on_tip_state_changed)
-	
+
 	pressed.connect(_on_pressed)
 	close_button.pressed.connect(_close_overlay)
-	
+
 	# Close on background click
 	background.gui_input.connect(_on_background_input)
-	
+
 	if tip_label:
 		tip_label.text = tip_text
 
 func _update_texture() -> void:
 	if not is_inside_tree(): return
-	
+
 	if Engine.is_editor_hint():
 		# In editor, just show one of them (prefer new_texture to see it)
 		texture_normal = new_texture if new_texture else normal_texture
@@ -68,7 +68,7 @@ func _update_state() -> void:
 func _on_pressed() -> void:
 	if canvas_layer:
 		canvas_layer.visible = true
-		
+
 		# Mark as seen when opened
 		if TipsManager and not TipsManager.is_seen(tip_id):
 			TipsManager.mark_seen(tip_id)

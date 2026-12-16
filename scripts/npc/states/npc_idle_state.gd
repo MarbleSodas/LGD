@@ -14,6 +14,7 @@ func enter() -> void:
 	var npc = entity as NPCBase
 	if npc:
 		npc.velocity = Vector2.ZERO
+		npc.update_animation(Vector2.ZERO)
 
 func update(delta: float) -> void:
 	_timer += delta

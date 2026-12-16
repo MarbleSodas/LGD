@@ -16,7 +16,7 @@ func _ready() -> void:
 	# Ensure the signal is connected
 	if not header_button.pressed.is_connected(_on_header_pressed):
 		header_button.pressed.connect(_on_header_pressed)
-	
+
 	# Initial state
 	if _is_expanded:
 		animation_wrapper.visible = true
@@ -28,7 +28,7 @@ func setup(type: int, category_name: String) -> void:
 	_type = type
 	if title_label:
 		title_label.text = category_name
-	
+
 	# Initialize state without animation
 	set_expanded(_is_expanded, false)
 
@@ -41,40 +41,40 @@ func add_item_slot(slot_node: Node) -> void:
 
 func set_expanded(expanded: bool, animate: bool = true) -> void:
 	_is_expanded = expanded
-	
+
 	if not is_inside_tree():
 		return
-		
+
 	# Update arrow
 	if arrow_label:
 		arrow_label.text = "▼" if _is_expanded else "►"
-	
+
 	_update_height(animate)
 
 func _update_height(animate: bool = true) -> void:
 	if not animation_wrapper or not items_container:
 		return
-		
+
 	# Calculate target height based on content
 	var target_height: float = 0.0
-	
+
 	if _is_expanded:
 		# Force update of children sizes
 		items_container.queue_sort() # Force layout update
-		
+
 		# Get the height of the content
 		target_height = items_container.get_minimum_size().y
-		
+
 		# Ensure visible before animating
 		animation_wrapper.visible = true
-	
+
 	if animate:
 		var tween = create_tween()
 		tween.set_trans(Tween.TRANS_CUBIC)
 		tween.set_ease(Tween.EASE_OUT)
-		
+
 		tween.tween_property(animation_wrapper, "custom_minimum_size:y", target_height, 0.3)
-		
+
 		if not _is_expanded:
 			tween.finished.connect(func(): animation_wrapper.visible = false)
 	else:

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://5vc830whm6f4"]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://5vc830whm6f4"]
 
 [ext_resource type="Script" uid="uid://buyenlpcejuxh" path="res://scripts/resources/inventory_item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://crxuyk4g05ifs" path="res://assets/objects/items/DandelionTuft.png" id="2_icon"]

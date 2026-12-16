@@ -245,6 +245,10 @@ func _check_can_place(tile_coords: Vector2i, _world_pos: Vector2) -> bool:
 		var check_coords = tile_coords + offset
 		var check_pos = tile_map.map_to_local(check_coords)
 
+		# Check 0: Keep every footprint tile on playable land.
+		if not WorldBounds.is_land_tile(check_coords):
+			return false
+
 		# Check 1: Tile occupied?
 		if planting_system.is_tile_occupied(check_coords):
 			return false
@@ -402,7 +406,7 @@ func _place_bulk() -> void:
 		for y in range(rect.position.y, rect.end.y):
 			var coords: Vector2i = Vector2i(x, y)
 			var world_pos: Vector2 = tile_map.map_to_local(coords)
-			if not planting_system.is_tile_occupied(coords) and not _overlaps_player(world_pos):
+			if WorldBounds.is_land_tile(coords) and not planting_system.is_tile_occupied(coords) and not _overlaps_player(world_pos):
 				tiles_to_place.append(coords)
 
 	# Cost check
@@ -463,7 +467,7 @@ func _draw_bulk_selection() -> void:
 			count += 1
 			var coords: Vector2i = Vector2i(x, y)
 			var w_pos: Vector2 = tile_map.map_to_local(coords)
-			if planting_system.is_tile_occupied(coords) or _overlaps_player(w_pos):
+			if not WorldBounds.is_land_tile(coords) or planting_system.is_tile_occupied(coords) or _overlaps_player(w_pos):
 				all_valid = false
 				break
 

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BuildableItem" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="BuildableItem" format=3 uid="uid://81fikbs1hd85"]
 
-[ext_resource type="Script" path="res://scripts/resources/buildable_item.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/objects/buildings/processor/Processor_Full.png" id="2_icon"]
-[ext_resource type="PackedScene" path="res://scenes/entities/buildables/buildings/processor_building.tscn" id="3_scene"]
+[ext_resource type="Script" uid="uid://et1spe8kco4n" path="res://scripts/resources/buildable_item.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://blur3ojq1g1ao" path="res://assets/objects/buildings/processor/Processor_Full.png" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://ca0t3y1tapahi" path="res://scenes/entities/buildables/buildings/processor_building.tscn" id="3_scene"]
 
 [resource]
 script = ExtResource("1_script")
@@ -12,14 +12,7 @@ display_name = "Processor"
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")
 preview_texture = ExtResource("2_icon")
-preview_frame = 0
-preview_hframes = 1
-preview_offset = Vector2(0, 0)
-placement_offset = Vector2(0, 0)
-ignore_system_offset = false
-footprint_size = Vector2i(1, 1)
-supports_flip = false
 build_costs = {
-"wood": 40,
-"stone": 10
+"stone": 10,
+"wood": 40
 }

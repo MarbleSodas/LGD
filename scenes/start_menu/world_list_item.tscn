@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://c8x2b4ya01xa"]
+[gd_scene format=3 uid="uid://c8x2b4ya01xa"]
 
 [ext_resource type="Script" uid="uid://btms5snvv5isf" path="res://scenes/start_menu/world_list_item.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="2_theme"]
@@ -13,7 +13,7 @@ region = Rect2(227, 162, 42, 44)
 atlas = ExtResource("5_rcyj6")
 region = Rect2(82, 34, 12, 12)
 
-[node name="WorldListItem" type="Control"]
+[node name="WorldListItem" type="Control" unique_id=1886919583]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 3
 anchors_preset = 10
@@ -23,7 +23,7 @@ grow_horizontal = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=2078326111]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,7 +38,7 @@ patch_margin_bottom = 8
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=935909471]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,24 +50,24 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=245104858]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1945708361]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="WorldName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="WorldName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1940302115]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 
-[node name="LastPlayed" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="LastPlayed" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1182433310]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.4, 0.4, 1)
 theme_override_font_sizes/font_size = 10
 
-[node name="DeleteButton" type="Button" parent="MarginContainer/HBoxContainer"]
+[node name="DeleteButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=490927565]
 custom_minimum_size = Vector2(40, 32)
 layout_mode = 2
 focus_mode = 0

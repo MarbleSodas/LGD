@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BuildableItem" load_steps=5 format=3 uid="uid://drko4k4nfovsr"]
+[gd_resource type="Resource" script_class="BuildableItem" format=3 uid="uid://caa7nwoxtm1rh"]
 
 [ext_resource type="Script" uid="uid://et1spe8kco4n" path="res://scripts/resources/buildable_item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://d5bipq1wj4on" path="res://assets/objects/plants/Dandelion.png" id="2_icon"]
-[ext_resource type="PackedScene" path="res://scenes/entities/buildables/plants/dandelion.tscn" id="3_scene"]
+[ext_resource type="PackedScene" uid="uid://21n05avmmxjd" path="res://scenes/entities/buildables/plants/dandelion.tscn" id="3_scene"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
 atlas = ExtResource("2_icon")

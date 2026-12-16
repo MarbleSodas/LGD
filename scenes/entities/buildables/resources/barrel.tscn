@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://023pbxtnavgs"]
+[gd_scene format=3 uid="uid://023pbxtnavgs"]
 
 [ext_resource type="Script" uid="uid://cnksfl7hpvfn4" path="res://scripts/storage_building.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://b4o0h1vqvol02" path="res://assets/objects/buildings/Barrel.png" id="2_texture"]
@@ -6,12 +6,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_barrel"]
 size = Vector2(24, 14)
 
-[node name="Barrel" type="Sprite2D"]
+[node name="Barrel" type="Sprite2D" unique_id=1310940884]
 texture = ExtResource("2_texture")
 script = ExtResource("1_script")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=795596874]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=106766315]
 position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_barrel")

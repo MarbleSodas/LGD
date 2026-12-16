@@ -29,3 +29,9 @@ extends Resource
 
 ## Optional: Quest ID to complete when this line is shown.
 @export var quest_to_complete: String = ""
+
+@export_group("Choices")
+## Optional: player replies shown after this line finishes typing.
+## When empty, the line behaves exactly as before and advance() continues
+## to the next entry. Existing dialogues are unaffected.
+@export var choices: Array[DialogueChoice] = []

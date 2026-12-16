@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BuildableItem" load_steps=5 format=3 uid="uid://diu2t80lbqytx"]
+[gd_resource type="Resource" script_class="BuildableItem" format=3 uid="uid://diu2t80lbqytx"]
 
 [ext_resource type="Script" uid="uid://et1spe8kco4n" path="res://scripts/resources/buildable_item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://b60s5n4q0rddm" path="res://assets/objects/plants/Tree.png" id="2_icon"]

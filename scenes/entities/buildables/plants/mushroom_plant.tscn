@@ -1,14 +1,14 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://dx8jiqmr5qbdj"]
 
-[ext_resource type="Texture2D" path="res://assets/objects/plants/Mushroom.png" id="1_texture"]
-[ext_resource type="Script" path="res://scripts/plant.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://dt7yymkjq2fca" path="res://assets/objects/plants/Mushroom.png" id="1_texture"]
+[ext_resource type="Script" uid="uid://c7dbd8oirvn7d" path="res://scripts/plant.gd" id="2_script"]
 
-[node name="MushroomPlant" type="Sprite2D"]
+[node name="MushroomPlant" type="Sprite2D" unique_id=2110746222]
 texture = ExtResource("1_texture")
 offset = Vector2(0, -12)
 hframes = 3
 script = ExtResource("2_script")
-growth_stages = [{
+growth_stages = Array[Dictionary]([{
 "duration": 3.0,
 "frame": 0
 }, {
@@ -17,8 +17,6 @@ growth_stages = [{
 }, {
 "duration": 0.0,
 "frame": 2
-}]
+}])
 harvest_item_id = "shroom"
-harvest_amount = 1
-harvest_time = 0.5
 regrows = true

@@ -1,13 +1,12 @@
-[gd_resource type="Resource" script_class="QuestResource" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="QuestResource" format=3 uid="uid://ckaw8n07ed6ty"]
 
-[ext_resource type="Script" path="res://scripts/resources/quest_condition.gd" id="1_cond_script"]
-[ext_resource type="Script" path="res://scripts/resources/quest_resource.gd" id="2_quest_script"]
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond_script"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest_script"]
 
 [sub_resource type="Resource" id="QuestCondition_1"]
 script = ExtResource("1_cond_script")
 condition_type = 3
 target_id = "test_quest_enabled"
-required_count = 1
 
 [resource]
 script = ExtResource("2_quest_script")
@@ -17,8 +16,6 @@ description = "Collect 5 shrooms for testing."
 required_items = {
 "shroom": 5
 }
-rewards = {}
 npc_id = "glider"
-unlock_conditions = Array[Resource]([SubResource("QuestCondition_1")])
-condition_operator = "AND"
+unlock_conditions = Array[ExtResource("1_cond_script")]([SubResource("QuestCondition_1")])
 reward_dialogue_id = "test_quest_complete"

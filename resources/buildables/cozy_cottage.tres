@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildableItem" format=3 uid="uid://bhth3gvs672n0"]
+
+[ext_resource type="Script" uid="uid://et1spe8kco4n" path="res://scripts/resources/buildable_item.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dyr8qgi4kp4ms" path="res://assets/objects/buildings/CozyCottage.png" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://c31yiu6bpqvdr" path="res://scenes/entities/buildables/buildings/cozy_cottage.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_script")
+id = "cozy_cottage"
+buildable_type = 1
+display_name = "Cozy Cottage"
+icon = ExtResource("2_icon")
+scene = ExtResource("3_scene")
+preview_texture = ExtResource("2_icon")
+preview_offset = Vector2(-16, -72)
+ignore_system_offset = true
+footprint_size = Vector2i(2, 2)
+build_costs = {
+"shroom": 20,
+"wood": 30
+}

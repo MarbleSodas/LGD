@@ -1,18 +1,30 @@
-[gd_scene load_steps=8 format=3 uid="uid://fvrwtpfoxy1o"]
+[gd_scene format=3 uid="uid://fvrwtpfoxy1o"]
 
 [ext_resource type="PackedScene" uid="uid://dnknegv62q817" path="res://scenes/entities/npcs/npc_base.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://bmyygkuoap7yr" path="res://scripts/npcs/glider.gd" id="2_script"]
-[ext_resource type="Texture2D" uid="uid://7abl6dhrfk6a" path="res://assets/characters/Glider.png" id="3_tex"]
-[ext_resource type="Resource" path="res://resources/dialogues/glider_reveal.tres" id="4_intro"]
-[ext_resource type="Resource" path="res://resources/npc_actions/glider_talk.tres" id="5_action"]
-[ext_resource type="Resource" path="res://resources/dialogues/simple_greeting.tres" id="6_greeting"]
+[ext_resource type="SpriteFrames" path="res://resources/animations/glider_sprite_frames.tres" id="3_frames"]
+[ext_resource type="Resource" uid="uid://cp3hspel8r6cc" path="res://resources/dialogues/glider_busy.tres" id="3_vvo64"]
+[ext_resource type="Resource" uid="uid://cqw0qsbnrmlwt" path="res://resources/dialogues/glider_reveal.tres" id="4_intro"]
+[ext_resource type="Resource" uid="uid://b8y4g5h2j3k4l" path="res://resources/dialogues/glider_quest_shroom_start.tres" id="4_qfc8p"]
+[ext_resource type="Resource" uid="uid://c8jrqilli36ir" path="res://resources/npc_actions/glider_talk.tres" id="5_action"]
+[ext_resource type="Resource" uid="uid://da05h6i3k4l5m" path="res://resources/dialogues/glider_quest_shroom_wait.tres" id="5_pm2qq"]
+[ext_resource type="Resource" uid="uid://cxtpbjardhir2" path="res://resources/dialogues/simple_greeting.tres" id="6_greeting"]
+[ext_resource type="Resource" uid="uid://d0a6i7j4l5m6n" path="res://resources/dialogues/glider_quest_shroom_complete.tres" id="6_v2juk"]
+[ext_resource type="Resource" path="res://resources/quests/build_base_quest.tres" id="7_5qfwa"]
+[ext_resource type="Resource" path="res://resources/quests/quest_shroom_collector.tres" id="8_h3oeo"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n7quw"]
 radius = 13.0
 height = 36.0
 
-[node name="Glider" instance=ExtResource("1_base")]
+[node name="Glider" unique_id=815987891 instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+busy_dialogue = ExtResource("3_vvo64")
+quest_shroom_start = ExtResource("4_qfc8p")
+quest_shroom_wait = ExtResource("5_pm2qq")
+quest_shroom_complete = ExtResource("6_v2juk")
+quest_resource = ExtResource("7_5qfwa")
+shroom_collector_quest = ExtResource("8_h3oeo")
 intro_dialogue = ExtResource("4_intro")
 greeting_dialogue = ExtResource("6_greeting")
 actions = Array[Resource]([ExtResource("5_action")])
@@ -22,8 +34,9 @@ position = Vector2(0, -12)
 shape = SubResource("CapsuleShape2D_n7quw")
 
 [node name="Sprite2D" parent="." index="1"]
-texture = ExtResource("3_tex")
-offset = Vector2(0, -16)
+position = Vector2(0, -19)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_down"
 
 [node name="NavigationAgent2D" parent="." index="2"]
 path_desired_distance = 15.0

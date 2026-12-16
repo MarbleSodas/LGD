@@ -1,8 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://dv5vxw3t0o54m"]
 
-[ext_resource type="Script" path="res://ui/pause_menu.gd" id="1_script"]
-[ext_resource type="Theme" path="res://themes/sproutlands_ui_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="3_bg"]
+[ext_resource type="Script" uid="uid://lsxpewk7n5kp" path="res://ui/pause_menu.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="3_bg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
 bg_color = Color(0.639216, 0.462745, 0.337255, 1)
@@ -11,7 +11,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="PauseMenu" type="Control"]
+[node name="PauseMenu" type="Control" unique_id=50026578]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -22,7 +22,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=26518300]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.392157)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=690293901]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,7 +39,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="NinePatchRect" parent="CenterContainer"]
+[node name="Panel" type="NinePatchRect" parent="CenterContainer" unique_id=1125314896]
 custom_minimum_size = Vector2(200, 180)
 layout_mode = 2
 texture = ExtResource("3_bg")
@@ -49,7 +49,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel" unique_id=360322120]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -61,16 +61,16 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer" unique_id=687184300]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="HeaderPanel" type="PanelContainer" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+[node name="HeaderPanel" type="PanelContainer" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1122698280]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_header")
 
-[node name="Label" type="Label" parent="CenterContainer/Panel/MarginContainer/VBoxContainer/HeaderPanel"]
+[node name="Label" type="Label" parent="CenterContainer/Panel/MarginContainer/VBoxContainer/HeaderPanel" unique_id=1853838430]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.917647, 0.831373, 0.666667, 1)
 theme_override_font_sizes/font_size = 16
@@ -78,18 +78,18 @@ text = "PAUSED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Spacer" type="Control" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+[node name="Spacer" type="Control" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1475435481]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ResumeButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+[node name="ResumeButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1037678692]
 layout_mode = 2
 text = "Resume"
 
-[node name="MainMenuButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+[node name="MainMenuButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=1072663692]
 layout_mode = 2
 text = "Return to Menu"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer"]
+[node name="QuitButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBoxContainer" unique_id=2101811119]
 layout_mode = 2
 text = "Quit Game"

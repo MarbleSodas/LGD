@@ -36,7 +36,7 @@ var active_buildable: BuildableItem = null :
 var _unlock_rules: Dictionary = {
 	"shroom": ["mushroom_plant", "mushroom_house"],
 	"acorn": ["tree"],
-	"wood": ["barrel"]
+	"wood": ["barrel", "cozy_cottage"]
 }
 
 # Preferred hotbar slots for auto-assignment
@@ -46,7 +46,8 @@ var _preferred_hotbar_slots: Dictionary = {
 	"tree": 2,
 	"mushroom_house": 3,
 	"barrel": 4,
-	"processor": 5
+	"cozy_cottage": 5,
+	"processor": 6
 }
 
 func _ready() -> void:

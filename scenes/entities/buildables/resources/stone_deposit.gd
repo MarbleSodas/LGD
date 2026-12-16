@@ -16,11 +16,11 @@ func _ready() -> void:
 	harvest_item_id = "stone"
 	harvest_amount = 1
 	regrows = true
-	
+
 	# Prevent warning in _start_growth
 	if growth_stages.is_empty():
 		growth_stages = [{"frame": 0, "duration": 0}]
-	
+
 	super._ready()
 
 ## Always ready to harvest
@@ -33,12 +33,12 @@ func harvest() -> Dictionary:
 		"item_id": harvest_item_id,
 		"amount": harvest_amount
 	}
-	
+
 	harvested.emit(harvest_item_id, harvest_amount)
-	
+
 	# Do NOT call queue_free()
 	# Do NOT reset growth stages (since we are always ready)
-	
+
 	return result
 
 func set_placement_data(coords: Vector2i, _flip: bool) -> void:

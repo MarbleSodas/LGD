@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bf11eo3e4pr0h"]
+[gd_scene format=3 uid="uid://bf11eo3e4pr0h"]
 
 [ext_resource type="Texture2D" uid="uid://bnh47xbf82wtb" path="res://assets/objects/buildings/StoneDeposit.png" id="1_texture"]
 [ext_resource type="Script" uid="uid://bx11n7ioljh8q" path="res://scenes/entities/buildables/resources/stone_deposit.gd" id="2_script"]
@@ -6,13 +6,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stone"]
 size = Vector2(62, 20)
 
-[node name="StoneDeposit" type="Sprite2D"]
+[node name="StoneDeposit" type="Sprite2D" unique_id=530249744]
 texture = ExtResource("1_texture")
 offset = Vector2(0, -9)
 script = ExtResource("2_script")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=385587288]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1487859177]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_stone")

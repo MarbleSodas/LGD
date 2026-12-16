@@ -13,9 +13,9 @@ var world_name: String = ""
 func setup(data: Dictionary) -> void:
 	world_id = data["id"]
 	world_name = data["name"]
-	
+
 	name_label.text = world_name
-	
+
 	# Format date
 	var date_str = data["last_played"]
 	if "T" in date_str:
@@ -27,7 +27,7 @@ func _ready() -> void:
 	# Connect signals
 	gui_input.connect(_on_gui_input)
 	delete_btn.pressed.connect(_on_delete_pressed)
-	
+
 	# Enforce mouse filter to ensure button consumes events
 	delete_btn.mouse_filter = MouseFilter.MOUSE_FILTER_STOP
 
@@ -37,7 +37,7 @@ func _on_gui_input(event: InputEvent) -> void:
 		# (This handles edge cases where the event might propagate or if user clicks passing through)
 		if delete_btn.is_visible_in_tree() and delete_btn.get_global_rect().has_point(get_global_mouse_position()):
 			return
-			
+
 		load_requested.emit(world_id)
 
 func _on_delete_pressed() -> void:

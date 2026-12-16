@@ -311,7 +311,7 @@ func _find_best_source(from_pos: Vector2, required_item: String = "") -> Vector2
 				var source_item = _get_source_item_id(source)
 				if source_item != required_item:
 					continue
-					
+
 			valid_sources.append(source)
 
 	if valid_sources.is_empty():
@@ -329,11 +329,11 @@ func _get_source_item_id(coords: Vector2i) -> String:
 	if not planting_system: return ""
 	var obj: Node2D = planting_system.get_object_at(coords)
 	if not obj: return ""
-	
+
 	# Plant
 	if "harvest_item_id" in obj:
 		return obj.harvest_item_id
-		
+
 	# Storage / Container
 	if obj.has_method("get_container"):
 		var container = obj.get_container()
@@ -343,7 +343,7 @@ func _get_source_item_id(coords: Vector2i) -> String:
 				var slot = container.get_slot(i)
 				if slot != null:
 					return slot.item.id
-	
+
 	return ""
 
 func _is_ready_harvest(coords: Vector2i) -> bool:

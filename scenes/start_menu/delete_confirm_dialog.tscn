@@ -1,14 +1,14 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://nmhxr162nqjy"]
 
-[ext_resource type="Script" path="res://scenes/start_menu/delete_confirm_dialog.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_bg"]
-[ext_resource type="Theme" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
+[ext_resource type="Script" uid="uid://dhftwjjgkmaga" path="res://scenes/start_menu/delete_confirm_dialog.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_bg"]
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dialog_bg"]
 atlas = ExtResource("2_bg")
 region = Rect2(227, 162, 42, 44)
 
-[node name="DeleteConfirmDialog" type="Control"]
+[node name="DeleteConfirmDialog" type="Control" unique_id=203777544]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,7 +18,7 @@ grow_vertical = 2
 theme = ExtResource("3_theme")
 script = ExtResource("1_script")
 
-[node name="Bg" type="ColorRect" parent="."]
+[node name="Bg" type="ColorRect" parent="." unique_id=1203737808]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.470588)
 
-[node name="DialogPanel" type="NinePatchRect" parent="."]
+[node name="DialogPanel" type="NinePatchRect" parent="." unique_id=1784774977]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -46,7 +46,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="DialogPanel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogPanel" unique_id=1434998350]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -60,20 +60,20 @@ offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="DialogPanel/VBoxContainer"]
+[node name="Label" type="Label" parent="DialogPanel/VBoxContainer" unique_id=1843315847]
 layout_mode = 2
 text = "Delete this world?"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="DialogPanel/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogPanel/VBoxContainer" unique_id=1932331262]
 layout_mode = 2
 alignment = 1
 
-[node name="CancelButton" type="Button" parent="DialogPanel/VBoxContainer/HBoxContainer"]
+[node name="CancelButton" type="Button" parent="DialogPanel/VBoxContainer/HBoxContainer" unique_id=89684817]
 layout_mode = 2
 text = "Cancel"
 
-[node name="DeleteButton" type="Button" parent="DialogPanel/VBoxContainer/HBoxContainer"]
+[node name="DeleteButton" type="Button" parent="DialogPanel/VBoxContainer/HBoxContainer" unique_id=439532119]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
 text = "Delete"

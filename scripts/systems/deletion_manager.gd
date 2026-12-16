@@ -61,7 +61,7 @@ func update(_delta: float) -> void:
 
 func _draw() -> void:
 	if not show_grid: return
-	
+
 	if bulk_start_set:
 		_draw_bulk_delete_selection()
 	else:
@@ -89,19 +89,19 @@ func handle_input(event: InputEvent) -> void:
 
 func _update_preview() -> void:
 	if not tile_map: return
-	
+
 	var mouse_pos = get_global_mouse_position()
 	var tile_coords = tile_map.local_to_map(mouse_pos)
 	current_tile_center = tile_map.map_to_local(tile_coords)
 	hovered_tile = tile_coords
 	queue_redraw()
-	
+
 	if bulk_start_set:
 		_clear_plant_highlight()
 		return
-		
+
 	var plant = planting_system.get_object_at(tile_coords)
-	
+
 	if plant != hovered_plant:
 		_clear_plant_highlight()
 		hovered_plant = plant
@@ -113,7 +113,7 @@ func _delete_single(coords: Vector2i) -> void:
 	var obj = planting_system.get_object_at(coords)
 	if obj and obj.get("is_permanent"):
 		return
-		
+
 	if obj:
 		_refund_object(obj)
 
@@ -127,21 +127,21 @@ func _refund_object(obj: Node2D) -> void:
 		return
 	if obj.has_meta("no_refund"):
 		return
-		
+
 	var buildable_id: String = obj.get_meta("buildable_id")
 	var buildable: BuildableItem = Registries.get_buildable(buildable_id)
-	
+
 	if not buildable:
 		return
-	
+
 	var y_offset: int = 0
-		
+
 	for material_id in buildable.build_costs:
 		var amount: int = buildable.build_costs[material_id]
 		var item: InventoryItem = Registries.get_item(material_id)
 		if item:
 			Inventory.add_item(item, amount)
-			
+
 			var popup = floating_text_scene.instantiate()
 			get_tree().current_scene.add_child(popup)
 			popup.global_position = obj.global_position + Vector2(0, -20 + y_offset)
@@ -163,29 +163,29 @@ func _cancel_bulk_delete() -> void:
 
 func _execute_bulk_delete() -> void:
 	if not tile_map: return
-	
+
 	var mouse_pos = get_global_mouse_position()
 	var end_tile = tile_map.local_to_map(mouse_pos)
 	var rect = _get_rect(bulk_start_tile, end_tile)
-	
+
 	var to_delete: Array[Vector2i] = []
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			var coords = Vector2i(x, y)
 			if planting_system.is_tile_occupied(coords):
 				to_delete.append(coords)
-	
+
 	for coords in to_delete:
 		var obj = planting_system.get_object_at(coords)
 		if obj and obj.get("is_permanent"):
 			continue
-			
+
 		if obj:
 			_refund_object(obj)
 
 		if planting_system.remove_object(coords):
 			tile_map.set_cell(coords, GRASS_SOURCE_ID, Vector2i.ZERO)
-			
+
 	_cancel_bulk_delete()
 
 func _get_rect(start: Vector2i, end: Vector2i) -> Rect2i:
@@ -200,7 +200,7 @@ func _get_rect(start: Vector2i, end: Vector2i) -> Rect2i:
 func _highlight_plant(plant: Node2D) -> void:
 	if not is_instance_valid(plant): return
 	last_hovered_plant = plant
-	
+
 	if not plant.has_meta("original_modulate"):
 		plant.set_meta("original_modulate", plant.modulate)
 	plant.modulate = delete_highlight_color
@@ -222,7 +222,7 @@ func _clear_plant_highlight() -> void:
 		last_hovered_plant.remove_meta("original_modulate")
 	last_hovered_plant = null
 	hovered_plant = null
-	
+
 	if refund_panel:
 		refund_panel.hide()
 
@@ -233,10 +233,10 @@ func _draw_delete_grid() -> void:
 			var alpha = 1.0 - (float(dist) / float(grid_radius + 1))
 			var col = delete_grid_color
 			col.a *= alpha
-			
+
 			var offset = Vector2(x * tile_size.x, y * tile_size.y)
 			_draw_tile_outline(current_tile_center + offset, col)
-			
+
 			if x == 0 and y == 0 and hovered_plant:
 				_draw_x_marker(current_tile_center)
 
@@ -245,16 +245,16 @@ func _draw_bulk_delete_selection() -> void:
 	var mouse_pos = get_global_mouse_position()
 	var end_tile = tile_map.local_to_map(mouse_pos)
 	var rect = _get_rect(bulk_start_tile, end_tile)
-	
+
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			var coords = Vector2i(x, y)
 			var w_pos = tile_map.map_to_local(coords)
 			var occupied = planting_system.is_tile_occupied(coords)
-			
+
 			var col = delete_bulk_color if occupied else delete_grid_color
 			if not occupied: col.a = 0.3
-			
+
 			_draw_tile_outline(w_pos, col)
 			if occupied:
 				_draw_x_marker(w_pos)
@@ -268,6 +268,6 @@ func _draw_x_marker(center: Vector2) -> void:
 	var size = tile_size.x * 0.3
 	var local = to_local(center)
 	var col = Color(1.0, 0.2, 0.2, 0.8)
-	
+
 	draw_line(local + Vector2(-size, -size), local + Vector2(size, size), col, 2.0)
 	draw_line(local + Vector2(size, -size), local + Vector2(-size, size), col, 2.0)

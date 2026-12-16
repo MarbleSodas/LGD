@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://d3x1y2oam4k3"]
+[gd_scene format=3 uid="uid://c6bxybox1wq1q"]
 
 [ext_resource type="Script" uid="uid://bnr01consfq2f" path="res://ui/components/build_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_spritesheet"]
@@ -11,15 +11,15 @@ bg_color = Color(0.639, 0.463, 0.337, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tip_normal"]
-atlas = ExtResource("5_icons")
-region = Rect2(64, 0, 16, 16)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_tip_new"]
 atlas = ExtResource("5_icons")
 region = Rect2(0, 16, 16, 16)
 
-[node name="BuildMenu" type="Control"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tip_normal"]
+atlas = ExtResource("5_icons")
+region = Rect2(64, 0, 16, 16)
+
+[node name="BuildMenu" type="Control" unique_id=591131192]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,7 +30,7 @@ mouse_filter = 2
 theme = ExtResource("3_theme")
 script = ExtResource("1_menu")
 
-[node name="Panel" type="NinePatchRect" parent="."]
+[node name="Panel" type="NinePatchRect" parent="." unique_id=326627276]
 texture_filter = 1
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 1
@@ -47,7 +47,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=468860159]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,54 +59,55 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1007192589]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HeaderPanel" type="PanelContainer" parent="Panel/MarginContainer/VBoxContainer"]
+[node name="HeaderPanel" type="PanelContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1575020084]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_header")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel" unique_id=29860679]
 layout_mode = 2
 
-[node name="Spacer" type="Control" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer"]
+[node name="Spacer" type="Control" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer" unique_id=353038720]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="Header" type="Label" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer"]
+[node name="Header" type="Label" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer" unique_id=1617262005]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.918, 0.831, 0.667, 1)
 theme_override_font_sizes/font_size = 14
 text = "BUILD"
 horizontal_alignment = 1
 
-[node name="Spacer2" type="Control" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer"]
+[node name="Spacer2" type="Control" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer" unique_id=790597525]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="TipIcon" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer" instance=ExtResource("4_tip")]
+[node name="TipIcon" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer" unique_id=1406089014 instance=ExtResource("4_tip")]
 layout_mode = 2
 size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_tip_new")
 tip_id = "build_menu_hotbar_assign"
 tip_text = "Press on a hotbar key while hovering over a build selection to assign it to the hotbar"
 normal_texture = SubResource("AtlasTexture_tip_normal")
 new_texture = SubResource("AtlasTexture_tip_new")
 
-[node name="SearchBar" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer"]
+[node name="SearchBar" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer" unique_id=1120307232]
 layout_mode = 2
 placeholder_text = "Search..."
 alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=417836869]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="ItemList" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="ItemList" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=2131580077]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4

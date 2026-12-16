@@ -15,14 +15,14 @@ var world_to_delete_id: String = ""
 func _ready() -> void:
 	new_world_dialog.hide()
 	# DeleteConfirmDialog hides itself on ready
-	
+
 	# Connect top-level buttons
 	$Control/Panel/MarginContainer/VBoxContainer/Header/CloseButton.pressed.connect(hide)
 	$Control/Panel/MarginContainer/VBoxContainer/Footer/NewWorldButton.pressed.connect(_on_new_world_pressed)
-	
+
 	# Connect dialog signals
 	new_world_dialog.confirmed.connect(_on_create_confirmed)
-	
+
 	# Connect Delete Dialog signals
 	delete_confirm_dialog.confirmed.connect(_on_delete_confirmed)
 	delete_confirm_dialog.cancelled.connect(func(): world_to_delete_id = "")
@@ -32,10 +32,10 @@ func refresh_list() -> void:
 	for child in world_container.get_children():
 		world_container.remove_child(child)
 		child.queue_free()
-		
+
 	# Fetch worlds
 	var worlds = SaveManager.get_all_worlds()
-	
+
 	# Create items
 	for data in worlds:
 		var item = WORLD_ITEM_SCENE.instantiate()
@@ -43,7 +43,7 @@ func refresh_list() -> void:
 		item.setup(data)
 		item.load_requested.connect(_on_load_world)
 		item.delete_requested.connect(_on_delete_request)
-		
+
 	# Check limit for New World button
 	var new_btn = $Control/Panel/MarginContainer/VBoxContainer/Footer/NewWorldButton
 	new_btn.disabled = (worlds.size() >= 10)
@@ -58,7 +58,7 @@ func _on_new_world_pressed() -> void:
 func _on_create_confirmed(world_name: String) -> void:
 	if world_name.length() > 20:
 		world_name = world_name.substr(0, 20)
-		
+
 	var id = SaveManager.create_world(world_name)
 	if id != "":
 		_on_load_world(id)

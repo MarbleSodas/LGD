@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://b8x72j6q5c2k"]
+[gd_scene format=3 uid="uid://b8x72j6q5c2k"]
 
-[ext_resource type="Script" path="res://ui/components/interact_prompt.gd" id="1_script"]
-[ext_resource type="FontFile" path="res://assets/sproutlands/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_font"]
+[ext_resource type="Script" uid="uid://c6j2gym5qrkv" path="res://ui/components/interact_prompt.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://ds16mvr7tyx3t" path="res://assets/sproutlands/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_font"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bg"]
 
-[node name="InteractPrompt" type="Control"]
+[node name="InteractPrompt" type="Control" unique_id=1762647858]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_script")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=863185279]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -24,16 +24,16 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_bg")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=128979071]
 layout_mode = 2
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_right = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=981309606]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=919267677]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 14
@@ -41,7 +41,7 @@ text = "[E] Interact"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Icon" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer"]
+[node name="Icon" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=878983594]
 visible = false
 layout_mode = 2
 stretch_mode = 5

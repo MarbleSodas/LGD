@@ -20,10 +20,6 @@ func physics_update(_delta: float) -> void:
 	var direction = npc.global_position.direction_to(next_path_pos)
 	
 	npc.velocity = direction * npc.move_speed
+	npc.update_animation(direction)
 	npc.move_and_slide()
-	
-	# Face direction
-	if npc.velocity.x < 0:
-		npc.sprite.flip_h = true
-	elif npc.velocity.x > 0:
-		npc.sprite.flip_h = false
+	npc.global_position = WorldBounds.clamp_npc_position(npc.global_position)

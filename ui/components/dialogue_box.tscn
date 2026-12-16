@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dti8jq5547sy8"]
+[gd_scene format=3 uid="uid://dti8jq5547sy8"]
 
 [ext_resource type="Script" uid="uid://wwr20jjlr1au" path="res://ui/components/dialogue_box.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_a7q27"]
@@ -15,7 +15,7 @@ region = Rect2(233, 121, 30, 32)
 atlas = ExtResource("6_teemo")
 region = Rect2(5, 258, 23, 30)
 
-[node name="DialogueBox" type="Control"]
+[node name="DialogueBox" type="Control" unique_id=85994912]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Overlay" type="ColorRect" parent="."]
+[node name="Overlay" type="ColorRect" parent="." unique_id=1663362228]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +34,7 @@ grow_vertical = 2
 mouse_filter = 1
 color = Color(0, 0, 0, 0.501961)
 
-[node name="DialoguePanel" type="Control" parent="."]
+[node name="DialoguePanel" type="Control" parent="." unique_id=1289685117]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 1
 anchors_preset = 7
@@ -50,7 +50,7 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 1
 
-[node name="Background" type="NinePatchRect" parent="DialoguePanel"]
+[node name="Background" type="NinePatchRect" parent="DialoguePanel" unique_id=1732662239]
 layout_mode = 0
 offset_right = 504.0
 offset_bottom = 132.0
@@ -61,7 +61,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="ChatBox" type="NinePatchRect" parent="DialoguePanel"]
+[node name="ChatBox" type="NinePatchRect" parent="DialoguePanel" unique_id=858275622]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,7 +76,7 @@ patch_margin_top = 12
 patch_margin_right = 10
 patch_margin_bottom = 30
 
-[node name="HBoxContainer" type="HBoxContainer" parent="DialoguePanel"]
+[node name="HBoxContainer" type="HBoxContainer" parent="DialoguePanel" unique_id=818351061]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,20 +86,20 @@ grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="DialoguePanel/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="DialoguePanel/HBoxContainer" unique_id=243248747]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="PortraitFrame" type="TextureRect" parent="DialoguePanel/HBoxContainer/MarginContainer"]
+[node name="PortraitFrame" type="TextureRect" parent="DialoguePanel/HBoxContainer/MarginContainer" unique_id=1345940569]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Portrait" type="TextureRect" parent="DialoguePanel/HBoxContainer/MarginContainer/PortraitFrame"]
+[node name="Portrait" type="TextureRect" parent="DialoguePanel/HBoxContainer/MarginContainer/PortraitFrame" unique_id=1007117223]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -112,25 +112,24 @@ texture = SubResource("AtlasTexture_portrait")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Content" type="MarginContainer" parent="DialoguePanel/HBoxContainer"]
+[node name="Content" type="MarginContainer" parent="DialoguePanel/HBoxContainer" unique_id=1108487682]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 15
 
-[node name="VBox" type="VBoxContainer" parent="DialoguePanel/HBoxContainer/Content"]
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel/HBoxContainer/Content" unique_id=318962834]
 layout_mode = 2
 
-[node name="SpeakerLabel" type="Label" parent="DialoguePanel/HBoxContainer/Content/VBox"]
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/HBoxContainer/Content/VBox" unique_id=1679141494]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 theme = ExtResource("5_theme")
 theme_override_colors/font_color = Color(0.4, 0.2, 0.1, 1)
 text = "Speaker Name"
 
-[node name="DialogueLabel" type="RichTextLabel" parent="DialoguePanel/HBoxContainer/Content/VBox"]
+[node name="DialogueLabel" type="RichTextLabel" parent="DialoguePanel/HBoxContainer/Content/VBox" unique_id=985731806]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -140,7 +139,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 bbcode_enabled = true
 text = "This is some dialogue text that goes here."
 
-[node name="ActionButtons" type="HBoxContainer" parent="DialoguePanel/HBoxContainer/Content/VBox"]
+[node name="ActionButtons" type="HBoxContainer" parent="DialoguePanel/HBoxContainer/Content/VBox" unique_id=625904344]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -148,9 +147,27 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="ContinueIndicator" type="AnimatedSprite2D" parent="DialoguePanel"]
+[node name="ContinueIndicator" type="AnimatedSprite2D" parent="DialoguePanel" unique_id=2120878661]
 unique_name_in_owner = true
 position = Vector2(485, 104)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("7_frames")
 autoplay = "default"
+
+[node name="ChoiceList" type="VBoxContainer" parent="." unique_id=824725639]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -340.0
+offset_right = 250.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 6
+alignment = 1

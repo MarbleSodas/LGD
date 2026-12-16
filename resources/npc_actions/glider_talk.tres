@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="NPCAction" load_steps=2 format=3 uid="uid://c8jrqilli36ir"]
+[gd_resource type="Resource" script_class="NPCAction" format=3 uid="uid://c8jrqilli36ir"]
 
 [ext_resource type="Script" uid="uid://cs56a3mjthr78" path="res://scripts/resources/npc_action.gd" id="1_script"]
 

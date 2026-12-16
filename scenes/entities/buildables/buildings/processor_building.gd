@@ -39,17 +39,17 @@ func _ready() -> void:
 	# Initialize inventories (Size 1 each)
 	input_inventory = ContainerInventory.new(1)
 	output_inventory = ContainerInventory.new(1)
-	
+
 	# Setup Timer
 	_setup_timer()
-	
+
 	# Connect signals
 	input_inventory.slot_changed.connect(_on_input_changed)
 	output_inventory.slot_changed.connect(_on_output_changed)
-	
+
 	# Load recipes
 	_load_recipes()
-	
+
 	# Initial check
 	_check_recipe()
 
@@ -139,19 +139,19 @@ func _load_recipes() -> void:
 func _check_recipe() -> void:
 	if current_state != State.IDLE:
 		return
-	
+
 	# Must have a selected recipe to process
 	if selected_recipe == null:
 		return
-		
+
 	# 1. Check Input
 	var input_slot = input_inventory.get_slot(0)
 	if input_slot == null:
 		return
-		
+
 	var item = input_slot.item
 	var count = input_slot.count
-	
+
 	# 2. Check if input matches selected recipe
 	if item == selected_recipe.input_item and count >= selected_recipe.input_count:
 		_start_processing(selected_recipe)
@@ -166,23 +166,23 @@ func _can_output(recipe: ProcessorRecipe) -> bool:
 	var slot = output_inventory.get_slot(0)
 	if slot == null:
 		return true # Empty slot
-	
+
 	if slot.item != recipe.output_item:
 		return false # Wrong item
-		
+
 	if slot.count + recipe.output_count > slot.item.max_stack:
 		return false # Full
-		
+
 	return true
 
 func _start_processing(recipe: ProcessorRecipe) -> void:
 	current_recipe = recipe
 	process_duration = recipe.processing_time
 	current_state = State.PROCESSING
-	
+
 	# Start timer (input stays in slot - we consume on completion)
 	process_timer.start(process_duration)
-	
+
 	play_process_animation()
 
 func _on_process_timer_timeout() -> void:
@@ -192,14 +192,14 @@ func _try_complete_processing() -> void:
 	if current_recipe == null:
 		_reset_to_idle()
 		return
-	
+
 	# 1. Verify input still exists (player might have removed it)
 	var input_slot = input_inventory.get_slot(0)
 	if input_slot == null or input_slot.item != current_recipe.input_item or input_slot.count < current_recipe.input_count:
 		# Input was removed - cancel gracefully
 		_reset_to_idle()
 		return
-	
+
 	# 2. Check output space
 	if not _can_output(current_recipe):
 		current_state = State.WAITING_OUTPUT
@@ -207,14 +207,14 @@ func _try_complete_processing() -> void:
 		if not animation_player.is_playing() or animation_player.current_animation != "Processing_Animation":
 			play_process_animation()
 		return
-	
+
 	# 3. Success! Consume input and produce output
 	var recipe = current_recipe
 	input_inventory.remove_item(0, recipe.input_count)
 	output_inventory.add_item(recipe.output_item, recipe.output_count)
-	
+
 	_reset_to_idle()
-	
+
 	# 4. Check for next recipe
 	_check_recipe()
 
@@ -226,12 +226,12 @@ func _reset_to_idle() -> void:
 
 func _return_items_to_player() -> void:
 	if not Inventory: return
-	
+
 	# Return input inventory contents
 	var input_slot = input_inventory.get_slot(0)
 	if input_slot != null and input_slot.item != null:
 		Inventory.add_item(input_slot.item, input_slot.count)
-	
+
 	# Return output inventory contents
 	var output_slot = output_inventory.get_slot(0)
 	if output_slot != null and output_slot.item != null:
@@ -289,22 +289,22 @@ func load_save_data(data: Dictionary) -> void:
 		input_inventory.from_save_data(data["input_inventory"])
 	if data.has("output_inventory"):
 		output_inventory.from_save_data(data["output_inventory"])
-	
+
 	if data.has("is_flipped"):
 		is_flipped = data["is_flipped"]
-		
+
 	if data.has("center_tile_x") and data.has("center_tile_y"):
 		center_tile = Vector2i(data["center_tile_x"], data["center_tile_y"])
-		
+
 	_update_orientation()
-	
+
 	current_state = data.get("current_state", State.IDLE)
-	
+
 	# Restore selected recipe (user's choice)
 	var selected_id = data.get("selected_recipe_id", "")
 	if selected_id != "":
 		selected_recipe = _get_recipe_by_id(selected_id)
-	
+
 	# Restore current recipe (in-progress processing)
 	var recipe_id = data.get("current_recipe_id", "")
 	if recipe_id != "":
@@ -356,7 +356,7 @@ func get_preferred_inventory(action_type: String) -> ContainerInventory:
 		return input_inventory
 	elif action_type == "extract":
 		return output_inventory
-	return output_inventory 
+	return output_inventory
 
 ## Compatibility for Rat "Deposit" Logic (Target: Input)
 func get_container() -> ContainerInventory:
@@ -370,40 +370,40 @@ func is_harvest_ready() -> bool:
 func harvest(max_amount: int = 10) -> Dictionary:
 	if not output_inventory or output_inventory.is_empty():
 		return {}
-	
+
 	var harvested_items: Array = []
 	var remaining = max_amount
-	
+
 	for i in range(output_inventory.slot_count):
 		if remaining <= 0: break
-			
+
 		var slot = output_inventory.get_slot(i)
 		if slot == null: continue
-		
+
 		var available = slot.count
 		var take_amount = mini(available, remaining)
 		var item_id = slot.item.id # Assuming item has id property
-		
-		# We assume the item object itself is needed for return, 
+
+		# We assume the item object itself is needed for return,
 		# but the harvest signature returns a Dict with IDs.
 		# RatHarvestState._complete_harvest reconstructs the item from ID via ItemDatabase usually?
 		# Let's check RatHarvestState logic.
 		# Assuming standard harvest protocol.
-		
+
 		output_inventory.remove_item(i, take_amount)
-		
+
 		harvested_items.append({"item_id": item_id, "amount": take_amount})
 		remaining -= take_amount
-	
+
 	if harvested_items.is_empty():
 		return {}
-	
+
 	var result = {
 		"item_id": harvested_items[0]["item_id"],
 		"amount": harvested_items[0]["amount"]
 	}
-	
+
 	if harvested_items.size() > 1:
 		result["extra_items"] = harvested_items.slice(1)
-		
+
 	return result

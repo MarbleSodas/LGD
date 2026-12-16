@@ -1,15 +1,15 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://1fo6xvgkohkj"]
 
-[ext_resource type="Script" path="res://ui/processor_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_spritesheet"]
-[ext_resource type="Theme" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
+[ext_resource type="Script" uid="uid://bihjrydmc3qq5" path="res://ui/processor_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_spritesheet"]
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
 bg_color = Color(0.639, 0.463, 0.337, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 
-[node name="ProcessorMenu" type="Control"]
+[node name="ProcessorMenu" type="Control" unique_id=869774330]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ mouse_filter = 2
 theme = ExtResource("3_theme")
 script = ExtResource("1_script")
 
-[node name="Panel" type="NinePatchRect" parent="."]
+[node name="Panel" type="NinePatchRect" parent="." unique_id=1043952042]
 texture_filter = 1
 custom_minimum_size = Vector2(230, 0)
 layout_mode = 1
@@ -40,7 +40,7 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=725564846]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,65 +52,64 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1347996480]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HeaderPanel" type="PanelContainer" parent="Panel/MarginContainer/VBoxContainer"]
+[node name="HeaderPanel" type="PanelContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1134776696]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_header")
 
-[node name="TitleLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel"]
+[node name="TitleLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel" unique_id=189807826]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.918, 0.831, 0.667, 1)
 text = "PROCESSOR"
 horizontal_alignment = 1
 
-[node name="RecipesLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer"]
+[node name="RecipesLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1441077518]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.25, 0.15, 1)
 text = "Recipes"
 
-[node name="RecipeListScroll" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer"]
+[node name="RecipeListScroll" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=204225748]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RecipeList" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/RecipeListScroll"]
+[node name="RecipeList" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/RecipeListScroll" unique_id=1868850596]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="ProcessingContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer"]
+[node name="ProcessingContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=383706238]
 layout_mode = 2
 size_flags_vertical = 0
-alignment = 1
 theme_override_constants/separation = 10
+alignment = 1
 
-[node name="InputSlotContainer" type="CenterContainer" parent="Panel/MarginContainer/VBoxContainer/ProcessingContainer"]
+[node name="InputSlotContainer" type="CenterContainer" parent="Panel/MarginContainer/VBoxContainer/ProcessingContainer" unique_id=950725611]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="Panel/MarginContainer/VBoxContainer/ProcessingContainer"]
+[node name="ProgressBar" type="ProgressBar" parent="Panel/MarginContainer/VBoxContainer/ProcessingContainer" unique_id=837214446]
 custom_minimum_size = Vector2(60, 20)
 layout_mode = 2
 size_flags_vertical = 4
-max_value = 100.0
 show_percentage = false
 
-[node name="OutputSlotContainer" type="CenterContainer" parent="Panel/MarginContainer/VBoxContainer/ProcessingContainer"]
+[node name="OutputSlotContainer" type="CenterContainer" parent="Panel/MarginContainer/VBoxContainer/ProcessingContainer" unique_id=1717517254]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 
-[node name="Footer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer"]
+[node name="Footer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1520897063]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Spacer" type="Control" parent="Panel/MarginContainer/VBoxContainer/Footer"]
+[node name="Spacer" type="Control" parent="Panel/MarginContainer/VBoxContainer/Footer" unique_id=1787502352]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CloseButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/Footer"]
+[node name="CloseButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/Footer" unique_id=781371740]
 layout_mode = 2
 theme = ExtResource("3_theme")
 text = "Close"

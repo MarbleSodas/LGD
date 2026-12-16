@@ -45,22 +45,22 @@ func _start_growth() -> void:
 	if growth_stages.is_empty():
 		push_warning("Plant has no growth stages configured!")
 		return
-	
+
 	_apply_stage(0)
 
 func _apply_stage(stage_index: int) -> void:
 	if stage_index < 0 or stage_index >= growth_stages.size():
 		return
-	
+
 	current_stage = stage_index
 	var stage: Dictionary = growth_stages[stage_index]
-	
+
 	# Set the sprite frame
 	frame = stage.get("frame", 0)
-	
+
 	# Emit stage change signal
 	stage_changed.emit(current_stage)
-	
+
 	# Check if this is the final stage (duration == 0 or not set)
 	var duration: float = stage.get("duration", 0.0)
 	if duration > 0.0 and stage_index < growth_stages.size() - 1:
@@ -94,20 +94,20 @@ func set_growth_stage(stage_index: int) -> void:
 func harvest() -> Dictionary:
 	if not is_harvest_ready() and not harvest_item_id.is_empty():
 		return {}
-		
+
 	var result: Dictionary = {
 		"item_id": harvest_item_id,
 		"amount": harvest_amount
 	}
-	
+
 	harvested.emit(harvest_item_id, harvest_amount)
-	
+
 	if regrows:
 		_apply_stage(0)
 	else:
 		# Consumed logic handled by caller (PlantingSystem)
 		pass
-		
+
 	return result
 
 # ------------------------------------------------------------------------------
@@ -126,7 +126,7 @@ func load_save_data(data: Dictionary) -> void:
 	if data.has("current_stage"):
 		var stage = int(data["current_stage"])
 		set_growth_stage(stage)
-		
+
 		# Override timer if provided and valid
 		if data.has("time_left"):
 			var time = float(data["time_left"])

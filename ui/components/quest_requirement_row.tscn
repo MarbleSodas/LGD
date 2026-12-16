@@ -1,38 +1,38 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dmq115e763c0i"]
 
-[ext_resource type="Script" path="res://ui/components/quest_requirement_row.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cfnqid51oo2w5" path="res://ui/components/quest_requirement_row.gd" id="1_script"]
 
-[node name="QuestRequirementRow" type="PanelContainer"]
+[node name="QuestRequirementRow" type="PanelContainer" unique_id=862830555]
 custom_minimum_size = Vector2(0, 40)
 script = ExtResource("1_script")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2086562593]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ItemIcon" type="TextureRect" parent="HBoxContainer"]
+[node name="ItemIcon" type="TextureRect" parent="HBoxContainer" unique_id=1811258395]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TextContainer" type="VBoxContainer" parent="HBoxContainer"]
+[node name="TextContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1260774767]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="NameLabel" type="Label" parent="HBoxContainer/TextContainer"]
+[node name="NameLabel" type="Label" parent="HBoxContainer/TextContainer" unique_id=1149818498]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Item"
 
-[node name="ProgressLabel" type="Label" parent="HBoxContainer/TextContainer"]
+[node name="ProgressLabel" type="Label" parent="HBoxContainer/TextContainer" unique_id=310453110]
 unique_name_in_owner = true
 layout_mode = 2
 text = "0 / 0"
 
-[node name="DepositButton" type="Button" parent="HBoxContainer"]
+[node name="DepositButton" type="Button" parent="HBoxContainer" unique_id=920402456]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Deposit"

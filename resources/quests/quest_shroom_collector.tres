@@ -1,13 +1,11 @@
-[gd_resource type="Resource" script_class="QuestResource" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="QuestResource" format=3 uid="uid://crjyks55ug2u8"]
 
-[ext_resource type="Script" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
-[ext_resource type="Script" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
 
 [sub_resource type="Resource" id="QuestCondition_1"]
 script = ExtResource("1_cond")
-condition_type = 0
 target_id = "shroom"
-required_count = 1
 
 [resource]
 script = ExtResource("2_quest")
@@ -21,6 +19,5 @@ rewards = {
 "stone": 50
 }
 npc_id = "glider"
-unlock_conditions = Array[Resource]([SubResource("QuestCondition_1")])
-condition_operator = "AND"
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("QuestCondition_1")])
 reward_dialogue_id = "quest_shroom_collector_complete"

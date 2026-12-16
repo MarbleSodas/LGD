@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bckom15vxf60c"]
+[gd_scene format=3 uid="uid://bckom15vxf60c"]
 
 [ext_resource type="Script" uid="uid://bx7kpdiycpblp" path="res://scripts/rat_assistant.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dcsh6hiuwh6k2" path="res://assets/objects/buildings/Rat.png" id="2_px8sg"]
@@ -12,36 +12,35 @@
 [ext_resource type="Script" uid="uid://vovvdwbj2uq8" path="res://scripts/rat/states/rat_deposit_state.gd" id="11_deposit"]
 [ext_resource type="Script" uid="uid://by7682l3dinun" path="res://scripts/rat/states/rat_return_home_state.gd" id="12_return"]
 
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_rat"]
 radius = 6.0
 
-[node name="RatAssistant" type="CharacterBody2D"]
+[node name="RatAssistant" type="CharacterBody2D" unique_id=2124071965]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_script")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469481021]
 position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_rat")
 
-[node name="Visuals" type="Node2D" parent="." node_paths=PackedStringArray("body_sprite", "held_item_sprite", "count_label", "inventory")]
+[node name="Visuals" type="Node2D" parent="." unique_id=1366031918 node_paths=PackedStringArray("body_sprite", "held_item_sprite", "count_label", "inventory")]
 script = ExtResource("3_visuals")
 body_sprite = NodePath("BodySprite")
 held_item_sprite = NodePath("HeldItemSprite")
 count_label = NodePath("CountLabel")
 inventory = NodePath("../Inventory")
 
-[node name="BodySprite" type="Sprite2D" parent="Visuals"]
+[node name="BodySprite" type="Sprite2D" parent="Visuals" unique_id=402617965]
 texture = ExtResource("2_px8sg")
 offset = Vector2(0, -8)
 
-[node name="HeldItemSprite" type="Sprite2D" parent="Visuals"]
+[node name="HeldItemSprite" type="Sprite2D" parent="Visuals" unique_id=836582126]
 z_index = 1
 position = Vector2(0, -18)
 scale = Vector2(0.6, 0.6)
 
-[node name="CountLabel" type="Label" parent="Visuals"]
+[node name="CountLabel" type="Label" parent="Visuals" unique_id=1462527348]
 offset_left = -20.0
 offset_top = -40.0
 offset_right = 20.0
@@ -53,26 +52,24 @@ theme_override_fonts/font = ExtResource("5_font")
 theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 
-[node name="Inventory" type="Node" parent="."]
+[node name="Inventory" type="Node" parent="." unique_id=558652682]
 script = ExtResource("4_inventory")
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1776346985 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_fsm")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine"]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=104534637]
 script = ExtResource("7_idle")
 
-[node name="Move" type="Node" parent="StateMachine"]
+[node name="Move" type="Node" parent="StateMachine" unique_id=435203532]
 script = ExtResource("8_move")
 
-[node name="Harvest" type="Node" parent="StateMachine"]
+[node name="Harvest" type="Node" parent="StateMachine" unique_id=394625682]
 script = ExtResource("9_harvest")
 
-[node name="Deposit" type="Node" parent="StateMachine"]
+[node name="Deposit" type="Node" parent="StateMachine" unique_id=84285066]
 script = ExtResource("11_deposit")
 
-[node name="ReturnHome" type="Node" parent="StateMachine"]
+[node name="ReturnHome" type="Node" parent="StateMachine" unique_id=460988853]
 script = ExtResource("12_return")
-
-

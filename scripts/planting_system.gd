@@ -216,6 +216,9 @@ func plant_item_at(coords: Vector2i, buildable_id: String) -> bool:
 	var footprint: Array[Vector2i] = _get_footprint_offsets(item)
 	for offset in footprint:
 		var tile: Vector2i = coords + offset
+		if not WorldBounds.is_land_tile(tile):
+			push_warning("PlantingSystem: Cannot plant %s; tile %s is outside the playable land." % [buildable_id, tile])
+			return false
 		if is_tile_occupied(tile):
 			push_warning("PlantingSystem: Cannot plant %s; tile %s is occupied." % [buildable_id, tile])
 			return false

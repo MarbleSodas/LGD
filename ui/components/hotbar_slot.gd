@@ -19,7 +19,7 @@ var _is_hovered: bool = false
 func _ready() -> void:
 	texture = _normal_texture
 	mouse_filter = MouseFilter.MOUSE_FILTER_STOP
-	
+
 	# Connect mouse signals
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
@@ -45,7 +45,7 @@ func set_item(item_texture: Texture2D, count: int = 0) -> void:
 	else:
 		item_icon.texture = null
 		item_icon.visible = false
-		
+
 	if count > 1:
 		stack_label.text = str(count)
 		stack_label.visible = true

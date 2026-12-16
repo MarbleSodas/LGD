@@ -27,15 +27,15 @@ func _ready() -> void:
 	# Initial position (off-screen left)
 	panel.position.x = -PANEL_WIDTH
 	add_to_group("build_menu")
-	
+
 	_populate_items()
-	
+
 	# Connect signals
 	if Registries:
 		Registries.buildable_unlocked.connect(_on_buildable_unlocked)
 		if Registries.has_signal("registries_reset"):
 			Registries.registries_reset.connect(_on_registries_reset)
-	
+
 	if search_bar:
 		search_bar.text_changed.connect(_on_search_text_changed)
 
@@ -50,11 +50,11 @@ func _input(event: InputEvent) -> void:
 		return # Don't toggle if typing
 
 	if DialogueManager and DialogueManager.is_active(): return
-	
+
 	# Block if Rat Manager is open
 	var rat_manager = get_tree().get_first_node_in_group("rat_manager_panel")
 	if rat_manager and rat_manager.visible: return
-	
+
 	if event.is_action_pressed("toggle_build_menu"):
 		toggle()
 
@@ -67,7 +67,7 @@ func toggle() -> void:
 func open() -> void:
 	if is_open: return
 	is_open = true
-	
+
 	if _tween: _tween.kill()
 	_tween = create_tween()
 	_tween.set_ease(Tween.EASE_OUT)
@@ -77,7 +77,7 @@ func open() -> void:
 func close() -> void:
 	if not is_open: return
 	is_open = false
-	
+
 	if _tween: _tween.kill()
 	_tween = create_tween()
 	_tween.set_ease(Tween.EASE_IN)
@@ -89,7 +89,7 @@ func _populate_items() -> void:
 	for child in item_list.get_children():
 		child.queue_free()
 	_category_nodes.clear()
-	
+
 	# Group unlocked items by type
 	var items_by_type: Dictionary = {}
 	if Registries:
@@ -97,7 +97,7 @@ func _populate_items() -> void:
 			if not items_by_type.has(item.buildable_type):
 				items_by_type[item.buildable_type] = []
 			items_by_type[item.buildable_type].append(item)
-	
+
 	# Iterate through categories in order
 	for type in CATEGORY_ORDER:
 		if items_by_type.has(type):
@@ -108,7 +108,7 @@ func _populate_items() -> void:
 				slot.clicked.connect(_on_item_clicked)
 				slot.hotkey_bind_requested.connect(_on_hotkey_bind_requested)
 				category.add_item_slot(slot)
-	
+
 	if search_bar:
 		_filter_items(search_bar.text)
 
@@ -124,18 +124,18 @@ func _get_or_create_category(type: BuildableItem.BuildableType) -> Node:
 	# Return existing category if it exists
 	if _category_nodes.has(type):
 		return _category_nodes[type]
-	
+
 	# Create new category
 	var category = BuildMenuCategoryScene.instantiate()
 	item_list.add_child(category)
 	category.setup(type, CATEGORY_NAMES[type])
 	category.toggled.connect(_on_category_toggled.bind(type))
-	
+
 	# Apply saved state (default to expanded if no saved state)
 	var state_key = str(type)
 	var is_expanded = _category_states.get(state_key, true)
 	category.set_expanded(is_expanded, false)
-	
+
 	_category_nodes[type] = category
 	return category
 
@@ -178,23 +178,23 @@ func _on_search_text_changed(new_text: String) -> void:
 
 func _filter_items(query: String) -> void:
 	var is_searching = not query.is_empty()
-	
+
 	for type in _category_nodes:
 		var category = _category_nodes[type]
 		var visible_count = 0
-		
+
 		# Access slots in the category
 		for slot in category.items_container.get_children():
 			if not slot.get("buildable_item"): continue
-			
+
 			var match_result = true
 			if is_searching:
 				match_result = _fuzzy_match(query, slot.buildable_item.display_name)
-			
+
 			slot.visible = match_result
 			if match_result:
 				visible_count += 1
-		
+
 		# Handle category visibility
 		if is_searching:
 			category.visible = visible_count > 0
@@ -215,10 +215,10 @@ func _fuzzy_match(query: String, text: String) -> bool:
 	var t_len = text.length()
 	var q_lower = query.to_lower()
 	var t_lower = text.to_lower()
-	
+
 	while q_idx < q_len and t_idx < t_len:
 		if q_lower[q_idx] == t_lower[t_idx]:
 			q_idx += 1
 		t_idx += 1
-	
+
 	return q_idx == q_len

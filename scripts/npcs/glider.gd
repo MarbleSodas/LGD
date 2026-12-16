@@ -64,7 +64,7 @@ func interact() -> void:
 	var is_first_interaction = false
 	if intro_dialogue and not DialogueManager.has_shown(intro_dialogue.dialogue_id):
 		is_first_interaction = true
-	
+
 	if is_first_interaction:
 		super.interact()
 		# Hook into the finished signal to give the item
@@ -75,18 +75,18 @@ func interact() -> void:
 	# If intro is done, check for quests
 	if is_interacting: return
 	_retry_pending_reward_house()
-	
+
 	if interact_prompt:
 		interact_prompt.hide_prompt()
-	
+
 	is_interacting = true
 	state_machine._on_transition_requested(state_machine.current_state, "talk")
 	interaction_started.emit()
-	
+
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
 		_face_target(player.global_position)
-	
+
 	if not _has_available_quest():
 		# No active quests -> Busy dialogue
 		if busy_dialogue:
@@ -99,7 +99,7 @@ func interact() -> void:
 		# Active quests -> Standard greeting (or quest specific logic)
 		if _handle_quest_dialogue():
 			return
-			
+
 		if greeting_dialogue:
 			_start_dialogue(greeting_dialogue, true)
 		else:
@@ -123,7 +123,7 @@ func _handle_quest_dialogue() -> bool:
 		if quest_shroom_start and not DialogueManager.has_shown(quest_shroom_start.dialogue_id):
 			_start_dialogue(quest_shroom_start)
 			return true
-			
+
 	return false
 
 func _on_quest_completed_signal(quest_id: String) -> void:

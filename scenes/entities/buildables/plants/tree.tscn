@@ -1,12 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://dtgrdcoyqp6ij"]
+[gd_scene format=3 uid="uid://dtgrdcoyqp6ij"]
 
-[ext_resource type="Texture2D" path="res://assets/objects/plants/Tree.png" id="1_vplca"]
-[ext_resource type="Script" path="res://scenes/entities/buildables/plants/tree.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://b60s5n4q0rddm" path="res://assets/objects/plants/Tree.png" id="1_vplca"]
+[ext_resource type="Script" uid="uid://c1fwwnq5gx7yr" path="res://scenes/entities/buildables/plants/tree.gd" id="2_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
 size = Vector2(24, 14)
 
-[node name="Tree" type="Sprite2D"]
+[node name="Tree" type="Sprite2D" unique_id=302791048]
 texture = ExtResource("1_vplca")
 offset = Vector2(0, -32)
 hframes = 3
@@ -26,9 +26,9 @@ harvest_amount = 3
 harvest_time = 3.0
 regrows = true
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1421014102]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=433013154]
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_tree")
 disabled = true

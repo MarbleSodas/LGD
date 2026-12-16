@@ -3,7 +3,7 @@ extends Control
 func _ready() -> void:
 	# Hide initially
 	visible = false
-	
+
 	# Connect buttons
 	$CenterContainer/Panel/MarginContainer/VBoxContainer/ResumeButton.pressed.connect(resume)
 	$CenterContainer/Panel/MarginContainer/VBoxContainer/MainMenuButton.pressed.connect(quit_to_menu)

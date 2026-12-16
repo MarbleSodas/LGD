@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c31yiu6bpqvdr"]
+
+[ext_resource type="Script" uid="uid://bor3j60s0ktoo" path="res://scenes/entities/buildables/buildings/cozy_cottage.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dyr8qgi4kp4ms" path="res://assets/objects/buildings/CozyCottage.png" id="2_texture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cottage"]
+size = Vector2(60, 60)
+
+[node name="CozyCottage" type="Node2D" unique_id=1880790378]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=756982258]
+position = Vector2(-64, -160)
+texture = ExtResource("2_texture")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1822739196]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=964751789]
+position = Vector2(-16, -16)
+shape = SubResource("RectangleShape2D_cottage")

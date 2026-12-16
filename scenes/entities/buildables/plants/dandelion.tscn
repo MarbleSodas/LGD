@@ -1,15 +1,14 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://21n05avmmxjd"]
 
-[ext_resource type="Texture2D" path="res://assets/objects/plants/Dandelion.png" id="1_texture"]
-[ext_resource type="Script" path="res://scripts/plant.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://d5bipq1wj4on" path="res://assets/objects/plants/Dandelion.png" id="1_texture"]
+[ext_resource type="Script" uid="uid://c7dbd8oirvn7d" path="res://scripts/plant.gd" id="2_script"]
 
-[node name="Dandelion" type="Sprite2D"]
+[node name="Dandelion" type="Sprite2D" unique_id=1497496251]
 texture = ExtResource("1_texture")
 offset = Vector2(0, -12)
 hframes = 3
-frame = 0
 script = ExtResource("2_script")
-growth_stages = [{
+growth_stages = Array[Dictionary]([{
 "duration": 3.0,
 "frame": 0
 }, {
@@ -18,8 +17,6 @@ growth_stages = [{
 }, {
 "duration": 0.0,
 "frame": 2
-}]
+}])
 harvest_item_id = "dandelion_tuft"
-harvest_amount = 1
-harvest_time = 0.5
 regrows = true

@@ -9,7 +9,7 @@ extends HBoxContainer
 func _ready() -> void:
 	# Ensure mouse input doesn't block interactions
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	
+
 	var tween = create_tween()
 	tween.set_parallel(true)
 	# Tween the container's position and modulation
@@ -20,7 +20,7 @@ func _ready() -> void:
 func set_content(text_content: String, icon_texture: Texture2D = null) -> void:
 	if label:
 		label.text = text_content
-	
+
 	if icon_rect:
 		if icon_texture:
 			icon_rect.texture = icon_texture

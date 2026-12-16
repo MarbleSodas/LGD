@@ -10,7 +10,7 @@ signal cancelled
 func _ready() -> void:
 	create_button.pressed.connect(_on_create_pressed)
 	cancel_button.pressed.connect(_on_cancel_pressed)
-	
+
 	# Close on background click (optional, but good UX)
 	# $Bg.gui_input.connect(_on_bg_input)
 
@@ -23,7 +23,7 @@ func _on_create_pressed() -> void:
 	var world_name = name_input.text.strip_edges()
 	if world_name.is_empty():
 		return
-		
+
 	confirmed.emit(world_name)
 	hide()
 
@@ -33,7 +33,7 @@ func _on_cancel_pressed() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not visible: return
-	
+
 	if event.is_action_pressed("ui_accept"):
 		if name_input.has_focus():
 			accept_event()

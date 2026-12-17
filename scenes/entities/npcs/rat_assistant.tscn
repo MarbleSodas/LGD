@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://4f2mldwq2cvk" path="res://scripts/rat/states/rat_harvest_state.gd" id="9_harvest"]
 [ext_resource type="Script" uid="uid://vovvdwbj2uq8" path="res://scripts/rat/states/rat_deposit_state.gd" id="11_deposit"]
 [ext_resource type="Script" uid="uid://by7682l3dinun" path="res://scripts/rat/states/rat_return_home_state.gd" id="12_return"]
+[ext_resource type="Script" uid="uid://co8gju4s5jo2d" path="res://scripts/rat/states/rat_rest_state.gd" id="13_rest"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rat"]
 radius = 6.0
@@ -73,3 +74,6 @@ script = ExtResource("11_deposit")
 
 [node name="ReturnHome" type="Node" parent="StateMachine" unique_id=460988853]
 script = ExtResource("12_return")
+
+[node name="Rest" type="Node" parent="StateMachine" unique_id=1258347271]
+script = ExtResource("13_rest")

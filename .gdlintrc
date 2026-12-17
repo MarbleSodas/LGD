@@ -1,0 +1,16 @@
+# gdtoolkit gdlint configuration for LGD.
+# Baseline is tuned to the existing codebase conventions; new code should
+# still avoid long lines and excessive complexity.
+disable:
+  - class-definitions-order
+  - trailing-whitespace
+  - no-else-return
+  - no-elif-return
+excluded_directories:
+  - .git
+  - .godot
+  - addons
+max-file-lines: 1000
+max-line-length: 160
+max-public-methods: 30
+max-returns: 20

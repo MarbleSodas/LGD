@@ -23,7 +23,7 @@ theme = ExtResource("3_theme")
 script = ExtResource("1_script")
 
 [node name="Panel" type="NinePatchRect" parent="." unique_id=893930669]
-custom_minimum_size = Vector2(250, 180)
+custom_minimum_size = Vector2(250, 205)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -31,7 +31,7 @@ anchor_right = 0.5
 offset_left = -125.0
 offset_top = 20.0
 offset_right = 125.0
-offset_bottom = 180.0
+offset_bottom = 225.0
 grow_horizontal = 2
 texture = ExtResource("2_bg")
 region_rect = Rect2(227, 162, 42, 44)
@@ -79,12 +79,21 @@ layout_mode = 2
 text = "Output: None"
 horizontal_alignment = 1
 
+[node name="PriorityLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=192785702]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.35, 0.3, 1)
+theme_override_font_sizes/font_size = 10
+text = "Badge # = deposit priority (1 first)
+Unassign & re-add an output to reorder"
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="HintLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1798758944]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.35, 0.3, 1)
 theme_override_font_sizes/font_size = 10
 text = "L-Click: Manage | R-Click: Output
-Ctrl+Drag: Bulk"
+Ctrl+Drag: Bulk | Range: 30 tiles"
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="Panel/MarginContainer/VBoxContainer" unique_id=1328436304]

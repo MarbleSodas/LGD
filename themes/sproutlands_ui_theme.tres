@@ -2,6 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://dqtcmyslgqxwj" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="1_font"]
 [ext_resource type="Texture2D" uid="uid://bowrncjr456bo" path="res://assets/sproutlands/Sprite sheets/UI Big Play Button.png" id="2_btn"]
+[ext_resource type="AudioStream" uid="uid://bdq1yvma8vtix" path="res://assets/audio/ui/ui_click.wav" id="3_click"]
+[ext_resource type="AudioStream" uid="uid://e83g54v1hb4s" path="res://assets/audio/ui/ui_hover.wav" id="4_hover"]
+[ext_resource type="AudioStream" uid="uid://b8jnypa87lowx" path="res://assets/audio/ui/ui_disabled.wav" id="5_disabled"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
 texture = ExtResource("2_btn")
@@ -43,4 +46,8 @@ Button/styles/focus = SubResource("StyleBoxTexture_btn_normal")
 Button/styles/hover = SubResource("StyleBoxTexture_btn_hover")
 Button/styles/normal = SubResource("StyleBoxTexture_btn_normal")
 Button/styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+Button/sounds/focus_sound = ExtResource("3_click")
+Button/sounds/hover_sound = ExtResource("4_hover")
+Button/sounds/pressed_sound = ExtResource("3_click")
+Button/sounds/pressed_disabled_sound = ExtResource("5_disabled")
 Label/colors/font_color = Color(0.2, 0.2, 0.2, 1)

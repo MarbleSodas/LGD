@@ -16,6 +16,8 @@ var _tween: Tween
 @onready var panel: NinePatchRect = $Panel
 @onready var sources_label: Label = $Panel/MarginContainer/VBoxContainer/SourcesLabel
 @onready var output_label: Label = $Panel/MarginContainer/VBoxContainer/OutputLabel
+@onready var priority_label: Label = $Panel/MarginContainer/VBoxContainer/PriorityLabel
+@onready var hint_label: Label = $Panel/MarginContainer/VBoxContainer/HintLabel
 @onready var btn_close: Button = $Panel/MarginContainer/VBoxContainer/CloseButton
 
 func _ready() -> void:
@@ -38,6 +40,7 @@ func _process(_delta: float) -> void:
 	if current_house.tile_map:
 		var coords = current_house.tile_map.local_to_map(mouse_pos)
 		current_house.update_hover(coords)
+		_update_priority_label()
 
 func open(house: MushroomHouse) -> void:
 	# Close build menu if open
@@ -103,7 +106,21 @@ func _update_ui() -> void:
 	if not current_house: return
 
 	sources_label.text = "Sources: %d / %d" % [current_house.get_source_count(), current_house.MAX_SOURCES]
-	output_label.text = "Outputs: %s" % current_house.get_output_info()
+	output_label.text = "Outputs: %d / %d" % [current_house.get_output_count(), current_house.MAX_OUTPUTS]
+	hint_label.text = "L-Click: Manage | R-Click: Output\nCtrl+Drag: Bulk | Range: %d tiles" % current_house.OPERATING_RANGE_TILES
+	_update_priority_label()
+
+func _update_priority_label() -> void:
+	if not current_house: return
+
+	var priority: int = 0
+	if current_house.hover_coords != Vector2i.MAX:
+		priority = current_house.get_output_priority(current_house.hover_coords)
+
+	if priority > 0:
+		priority_label.text = "Output #%d (badge # = deposit priority)\nR-Click: unassign | Re-add to change priority" % priority
+	else:
+		priority_label.text = "Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder"
 
 func _input(event: InputEvent) -> void:
 	if not visible or not current_house: return

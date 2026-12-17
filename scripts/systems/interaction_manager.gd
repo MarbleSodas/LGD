@@ -4,6 +4,9 @@ extends Node2D
 ## Manages player interaction with the world (Harvesting, Opening containers).
 ## Handles hovering highlights, range checks, and progress bars.
 
+## Maximum distance from the player's InteractArea to a target for interaction.
+const INTERACT_RANGE: float = 64.0
+
 # --- Configuration ---
 @export var tile_size: Vector2 = Vector2(32, 32)
 @export var interact_highlight_color: Color = Color(1.0, 1.0, 0.0, 1.0) # Yellow (Out of range)
@@ -159,11 +162,15 @@ func _get_entity_under_mouse(pos: Vector2) -> Node2D:
 			return collider
 	return null
 
+## Public range check used by the interaction logic and debug overlay.
+func is_in_range(target: Node2D) -> bool:
+	return _is_in_range(target)
+
 func _is_in_range(target: Node2D) -> bool:
 	if not is_instance_valid(target) or not interact_area: return false
 
 	# Simple distance check based on InteractArea radius (approx 36 + buffer)
-	var max_dist = 64.0 # Increased from 52 to allow slightly more leniency for large objects
+	var max_dist: float = INTERACT_RANGE
 
 	# Check distance to ANY occupied tile for multi-tile objects
 	if target.has_method("get_occupied_tiles"):

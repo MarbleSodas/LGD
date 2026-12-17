@@ -47,7 +47,11 @@ func _add_starting_items() -> void:
 	# Only add starting items if specifically requested or for debugging
 	# For the main game loop, we want the player to start empty-handed
 	# and receive their first item from Glider
-	pass
+	
+	# if Registries:
+	# 	var tuft: InventoryItem = Registries.get_item("dandelion_tuft")
+	# 	if tuft:
+	# 		add_item(tuft, 5)
 
 	# if Registries:
 	# 	var tuft: InventoryItem = Registries.get_item("dandelion_tuft")

@@ -36,6 +36,7 @@ func _ready() -> void:
 	if ysort_root:
 		ysort_root.add_to_group("world_ysort")
 	_setup_managers()
+	_setup_debug_overlay()
 	_connect_signals()
 	_scan_existing_objects()
 
@@ -79,6 +80,14 @@ func _setup_managers() -> void:
 	
 	# Start in default state (Interaction active)
 	set_mode(Mode.NONE)
+
+func _setup_debug_overlay() -> void:
+	if not OS.is_debug_build():
+		return
+	var overlay := DebugOverlay.new()
+	overlay.name = "DebugOverlay"
+	overlay.setup(self)
+	add_child(overlay)
 
 func _connect_signals() -> void:
 	if Registries:

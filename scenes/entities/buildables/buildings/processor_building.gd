@@ -16,6 +16,9 @@ signal selected_recipe_changed(recipe: ProcessorRecipe)
 enum State { IDLE, PROCESSING, WAITING_OUTPUT }
 var current_state: int = State.IDLE
 var is_interacting: bool = false
+# Prevents slot_changed signals emitted by our own completion mutations from
+# re-entering _check_recipe/_try_complete_processing.
+var _is_updating_inventory: bool = false
 
 # --- Inventory ---
 var input_inventory: ContainerInventory
@@ -61,8 +64,8 @@ func _setup_timer() -> void:
 	add_child(process_timer)
 
 func _process(_delta: float) -> void:
-	# Keep animation looping during processing states
-	if current_state in [State.PROCESSING, State.WAITING_OUTPUT]:
+	# Keep animation looping only while actively processing
+	if current_state == State.PROCESSING:
 		if not animation_player.is_playing() or animation_player.current_animation != "Processing_Animation":
 			play_process_animation()
 
@@ -152,9 +155,10 @@ func _check_recipe() -> void:
 	var item = input_slot.item
 	var count = input_slot.count
 
-	# 2. Check if input matches selected recipe
+	# 2. Check if input matches selected recipe and output has room
 	if item == selected_recipe.input_item and count >= selected_recipe.input_count:
-		_start_processing(selected_recipe)
+		if _can_output(selected_recipe):
+			_start_processing(selected_recipe)
 
 func _find_recipe_for(item: InventoryItem, count: int) -> ProcessorRecipe:
 	for r in recipes:
@@ -189,6 +193,8 @@ func _on_process_timer_timeout() -> void:
 	_try_complete_processing()
 
 func _try_complete_processing() -> void:
+	if _is_updating_inventory:
+		return
 	if current_recipe == null:
 		_reset_to_idle()
 		return
@@ -203,17 +209,17 @@ func _try_complete_processing() -> void:
 	# 2. Check output space
 	if not _can_output(current_recipe):
 		current_state = State.WAITING_OUTPUT
-		# Keep animation running
-		if not animation_player.is_playing() or animation_player.current_animation != "Processing_Animation":
-			play_process_animation()
+		# Stop the processing animation while waiting for output space
+		animation_player.play("RESET")
 		return
 
 	# 3. Success! Consume input and produce output
 	var recipe = current_recipe
+	_is_updating_inventory = true
+	_reset_to_idle()
 	input_inventory.remove_item(0, recipe.input_count)
 	output_inventory.add_item(recipe.output_item, recipe.output_count)
-
-	_reset_to_idle()
+	_is_updating_inventory = false
 
 	# 4. Check for next recipe
 	_check_recipe()
@@ -240,6 +246,8 @@ func _return_items_to_player() -> void:
 # --- Signals ---
 
 func _on_input_changed(_slot_index: int, _item: InventoryItem, _count: int) -> void:
+	if _is_updating_inventory:
+		return
 	match current_state:
 		State.IDLE:
 			_check_recipe()
@@ -249,6 +257,8 @@ func _on_input_changed(_slot_index: int, _item: InventoryItem, _count: int) -> v
 				_reset_to_idle()
 
 func _on_output_changed(_slot_index: int, _item: InventoryItem, _count: int) -> void:
+	if _is_updating_inventory:
+		return
 	match current_state:
 		State.IDLE:
 			_check_recipe()
@@ -320,7 +330,7 @@ func load_save_data(data: Dictionary) -> void:
 		process_timer.start(time_left)
 		play_process_animation()
 	elif current_state == State.WAITING_OUTPUT:
-		play_process_animation()
+		animation_player.play("RESET")
 		# Try completing in case output is now available
 		call_deferred("_try_complete_processing")
 

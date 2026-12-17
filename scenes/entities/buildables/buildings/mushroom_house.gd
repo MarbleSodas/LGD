@@ -7,10 +7,14 @@ extends Node2D
 ## 1. Deposit (if inventory full).
 ## 2. Harvest (standard work).
 ## 3. Flush Inventory (if items held).
+## Rests at home when no output tile can accept items.
+## Output tiles are tried in selection order (first selected = highest priority).
+## Sources and outputs must be within OPERATING_RANGE_TILES of the house.
 
 
 const MAX_SOURCES: int = 10
 const MAX_OUTPUTS: int = 10
+const OPERATING_RANGE_TILES: int = 30
 const CHECK_INTERVAL: float = 1.0 # Check for work every second
 const FRONT_DOOR_OFFSET: Vector2 = Vector2(0, 20)
 
@@ -26,8 +30,8 @@ var tile_map: TileMapLayer
 
 # -- State --
 var assigned_sources: Array[Vector2i] = []
+## Output tiles in priority order: first selected is tried first for deposits.
 var assigned_outputs: Array[Vector2i] = []
-var _output_rr_index: int = 0
 # Removed _planting_rr_index
 
 var show_debug_visuals: bool = false
@@ -173,18 +177,40 @@ func _draw_overlay() -> void:
 	# Draw sources (Purple for Managed)
 	for source in assigned_sources:
 		var pos: Vector2 = to_local(tile_map.map_to_local(source))
+		var in_range: bool = is_tile_in_operating_range(source)
+		var fill: Color = Color(0.5, 0.0, 1.0, 0.4) if in_range else Color(0.4, 0.4, 0.4, 0.25)
+		var border: Color = Color(0.8, 0.4, 1.0, 0.8) if in_range else Color(0.6, 0.6, 0.6, 0.5)
 		# Main fill
-		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), Color(0.5, 0.0, 1.0, 0.4), true)
+		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), fill, true)
 		# Border
-		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), Color(0.8, 0.4, 1.0, 0.8), false, 2.0)
+		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), border, false, 2.0)
 
-	# Draw outputs (Gold/Orange)
-	for out in assigned_outputs:
+	# Draw outputs (Gold/Orange) with priority badges
+	var priority_font: Font = ThemeDB.fallback_font
+	for i in range(assigned_outputs.size()):
+		var out: Vector2i = assigned_outputs[i]
 		var pos: Vector2 = to_local(tile_map.map_to_local(out))
+		var in_range: bool = is_tile_in_operating_range(out)
+		var fill: Color = Color(1.0, 0.6, 0.0, 0.4) if in_range else Color(0.4, 0.4, 0.4, 0.25)
+		var border: Color = Color(1.0, 0.8, 0.2, 0.8) if in_range else Color(0.6, 0.6, 0.6, 0.5)
 		# Main fill
-		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), Color(1.0, 0.6, 0.0, 0.4), true)
+		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), fill, true)
 		# Border
-		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), Color(1.0, 0.8, 0.2, 0.8), false, 2.0)
+		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), border, false, 2.0)
+		# Priority badge: top-left corner of the tile, 1 = highest priority.
+		if priority_font:
+			var text: String = str(i + 1)
+			var font_size: int = 11 if text.length() == 1 else 9
+			var text_size: Vector2 = priority_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+			var badge_center: Vector2 = pos - half_ts + Vector2(10.0, 10.0)
+			var badge_fill: Color = Color(0.45, 0.22, 0.05, 0.95) if in_range else Color(0.25, 0.25, 0.25, 0.85)
+			var badge_border: Color = Color(1.0, 0.85, 0.3, 1.0) if in_range else Color(0.65, 0.65, 0.65, 0.8)
+			_visuals_overlay.draw_circle(badge_center, 8.0, badge_fill)
+			_visuals_overlay.draw_arc(badge_center, 8.0, 0.0, TAU, 20, badge_border, 1.5, true)
+			var ascent: float = priority_font.get_ascent(font_size)
+			var descent: float = priority_font.get_descent(font_size)
+			var baseline: Vector2 = badge_center + Vector2(-text_size.x * 0.5, (ascent - descent) * 0.5)
+			_visuals_overlay.draw_string(priority_font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1.0, 1.0, 1.0, 1.0))
 
 # ------------------------------------------------------------------------------
 # Task Management (REWRITTEN)
@@ -198,10 +224,20 @@ func assign_next_task(force: bool = false) -> bool:
 		return false
 
 	# PRIORITY 1: DEPOSITING
-	# If full, must deposit.
+	# If full, must deposit. If nowhere can take items, rest.
 	if rat_instance.inventory.is_full():
 		if try_assign_deposit(force):
 			return true
+		return _send_rat_to_rest()
+
+	# Rest instead of harvesting into a blocked output system.
+	if are_all_outputs_full():
+		return _send_rat_to_rest()
+
+	# Carrying items that no output accepts: don't harvest more of them.
+	if rat_instance.inventory.has_items():
+		if _get_next_valid_output_for_deposit() == Vector2i.MAX:
+			return _send_rat_to_rest()
 
 	# PRIORITY 2: HARVESTING (Standard)
 	# Harvest from sources.
@@ -214,11 +250,60 @@ func assign_next_task(force: bool = false) -> bool:
 	if rat_instance.inventory.has_items():
 		if try_assign_deposit(force):
 			return true
+		return _send_rat_to_rest()
 
 	return false
 
+func _send_rat_to_rest() -> bool:
+	if not is_instance_valid(rat_instance):
+		return false
+	if rat_instance.is_resting():
+		return true
+	rat_instance.rest()
+	return true
 
+## Returns true when every usable output tile is full (or none are usable).
+func are_all_outputs_full() -> bool:
+	for coords in assigned_outputs:
+		if _output_has_space(coords):
+			return false
+	return true
 
+func _output_has_space(coords: Vector2i) -> bool:
+	if not is_tile_in_operating_range(coords): return false
+	if not planting_system: return false
+
+	var obj: Node2D = planting_system.get_object_at(coords)
+	if not obj or not obj.has_method("get_container"): return false
+
+	var container = obj.get_container()
+	if not container: return false
+
+	# Wanted-item outputs (e.g. processor input) only accept that item.
+	if obj.has_method("get_wanted_item_id"):
+		var wanted_id: String = obj.get_wanted_item_id()
+		if wanted_id != "":
+			var wanted_item: InventoryItem = Registries.get_item(wanted_id) if Registries else null
+			if not wanted_item: return false
+			if container.has_method("get_acceptable_count"):
+				return container.get_acceptable_count(wanted_item, 1) > 0
+			return not container.is_full() if container.has_method("is_full") else false
+
+	if container.has_method("get_empty_slot_count") and container.get_empty_slot_count() > 0:
+		return true
+
+	if "slot_count" in container and container.has_method("get_slot"):
+		for i in range(container.slot_count):
+			var slot = container.get_slot(i)
+			if slot == null:
+				return true
+			if slot.item != null and slot.count < slot.item.max_stack:
+				return true
+		return false
+
+	if container.has_method("is_full"):
+		return not container.is_full()
+	return true
 
 func try_assign_deposit(force: bool = false) -> bool:
 	# Find a valid output that accepts our items
@@ -229,19 +314,16 @@ func try_assign_deposit(force: bool = false) -> bool:
 	return false
 
 func _get_next_valid_output_for_deposit() -> Vector2i:
-	if assigned_outputs.is_empty(): return Vector2i.MAX
-
-	for i in range(assigned_outputs.size()):
-		var idx: int = (_output_rr_index + i) % assigned_outputs.size()
-		var coords: Vector2i = assigned_outputs[idx]
-
+	# Priority order is selection order: first selected output is tried first.
+	for coords in assigned_outputs:
+		if not is_tile_in_operating_range(coords): continue
 		if _can_deposit_to(coords):
-			_output_rr_index = (idx + 1) % assigned_outputs.size()
 			return coords
 
 	return Vector2i.MAX
 
 func _can_deposit_to(coords: Vector2i) -> bool:
+	if not is_tile_in_operating_range(coords): return false
 	if not planting_system or not is_instance_valid(rat_instance): return false
 	var obj = planting_system.get_object_at(coords)
 	if not obj or not obj.has_method("get_container"): return false
@@ -305,6 +387,7 @@ func _find_best_source(from_pos: Vector2, required_item: String = "") -> Vector2
 	var valid_sources: Array[Vector2i] = []
 
 	for source in assigned_sources:
+		if not is_tile_in_operating_range(source): continue
 		if _is_ready_harvest(source):
 			# Filter by item type if required
 			if required_item != "":
@@ -347,6 +430,7 @@ func _get_source_item_id(coords: Vector2i) -> String:
 	return ""
 
 func _is_ready_harvest(coords: Vector2i) -> bool:
+	if not is_tile_in_operating_range(coords): return false
 	if not planting_system: return false
 	var obj: Node2D = planting_system.get_object_at(coords)
 	if not obj: return false
@@ -357,8 +441,16 @@ func _is_ready_harvest(coords: Vector2i) -> bool:
 # Configuration API (for UI)
 # ------------------------------------------------------------------------------
 
+## Tile distance from the house, inclusive, within which the rat can work.
+func is_tile_in_operating_range(coords: Vector2i) -> bool:
+	if not tile_map: return true
+	var home_tile: Vector2i = tile_map.local_to_map(global_position)
+	var offset: Vector2 = Vector2(coords - home_tile)
+	return offset.length_squared() <= float(OPERATING_RANGE_TILES * OPERATING_RANGE_TILES)
+
 func can_add_source(coords: Vector2i) -> bool:
 	if not planting_system: return false
+	if not is_tile_in_operating_range(_resolve_source_tile(coords)): return false
 	var obj: Node2D = planting_system.get_object_at(coords)
 
 	# Allow empty tiles (for Managed Planting)
@@ -369,6 +461,7 @@ func can_add_source(coords: Vector2i) -> bool:
 
 func can_set_output(coords: Vector2i) -> bool:
 	if not planting_system: return false
+	if not is_tile_in_operating_range(_resolve_output_tile(coords)): return false
 	var obj: Node2D = planting_system.get_object_at(coords)
 
 	# Allow empty tiles? NO, strictly containers for output now,
@@ -419,6 +512,8 @@ func add_source(coords: Vector2i) -> bool:
 		return false
 	if target in assigned_sources:
 		return false
+	if not is_tile_in_operating_range(target):
+		return false
 
 	# Mutual Exclusivity Check
 	if target in assigned_outputs:
@@ -452,11 +547,14 @@ func toggle_output(coords: Vector2i) -> bool:
 		return true
 
 	if assigned_outputs.size() < MAX_OUTPUTS:
+		if not is_tile_in_operating_range(target):
+			return false
 		if can_set_output(coords):
 			# Mutual Exclusivity Check
 			if target in assigned_sources:
 				return false
 
+			# Appended in selection order: first selected has highest priority.
 			assigned_outputs.append(target)
 			if _visuals_overlay:
 				_visuals_overlay.queue_redraw()
@@ -467,6 +565,18 @@ func toggle_output(coords: Vector2i) -> bool:
 func get_source_count() -> int:
 	return assigned_sources.size()
 
+func get_output_count() -> int:
+	return assigned_outputs.size()
+
+## Returns the 1-based deposit priority for a tile, or 0 if it is not an output.
+func get_output_priority(coords: Vector2i) -> int:
+	var target: Vector2i = coords
+	if target not in assigned_outputs:
+		target = _resolve_output_tile(coords)
+	var idx: int = assigned_outputs.find(target)
+	return idx + 1 if idx >= 0 else 0
+
+## Output tile assignments and their priority order. First selected = highest priority.
 func get_output_info() -> String:
 	if assigned_outputs.is_empty(): return "None"
 	if assigned_outputs.size() == 1:
@@ -488,8 +598,7 @@ func get_save_data() -> Dictionary:
 
 	var data: Dictionary = {
 		"sources": [],
-		"outputs": output_data,
-		"output_rr_index": _output_rr_index
+		"outputs": output_data
 	}
 
 	if has_meta("no_refund"):
@@ -513,9 +622,6 @@ func load_save_data(data: Dictionary) -> void:
 	if data.has("outputs"):
 		for out in data["outputs"]:
 			assigned_outputs.append(Vector2i(out["x"], out["y"]))
-
-	if data.has("output_rr_index"):
-		_output_rr_index = data["output_rr_index"]
 
 	if bool(data.get("no_refund", false)):
 		set_meta("no_refund", true)

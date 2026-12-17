@@ -6,6 +6,7 @@ extends CharacterBody2D
 ## Rewritten Logic:
 ## - One task at a time (Harvest or Deposit).
 ## - Returns to Idle after every task to get new assignment from MushroomHouse.
+## - Rests at home while every assigned output tile is full.
 
 @warning_ignore("unused_signal")
 signal task_completed(source_coords: Vector2i)
@@ -73,7 +74,23 @@ func assign_task(type: TaskType, target: Vector2i, force: bool = false) -> void:
 func is_available() -> bool:
 	if not state_machine or not state_machine.current_state:
 		return false
-	return state_machine.current_state.name.to_lower() == "idle"
+	var state_name: String = state_machine.current_state.name.to_lower()
+	return state_name == "idle" or state_name == "rest"
+
+## Check whether the rat is currently resting at home
+func is_resting() -> bool:
+	if not state_machine or not state_machine.current_state:
+		return false
+	return state_machine.current_state.name.to_lower() == "rest"
+
+## Send the rat home to rest until an output tile has space again
+func rest() -> void:
+	if not state_machine or not state_machine.current_state:
+		return
+	if is_resting():
+		return
+	current_task = TaskType.NONE
+	state_machine._on_transition_requested(state_machine.current_state, "rest")
 
 ## Force the rat to return home (cancel current task)
 func return_home() -> void:
@@ -123,4 +140,10 @@ func load_save_data(data: Dictionary) -> void:
 	# Restore state
 	if data.has("state_name"):
 		if state_machine.current_state:
-			state_machine._on_transition_requested(state_machine.current_state, data["state_name"])
+			var state_name: String = str(data["state_name"])
+			if state_name in ["move", "harvest", "deposit"]:
+				if home_building and home_building.has_method("is_tile_in_operating_range"):
+					if not home_building.is_tile_in_operating_range(target_coords):
+						current_task = TaskType.NONE
+						state_name = "idle"
+			state_machine._on_transition_requested(state_machine.current_state, state_name)

@@ -44,7 +44,7 @@ func get_slot(index: int) -> Variant:
 
 func add_item(item: InventoryItem, count: int) -> bool:
 	if not container: return false
-	return container.add_item(item, count)
+	return container.add_item(item, count) >= 0
 
 func remove_item(index: int, count: int) -> void:
 	if container:

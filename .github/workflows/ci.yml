@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: GUT tests and smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Headless import/tests load editor plugins; keep the playtesting addon's
+      # WebSocket server from binding port 6550 during one-shot runs.
+      GODOT_MCP_DISABLE_SERVER: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0
+          use-dotnet: false
+          include-templates: false
+
+      - name: Verify Godot version
+        run: godot --version
+
+      - name: Import project
+        shell: bash
+        run: godot --headless --path . --import --no-header
+
+      - name: Run GUT unit tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json -gexit 2>&1 | tee gut.log
+
+      - name: Smoke test start menu
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --quit-after 120 2>&1 | tee smoke_menu.log
+
+      - name: Smoke test world scene
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --scene res://scenes/world/world.tscn --quit-after 120 2>&1 | tee smoke_world.log
+
+      - name: Fail on logged errors
+        if: always()
+        shell: bash
+        run: |
+          if grep -nE 'SCRIPT ERROR|ERROR:' gut.log smoke_menu.log smoke_world.log 2>/dev/null; then
+            echo "Logged errors found in Godot output."
+            exit 1
+          fi
+
+  lint:
+    name: GDScript lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install gdtoolkit
+        run: pip install gdtoolkit==4.8.0
+
+      - name: Run gdlint
+        run: gdlint .

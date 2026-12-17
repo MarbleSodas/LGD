@@ -222,6 +222,10 @@ func _rebuild_missing_resources_ui(missing_items: Array[Dictionary]) -> void:
 
 		vbox.add_child(hbox)
 
+## Public footprint helper used by placement logic and the debug overlay.
+func get_footprint_offsets(item: BuildableItem) -> Array[Vector2i]:
+	return _get_footprint_offsets(item)
+
 func _get_footprint_offsets(item: BuildableItem) -> Array[Vector2i]:
 	var offsets: Array[Vector2i] = []
 	if not item: return [Vector2i.ZERO]

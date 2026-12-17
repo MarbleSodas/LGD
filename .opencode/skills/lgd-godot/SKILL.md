@@ -33,8 +33,11 @@ the project-specific traps.
 | Theme | `themes/sproutlands_ui_theme.tres` |
 
 Autoloads, in order: `Registries`, `Inventory`, `GameState`, `SaveManager`,
-`DialogueManager`, `QuestManager`, `TipsManager`. Each name is a separate node
-with separate state; do not register the same script twice.
+`DialogueManager`, `QuestManager`, `TipsManager`, `AudioManager`,
+`MCPGameBridge`. Each name is a separate node with separate state; do not
+register the same script twice. `MCPGameBridge` is deliberately not a `*`
+singleton (its `class_name` and `/root/MCPGameBridge` path serve the playtest
+MCP).
 
 ## Stable names — do not rename casually
 
@@ -81,7 +84,9 @@ Godot binary on this workstation:
 Run the import/parse check, then both entry points:
 
 ```bash
-/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --import --no-header
+# GODOT_MCP_DISABLE_SERVER keeps the playtest addon from binding :6550 during
+# one-shot editor/import runs (CI sets this for the whole test job).
+GODOT_MCP_DISABLE_SERVER=1 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --import --no-header
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --quit-after 120 --no-header
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path . --scene res://scenes/world/world.tscn --quit-after 120 --no-header
 ```
@@ -102,6 +107,48 @@ stale-import doubts, reproduce in a temporary copy without `.git` or `.godot`.
   `PROCESS_MODE_ALWAYS`.
 - A space-aware reference scan is required — asset paths contain spaces and
   naive shell loops produce false missing-resource results.
+
+## Dual MCP playtesting
+
+This repo runs two MCP servers side by side against the same Godot editor (see
+`opencode.json`):
+
+| Server | Package / addon | Port | Use for |
+| --- | --- | --- | --- |
+| `godot` | `godot-editor-mcp` / `addons/godot_editor_mcp/` | 9080 | Authoring: scene/node/resource/theme edits, project settings, validation, broad toolkits |
+| `godot_playtest` | `@satelliteoflove/godot-mcp` / `addons/godot_mcp/` | 6550 | Deterministic playtesting: frozen time, step/step-until, input injection, runtime-state digests, in-game `godot_exec`, screenshots |
+
+The two addons coexist because the authoring addon was moved to
+`addons/godot_editor_mcp/` (its internal debugger channel is
+`godot_editor_mcp:` and its router class is `MCPEditorCommandRouter`). The
+playtest addon stays at the canonical `addons/godot_mcp/` so its upstream
+installer/version check and log filtering work unchanged. A small shim at
+`addons/godot_mcp/validation_runner.gd` forwards the authoring server's
+`godot_validate_project` discovery to `addons/godot_editor_mcp/validation.gd`.
+If updating the playtest addon with
+`npx -y @satelliteoflove/godot-mcp --install-addon .`, the installer replaces
+`addons/godot_mcp/` and deletes that shim; restore it afterwards.
+`GODOT_MCP_DISABLE_SERVER=1` is required for headless editor/import/CI runs so
+the playtest plugin does not bind `:6550`.
+
+**Playtest loop**
+
+1. After changing either addon or `project.godot`, restart the interactive
+   Godot editor (do not use headless for MCP playtesting). The playtest
+   server only sees a game launched from that editor.
+2. Check the link with `godot_playtest` -> `godot_project addon_status`
+   (should report connected and matching `4.3.0`).
+3. Launch deterministically: `godot_playtest` -> `godot_editor_edit run`
+   with `frozen=true` (optionally `scene_path`); the game is held at frame 0.
+4. Set up or inspect state with `godot_exec` and `godot_runtime_state digest`.
+   Autoloads are outside the current scene: read them explicitly with
+   `select: "none", paths: ["/root/GameState", "/root/Inventory", "/root/QuestManager"]`
+   (or add nodes to the `mcp_watch` group / define `func _mcp_state() -> Dictionary`).
+5. Advance with `godot_game_time step` (ms/frames) or `step_until` an
+   expression, with `godot_input` actions inside the window. Keep tightly
+   timed inputs in one call while the clock is running.
+6. Finish with `godot_editor_edit stop`. Use `godot_editor_read` for editor
+   logs/screenshots; use the authoring `godot` server for file/scene edits.
 
 ## Done
 

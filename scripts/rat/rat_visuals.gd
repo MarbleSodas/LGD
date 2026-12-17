@@ -78,7 +78,12 @@ func update_bob(delta: float, is_moving: bool) -> void:
 
 func reset_bob() -> void:
 	_bob_timer = 0.0
-	update_bob(0.0, false)
+	if body_sprite:
+		body_sprite.offset.y = _base_body_offset_y
+	if held_item_sprite:
+		held_item_sprite.position.y = _base_item_pos_y
+	if count_label:
+		count_label.position.y = _base_label_pos_y
 
 func set_visible_in_world(visible_state: bool) -> void:
 	if body_sprite: body_sprite.visible = visible_state

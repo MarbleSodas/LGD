@@ -4,18 +4,19 @@
       "godot": {
         "type": "local",
         "command": [
-          "godot-editor-mcp"
+          "/Users/eugene/.local/bin/godot-editor-mcp"
         ]
       },
       "godot_playtest": {
         "type": "local",
         "command": [
-          "npx",
+          "/Users/eugene/.nvm/versions/node/v26.13.0/bin/npx",
           "-y",
           "@satelliteoflove/godot-mcp"
         ],
         "environment": {
-          "GODOT_MCP_USAGE_LOG": "0"
+          "GODOT_MCP_USAGE_LOG": "0",
+          "PATH": "/Users/eugene/.nvm/versions/node/v26.13.0/bin:/Users/eugene/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
         }
       }
     }

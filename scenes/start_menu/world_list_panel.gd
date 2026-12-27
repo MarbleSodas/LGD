@@ -66,7 +66,8 @@ func _on_create_confirmed(world_name: String) -> void:
 		pass
 
 func _on_load_world(world_id: String) -> void:
-	# Load world
+	# Record this world as most recently played before loading
+	SaveManager.touch_last_played(world_id)
 	GameState.set_current_world(world_id, "Loading...")
 	get_tree().change_scene_to_file(WORLD_SCENE_PATH)
 

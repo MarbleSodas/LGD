@@ -14,8 +14,8 @@
 [ext_resource type="Resource" path="res://resources/quests/quest_shroom_collector.tres" id="8_h3oeo"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n7quw"]
-radius = 13.0
-height = 36.0
+radius = 10.0
+height = 24.0
 
 [node name="Glider" unique_id=815987891 instance=ExtResource("1_base")]
 script = ExtResource("2_script")
@@ -30,11 +30,11 @@ greeting_dialogue = ExtResource("6_greeting")
 actions = Array[Resource]([ExtResource("5_action")])
 
 [node name="CollisionShape2D" parent="." index="0"]
-position = Vector2(0, -12)
+position = Vector2(0, -10)
 shape = SubResource("CapsuleShape2D_n7quw")
 
 [node name="Sprite2D" parent="." index="1"]
-position = Vector2(0, -19)
+position = Vector2(0, -14)
 sprite_frames = ExtResource("3_frames")
 animation = &"idle_down"
 

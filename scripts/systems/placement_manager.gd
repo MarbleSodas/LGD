@@ -11,6 +11,12 @@ extends Node2D
 @export var plant_offset: Vector2 = Vector2(0, 0)
 @export var preview_visual_offset: Vector2 = Vector2(0, 0)
 
+# UI Resources
+const UI_THEME: Theme = preload("res://themes/sproutlands_ui_theme.tres")
+const PANEL_CARD_TEX: Texture2D = preload("res://assets/ui/panel_card.png")
+const COLOR_MISSING_HEADER: Color = Color(0.521569, 0.286275, 0.356863, 1.0) # Palette berry[4] #85495B
+const COLOR_MISSING_TEXT: Color = Color(0.290196, 0.215686, 0.180392, 1.0) # Palette ink[3] #4A372E
+
 # Colors
 @export var preview_color_valid: Color = Color(0.5, 0.7, 1.0, 0.7)
 @export var preview_color_invalid: Color = Color(1.0, 0.3, 0.3, 0.7)
@@ -42,9 +48,6 @@ var last_buildable_id: String = ""
 var bulk_start_tile: Vector2i = Vector2i.ZERO
 var bulk_start_set: bool = false
 
-# Constants
-const GRASS_CLEAR_SOURCE_ID: int = 1
-
 func _ready() -> void:
 	name = "PlacementManager"
 	_setup_preview_sprite()
@@ -71,14 +74,21 @@ func _setup_missing_resources_ui() -> void:
 	missing_resources_ui.visible = false
 	missing_resources_ui.z_index = 101
 	missing_resources_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	missing_resources_ui.theme = UI_THEME
+	missing_resources_ui.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0, 0, 0, 0.6)
-	style.set_corner_radius_all(4)
-	style.content_margin_left = 6
-	style.content_margin_right = 6
-	style.content_margin_top = 4
-	style.content_margin_bottom = 4
+	var style := StyleBoxTexture.new()
+	style.texture = PANEL_CARD_TEX
+	style.texture_margin_left = 8.0
+	style.texture_margin_top = 8.0
+	style.texture_margin_right = 8.0
+	style.texture_margin_bottom = 8.0
+	style.content_margin_left = 8.0
+	style.content_margin_right = 8.0
+	style.content_margin_top = 5.0
+	style.content_margin_bottom = 5.0
+	style.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	style.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
 	missing_resources_ui.add_theme_stylebox_override("panel", style)
 
 	add_child(missing_resources_ui)
@@ -148,7 +158,24 @@ func _update_preview() -> void:
 
 func _update_missing_resources_display(pos: Vector2) -> void:
 	var item: BuildableItem = Registries.active_buildable
-	if not item or item.build_costs.is_empty():
+	if not item:
+		missing_resources_ui.visible = false
+		last_missing_key = ""
+		return
+
+	# Check building count limit first
+	if item.max_count > 0 and planting_system and not planting_system.can_place_more(item, 1):
+		var current_count: int = planting_system.count_buildables(item.id)
+		var limit_key: String = "LIMIT:%s:%d/%d" % [item.id, current_count, item.max_count]
+		missing_resources_ui.visible = true
+		if limit_key != last_missing_key:
+			last_missing_key = limit_key
+			_rebuild_limit_reached_ui(current_count, item.max_count)
+			missing_resources_ui.reset_size()
+		missing_resources_ui.global_position = pos + Vector2(-missing_resources_ui.size.x / 2, tile_size.y * 0.6)
+		return
+
+	if item.build_costs.is_empty():
 		missing_resources_ui.visible = false
 		last_missing_key = ""
 		return
@@ -185,39 +212,52 @@ func _update_missing_resources_display(pos: Vector2) -> void:
 	# Position center bottom
 	missing_resources_ui.global_position = pos + Vector2(-missing_resources_ui.size.x / 2, tile_size.y * 0.6)
 
+func _rebuild_limit_reached_ui(current_count: int, max_allowed: int) -> void:
+	for child in missing_resources_ui.get_children():
+		child.queue_free()
+
+	var label := Label.new()
+	label.text = "Limit reached (%d/%d)" % [current_count, max_allowed]
+	label.add_theme_color_override("font_color", Color(1.0, 0.5, 0.4))
+	label.add_theme_font_size_override("font_size", 10)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	missing_resources_ui.add_child(label)
+
 func _rebuild_missing_resources_ui(missing_items: Array[Dictionary]) -> void:
 	for child in missing_resources_ui.get_children():
 		child.queue_free()
 
-	var vbox = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 2)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 3)
 	missing_resources_ui.add_child(vbox)
 
-	var header = Label.new()
-	header.text = "Missing:"
-	header.add_theme_color_override("font_color", Color(1.0, 0.4, 0.4))
-	header.add_theme_font_size_override("font_size", 10)
+	var header := Label.new()
+	header.text = "Missing"
+	header.add_theme_color_override("font_color", COLOR_MISSING_HEADER)
+	header.add_theme_font_size_override("font_size", 11)
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(header)
 
 	for data in missing_items:
-		var hbox = HBoxContainer.new()
+		var hbox := HBoxContainer.new()
 		hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+		hbox.add_theme_constant_override("separation", 4)
 
 		var item_data = Registries.get_item(data.id)
 
 		if item_data and item_data.icon:
-			var icon = TextureRect.new()
+			var icon := TextureRect.new()
 			icon.texture = item_data.icon
 			icon.custom_minimum_size = Vector2(16, 16)
 			icon.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			hbox.add_child(icon)
 
-		var label = Label.new()
+		var label := Label.new()
 		label.text = "%d/%d" % [data.current, data.required]
-		label.add_theme_font_size_override("font_size", 10)
-		label.add_theme_color_override("font_color", Color(1.0, 0.8, 0.8))
+		label.add_theme_font_size_override("font_size", 11)
+		label.add_theme_color_override("font_color", COLOR_MISSING_TEXT)
 		hbox.add_child(label)
 
 		vbox.add_child(hbox)
@@ -243,6 +283,9 @@ func _get_footprint_offsets(item: BuildableItem) -> Array[Vector2i]:
 
 func _check_can_place(tile_coords: Vector2i, _world_pos: Vector2) -> bool:
 	var item: BuildableItem = Registries.active_buildable
+	if item and planting_system and not planting_system.can_place_more(item, 1):
+		return false
+
 	var offsets = _get_footprint_offsets(item)
 
 	for offset in offsets:
@@ -360,11 +403,6 @@ func _spawn_object(tile_coords: Vector2i, world_pos: Vector2) -> void:
 	var item: BuildableItem = Registries.active_buildable
 	if not item or not item.scene: return
 
-	# Visuals
-	var offsets = _get_footprint_offsets(item)
-	for offset in offsets:
-		tile_map.set_cell(tile_coords + offset, GRASS_CLEAR_SOURCE_ID, Vector2i.ZERO)
-
 	# Spawn
 	var instance: Node2D = item.scene.instantiate() as Node2D
 
@@ -413,8 +451,9 @@ func _place_bulk() -> void:
 			if WorldBounds.is_land_tile(coords) and not planting_system.is_tile_occupied(coords) and not _overlaps_player(world_pos):
 				tiles_to_place.append(coords)
 
-	# Cost check
+	# Cost & limit check
 	if tiles_to_place.is_empty(): return
+	if not planting_system.can_place_more(Registries.active_buildable, tiles_to_place.size()): return
 	if not _can_afford_placement(tiles_to_place.size()): return
 	if not _consume_materials(tiles_to_place.size()): return
 
@@ -474,6 +513,9 @@ func _draw_bulk_selection() -> void:
 			if not WorldBounds.is_land_tile(coords) or planting_system.is_tile_occupied(coords) or _overlaps_player(w_pos):
 				all_valid = false
 				break
+
+	if all_valid and not planting_system.can_place_more(Registries.active_buildable, count):
+		all_valid = false
 
 	if all_valid and not _can_afford_placement(count):
 		all_valid = false

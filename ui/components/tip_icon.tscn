@@ -2,16 +2,19 @@
 
 [ext_resource type="Script" uid="uid://crke46c50faiw" path="res://ui/components/tip_icon.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://jrldxj337sta" path="res://assets/sproutlands/Sprite sheets/Dialouge UI/dialog box medium.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_parchment.png" id="3_bg"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bg"]
 texture = ExtResource("3_bg")
-texture_margin_left = 16.0
-texture_margin_top = 12.0
+texture_margin_left = 10.0
+texture_margin_top = 10.0
 texture_margin_right = 10.0
-texture_margin_bottom = 30.0
+texture_margin_bottom = 10.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="TipIcon" type="TextureButton" unique_id=1924719658]
+texture_filter = 1
 script = ExtResource("1_script")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=648485894]
@@ -37,6 +40,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.490196)
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Overlay" unique_id=1482888536]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -64,7 +68,7 @@ theme_override_constants/separation = 12
 
 [node name="TitleLabel" type="Label" parent="CanvasLayer/Overlay/PanelContainer/MarginContainer/VBoxContainer" unique_id=1640180670]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.639, 0.463, 0.337, 1)
+theme_override_colors/font_color = Color(0.521569, 0.368627, 0.27451, 1)
 theme_override_font_sizes/font_size = 18
 text = "Hint"
 horizontal_alignment = 1
@@ -72,7 +76,7 @@ horizontal_alignment = 1
 [node name="TipLabel" type="Label" parent="CanvasLayer/Overlay/PanelContainer/MarginContainer/VBoxContainer" unique_id=458391676]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.15, 0.1, 0.05, 1)
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
 theme_override_font_sizes/font_size = 16
 text = "Tip text goes here..."
 horizontal_alignment = 1

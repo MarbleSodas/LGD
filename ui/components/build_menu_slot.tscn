@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dvows6nddxpu1"]
 
 [ext_resource type="Script" uid="uid://culpf1kjsc3wv" path="res://ui/components/build_menu_slot.gd" id="1_slot"]
-[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_spritesheet"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_card.png" id="2_spritesheet"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
 [ext_resource type="Texture2D" path="res://ui/resources/atlas/build_menu/slot_normal.tres" id="4_6ifbw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_slot_bg"]
 atlas = ExtResource("2_spritesheet")
-region = Rect2(275, 162, 42, 44)
+region = Rect2(0, 0, 32, 32)
 
 [node name="BuildMenuSlot" type="NinePatchRect" unique_id=1684696302]
 texture_filter = 1
@@ -71,7 +71,7 @@ alignment = 1
 
 [node name="NameLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1278548045]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.298, 0.22, 1)
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
 theme_override_font_sizes/font_size = 15
 text = "Item Name"
 vertical_alignment = 1

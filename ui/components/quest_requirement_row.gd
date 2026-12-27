@@ -36,6 +36,10 @@ func setup(item: InventoryItem, deposited: int, required: int, available: int) -
 		icon_rect.visible = false
 
 	progress_label.text = "%d / %d" % [_deposited, _required]
+	if _deposited >= _required and _required > 0:
+		progress_label.add_theme_color_override("font_color", Color(0.321569, 0.478431, 0.337255, 1.0)) # Palette meadow[4] #527A56
+	else:
+		progress_label.add_theme_color_override("font_color", Color(0.4, 0.317647, 0.27451, 1.0)) # Palette ink[1] #665146
 
 	var remaining: int = maxi(0, _required - _deposited)
 	var deposit_amount: int = mini(_available, remaining)

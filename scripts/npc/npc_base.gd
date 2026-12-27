@@ -20,8 +20,17 @@ var interact_prompt: Control = null
 @onready var sprite: AnimatedSprite2D = $Sprite2D
 @onready var wander_area: Area2D = $WanderArea
 
+const TARGET_SAMPLE_ATTEMPTS: int = 14
+const MIN_WANDER_DISTANCE: float = 24.0
+const OBSTACLE_CLEARANCE_RADIUS: float = 12.0
+const FEELER_LENGTH: float = 28.0
+const OBSTACLE_COLLISION_MASK: int = 1
+
 var home_position: Vector2
+var is_indoors: bool = false
+var indoor_walk_rect: Rect2 = Rect2()
 var facing: String = "down"
+var _last_steer_sign: float = 1.0
 var is_interacting: bool = false
 var is_hovered: bool = false
 var _is_showing_actions: bool = false
@@ -51,10 +60,14 @@ func update_animation(direction: Vector2) -> void:
 	if sprite == null or sprite.sprite_frames == null:
 		return
 
+	var has_four_dir: bool = sprite.sprite_frames.has_animation(&"idle_left") and sprite.sprite_frames.has_animation(&"idle_right")
 	var moving: bool = direction.length_squared() > 0.0001
 	if moving:
 		if absf(direction.x) > absf(direction.y):
-			facing = "side"
+			if has_four_dir:
+				facing = "left" if direction.x < 0.0 else "right"
+			else:
+				facing = "side"
 		elif direction.y < 0.0:
 			facing = "up"
 		else:
@@ -62,11 +75,12 @@ func update_animation(direction: Vector2) -> void:
 
 	var prefix: String = "walk" if moving else "idle"
 	var animation_name := StringName("%s_%s" % [prefix, facing])
-	if sprite.animation != animation_name:
+	if sprite.animation != animation_name or not sprite.is_playing():
 		sprite.play(animation_name)
 
-	# The side row faces right, so flip it when moving left.
-	if facing == "side":
+	if has_four_dir:
+		sprite.flip_h = false
+	elif facing == "side":
 		if direction.x != 0.0:
 			sprite.flip_h = direction.x < 0.0
 	else:
@@ -145,9 +159,16 @@ func _start_dialogue(dialogue: DialogueResource, show_menu_after: bool = false) 
 	DialogueManager.start_dialogue(dialogue)
 
 func _face_target(target_pos: Vector2) -> void:
-	facing = "side"
-	sprite.flip_h = target_pos.x < global_position.x
-	if sprite.sprite_frames != null:
+	if sprite == null or sprite.sprite_frames == null:
+		return
+	var is_left: bool = target_pos.x < global_position.x
+	if sprite.sprite_frames.has_animation(&"idle_left") and sprite.sprite_frames.has_animation(&"idle_right"):
+		facing = "left" if is_left else "right"
+		sprite.flip_h = false
+		sprite.play(StringName("idle_%s" % facing))
+	else:
+		facing = "side"
+		sprite.flip_h = is_left
 		sprite.play("idle_side")
 
 func _on_dialogue_finished() -> void:
@@ -320,14 +341,174 @@ func _end_interaction() -> void:
 	if is_hovered and interact_prompt:
 		interact_prompt.show_prompt()
 
-func get_wander_target() -> Vector2:
-	# Random point in circle
-	if not wander_area:
-		var fallback := home_position + Vector2(randf_range(-wander_radius, wander_radius), randf_range(-wander_radius, wander_radius))
-		return WorldBounds.clamp_npc_position(fallback)
+func clamp_position(pos: Vector2) -> Vector2:
+	if is_indoors and indoor_walk_rect.size != Vector2.ZERO:
+		return Vector2(
+			clampf(pos.x, indoor_walk_rect.position.x, indoor_walk_rect.end.x),
+			clampf(pos.y, indoor_walk_rect.position.y, indoor_walk_rect.end.y)
+		)
+	return WorldBounds.clamp_npc_position(pos)
 
-	# If Area2D used, pick random point in bounds
-	# Simplified: just use radius around home for now as per plan
-	var angle = randf() * PI * 2
-	var dist = randf() * wander_radius
-	return WorldBounds.clamp_npc_position(home_position + Vector2(cos(angle), sin(angle)) * dist)
+func _is_placed_object_walkthrough(obj: Node) -> bool:
+	if not is_instance_valid(obj):
+		return true
+	var body: StaticBody2D = obj.get_node_or_null("StaticBody2D") as StaticBody2D
+	if body == null:
+		return true
+	for child in body.get_children():
+		if child is CollisionShape2D and not child.disabled:
+			return false
+		if child is CollisionPolygon2D and not child.disabled:
+			return false
+	return true
+
+func _is_tile_blocked_by_placed_object(pos: Vector2, allow_walkthrough_placed: bool) -> bool:
+	if is_indoors or not is_inside_tree():
+		return false
+	var planting_system: Node = get_tree().get_first_node_in_group("planting_system")
+	if not planting_system or not planting_system.tile_map:
+		return false
+	var tile_coords: Vector2i = planting_system.tile_map.local_to_map(pos)
+	var obj: Node2D = planting_system.get_object_at(tile_coords)
+	if obj == null:
+		return false
+	if allow_walkthrough_placed and _is_placed_object_walkthrough(obj):
+		return false
+	return true
+
+## Returns true when `pos` is free of solid obstacles and (unless allowed) placed objects.
+func is_position_walkable(pos: Vector2, allow_walkthrough_placed: bool = false) -> bool:
+	if not is_inside_tree():
+		return true
+
+	if _is_tile_blocked_by_placed_object(pos, allow_walkthrough_placed):
+		return false
+
+	var world_2d: World2D = get_world_2d()
+	if not world_2d:
+		return true
+	var space_state: PhysicsDirectSpaceState2D = world_2d.direct_space_state
+	if not space_state:
+		return true
+
+	var shape := CircleShape2D.new()
+	shape.radius = OBSTACLE_CLEARANCE_RADIUS
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0.0, pos)
+	query.collision_mask = OBSTACLE_COLLISION_MASK
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	query.exclude = [get_rid()]
+	return space_state.intersect_shape(query, 1).is_empty()
+
+## Returns true if a straight segment from `from_pos` to `to_pos` hits no solid obstacle
+## and (unless `allow_walkthrough_placed` is true) crosses no player-placed objects.
+func has_clear_path(from_pos: Vector2, to_pos: Vector2, allow_walkthrough_placed: bool = false) -> bool:
+	if not is_inside_tree():
+		return true
+	var world_2d: World2D = get_world_2d()
+	if world_2d and world_2d.direct_space_state:
+		var query := PhysicsRayQueryParameters2D.create(from_pos, to_pos, OBSTACLE_COLLISION_MASK, [get_rid()])
+		query.collide_with_bodies = true
+		query.collide_with_areas = false
+		if not world_2d.direct_space_state.intersect_ray(query).is_empty():
+			return false
+
+	if not is_indoors:
+		var planting_system: Node = get_tree().get_first_node_in_group("planting_system")
+		if planting_system and planting_system.tile_map:
+			var start_tile: Vector2i = planting_system.tile_map.local_to_map(global_position)
+			var dist: float = from_pos.distance_to(to_pos)
+			var steps: int = maxi(1, int(ceil(dist / 16.0)))
+			for i in range(1, steps + 1):
+				var sample: Vector2 = from_pos.lerp(to_pos, float(i) / float(steps))
+				var sample_tile: Vector2i = planting_system.tile_map.local_to_map(sample)
+				if sample_tile == start_tile:
+					continue
+				if _is_tile_blocked_by_placed_object(sample, allow_walkthrough_placed):
+					return false
+
+	return true
+
+## Returns true when every surrounding escape direction is blocked unless Glider
+## is permitted to step through walk-through placed objects (e.g. crops/flowers).
+func is_trapped_by_placed_objects() -> bool:
+	if is_indoors or not is_inside_tree():
+		return false
+	var origin: Vector2 = global_position + Vector2(0.0, -8.0)
+	for i in range(8):
+		var dir: Vector2 = Vector2.RIGHT.rotated(float(i) * PI * 0.25)
+		var probe: Vector2 = global_position + dir * 32.0
+		if is_position_walkable(probe, false) and has_clear_path(origin, origin + dir * FEELER_LENGTH, false):
+			return false
+	return true
+
+func _find_steered_direction(base_dir: Vector2, allow_walkthrough_placed: bool) -> Vector2:
+	var origin: Vector2 = global_position + Vector2(0.0, -8.0)
+	if has_clear_path(origin, origin + base_dir * FEELER_LENGTH, allow_walkthrough_placed):
+		return base_dir
+
+	# Try progressively wider angles, favoring the previous turn side to prevent oscillation.
+	var angles_deg: Array[float] = [30.0, 60.0, 90.0, 120.0, 150.0]
+	for deg in angles_deg:
+		for s in [_last_steer_sign, -_last_steer_sign]:
+			var candidate: Vector2 = base_dir.rotated(deg_to_rad(deg * s))
+			if has_clear_path(origin, origin + candidate * FEELER_LENGTH, allow_walkthrough_placed):
+				_last_steer_sign = s
+				return candidate
+
+	return Vector2.ZERO
+
+## Steers `desired_dir` smoothly around nearby obstacles and player-placed objects.
+## Only steps through walk-through placed objects if trapped with no clear way out.
+func compute_steered_direction(desired_dir: Vector2) -> Vector2:
+	if desired_dir.length_squared() < 0.0001:
+		return Vector2.ZERO
+	var base_dir: Vector2 = desired_dir.normalized()
+	if not is_inside_tree():
+		return base_dir
+
+	var strict_dir: Vector2 = _find_steered_direction(base_dir, false)
+	if strict_dir != Vector2.ZERO:
+		return strict_dir
+
+	if is_trapped_by_placed_objects():
+		return _find_steered_direction(base_dir, true)
+
+	# Surrounded by solid obstacles: signal blocked so wander state can repick/idle.
+	return Vector2.ZERO
+
+func _sample_raw_wander_point() -> Vector2:
+	if is_indoors and indoor_walk_rect.size != Vector2.ZERO:
+		return Vector2(
+			randf_range(indoor_walk_rect.position.x, indoor_walk_rect.end.x),
+			randf_range(indoor_walk_rect.position.y, indoor_walk_rect.end.y)
+		)
+
+	var angle: float = randf() * PI * 2.0
+	var dist: float = randf_range(MIN_WANDER_DISTANCE, maxf(MIN_WANDER_DISTANCE, wander_radius))
+	return clamp_position(home_position + Vector2(cos(angle), sin(angle)) * dist)
+
+func get_wander_target(avoid_normal: Vector2 = Vector2.ZERO) -> Vector2:
+	var fallback_walkable: Vector2 = Vector2.INF
+	var trapped: bool = is_trapped_by_placed_objects()
+
+	for _attempt in range(TARGET_SAMPLE_ATTEMPTS):
+		var candidate: Vector2 = _sample_raw_wander_point()
+		if candidate.distance_to(global_position) < MIN_WANDER_DISTANCE * 0.5:
+			continue
+		if avoid_normal != Vector2.ZERO and (candidate - global_position).normalized().dot(avoid_normal) < 0.0:
+			continue
+		if not is_position_walkable(candidate, false):
+			continue
+		if has_clear_path(global_position + Vector2(0.0, -8.0), candidate + Vector2(0.0, -8.0), trapped):
+			return candidate
+		if fallback_walkable == Vector2.INF:
+			fallback_walkable = candidate
+
+	if fallback_walkable != Vector2.INF:
+		return fallback_walkable
+
+	# No walkable target found: stay calmly at current position.
+	return global_position

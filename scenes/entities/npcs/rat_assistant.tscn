@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bckom15vxf60c"]
 
 [ext_resource type="Script" uid="uid://bx7kpdiycpblp" path="res://scripts/rat_assistant.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dcsh6hiuwh6k2" path="res://assets/objects/buildings/Rat.png" id="2_px8sg"]
+[ext_resource type="SpriteFrames" path="res://resources/animations/rat_sprite_frames.tres" id="2_frames"]
 [ext_resource type="Script" uid="uid://b0vfc1543ymmv" path="res://scripts/rat/rat_visuals.gd" id="3_visuals"]
 [ext_resource type="Script" uid="uid://cd7h111dh7p6u" path="res://scripts/rat/rat_inventory.gd" id="4_inventory"]
-[ext_resource type="FontFile" uid="uid://dqtcmyslgqxwj" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="5_font"]
+[ext_resource type="FontFile" uid="uid://ds16mvr7tyx3t" path="res://assets/sproutlands/fonts/pixelFont-7-8x14-sproutLands.ttf" id="5_font"]
 [ext_resource type="Script" uid="uid://btv7456g47lm" path="res://scripts/components/StateMachine.gd" id="6_fsm"]
 [ext_resource type="Script" uid="uid://dqsrn7y6jyswc" path="res://scripts/rat/states/rat_idle_state.gd" id="7_idle"]
 [ext_resource type="Script" uid="uid://bpiec7hkymbwp" path="res://scripts/rat/states/rat_move_to_source_state.gd" id="8_move"]
@@ -16,6 +16,19 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_rat"]
 radius = 6.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carry_badge"]
+bg_color = Color(0.980392, 0.941176, 0.843137, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.290196, 0.215686, 0.180392, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = false
+
 [node name="RatAssistant" type="CharacterBody2D" unique_id=2124071965]
 collision_layer = 0
 collision_mask = 0
@@ -25,33 +38,68 @@ script = ExtResource("1_script")
 position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_rat")
 
-[node name="Visuals" type="Node2D" parent="." unique_id=1366031918 node_paths=PackedStringArray("body_sprite", "held_item_sprite", "count_label", "inventory")]
+[node name="Visuals" type="Node2D" parent="." unique_id=1366031918 node_paths=PackedStringArray("body_sprite", "carry_badge", "held_item_sprite", "count_label", "inventory", "harvest_particles")]
 script = ExtResource("3_visuals")
 body_sprite = NodePath("BodySprite")
-held_item_sprite = NodePath("HeldItemSprite")
-count_label = NodePath("CountLabel")
+carry_badge = NodePath("CarryBadge")
+held_item_sprite = NodePath("CarryBadge/HeldItemSprite")
+count_label = NodePath("CarryBadge/CountLabel")
 inventory = NodePath("../Inventory")
+harvest_particles = NodePath("HarvestParticles")
 
-[node name="BodySprite" type="Sprite2D" parent="Visuals" unique_id=402617965]
-texture = ExtResource("2_px8sg")
-offset = Vector2(0, -8)
+[node name="BodySprite" type="AnimatedSprite2D" parent="Visuals" unique_id=402617965]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_down"
+offset = Vector2(0, -14)
 
-[node name="HeldItemSprite" type="Sprite2D" parent="Visuals" unique_id=836582126]
+[node name="HarvestParticles" type="CPUParticles2D" parent="Visuals"]
+z_index = 2
+position = Vector2(0, -8)
+emitting = false
+amount = 6
+lifetime = 0.45
+randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 14.0
+initial_velocity_max = 28.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(1, 0.905882, 0.670588, 1)
+
+[node name="CarryBadge" type="Node2D" parent="Visuals"]
+visible = false
+z_index = 2
+position = Vector2(0, -27)
+
+[node name="BadgeFrame" type="Panel" parent="Visuals/CarryBadge"]
+offset_left = -9.0
+offset_top = -9.0
+offset_right = 9.0
+offset_bottom = 9.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_carry_badge")
+
+[node name="HeldItemSprite" type="Sprite2D" parent="Visuals/CarryBadge" unique_id=836582126]
 z_index = 1
-position = Vector2(0, -18)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.45, 0.45)
 
-[node name="CountLabel" type="Label" parent="Visuals" unique_id=1462527348]
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-offset_bottom = -20.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
+[node name="CountLabel" type="Label" parent="Visuals/CarryBadge" unique_id=1462527348]
+z_index = 2
+offset_left = -2.0
+offset_top = -1.0
+offset_right = 12.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 0.984314, 0.941176, 1)
+theme_override_colors/font_outline_color = Color(0.290196, 0.215686, 0.180392, 1)
+theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("5_font")
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="Inventory" type="Node" parent="." unique_id=558652682]
 script = ExtResource("4_inventory")

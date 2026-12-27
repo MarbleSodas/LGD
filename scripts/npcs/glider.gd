@@ -1,5 +1,14 @@
 extends NPCBase
 
+signal schedule_phase_changed(phase: int)
+
+enum SchedulePhase {
+	NO_HOUSE,
+	MORNING_MEADOW,
+	AFTERNOON_FORAGE,
+	EVENING_INDOORS,
+}
+
 @export var busy_dialogue: DialogueResource = preload("res://resources/dialogues/glider_busy.tres")
 
 @export var quest_shroom_start: DialogueResource = preload("res://resources/dialogues/glider_quest_shroom_start.tres")
@@ -14,13 +23,122 @@ const HOUSE_PENDING_FLAG: String = "glider_house_reward_pending"
 const HOUSE_BUILDABLE_ID: String = "mushroom_house"
 const HOUSE_SEARCH_RADIUS: int = 4
 const INVALID_TILE: Vector2i = Vector2i(2147483647, 2147483647)
+const SCHEDULE_PHASE_DURATION: float = 45.0
+
+var schedule_phase: SchedulePhase = SchedulePhase.NO_HOUSE
+var _initial_home_position: Vector2 = Vector2.ZERO
+var _schedule_timer: float = 0.0
+var _cottage_ref: CozyCottage = null
 
 func _ready():
 	super._ready()
+	add_to_group("glider")
+	_initial_home_position = home_position
 	if not QuestManager.quest_completed.is_connected(_on_quest_completed_signal):
 		QuestManager.quest_completed.connect(_on_quest_completed_signal)
 	# Runs after SaveManager.load_game() has restored quests on scene start.
 	call_deferred("_reconcile_reward_house")
+	call_deferred("_sync_cottage_schedule")
+
+func _process(delta: float) -> void:
+	_sync_cottage_schedule()
+	if schedule_phase == SchedulePhase.NO_HOUSE or is_interacting:
+		return
+	_schedule_timer += delta
+	if _schedule_timer >= SCHEDULE_PHASE_DURATION:
+		advance_schedule_phase()
+
+func _sync_cottage_schedule() -> void:
+	if not is_inside_tree():
+		return
+	var cottage: CozyCottage = get_tree().get_first_node_in_group(CozyCottage.GROUP_PLAYER_HOME) as CozyCottage
+	if is_instance_valid(cottage) and not cottage.is_queued_for_deletion():
+		if _cottage_ref != cottage or schedule_phase == SchedulePhase.NO_HOUSE:
+			on_cottage_built(cottage)
+	elif schedule_phase != SchedulePhase.NO_HOUSE:
+		on_cottage_removed()
+
+func on_cottage_built(cottage: CozyCottage) -> void:
+	_cottage_ref = cottage
+	if schedule_phase == SchedulePhase.NO_HOUSE:
+		set_schedule_phase(SchedulePhase.MORNING_MEADOW)
+
+func on_cottage_removed() -> void:
+	_cottage_ref = null
+	set_schedule_phase(SchedulePhase.NO_HOUSE)
+
+func advance_schedule_phase() -> void:
+	match schedule_phase:
+		SchedulePhase.MORNING_MEADOW:
+			set_schedule_phase(SchedulePhase.AFTERNOON_FORAGE)
+		SchedulePhase.AFTERNOON_FORAGE:
+			set_schedule_phase(SchedulePhase.EVENING_INDOORS)
+		SchedulePhase.EVENING_INDOORS:
+			set_schedule_phase(SchedulePhase.MORNING_MEADOW)
+		_:
+			pass
+
+func set_schedule_phase(new_phase: SchedulePhase) -> void:
+	var changed: bool = schedule_phase != new_phase
+	schedule_phase = new_phase
+	_schedule_timer = 0.0
+
+	match schedule_phase:
+		SchedulePhase.NO_HOUSE:
+			is_indoors = false
+			indoor_walk_rect = Rect2()
+			home_position = _initial_home_position
+			wander_radius = 128.0
+		SchedulePhase.MORNING_MEADOW:
+			is_indoors = false
+			indoor_walk_rect = Rect2()
+			if is_instance_valid(_cottage_ref):
+				home_position = _cottage_ref.get_door_position() + Vector2(0.0, 64.0)
+			else:
+				home_position = _initial_home_position
+			wander_radius = 96.0
+		SchedulePhase.AFTERNOON_FORAGE:
+			is_indoors = false
+			indoor_walk_rect = Rect2()
+			if is_instance_valid(_cottage_ref):
+				home_position = _cottage_ref.get_door_position() + Vector2(96.0, 80.0)
+			else:
+				home_position = _initial_home_position
+			wander_radius = 160.0
+		SchedulePhase.EVENING_INDOORS:
+			wander_radius = 64.0
+
+	if changed:
+		schedule_phase_changed.emit(schedule_phase)
+
+func is_scheduled_indoors() -> bool:
+	return schedule_phase == SchedulePhase.EVENING_INDOORS
+
+func get_schedule_label() -> String:
+	match schedule_phase:
+		SchedulePhase.MORNING_MEADOW:
+			return "Morning — Cottage Yard"
+		SchedulePhase.AFTERNOON_FORAGE:
+			return "Afternoon — Meadow Forage"
+		SchedulePhase.EVENING_INDOORS:
+			return "Evening — Indoors at Cottage"
+		_:
+			return "Home Meadow"
+
+func enter_interior(walk_rect: Rect2, spawn_pos: Vector2) -> void:
+	is_indoors = true
+	indoor_walk_rect = walk_rect
+	home_position = spawn_pos
+	global_position = spawn_pos
+	if nav_agent:
+		nav_agent.target_position = spawn_pos
+
+func exit_interior(exterior_pos: Vector2) -> void:
+	is_indoors = false
+	indoor_walk_rect = Rect2()
+	global_position = exterior_pos
+	if nav_agent:
+		nav_agent.target_position = exterior_pos
 
 func _is_offerable(quest: QuestResource) -> bool:
 	if quest == null:

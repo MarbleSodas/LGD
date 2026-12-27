@@ -156,6 +156,10 @@ func _get_facing_direction(player: CharacterBody2D) -> Vector2:
 	match facing:
 		"up":
 			return Vector2.UP
+		"left":
+			return Vector2.LEFT
+		"right":
+			return Vector2.RIGHT
 		"side":
 			var sprite := player.get("sprite") as AnimatedSprite2D
 			if sprite != null and sprite.flip_h:

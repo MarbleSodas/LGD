@@ -7,6 +7,7 @@ const WorldFixture = preload("res://test/helpers/world_fixture.gd")
 var _fixture
 var _system: PlantingSystem
 var _tiles: TileMapLayer
+var _decals: TileMapLayer
 var _ysort: Node2D
 var _player: CharacterBody2D
 
@@ -23,6 +24,7 @@ func before_each() -> void:
 	await get_tree().process_frame
 	_system = _fixture.planting_system
 	_tiles = _fixture.tile_map
+	_decals = _fixture.ground_decals
 	_ysort = _fixture.ysort_root
 	_player = _fixture.player
 
@@ -51,7 +53,8 @@ func test_ready_builds_managers_and_enters_group() -> void:
 	assert_eq(_system.current_mode, PlantingSystem.Mode.NONE)
 
 
-func test_plant_item_at_spawns_registers_and_clears_tile() -> void:
+func test_plant_item_at_spawns_registers_and_preserves_tile() -> void:
+	_tiles.set_cell(Vector2i(5, 5), 0, Vector2i.ZERO)
 	assert_true(_system.plant_item_at(Vector2i(5, 5), "dandelion"))
 	assert_eq(_count_buildables(), 1)
 	var obj: Node2D = _system.get_object_at(Vector2i(5, 5))
@@ -61,7 +64,8 @@ func test_plant_item_at_spawns_registers_and_clears_tile() -> void:
 	assert_eq(obj.get_meta("buildable_id"), "dandelion")
 	var expected: Vector2 = _tiles.map_to_local(Vector2i(5, 5))
 	assert_eq(obj.global_position, expected)
-	assert_eq(_tiles.get_cell_source_id(Vector2i(5, 5)), PlantingSystem.GRASS_CLEAR_SOURCE_ID)
+	assert_eq(_tiles.get_cell_source_id(Vector2i(5, 5)), 0)
+	assert_eq(_tiles.get_cell_atlas_coords(Vector2i(5, 5)), Vector2i.ZERO)
 
 
 func test_plant_item_at_rejects_occupied_tile() -> void:
@@ -72,9 +76,10 @@ func test_plant_item_at_rejects_occupied_tile() -> void:
 
 
 func test_plant_item_at_rejects_outside_land() -> void:
-	assert_false(_system.plant_item_at(Vector2i(-249, 0), "dandelion"))
-	assert_false(_system.plant_item_at(Vector2i(248, 0), "dandelion"))
-	assert_false(_system.plant_item_at(Vector2i(0, -249), "dandelion"))
+	var land: Rect2i = WorldBounds.LAND_RECT_TILES
+	assert_false(_system.plant_item_at(Vector2i(land.position.x - 1, 0), "dandelion"))
+	assert_false(_system.plant_item_at(Vector2i(land.end.x, 0), "dandelion"))
+	assert_false(_system.plant_item_at(Vector2i(0, land.position.y - 1), "dandelion"))
 	assert_eq(_count_buildables(), 0)
 
 
@@ -85,25 +90,36 @@ func test_plant_item_at_rejects_player_tile() -> void:
 	assert_true(_system.plant_item_at(Vector2i(5, 5), "dandelion"))
 
 
-func test_multi_tile_building_occupies_and_rejects_footprint_overlap() -> void:
+func test_multi_tile_building_occupies_and_enforces_max_count() -> void:
 	_fixture.place_player_at_tile(Vector2i(0, 0))
+	var expected_tiles: Array[Vector2i] = []
+	for x in range(4, 9):
+		for y in range(5, 8):
+			expected_tiles.append(Vector2i(x, y))
+	for coords in expected_tiles:
+		_tiles.set_cell(coords, 0, Vector2i.ZERO)
 	assert_true(_system.plant_item_at(Vector2i(6, 6), "cozy_cottage"))
-	for coords in [Vector2i(5, 5), Vector2i(6, 5), Vector2i(5, 6), Vector2i(6, 6)]:
+	assert_eq(_system.count_buildables("cozy_cottage"), 1)
+	for coords in expected_tiles:
 		assert_true(_system.is_tile_occupied(coords), "Expected occupied tile %s" % coords)
 		var obj: Node2D = _system.get_object_at(coords)
 		assert_not_null(obj)
 		assert_eq(obj.get_center_tile(), Vector2i(6, 6))
-		assert_eq(_tiles.get_cell_source_id(coords), PlantingSystem.GRASS_CLEAR_SOURCE_ID)
-	# Overlapping another building on any footprint tile is rejected.
+		assert_eq(_tiles.get_cell_source_id(coords), 0)
+		assert_eq(_tiles.get_cell_atlas_coords(coords), Vector2i.ZERO)
+	# Second cottage is rejected both on overlap and on open land (max_count = 1).
 	assert_false(_system.plant_item_at(Vector2i(7, 7), "cozy_cottage"))
+	assert_false(_system.plant_item_at(Vector2i(16, 16), "cozy_cottage"))
 	assert_eq(_count_buildables(), 1)
-	# Player in footprint rejects placement too.
-	_fixture.place_player_at_tile(Vector2i(10, 10))
-	assert_true(_system.plant_item_at(Vector2i(12, 12), "cozy_cottage"))
+	# Removing the cottage allows building it again.
+	assert_true(_system.remove_object(Vector2i(6, 6)))
+	assert_eq(_system.count_buildables("cozy_cottage"), 0)
+	assert_true(_system.plant_item_at(Vector2i(16, 16), "cozy_cottage"))
+	assert_eq(_system.count_buildables("cozy_cottage"), 1)
 
 
 func test_multi_tile_rejects_player_on_corner_offset() -> void:
-	_fixture.place_player_at_tile(Vector2i(5, 5))
+	_fixture.place_player_at_tile(Vector2i(4, 5))
 	assert_false(_system.plant_item_at(Vector2i(6, 6), "cozy_cottage"))
 
 
@@ -121,11 +137,12 @@ func test_placement_offsets_respect_system_offset_flag() -> void:
 func test_remove_object_clears_all_footprint_tiles_and_frees() -> void:
 	_fixture.place_player_at_tile(Vector2i(0, 0))
 	assert_true(_system.plant_item_at(Vector2i(6, 6), "cozy_cottage"))
-	var obj: Node2D = _system.get_object_at(Vector2i(5, 5))
-	assert_true(_system.remove_object(Vector2i(5, 5)))
-	for coords in [Vector2i(5, 5), Vector2i(6, 5), Vector2i(5, 6), Vector2i(6, 6)]:
-		assert_false(_system.is_tile_occupied(coords))
-	assert_false(_system.remove_object(Vector2i(5, 5)))
+	var obj: Node2D = _system.get_object_at(Vector2i(4, 5))
+	assert_true(_system.remove_object(Vector2i(4, 5)))
+	for x in range(4, 9):
+		for y in range(5, 8):
+			assert_false(_system.is_tile_occupied(Vector2i(x, y)))
+	assert_false(_system.remove_object(Vector2i(4, 5)))
 	await get_tree().process_frame
 	assert_false(is_instance_valid(obj))
 
@@ -211,3 +228,102 @@ func test_active_buildable_toggles_place_mode() -> void:
 	Registries.clear_active()
 	assert_eq(_system.current_mode, PlantingSystem.Mode.NONE)
 	assert_false(_system.placement_manager.show_grid)
+
+
+func test_place_flattens_grass_variant_and_decal_and_remove_restores() -> void:
+	var coords := Vector2i(5, 5)
+	_tiles.set_cell(coords, 0, Vector2i(3, 0))
+	_decals.set_cell(coords, 0, Vector2i(2, 4))
+
+	assert_true(_system.plant_item_at(coords, "dandelion"))
+	assert_eq(_tiles.get_cell_source_id(coords), 0)
+	assert_eq(_tiles.get_cell_atlas_coords(coords), Vector2i(0, 0))
+	assert_eq(_decals.get_cell_source_id(coords), -1)
+
+	assert_true(_system.remove_object(coords))
+	assert_eq(_tiles.get_cell_source_id(coords), 0)
+	assert_eq(_tiles.get_cell_atlas_coords(coords), Vector2i(3, 0))
+	assert_eq(_decals.get_cell_source_id(coords), 0)
+	assert_eq(_decals.get_cell_atlas_coords(coords), Vector2i(2, 4))
+
+
+func test_multi_tile_building_flattens_and_restores_entire_footprint() -> void:
+	_fixture.place_player_at_tile(Vector2i(0, 0))
+	var original_ground: Dictionary = {}
+	var original_decals: Dictionary = {}
+	var idx: int = 0
+	for x in range(4, 9):
+		for y in range(5, 8):
+			var coords := Vector2i(x, y)
+			var variant_col: int = idx % 4
+			_tiles.set_cell(coords, 0, Vector2i(variant_col, 0))
+			original_ground[coords] = Vector2i(variant_col, 0)
+			if idx % 2 == 0:
+				var decal_col: int = (idx / 2) % 8
+				_decals.set_cell(coords, 0, Vector2i(decal_col, 4))
+				original_decals[coords] = Vector2i(decal_col, 4)
+			idx += 1
+
+	assert_true(_system.plant_item_at(Vector2i(6, 6), "cozy_cottage"))
+	for coords in original_ground:
+		assert_eq(_tiles.get_cell_atlas_coords(coords), Vector2i(0, 0))
+		assert_eq(_decals.get_cell_source_id(coords), -1)
+
+	assert_true(_system.remove_object(Vector2i(4, 5)))
+	for coords in original_ground:
+		assert_eq(_tiles.get_cell_atlas_coords(coords), original_ground[coords])
+		if original_decals.has(coords):
+			assert_eq(_decals.get_cell_source_id(coords), 0)
+			assert_eq(_decals.get_cell_atlas_coords(coords), original_decals[coords])
+		else:
+			assert_eq(_decals.get_cell_source_id(coords), -1)
+
+
+func test_dirt_path_tile_is_preserved_when_object_placed() -> void:
+	var coords := Vector2i(9, 6)
+	_tiles.set_cell(coords, 0, Vector2i(1, 2))
+	assert_true(_system.plant_item_at(coords, "dandelion"))
+	assert_eq(_tiles.get_cell_atlas_coords(coords), Vector2i(1, 2))
+	assert_true(_system.remove_object(coords))
+	assert_eq(_tiles.get_cell_atlas_coords(coords), Vector2i(1, 2))
+
+
+func test_sync_occupied_ground_tiles_after_redressing_world() -> void:
+	var coords := Vector2i(5, 5)
+	assert_true(_system.plant_item_at(coords, "dandelion"))
+	# Simulate World._dress_home_meadow() clearing and repopulating layers after save load
+	_tiles.clear()
+	_decals.clear()
+	_tiles.set_cell(coords, 0, Vector2i(2, 0))
+	_decals.set_cell(coords, 0, Vector2i(4, 4))
+
+	_system.sync_occupied_ground_tiles()
+	assert_eq(_tiles.get_cell_atlas_coords(coords), Vector2i(0, 0))
+	assert_eq(_decals.get_cell_source_id(coords), -1)
+
+	assert_true(_system.remove_object(coords))
+	assert_eq(_tiles.get_cell_atlas_coords(coords), Vector2i(2, 0))
+	assert_eq(_decals.get_cell_atlas_coords(coords), Vector2i(4, 4))
+
+
+func test_from_save_data_restores_old_tiles_and_flattens_loaded_tiles() -> void:
+	var old_coords := Vector2i(5, 5)
+	var new_coords := Vector2i(7, 7)
+	_tiles.set_cell(old_coords, 0, Vector2i(1, 0))
+	_decals.set_cell(old_coords, 0, Vector2i(6, 4))
+	_tiles.set_cell(new_coords, 0, Vector2i(2, 0))
+	_decals.set_cell(new_coords, 0, Vector2i(3, 4))
+
+	assert_true(_system.plant_item_at(old_coords, "dandelion"))
+	assert_eq(_tiles.get_cell_atlas_coords(old_coords), Vector2i(0, 0))
+	assert_eq(_decals.get_cell_source_id(old_coords), -1)
+
+	_system.from_save_data({"plants": [{"x": 7, "y": 7, "buildable_id": "dandelion"}]})
+	await get_tree().process_frame
+
+	# Old tile reverted
+	assert_eq(_tiles.get_cell_atlas_coords(old_coords), Vector2i(1, 0))
+	assert_eq(_decals.get_cell_atlas_coords(old_coords), Vector2i(6, 4))
+	# Newly loaded tile flattened
+	assert_eq(_tiles.get_cell_atlas_coords(new_coords), Vector2i(0, 0))
+	assert_eq(_decals.get_cell_source_id(new_coords), -1)

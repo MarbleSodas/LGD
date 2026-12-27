@@ -2,8 +2,12 @@ extends Control
 
 const SLIDE_DURATION: float = 0.2
 const PANEL_WIDTH: float = 230.0
-const SELECTED_COLOR: Color = Color(0.639, 0.463, 0.337, 0.6)
-const HOVER_COLOR: Color = Color(0.639, 0.463, 0.337, 0.3)
+const ROW_NORMAL_BG: Color = Color(0.960784, 0.972549, 0.976471, 0.65) # Palette metal[0] #F5F8F9
+const ROW_NORMAL_BORDER: Color = Color(0.580392, 0.658824, 0.701961, 0.9) # Palette metal[3] #94A8B3
+const ROW_HOVER_BG: Color = Color(0.862745, 0.901961, 0.917647, 0.95) # Palette metal[1] #DCE6EA
+const ROW_HOVER_BORDER: Color = Color(0.431373, 0.501961, 0.54902, 1.0) # Palette metal[4] #6E808C
+const ROW_SELECTED_BG: Color = Color(1.0, 0.968627, 0.839216, 0.95) # Palette gold[0] #FFF7D6
+const ROW_SELECTED_BORDER: Color = Color(0.898039, 0.682353, 0.396078, 1.0) # Palette gold[3] #E5AE65
 const DIMMED_MODULATE: Color = Color(1.0, 1.0, 1.0, 0.4)
 
 @onready var panel: NinePatchRect = $Panel
@@ -174,33 +178,33 @@ func _refresh_recipe_list() -> void:
 		_recipe_rows[recipe] = row_panel
 
 func _create_recipe_row(recipe: ProcessorRecipe) -> PanelContainer:
-	var row_panel = PanelContainer.new()
+	var row_panel := PanelContainer.new()
 	row_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	row_panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
-	# Create a stylebox for the background
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0, 0, 0, 0)  # Transparent by default
-	style.corner_radius_top_left = 4
-	style.corner_radius_top_right = 4
-	style.corner_radius_bottom_left = 4
-	style.corner_radius_bottom_right = 4
+	# Create a stylebox matching the metal processor theme
+	var style := StyleBoxFlat.new()
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	style.content_margin_left = 8.0
+	style.content_margin_right = 8.0
+	style.content_margin_top = 4.0
+	style.content_margin_bottom = 4.0
+	_apply_recipe_row_style(style, "selected" if recipe == selected_recipe else "normal")
 	row_panel.add_theme_stylebox_override("panel", style)
 
-	# Highlight if selected
-	if recipe == selected_recipe:
-		style.bg_color = SELECTED_COLOR
-
-	var row = HBoxContainer.new()
+	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 4)
+	row.add_theme_constant_override("separation", 6)
 
 	# Input icon
-	var input_tex = TextureRect.new()
+	var input_tex := TextureRect.new()
 	if recipe.input_item and recipe.input_item.icon:
 		input_tex.texture = recipe.input_item.icon
 	input_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	input_tex.custom_minimum_size = Vector2(24, 24)
 	input_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	input_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 	# Check availability
 	var avail = false
@@ -212,27 +216,28 @@ func _create_recipe_row(recipe: ProcessorRecipe) -> PanelContainer:
 	row.add_child(input_tex)
 
 	# Arrow label
-	var arrow = Label.new()
-	arrow.text = str(recipe.input_count) + " -> "
+	var arrow := Label.new()
+	arrow.text = "%d →" % recipe.input_count
 	if not avail:
 		arrow.modulate = Color(1, 1, 1, 0.5)
 	row.add_child(arrow)
 
 	# Output icon
-	var output_tex = TextureRect.new()
+	var output_tex := TextureRect.new()
 	if recipe.output_item and recipe.output_item.icon:
 		output_tex.texture = recipe.output_item.icon
 	output_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	output_tex.custom_minimum_size = Vector2(24, 24)
 	output_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	output_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if not avail:
 		output_tex.modulate = Color(1, 1, 1, 0.5)
 	row.add_child(output_tex)
 
 	# Output count (if > 1)
 	if recipe.output_count > 1:
-		var out_count = Label.new()
-		out_count.text = " x" + str(recipe.output_count)
+		var out_count := Label.new()
+		out_count.text = "x%d" % recipe.output_count
 		if not avail:
 			out_count.modulate = Color(1, 1, 1, 0.5)
 		row.add_child(out_count)
@@ -246,6 +251,18 @@ func _create_recipe_row(recipe: ProcessorRecipe) -> PanelContainer:
 
 	return row_panel
 
+func _apply_recipe_row_style(style: StyleBoxFlat, state: String) -> void:
+	match state:
+		"selected":
+			style.bg_color = ROW_SELECTED_BG
+			style.border_color = ROW_SELECTED_BORDER
+		"hover":
+			style.bg_color = ROW_HOVER_BG
+			style.border_color = ROW_HOVER_BORDER
+		_:
+			style.bg_color = ROW_NORMAL_BG
+			style.border_color = ROW_NORMAL_BORDER
+
 func _on_recipe_row_input(event: InputEvent, recipe: ProcessorRecipe, _row_panel: PanelContainer) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_select_recipe(recipe)
@@ -255,7 +272,7 @@ func _on_recipe_row_hover(recipe: ProcessorRecipe, row_panel: PanelContainer, en
 		return  # Don't change hover for selected
 	var style: StyleBoxFlat = row_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	if style:
-		style.bg_color = HOVER_COLOR if entered else Color(0, 0, 0, 0)
+		_apply_recipe_row_style(style, "hover" if entered else "normal")
 
 func _select_recipe(recipe: ProcessorRecipe) -> void:
 	if selected_recipe == recipe:
@@ -266,7 +283,7 @@ func _select_recipe(recipe: ProcessorRecipe) -> void:
 		var old_panel: PanelContainer = _recipe_rows[selected_recipe]
 		var old_style: StyleBoxFlat = old_panel.get_theme_stylebox("panel") as StyleBoxFlat
 		if old_style:
-			old_style.bg_color = Color(0, 0, 0, 0)
+			_apply_recipe_row_style(old_style, "normal")
 
 	selected_recipe = recipe
 
@@ -275,7 +292,7 @@ func _select_recipe(recipe: ProcessorRecipe) -> void:
 		var new_panel: PanelContainer = _recipe_rows[recipe]
 		var new_style: StyleBoxFlat = new_panel.get_theme_stylebox("panel") as StyleBoxFlat
 		if new_style:
-			new_style.bg_color = SELECTED_COLOR
+			_apply_recipe_row_style(new_style, "selected")
 
 	# Sync to building
 	if current_building and current_building.has_method("set_selected_recipe"):

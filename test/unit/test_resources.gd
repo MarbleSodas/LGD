@@ -116,7 +116,8 @@ func test_shipped_buildables_are_valid() -> void:
 
 func test_cozy_cottage_and_mushroom_house_footprints() -> void:
 	var cottage: BuildableItem = Registries.get_buildable("cozy_cottage")
-	assert_eq(cottage.footprint_size, Vector2i(2, 2))
+	assert_eq(cottage.footprint_size, Vector2i(5, 3))
+	assert_eq(cottage.max_count, 1)
 	assert_true(cottage.ignore_system_offset)
 	var house: BuildableItem = Registries.get_buildable("mushroom_house")
 	assert_true(house.ignore_system_offset)

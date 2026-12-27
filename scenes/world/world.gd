@@ -7,44 +7,65 @@ const STONE_RES = preload("res://resources/buildables/stone_deposit.tres")
 const INTRO_DIALOGUE_RES = preload("res://resources/dialogues/intro_awakening.tres")
 const WATER_TILE_TEXTURE = preload("res://assets/world/WaterTile.png")
 const GRASS_TILE_TEXTURE = preload("res://assets/world/Grass_0.png")
+const ResourceRingGeneratorScript = preload("res://scripts/world/resource_ring_generator.gd")
+const COTTAGE_INTERIOR_SCENE = preload("res://scenes/world/cottage_interior.tscn")
 
 const AUTO_SAVE_INTERVAL: float = 60.0
 const SCENE_START_MENU: String = "res://scenes/start_menu/start_menu.tscn"
+const CIRCULAR_LAND_SHADER_CODE: String = """
+shader_type canvas_item;
+uniform vec2 rect_size = vec2(15360.0, 15360.0);
+uniform float radius_px = 7680.0;
+varying vec2 v_local_px;
+void vertex() {
+	v_local_px = VERTEX - rect_size * 0.5;
+}
+void fragment() {
+	if (length(v_local_px) > radius_px) {
+		discard;
+	}
+	COLOR = texture(TEXTURE, UV);
+}
+"""
 
-# Starter resource positions (tile coordinates)
-@export var starter_trees: Array[Vector2i] = [
-	Vector2i(-20, 43),
-	Vector2i(23, 6),
-	Vector2i(-3, 25),
-	Vector2i(24, 56),
-	Vector2i(8, 2)
-]:
+# Starter resource positions (tile coordinates) near Home Meadow (10, 6).
+# Trees and mushrooms are obtained through the questline; stone deposits spawn in concentric rings.
+@export var starter_trees: Array[Vector2i] = []:
 	set(value):
 		starter_trees = value
 		queue_redraw()
 
-@export var starter_mushrooms: Array[Vector2i] = [
-	Vector2i(24, 30),
-	Vector2i(2, 6),
-	Vector2i(-14, -15)
-]:
+@export var starter_mushrooms: Array[Vector2i] = []:
 	set(value):
 		starter_mushrooms = value
 		queue_redraw()
 
 @export var starter_stone_deposits: Array[Vector2i] = [
-	Vector2i(14, 5),
-	Vector2i(30, -42),
-	Vector2i(-20, 20)
+	Vector2i(10, -10),
+	Vector2i(23, -8),
+	Vector2i(28, 6),
+	Vector2i(23, 19),
+	Vector2i(10, 21),
+	Vector2i(-3, 19),
+	Vector2i(-3, -8)
 ]:
 	set(value):
 		starter_stone_deposits = value
 		queue_redraw()
 
+var _pond_rects: Array[Rect2i] = []
+var _pond_cells: Array[Vector2i] = []
+
 @onready var ui_layer: GameUI = $UI
+@onready var ysort_root: Node2D = get_node_or_null("YSortRoot") as Node2D
 @onready var player: CharacterBody2D = get_node_or_null("YSortRoot/Hana") as CharacterBody2D
+@onready var glider: Node = get_node_or_null("YSortRoot/Glider")
 
 var auto_save_timer: Timer
+var is_inside_cottage: bool = false
+var cottage_interior: CottageInterior = null
+var _active_cottage: CozyCottage = null
+var _exterior_return_pos: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -81,21 +102,118 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	_setup_world_environment()
 
+	if glider and glider.has_signal("schedule_phase_changed"):
+		if not glider.schedule_phase_changed.is_connected(_on_glider_schedule_changed):
+			glider.schedule_phase_changed.connect(_on_glider_schedule_changed)
+
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	_clamp_player_to_land()
+	if not is_inside_cottage:
+		_clamp_player_to_land()
 
 func _setup_world_environment() -> void:
 	_create_backdrop("WaterBackdrop", WATER_TILE_TEXTURE, WorldBounds.WORLD_RECT_PIXELS, -100)
-	_create_backdrop("GrassBackdrop", GRASS_TILE_TEXTURE, WorldBounds.LAND_RECT_PIXELS, -99)
+	var grass_backdrop: Sprite2D = _create_backdrop("GrassBackdrop", GRASS_TILE_TEXTURE, WorldBounds.LAND_RECT_PIXELS, -99)
+	if grass_backdrop != null:
+		var shader := Shader.new()
+		shader.code = CIRCULAR_LAND_SHADER_CODE
+		var mat := ShaderMaterial.new()
+		mat.shader = shader
+		mat.set_shader_parameter("rect_size", WorldBounds.LAND_RECT_PIXELS.size)
+		mat.set_shader_parameter("radius_px", WorldBounds.LAND_RADIUS_PIXELS)
+		grass_backdrop.material = mat
+	_dress_home_meadow()
 	_create_water_boundary()
+	_create_pond_collisions()
 	_apply_camera_limits()
 	_clamp_player_to_land()
 
-func _create_backdrop(node_name: String, texture: Texture2D, rect: Rect2, z_index_value: int) -> void:
-	if has_node(node_name):
+func _dress_home_meadow() -> void:
+	var ground: TileMapLayer = get_node_or_null("TileMapLayer") as TileMapLayer
+	var decals: TileMapLayer = get_node_or_null("GroundDecals") as TileMapLayer
+	if ground == null:
 		return
+
+	ground.clear()
+	if decals != null:
+		decals.clear()
+
+	# Deterministic seeded variation across the Home Meadow island (Hana at (10, 6), Glider at (11, 6))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261225
+
+	var land: Rect2i = WorldBounds.LAND_RECT_TILES
+	# Dress the active Home Meadow hub & resource-ring area (O(1) backdrops cover the full 240-tile radius)
+	var meadow_rect: Rect2i = Rect2i(-20, -20, 60, 52).intersection(land)
+
+	# Fill Home Meadow hub with the 4 Meadow Grass variants
+	for y in range(meadow_rect.position.y, meadow_rect.end.y):
+		for x in range(meadow_rect.position.x, meadow_rect.end.x):
+			var roll: float = rng.randf()
+			var variant_x: int = 0
+			if roll < 0.16:
+				variant_x = 1
+			elif roll < 0.28:
+				variant_x = 2
+			elif roll < 0.35:
+				variant_x = 3
+			ground.set_cell(Vector2i(x, y), 0, Vector2i(variant_x, 0))
+
+	# Small non-traversable ponds scattered across the flat land for water access
+	var world_seed: int = _get_world_seed()
+	_pond_rects = ResourceRingGeneratorScript.generate_ponds(world_seed)
+	_pond_cells.clear()
+	var pond_lookup: Dictionary = {}
+	for pond_rect in _pond_rects:
+		# Ensure grass surrounds each distant pond so terrain autotiling forms clean banks
+		for y in range(pond_rect.position.y - 1, pond_rect.end.y + 1):
+			for x in range(pond_rect.position.x - 1, pond_rect.end.x + 1):
+				var surround := Vector2i(x, y)
+				if ground.get_cell_source_id(surround) == -1:
+					ground.set_cell(surround, 0, Vector2i(0, 0))
+		for y in range(pond_rect.position.y, pond_rect.end.y):
+			for x in range(pond_rect.position.x, pond_rect.end.x):
+				var cell := Vector2i(x, y)
+				_pond_cells.append(cell)
+				pond_lookup[cell] = true
+	ground.set_cells_terrain_connect(_pond_cells, 0, 2, false)
+	WorldBounds.set_pond_tiles(_pond_cells)
+
+	if decals != null:
+		# Subtle pebble/stone ground decals around each stone deposit in the starter stone ring
+		var stone_halo_cells: Dictionary = {}
+		var stone_decal_cols: Array[int] = [2, 4, 6]
+		for deposit in starter_stone_deposits:
+			for dy in range(-2, 3):
+				for dx in range(-3, 4):
+					if dy == 0 and abs(dx) <= 1:
+						continue
+					var cell := deposit + Vector2i(dx, dy)
+					if not land.has_point(cell) or pond_lookup.has(cell):
+						continue
+					if rng.randf() < 0.22:
+						var col: int = stone_decal_cols[rng.randi_range(0, stone_decal_cols.size() - 1)]
+						decals.set_cell(cell, 0, Vector2i(col, 4))
+						stone_halo_cells[cell] = true
+
+		# Sparse cozy meadow decals (dandelions, clover, pebbles, wildflowers, leaves) across Home Meadow
+		for y in range(meadow_rect.position.y + 1, meadow_rect.end.y - 1):
+			for x in range(meadow_rect.position.x + 1, meadow_rect.end.x - 1):
+				var cell := Vector2i(x, y)
+				if stone_halo_cells.has(cell) or pond_lookup.has(cell):
+					continue
+				if rng.randf() < 0.08:
+					var decal_col: int = rng.randi_range(0, 7)
+					decals.set_cell(cell, 0, Vector2i(decal_col, 4))
+
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system != null:
+		planting_system.sync_occupied_ground_tiles()
+
+func _create_backdrop(node_name: String, texture: Texture2D, rect: Rect2, z_index_value: int) -> Sprite2D:
+	if has_node(node_name):
+		return get_node(node_name) as Sprite2D
 
 	var backdrop := Sprite2D.new()
 	backdrop.name = node_name
@@ -108,6 +226,7 @@ func _create_backdrop(node_name: String, texture: Texture2D, rect: Rect2, z_inde
 	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	backdrop.z_index = z_index_value
 	add_child(backdrop)
+	return backdrop
 
 func _create_water_boundary() -> void:
 	if has_node("WaterBoundary"):
@@ -119,20 +238,40 @@ func _create_water_boundary() -> void:
 	body.collision_mask = 1
 	add_child(body)
 
-	var wall_data: Array[Dictionary] = [
-		{"position": Vector2(0, -7968), "size": Vector2(16000, 32)},
-		{"position": Vector2(0, 7968), "size": Vector2(16000, 32)},
-		{"position": Vector2(-7968, 0), "size": Vector2(32, 16000)},
-		{"position": Vector2(7968, 0), "size": Vector2(32, 16000)},
-	]
+	# 64-segment circular ocean boundary matching WorldBounds.LAND_RADIUS_PIXELS
+	var segments: int = 64
+	var radius: float = WorldBounds.LAND_RADIUS_PIXELS
+	for i in range(segments):
+		var a0: float = TAU * float(i) / float(segments)
+		var a1: float = TAU * float(i + 1) / float(segments)
+		var seg := SegmentShape2D.new()
+		seg.a = Vector2(cos(a0) * radius, sin(a0) * radius)
+		seg.b = Vector2(cos(a1) * radius, sin(a1) * radius)
+		var collision := CollisionShape2D.new()
+		collision.shape = seg
+		body.add_child(collision)
 
-	for data in wall_data:
+func _create_pond_collisions() -> void:
+	if has_node("PondCollisions"):
+		get_node("PondCollisions").queue_free()
+
+	var body := StaticBody2D.new()
+	body.name = "PondCollisions"
+	body.collision_layer = 1
+	body.collision_mask = 1
+	add_child(body)
+
+	var tile_sz: float = float(WorldBounds.TILE_SIZE)
+	for pond_rect in _pond_rects:
 		var shape := RectangleShape2D.new()
-		shape.size = data["size"]
+		shape.size = Vector2(pond_rect.size) * tile_sz
 		var collision := CollisionShape2D.new()
 		collision.shape = shape
-		collision.position = data["position"]
+		collision.position = (Vector2(pond_rect.position) + Vector2(pond_rect.size) * 0.5) * tile_sz
 		body.add_child(collision)
+
+func _get_world_seed() -> int:
+	return GameState.current_world_id.hash() if GameState.current_world_id != "" else 20261226
 
 func _apply_camera_limits() -> void:
 	if player == null:
@@ -149,22 +288,159 @@ func _clamp_player_to_land() -> void:
 	if player != null and is_instance_valid(player):
 		player.global_position = WorldBounds.clamp_land_position(player.global_position)
 
+
+# ------------------------------------------------------------------------------
+# Cozy Cottage Interior & Glider Indoor/Outdoor Sync
+# ------------------------------------------------------------------------------
+
+func _ensure_cottage_interior() -> CottageInterior:
+	if is_instance_valid(cottage_interior):
+		return cottage_interior
+	cottage_interior = COTTAGE_INTERIOR_SCENE.instantiate() as CottageInterior
+	cottage_interior.name = "CottageInterior"
+	cottage_interior.visible = false
+	add_child(cottage_interior)
+	if not cottage_interior.exit_requested.is_connected(exit_cottage):
+		cottage_interior.exit_requested.connect(exit_cottage)
+	return cottage_interior
+
+
+func enter_cottage(cottage: CozyCottage) -> void:
+	if is_inside_cottage or player == null or not is_instance_valid(player):
+		return
+
+	var interior: CottageInterior = _ensure_cottage_interior()
+	_active_cottage = cottage
+	_exterior_return_pos = cottage.get_door_position() + Vector2(0.0, 36.0)
+	is_inside_cottage = true
+
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system:
+		Registries.clear_active()
+		planting_system.set_mode(PlantingSystem.Mode.NONE)
+		planting_system.set_process(false)
+		planting_system.set_process_input(false)
+
+	_set_exterior_visible(false)
+
+	if player.get_parent() != interior.ysort_root:
+		player.reparent(interior.ysort_root, false)
+	if player.has_method("set_in_interior"):
+		player.set_in_interior(true)
+	player.global_position = interior.get_spawn_position()
+
+	interior.activate(player)
+	_apply_interior_camera_limits(interior)
+	_sync_glider_location()
+
+
+func exit_cottage() -> void:
+	if not is_inside_cottage:
+		return
+
+	is_inside_cottage = false
+	if is_instance_valid(cottage_interior):
+		cottage_interior.deactivate()
+
+	if player != null and is_instance_valid(player):
+		if ysort_root and player.get_parent() != ysort_root:
+			player.reparent(ysort_root, false)
+		if player.has_method("set_in_interior"):
+			player.set_in_interior(false)
+		player.global_position = _exterior_return_pos
+
+	_set_exterior_visible(true)
+
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system:
+		planting_system.set_process(true)
+		planting_system.set_process_input(true)
+
+	_apply_camera_limits()
+	_sync_glider_location()
+
+
+func get_player_save_position() -> Vector2:
+	if is_inside_cottage:
+		return _exterior_return_pos
+	if player != null and is_instance_valid(player):
+		return player.global_position
+	return Vector2.ZERO
+
+
+func _set_exterior_visible(shown: bool) -> void:
+	for node_name in ["TileMapLayer", "GroundDecals", "WaterBackdrop", "GrassBackdrop", "YSortRoot", "PlantingSystem"]:
+		var node: CanvasItem = get_node_or_null(node_name) as CanvasItem
+		if node:
+			node.visible = shown
+
+
+func _apply_interior_camera_limits(interior: CottageInterior) -> void:
+	if player == null:
+		return
+	var camera := player.get_node_or_null("Camera2D") as Camera2D
+	if camera == null:
+		return
+	var bounds: Rect2 = interior.get_camera_bounds_global().grow(128.0)
+	camera.limit_left = int(bounds.position.x)
+	camera.limit_top = int(bounds.position.y)
+	camera.limit_right = int(bounds.end.x)
+	camera.limit_bottom = int(bounds.end.y)
+
+
+func _on_glider_schedule_changed(_phase: int) -> void:
+	_sync_glider_location()
+
+
+func _sync_glider_location() -> void:
+	if not is_instance_valid(glider):
+		return
+	if glider.has_method("is_scheduled_indoors") and glider.is_scheduled_indoors():
+		var interior: CottageInterior = _ensure_cottage_interior()
+		if glider.get_parent() != interior.ysort_root:
+			glider.reparent(interior.ysort_root, false)
+		if glider.has_method("enter_interior"):
+			glider.enter_interior(interior.get_glider_walk_rect_global(), interior.get_glider_spawn_position())
+	else:
+		if ysort_root and glider.get_parent() != ysort_root:
+			glider.reparent(ysort_root, false)
+			var outdoor_pos: Vector2 = glider.home_position
+			if is_instance_valid(_active_cottage):
+				outdoor_pos = _active_cottage.get_door_position() + Vector2(0.0, 64.0)
+			if glider.has_method("exit_interior"):
+				glider.exit_interior(outdoor_pos)
+
 func _spawn_starter_resources() -> void:
 	var planting_system: PlantingSystem = $PlantingSystem
 	if not planting_system:
 		push_error("PlantingSystem not found, cannot spawn starter resources")
 		return
 
-	# Spawn trees
+	var excluded: Array[Vector2i] = []
+	for pond_rect in _pond_rects:
+		var padded: Rect2i = pond_rect.grow(1)
+		for y in range(padded.position.y, padded.end.y):
+			for x in range(padded.position.x, padded.end.x):
+				excluded.append(Vector2i(x, y))
+
+	# Spawn curated Home Meadow starter resources
 	for tile_coords in starter_trees:
 		planting_system.plant_item_at(tile_coords, "tree")
+		excluded.append(tile_coords)
 
-	# Spawn mushrooms
 	for tile_coords in starter_mushrooms:
 		planting_system.plant_item_at(tile_coords, "mushroom_plant")
+		excluded.append(tile_coords)
 
-	# Spawn stone deposits
 	for tile_coords in starter_stone_deposits:
+		planting_system.plant_item_at(tile_coords, "stone_deposit")
+		for dx in range(-1, 2):
+			excluded.append(tile_coords + Vector2i(dx, 0))
+
+	# Spawn randomized concentric stone deposit rings across Sanctuary, Mid-Game, and Outer Wilderness
+	var world_seed: int = _get_world_seed()
+	var generated: Dictionary = ResourceRingGeneratorScript.generate_rings(world_seed, excluded)
+	for tile_coords in generated["stone_deposit"]:
 		planting_system.plant_item_at(tile_coords, "stone_deposit")
 
 func _play_intro() -> void:

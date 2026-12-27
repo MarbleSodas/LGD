@@ -84,7 +84,7 @@ func test_check_can_place_rejects_water_occupied_and_player() -> void:
 	_fixture.place_player_at_tile(Vector2i(0, 0))
 	Registries.set_active(Registries.get_buildable("barrel"))
 	Inventory.add_item(Registries.get_item("wood"), 40)
-	var water := Vector2i(-249, 0)
+	var water := Vector2i(WorldBounds.LAND_RECT_TILES.position.x - 1, 0)
 	assert_false(_placement._check_can_place(water, _tiles.map_to_local(water)))
 	assert_true(_placement._check_can_place(Vector2i(5, 5), _tiles.map_to_local(Vector2i(5, 5))))
 	# Player occupies tile 0,0.
@@ -102,9 +102,13 @@ func test_check_can_place_multi_tile_checks_all_footprint_tiles() -> void:
 	Inventory.add_item(Registries.get_item("wood"), 30)
 	assert_true(_placement._check_can_place(Vector2i(10, 10), _tiles.map_to_local(Vector2i(10, 10))))
 	# Water under one corner rejects.
-	assert_false(_placement._check_can_place(Vector2i(-248, 10), _tiles.map_to_local(Vector2i(-248, 10))))
+	var left_edge_x: int = WorldBounds.LAND_RECT_TILES.position.x
+	assert_false(_placement._check_can_place(Vector2i(left_edge_x, 10), _tiles.map_to_local(Vector2i(left_edge_x, 10))))
 	# Player on one corner rejects.
 	assert_false(_placement._check_can_place(Vector2i(1, 1), _tiles.map_to_local(Vector2i(1, 1))))
+	# Enforces max_count = 1 once one cottage is already placed.
+	assert_true(_system.plant_item_at(Vector2i(10, 10), "cozy_cottage"))
+	assert_false(_placement._check_can_place(Vector2i(20, 20), _tiles.map_to_local(Vector2i(20, 20))))
 	Registries.clear_active()
 
 
@@ -160,10 +164,11 @@ func test_delete_multi_tile_removes_whole_object_once() -> void:
 	Inventory.reset()
 	assert_true(_system.plant_item_at(Vector2i(6, 6), "cozy_cottage"))
 	# Deleting via a corner tile removes the entire footprint and refunds once.
-	_deletion._delete_single(Vector2i(5, 5))
+	_deletion._delete_single(Vector2i(4, 5))
 	await get_tree().process_frame
-	for coords in [Vector2i(5, 5), Vector2i(6, 5), Vector2i(5, 6), Vector2i(6, 6)]:
-		assert_false(_system.is_tile_occupied(coords))
+	for x in range(4, 9):
+		for y in range(5, 8):
+			assert_false(_system.is_tile_occupied(Vector2i(x, y)))
 	assert_eq(Inventory.count_item("wood"), 30)
 	assert_eq(Inventory.count_item("shroom"), 20)
 
@@ -213,10 +218,10 @@ func test_is_in_range_multi_tile_uses_nearest_occupied_tile() -> void:
 	_fixture.place_player_at_tile(Vector2i(0, 0))
 	assert_true(_system.plant_item_at(Vector2i(6, 6), "cozy_cottage"))
 	var cottage: Node2D = _system.get_object_at(Vector2i(5, 5))
-	# Two tiles from the closest footprint tile (64px) is in range.
-	_fixture.place_player_at_tile(Vector2i(8, 5))
+	# Two tiles from the closest footprint tile (8,5) -> 64px is in range.
+	_fixture.place_player_at_tile(Vector2i(10, 5))
 	assert_true(_interaction.is_in_range(cottage))
-	_fixture.place_player_at_tile(Vector2i(12, 5))
+	_fixture.place_player_at_tile(Vector2i(13, 5))
 	assert_false(_interaction.is_in_range(cottage))
 
 

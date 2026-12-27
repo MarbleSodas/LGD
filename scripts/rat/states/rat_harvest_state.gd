@@ -22,6 +22,13 @@ func enter() -> void:
 		
 		if rat.visuals:
 			rat.visuals.reset_bob()
+			rat.visuals.face_target(rat.global_position, rat.target_position)
+			rat.visuals.play_harvest()
+
+func exit() -> void:
+	var rat: RatAssistant = entity as RatAssistant
+	if rat and rat.visuals:
+		rat.visuals.play_idle()
 
 func update(delta: float) -> void:
 	_timer += delta
@@ -88,14 +95,14 @@ func _complete_harvest(rat: RatAssistant) -> void:
 			if drops.has("extra_items"):
 				for extra in drops["extra_items"]:
 					rat.inventory.add_item(extra["item_id"], extra["amount"])
+			if rat.visuals:
+				rat.visuals.play_harvest_burst()
 		
 		# Check if plant was consumed (non-regrowing)
 		# Note: StorageBuildings don't get removed on harvest
 		if obj is Plant and not obj.get("regrows"):
 			if rat.planting_system:
 				rat.planting_system.remove_object(rat.target_coords)
-			if rat.tile_map:
-				rat.tile_map.set_cell(rat.target_coords, 0, Vector2i.ZERO)
 
 	rat.task_completed.emit(rat.target_coords)
 	

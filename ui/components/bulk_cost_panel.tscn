@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://c04ddusi03qpm"]
 
 [ext_resource type="Script" uid="uid://dfrhhyli5lwoh" path="res://ui/components/bulk_cost_panel.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="2_theme"]
 
 [node name="BulkCostPanel" type="PanelContainer" unique_id=880277550]
 visible = false
+texture_filter = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -15,6 +17,7 @@ offset_right = 100.0
 offset_bottom = -70.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=711469267]
@@ -30,7 +33,8 @@ theme_override_constants/separation = 4
 
 [node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=962195509]
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.380392, 0.266667, 0.203922, 1)
+theme_override_font_sizes/font_size = 12
 text = "Bulk Placement"
 horizontal_alignment = 1
 

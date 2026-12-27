@@ -1,14 +1,21 @@
 [gd_scene format=3 uid="uid://w47mkvr8idh0"]
 
 [ext_resource type="Script" uid="uid://badxnkgbo7ymi" path="res://ui/components/container_panel.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_spritesheet"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_parchment.png" id="2_spritesheet"]
 [ext_resource type="FontFile" uid="uid://dqtcmyslgqxwj" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="3_font"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="4_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
-bg_color = Color(0.639, 0.463, 0.337, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
+bg_color = Color(0.521569, 0.368627, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.380392, 0.266667, 0.203922, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="ContainerPanel" type="Control" unique_id=2031667549]
 layout_mode = 3
@@ -35,11 +42,10 @@ offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("2_spritesheet")
-region_rect = Rect2(227, 162, 42, 44)
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=430200147]
 layout_mode = 1
@@ -64,7 +70,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_header")
 
 [node name="TitleLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel" unique_id=1969342107]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.918, 0.831, 0.667, 1)
+theme_override_colors/font_color = Color(1, 0.984314, 0.941176, 1)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 14
 text = "CONTAINER"

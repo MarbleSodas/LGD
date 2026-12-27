@@ -95,13 +95,117 @@ func test_cozy_cottage_footprint() -> void:
 	var cottage := CozyCottage.new()
 	add_child_autofree(cottage)
 	assert_eq(cottage.get_center_tile(), Vector2i.ZERO)
-	assert_eq(cottage.get_occupied_tiles().size(), 4)
+	assert_eq(cottage.get_occupied_tiles().size(), 15)
 	cottage.set_placement_data(Vector2i(6, 6), true)
 	assert_eq(cottage.get_center_tile(), Vector2i(6, 6))
 	var tiles: Array[Vector2i] = cottage.get_occupied_tiles()
-	assert_eq(tiles.size(), 4)
-	for expected in [Vector2i(5, 5), Vector2i(6, 5), Vector2i(5, 6), Vector2i(6, 6)]:
-		assert_has(tiles, expected)
+	assert_eq(tiles.size(), 15)
+	for x in range(4, 9):
+		for y in range(5, 8):
+			assert_has(tiles, Vector2i(x, y))
+
+
+func test_cozy_cottage_door_and_taskboard_hotspots() -> void:
+	var cottage_scene: PackedScene = load("res://scenes/entities/buildables/buildings/cozy_cottage.tscn")
+	var cottage: CozyCottage = cottage_scene.instantiate() as CozyCottage
+	_system.ysort_root.add_child(cottage)
+	await get_tree().process_frame
+	assert_true(cottage.is_in_group(CozyCottage.GROUP_PLAYER_HOME))
+	assert_false(cottage.has_method("interact"), "Cottage body should not directly save or interact")
+	assert_not_null(cottage.door_area)
+	assert_not_null(cottage.taskboard_area)
+
+	# Door hotspot toggles prompt and emits enter_house_requested.
+	assert_false(cottage.door_area.interact_prompt.visible)
+	cottage.door_area.on_hover_enter()
+	assert_true(cottage.door_area.interact_prompt.visible)
+	cottage.door_area.on_hover_exit()
+	assert_false(cottage.door_area.interact_prompt.visible)
+
+	watch_signals(cottage)
+	_system.interaction_manager.current_interacting_building = cottage.door_area
+	cottage.door_area.interact()
+	assert_signal_emitted_with_parameters(cottage, "enter_house_requested", [cottage])
+	assert_null(_system.interaction_manager.current_interacting_building)
+
+	# Taskboard hotspot toggles prompt and opens TaskboardPanel with active quests.
+	var taskboard_scene: PackedScene = load("res://ui/components/taskboard_panel.tscn")
+	var taskboard_panel: TaskboardPanel = taskboard_scene.instantiate() as TaskboardPanel
+	_ui.add_child(taskboard_panel)
+	await get_tree().process_frame
+
+	QuestManager.unlock_quest("quest_shroom_collector")
+	QuestManager.activate_quest("quest_shroom_collector")
+
+	assert_false(cottage.taskboard_area.interact_prompt.visible)
+	cottage.taskboard_area.on_hover_enter()
+	assert_true(cottage.taskboard_area.interact_prompt.visible)
+	cottage.taskboard_area.on_hover_exit()
+	assert_false(cottage.taskboard_area.interact_prompt.visible)
+
+	_system.interaction_manager.current_interacting_building = cottage.taskboard_area
+	cottage.taskboard_area.interact()
+	assert_true(taskboard_panel.is_open)
+	assert_true(taskboard_panel.visible)
+	assert_false(taskboard_panel.empty_label.visible)
+	assert_gt(taskboard_panel.quest_list.get_child_count(), 0)
+	assert_signal_emitted_with_parameters(cottage, "taskboard_opened", [cottage])
+
+	cottage.taskboard_area.close_interaction()
+	assert_false(taskboard_panel.is_open)
+	assert_null(_system.interaction_manager.current_interacting_building)
+	taskboard_panel.queue_free()
+
+
+func test_cottage_interior_bed_save_calendar_and_exit() -> void:
+	var interior_scene: PackedScene = load("res://scenes/world/cottage_interior.tscn")
+	var interior: CottageInterior = interior_scene.instantiate() as CottageInterior
+	_fixture.add_child(interior)
+	var calendar_scene: PackedScene = load("res://ui/components/calendar_panel.tscn")
+	var calendar_panel: CalendarPanel = calendar_scene.instantiate() as CalendarPanel
+	_ui.add_child(calendar_panel)
+	await get_tree().process_frame
+
+	# Glider's indoor walk area contains her spawn point.
+	var glider_rect: Rect2 = interior.get_glider_walk_rect_global()
+	assert_true(glider_rect.has_point(interior.get_glider_spawn_position()))
+
+	watch_signals(interior)
+
+	# Calendar opens and displays Glider's schedule.
+	interior.open_calendar()
+	assert_true(calendar_panel.is_open)
+	assert_true(calendar_panel.visible)
+	assert_true(calendar_panel.schedule_label.text.contains("Glider"))
+	assert_signal_emitted(interior, "calendar_opened")
+	calendar_panel.close()
+	assert_false(calendar_panel.is_open)
+
+	# Bed save handles empty world and real world cleanly.
+	var prev_world_id: String = GameState.current_world_id
+	var prev_world_name: String = GameState.current_world_name
+	GameState.clear_current_world()
+	assert_false(interior.save_at_bed())
+	assert_signal_emitted_with_parameters(interior, "bed_saved", [false])
+
+	var test_world_id: String = SaveManager.create_world("InteriorBedTestWorld")
+	assert_ne(test_world_id, "")
+	GameState.set_current_world(test_world_id, "InteriorBedTestWorld")
+	assert_true(interior.save_at_bed())
+	assert_signal_emitted_with_parameters(interior, "bed_saved", [true])
+	assert_true(FileAccess.file_exists(SaveManager.SAVE_DIR + test_world_id + "/" + SaveManager.SAVE_FILE))
+
+	# Exit emits exit_requested.
+	interior.request_exit()
+	assert_signal_emitted(interior, "exit_requested")
+
+	SaveManager.delete_world(test_world_id)
+	if prev_world_id != "":
+		GameState.set_current_world(prev_world_id, prev_world_name)
+	else:
+		GameState.clear_current_world()
+	calendar_panel.queue_free()
+	interior.queue_free()
 
 
 # ------------------------------------------------------------------------------
@@ -506,7 +610,7 @@ func test_mushroom_house_outputs_priority_and_validation() -> void:
 	# Fill outputs up to the maximum, then the next one is rejected.
 	_fixture.place_player_at_tile(Vector2i(0, 0))
 	for i in range(MushroomHouse.MAX_OUTPUTS + 1):
-		var coords := Vector2i(4 + i, 30)
+		var coords := Vector2i(4 + i, 22)
 		assert_true(_system.plant_item_at(coords, "barrel"), "Could spawn barrel at %s" % coords)
 		var added: bool = house.toggle_output(coords)
 		if i < MushroomHouse.MAX_OUTPUTS:

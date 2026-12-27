@@ -3,7 +3,21 @@
 [ext_resource type="Script" uid="uid://c6j2gym5qrkv" path="res://ui/components/interact_prompt.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://ds16mvr7tyx3t" path="res://assets/sproutlands/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_font"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bg"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.984314, 0.941176, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.521569, 0.368627, 0.27451, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="InteractPrompt" type="Control" unique_id=1762647858]
 layout_mode = 3
@@ -22,7 +36,7 @@ offset_top = -24.0
 offset_right = 32.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_bg")
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=128979071]
 layout_mode = 2
@@ -35,9 +49,10 @@ alignment = 1
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=919267677]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 14
-text = "[E] Interact"
+text = "[F] Interact"
 horizontal_alignment = 1
 vertical_alignment = 1
 

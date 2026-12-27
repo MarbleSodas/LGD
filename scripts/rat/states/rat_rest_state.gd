@@ -29,6 +29,7 @@ func enter() -> void:
 	else:
 		if rat.visuals:
 			rat.visuals.set_visible_in_world(true)
+			rat.visuals.play_walk()
 
 func physics_update(delta: float) -> void:
 	var rat: RatAssistant = entity as RatAssistant
@@ -48,6 +49,7 @@ func physics_update(delta: float) -> void:
 		rat.velocity = Vector2.ZERO
 		if rat.visuals:
 			rat.visuals.update_bob(delta, false)
+			rat.visuals.play_idle()
 			rat.visuals.set_visible_in_world(false)
 		return
 

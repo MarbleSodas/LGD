@@ -4,11 +4,12 @@
 [ext_resource type="Script" uid="uid://c1fwwnq5gx7yr" path="res://scenes/entities/buildables/plants/tree.gd" id="2_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
-size = Vector2(24, 14)
+resource_local_to_scene = true
+size = Vector2(18, 10)
 
 [node name="Tree" type="Sprite2D" unique_id=302791048]
 texture = ExtResource("1_vplca")
-offset = Vector2(0, -32)
+offset = Vector2(0, -48)
 hframes = 3
 script = ExtResource("2_script")
 growth_stages = Array[Dictionary]([{

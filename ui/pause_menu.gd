@@ -1,16 +1,23 @@
 extends Control
 
+@onready var settings_panel: Control = $SettingsPanel
+
 func _ready() -> void:
 	# Hide initially
 	visible = false
 
 	# Connect buttons
 	$CenterContainer/Panel/MarginContainer/VBoxContainer/ResumeButton.pressed.connect(resume)
+	$CenterContainer/Panel/MarginContainer/VBoxContainer/SettingsButton.pressed.connect(_on_settings_pressed)
 	$CenterContainer/Panel/MarginContainer/VBoxContainer/MainMenuButton.pressed.connect(quit_to_menu)
 	$CenterContainer/Panel/MarginContainer/VBoxContainer/QuitButton.pressed.connect(quit_game)
 
 func _input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if not visible:
+		return
+	if settings_panel and settings_panel.visible:
+		return
+	if event.is_action_pressed("ui_cancel"):
 		resume()
 		get_viewport().set_input_as_handled()
 
@@ -19,8 +26,14 @@ func open() -> void:
 	get_tree().paused = true
 
 func resume() -> void:
+	if settings_panel and settings_panel.visible:
+		settings_panel.close()
 	visible = false
 	get_tree().paused = false
+
+func _on_settings_pressed() -> void:
+	if settings_panel:
+		settings_panel.open()
 
 func quit_to_menu() -> void:
 	resume() # Unpause first

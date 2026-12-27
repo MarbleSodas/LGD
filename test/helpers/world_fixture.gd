@@ -8,6 +8,7 @@ extends Node
 const DEFAULT_TILE_SIZE: int = 32
 
 var tile_map: TileMapLayer
+var ground_decals: TileMapLayer
 var ysort_root: Node2D
 var player: CharacterBody2D
 var interact_area: Area2D
@@ -20,10 +21,17 @@ func setup(tile_px: int = DEFAULT_TILE_SIZE) -> void:
 	tile_size = tile_px
 	name = "WorldFixture"
 
+	var shared_tile_set: TileSet = _make_tile_set(tile_px)
+
 	tile_map = TileMapLayer.new()
 	tile_map.name = "TileMapLayer"
-	tile_map.tile_set = _make_tile_set(tile_px)
+	tile_map.tile_set = shared_tile_set
 	add_child(tile_map)
+
+	ground_decals = TileMapLayer.new()
+	ground_decals.name = "GroundDecals"
+	ground_decals.tile_set = shared_tile_set
+	add_child(ground_decals)
 
 	ysort_root = Node2D.new()
 	ysort_root.name = "YSortRoot"
@@ -58,6 +66,7 @@ func setup(tile_px: int = DEFAULT_TILE_SIZE) -> void:
 	planting_system = PlantingSystem.new()
 	planting_system.name = "PlantingSystem"
 	planting_system.tile_map = tile_map
+	planting_system.ground_decals = ground_decals
 	planting_system.ysort_root = ysort_root
 	planting_system.player = player
 	planting_system.ui_root = ui_root
@@ -72,7 +81,7 @@ func place_player_at_tile(coords: Vector2i) -> void:
 func _make_tile_set(tile_px: int) -> TileSet:
 	var tile_set := TileSet.new()
 	tile_set.tile_size = Vector2i(tile_px, tile_px)
-	var image := Image.create(tile_px, tile_px, false, Image.FORMAT_RGBA8)
+	var image := Image.create(tile_px * 8, tile_px * 5, false, Image.FORMAT_RGBA8)
 	image.fill(Color(0.3, 0.7, 0.3, 1.0))
 	var texture := ImageTexture.create_from_image(image)
 	var atlas := TileSetAtlasSource.new()
@@ -83,7 +92,9 @@ func _make_tile_set(tile_px: int) -> TileSet:
 	var atlas_zero := TileSetAtlasSource.new()
 	atlas_zero.texture = texture
 	atlas_zero.texture_region_size = Vector2i(tile_px, tile_px)
-	atlas_zero.create_tile(Vector2i.ZERO)
+	for x in range(8):
+		for y in range(5):
+			atlas_zero.create_tile(Vector2i(x, y))
 	tile_set.add_source(atlas_zero, 0)
 	return tile_set
 

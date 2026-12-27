@@ -1,15 +1,20 @@
 [gd_scene format=3 uid="uid://ck58mo4g1ku1k"]
 
 [ext_resource type="Script" uid="uid://b3olxpp3ag2y0" path="res://ui/rat_manager_panel.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_parchment.png" id="2_bg"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
-bg_color = Color(0.639216, 0.462745, 0.337255, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+bg_color = Color(0.521569, 0.368627, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.380392, 0.266667, 0.203922, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="RatManagerPanel" type="Control" unique_id=1161950284]
 layout_mode = 3
@@ -23,6 +28,7 @@ theme = ExtResource("3_theme")
 script = ExtResource("1_script")
 
 [node name="Panel" type="NinePatchRect" parent="." unique_id=893930669]
+texture_filter = 1
 custom_minimum_size = Vector2(250, 205)
 layout_mode = 1
 anchors_preset = 5
@@ -34,11 +40,10 @@ offset_right = 125.0
 offset_bottom = 225.0
 grow_horizontal = 2
 texture = ExtResource("2_bg")
-region_rect = Rect2(227, 162, 42, 44)
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1347738573]
 layout_mode = 1
@@ -63,7 +68,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_header")
 
 [node name="TitleLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel" unique_id=914647899]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.917647, 0.831373, 0.666667, 1)
+theme_override_colors/font_color = Color(1, 0.984314, 0.941176, 1)
 theme_override_font_sizes/font_size = 14
 text = "RAT MANAGER"
 horizontal_alignment = 1
@@ -81,7 +86,7 @@ horizontal_alignment = 1
 
 [node name="PriorityLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=192785702]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.35, 0.3, 1)
+theme_override_colors/font_color = Color(0.478431, 0.388235, 0.333333, 1)
 theme_override_font_sizes/font_size = 10
 text = "Badge # = deposit priority (1 first)
 Unassign & re-add an output to reorder"
@@ -90,7 +95,7 @@ autowrap_mode = 3
 
 [node name="HintLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1798758944]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.35, 0.3, 1)
+theme_override_colors/font_color = Color(0.478431, 0.388235, 0.333333, 1)
 theme_override_font_sizes/font_size = 10
 text = "L-Click: Manage | R-Click: Output
 Ctrl+Drag: Bulk | Range: 30 tiles"

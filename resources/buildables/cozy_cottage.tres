@@ -12,10 +12,11 @@ display_name = "Cozy Cottage"
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")
 preview_texture = ExtResource("2_icon")
-preview_offset = Vector2(-16, -72)
+preview_offset = Vector2(0, -16)
 ignore_system_offset = true
-footprint_size = Vector2i(2, 2)
+footprint_size = Vector2i(5, 3)
 build_costs = {
 "shroom": 20,
 "wood": 30
 }
+max_count = 1

@@ -72,7 +72,7 @@ func _add_refund_item(item: InventoryItem, amount: int) -> void:
 	var label = Label.new()
 	label.text = "+%d" % [amount]
 	label.add_theme_font_size_override("font_size", 12)
-	label.add_theme_color_override("font_color", Color(0.4, 0.8, 0.4))  # Green for gain
+	label.add_theme_color_override("font_color", Color(0.321569, 0.478431, 0.337255, 1.0))  # Palette meadow[4] #527A56
 
 	hbox.add_child(label)
 	cost_container.add_child(hbox)
@@ -98,9 +98,9 @@ func _add_cost_item(item: InventoryItem, required: int, available: int, _can_aff
 
 	# Color based on affordability
 	if available >= required:
-		label.add_theme_color_override("font_color", Color(0.4, 0.8, 0.4))  # Green
+		label.add_theme_color_override("font_color", Color(0.321569, 0.478431, 0.337255, 1.0))  # Palette meadow[4] #527A56
 	else:
-		label.add_theme_color_override("font_color", Color(1.0, 0.4, 0.4))  # Red
+		label.add_theme_color_override("font_color", Color(0.521569, 0.286275, 0.356863, 1.0))  # Palette berry[4] #85495B
 
 	hbox.add_child(label)
 	cost_container.add_child(hbox)

@@ -261,7 +261,6 @@ func _complete_harvest() -> void:
 		var tile = planting_system.occupied_tiles.find_key(target)
 		if tile:
 			planting_system.remove_object(tile)
-			tile_map.set_cell(tile, 0, Vector2i.ZERO) # Reset to grass
 
 func _cancel_harvest() -> void:
 	is_harvesting = false

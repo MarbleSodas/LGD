@@ -9,6 +9,8 @@ func enter() -> void:
 		# Recalculate target position from coords to ensure it's up to date
 		if rat.tile_map:
 			rat.target_position = rat.tile_map.map_to_local(rat.target_coords)
+		if rat.visuals:
+			rat.visuals.play_walk()
 
 func physics_update(delta: float) -> void:
 	var rat: RatAssistant = entity as RatAssistant

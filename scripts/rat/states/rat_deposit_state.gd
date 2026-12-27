@@ -10,6 +10,13 @@ func enter() -> void:
 	var rat: RatAssistant = entity as RatAssistant
 	if rat and rat.visuals:
 		rat.visuals.reset_bob()
+		rat.visuals.face_target(rat.global_position, rat.target_position)
+		rat.visuals.play_deposit()
+
+func exit() -> void:
+	var rat: RatAssistant = entity as RatAssistant
+	if rat and rat.visuals:
+		rat.visuals.play_idle()
 
 func update(delta: float) -> void:
 	_timer += delta
@@ -69,6 +76,9 @@ func _complete_deposit(rat: RatAssistant) -> void:
 	if total_accepted <= 0:
 		transition_requested.emit(self, "idle")
 		return
+
+	if rat.visuals:
+		rat.visuals.play_deposit_burst()
 
 	# Try to get next task immediately without going to idle
 	if rat.home_building and rat.home_building.has_method("assign_next_task"):

@@ -120,6 +120,7 @@ func _update_cost_display() -> void:
 			icon.custom_minimum_size = Vector2(16, 16)
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			item_hbox.add_child(icon)
 
 		# Count
@@ -129,9 +130,9 @@ func _update_cost_display() -> void:
 
 		# Color based on affordability
 		if available >= required:
-			label.add_theme_color_override("font_color", Color(0.4, 0.298, 0.22, 1)) # Normal brown text
+			label.add_theme_color_override("font_color", Color(0.290196, 0.215686, 0.180392, 1.0)) # Palette ink[3] #4A372E
 		else:
-			label.add_theme_color_override("font_color", Color(0.8, 0.2, 0.2, 1)) # Red warning
+			label.add_theme_color_override("font_color", Color(0.521569, 0.286275, 0.356863, 1.0)) # Palette berry[4] #85495B
 
 		item_hbox.add_child(label)
 		cost_container.add_child(item_hbox)

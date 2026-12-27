@@ -18,7 +18,6 @@ const ACTION_BUTTON_SCENE = preload("res://ui/components/action_button.tscn")
 @onready var overlay = $Overlay
 @onready var dialogue_panel = $DialoguePanel
 @onready var background = $DialoguePanel/Background
-@onready var chat_box = $DialoguePanel/ChatBox
 @onready var portrait_container = $DialoguePanel/HBoxContainer/MarginContainer
 @onready var content = $DialoguePanel/HBoxContainer/Content
 
@@ -124,7 +123,6 @@ func open(dialogue: DialogueResource, animate: bool = true) -> void:
 	# Always portrait configuration
 	portrait_container.visible = true
 	background.visible = true
-	chat_box.offset_left = 115
 	content.add_theme_constant_override("margin_left", 0)
 	speaker_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
@@ -213,10 +211,18 @@ func _show_current_entry() -> void:
 	if _type_tween and _type_tween.is_valid():
 		_type_tween.kill()
 
-	_type_tween = create_tween()
-	var duration = parsed_len / 30.0 # 30 chars per second
-	_type_tween.tween_property(dialogue_label, "visible_characters", parsed_len, duration)
-	_type_tween.tween_callback(_on_typing_finished)
+	var chars_per_second: float = 35.0
+	if SettingsManager:
+		chars_per_second = SettingsManager.text_speed_cps
+
+	if chars_per_second <= 0.0 or parsed_len <= 0:
+		dialogue_label.visible_characters = -1
+		_on_typing_finished()
+	else:
+		_type_tween = create_tween()
+		var duration: float = parsed_len / chars_per_second
+		_type_tween.tween_property(dialogue_label, "visible_characters", parsed_len, duration)
+		_type_tween.tween_callback(_on_typing_finished)
 
 func open_custom(name_text: String, portrait_texture: Texture2D) -> void:
 	# Kill any pending close tween to prevent it from hiding us

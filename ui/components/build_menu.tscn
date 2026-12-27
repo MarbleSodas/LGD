@@ -1,23 +1,30 @@
 [gd_scene format=3 uid="uid://c6bxybox1wq1q"]
 
 [ext_resource type="Script" uid="uid://bnr01consfq2f" path="res://ui/components/build_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_spritesheet"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_parchment.png" id="2_spritesheet"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
 [ext_resource type="PackedScene" uid="uid://dei8dj7kcm0i7" path="res://ui/components/tip_icon.tscn" id="4_tip"]
-[ext_resource type="Texture2D" uid="uid://ch3t0i153nto5" path="res://assets/sproutlands/Sprite sheets/Icons/white icons.png" id="5_icons"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_icons.png" id="5_icons"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
-bg_color = Color(0.639, 0.463, 0.337, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
+bg_color = Color(0.521569, 0.368627, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.380392, 0.266667, 0.203922, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tip_new"]
 atlas = ExtResource("5_icons")
-region = Rect2(0, 16, 16, 16)
+region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tip_normal"]
 atlas = ExtResource("5_icons")
-region = Rect2(64, 0, 16, 16)
+region = Rect2(80, 0, 16, 16)
 
 [node name="BuildMenu" type="Control" unique_id=591131192]
 layout_mode = 3
@@ -42,11 +49,10 @@ offset_right = 0.0
 offset_bottom = -20.0
 grow_vertical = 2
 texture = ExtResource("2_spritesheet")
-region_rect = Rect2(227, 162, 42, 44)
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=468860159]
 layout_mode = 1
@@ -79,7 +85,7 @@ mouse_filter = 2
 
 [node name="Header" type="Label" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer" unique_id=1617262005]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.918, 0.831, 0.667, 1)
+theme_override_colors/font_color = Color(1, 0.984314, 0.941176, 1)
 theme_override_font_sizes/font_size = 14
 text = "BUILD"
 horizontal_alignment = 1

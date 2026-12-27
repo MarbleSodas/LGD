@@ -33,10 +33,19 @@ func _update_texture() -> void:
 	# User Request: "if a slot is hovered and selected just display the selected texture"
 	if _is_selected:
 		texture = _selected_texture
+		if item_icon:
+			item_icon.offset_top = 9.0
+			item_icon.offset_bottom = -7.0
 	elif _is_hovered:
 		texture = _hover_texture
+		if item_icon:
+			item_icon.offset_top = 8.0
+			item_icon.offset_bottom = -8.0
 	else:
 		texture = _normal_texture
+		if item_icon:
+			item_icon.offset_top = 8.0
+			item_icon.offset_bottom = -8.0
 
 func set_item(item_texture: Texture2D, count: int = 0) -> void:
 	if item_texture:

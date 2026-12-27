@@ -17,7 +17,7 @@ func _ready() -> void:
 	# DeleteConfirmDialog hides itself on ready
 
 	# Connect top-level buttons
-	$Control/Panel/MarginContainer/VBoxContainer/Header/CloseButton.pressed.connect(hide)
+	$Control/Panel/MarginContainer/VBoxContainer/HeaderPanel/Header/CloseButton.pressed.connect(hide)
 	$Control/Panel/MarginContainer/VBoxContainer/Footer/NewWorldButton.pressed.connect(_on_new_world_pressed)
 
 	# Connect dialog signals

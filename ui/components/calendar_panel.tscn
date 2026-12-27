@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://c8calendarpnl"]
+
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/components/calendar_panel.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.521569, 0.368627, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.380392, 0.266667, 0.203922, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="CalendarPanel" type="PanelContainer" unique_id=1928374701]
+texture_filter = 1
+custom_minimum_size = Vector2(340, 290)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -145.0
+offset_right = 170.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1928374702]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1928374703]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1928374704]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel" unique_id=1928374705]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.984314, 0.941176, 1)
+theme_override_font_sizes/font_size = 14
+text = "Cottage Calendar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DayLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1928374706]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
+theme_override_font_sizes/font_size = 12
+text = "Meadow Season — Day 1"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ScheduleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1928374707]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.38, 0.29, 0.24, 1)
+theme_override_font_sizes/font_size = 12
+text = "Glider's Schedule"
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1928374708]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.521569, 0.368627, 0.27451, 1)
+theme_override_font_sizes/font_size = 12
+text = "Glider right now: Home Meadow"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1928374709]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"

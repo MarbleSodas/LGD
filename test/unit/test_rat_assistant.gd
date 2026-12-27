@@ -84,22 +84,35 @@ func test_rat_visuals_show_held_item_and_count() -> void:
 	var inv: RatInventory = _rat.inventory
 	assert_null(visuals.held_item_sprite.texture)
 	assert_eq(visuals.count_label.text, "")
+	assert_false(visuals.carry_badge.visible)
 	inv.add_item("shroom", 1)
 	assert_eq(visuals.held_item_sprite.texture, Registries.get_item("shroom").icon)
 	assert_eq(visuals.count_label.text, "", "Single item hides count label")
+	assert_true(visuals.carry_badge.visible)
 	inv.add_item("shroom", 2)
 	assert_eq(visuals.count_label.text, "3")
 	inv.clear()
 	assert_null(visuals.held_item_sprite.texture)
 	assert_eq(visuals.count_label.text, "")
+	assert_false(visuals.carry_badge.visible)
 
 
 func test_rat_visuals_facing_and_visibility() -> void:
 	var visuals: RatVisuals = _rat.visuals
 	visuals.set_facing_direction(Vector2(-1, 0))
-	assert_true(visuals.body_sprite.flip_h)
-	visuals.set_facing_direction(Vector2(1, 0))
+	assert_eq(visuals.facing, "left")
+	assert_eq(visuals.body_sprite.animation, &"idle_left")
 	assert_false(visuals.body_sprite.flip_h)
+	visuals.set_facing_direction(Vector2(1, 0))
+	assert_eq(visuals.facing, "right")
+	assert_eq(visuals.body_sprite.animation, &"idle_right")
+	assert_false(visuals.body_sprite.flip_h)
+	visuals.set_facing_direction(Vector2(0, -1))
+	assert_eq(visuals.facing, "up")
+	assert_eq(visuals.body_sprite.animation, &"idle_up")
+	visuals.set_facing_direction(Vector2(0, 1))
+	assert_eq(visuals.facing, "down")
+	assert_eq(visuals.body_sprite.animation, &"idle_down")
 	visuals.update_bob(0.1, true)
 	var moving_offset: float = visuals.body_sprite.offset.y
 	assert_ne(moving_offset, visuals._base_body_offset_y)
@@ -109,8 +122,27 @@ func test_rat_visuals_facing_and_visibility() -> void:
 	assert_false(visuals.body_sprite.visible)
 	assert_false(visuals.held_item_sprite.visible)
 	assert_false(visuals.count_label.visible)
+	assert_false(visuals.harvest_particles.emitting)
 	visuals.set_visible_in_world(true)
 	assert_true(visuals.body_sprite.visible)
+
+
+func test_rat_visuals_walk_harvest_and_deposit_animations() -> void:
+	var visuals: RatVisuals = _rat.visuals
+	visuals.set_facing_direction(Vector2(1, 0))
+	visuals.play_walk()
+	assert_eq(visuals.body_sprite.animation, &"walk_right")
+	assert_false(visuals.harvest_particles.emitting)
+	visuals.play_harvest()
+	assert_eq(visuals.body_sprite.animation, &"harvest_right")
+	assert_true(visuals.harvest_particles.emitting)
+	visuals.play_deposit()
+	assert_eq(visuals.body_sprite.animation, &"harvest_right")
+	assert_eq(visuals.get_current_action(), "deposit")
+	assert_false(visuals.harvest_particles.emitting)
+	visuals.play_idle()
+	assert_eq(visuals.body_sprite.animation, &"idle_right")
+	assert_false(visuals.harvest_particles.emitting)
 
 
 # ------------------------------------------------------------------------------

@@ -9,7 +9,9 @@ func enter() -> void:
 		# Drop items? Original code: inventory.clear() + update visual
 		# FIX: Don't clear inventory so items persist
 		# rat.inventory.clear()
-		if rat.visuals: rat.visuals.update_held_item_visual()
+		if rat.visuals:
+			rat.visuals.update_held_item_visual()
+			rat.visuals.play_walk()
 
 func physics_update(delta: float) -> void:
 	var rat: RatAssistant = entity as RatAssistant

@@ -30,8 +30,6 @@ var last_hovered_plant: Node2D = null
 var bulk_start_tile: Vector2i = Vector2i.ZERO
 var bulk_start_set: bool = false
 
-const GRASS_SOURCE_ID: int = 0
-
 func _ready() -> void:
 	name = "DeletionManager"
 
@@ -118,8 +116,6 @@ func _delete_single(coords: Vector2i) -> void:
 		_refund_object(obj)
 
 	if planting_system.remove_object(coords):
-		# Restore tile visual
-		tile_map.set_cell(coords, GRASS_SOURCE_ID, Vector2i.ZERO)
 		_clear_plant_highlight()
 
 func _refund_object(obj: Node2D) -> void:
@@ -183,8 +179,7 @@ func _execute_bulk_delete() -> void:
 		if obj:
 			_refund_object(obj)
 
-		if planting_system.remove_object(coords):
-			tile_map.set_cell(coords, GRASS_SOURCE_ID, Vector2i.ZERO)
+		planting_system.remove_object(coords)
 
 	_cancel_bulk_delete()
 

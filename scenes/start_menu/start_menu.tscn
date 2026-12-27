@@ -2,17 +2,63 @@
 
 [ext_resource type="Script" uid="uid://c6j6wwn1v1ek3" path="res://scenes/start_menu/start_menu.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://bowrncjr456bo" path="res://assets/sproutlands/Sprite sheets/UI Big Play Button.png" id="3_play_btn"]
+[ext_resource type="Texture2D" path="res://assets/ui/play_button.png" id="3_play_btn"]
 [ext_resource type="PackedScene" path="res://scenes/start_menu/world_list_panel.tscn" id="4_world_panel"]
+[ext_resource type="Script" path="res://scenes/start_menu/start_menu_backdrop.gd" id="5_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_parchment.png" id="6_panel_bg"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/CozyCottage.png" id="7_cottage"]
+[ext_resource type="Texture2D" path="res://assets/objects/plants/Tree.png" id="8_tree"]
+[ext_resource type="Texture2D" path="res://assets/objects/plants/Dandelion.png" id="9_dandelion"]
+[ext_resource type="Texture2D" path="res://assets/objects/plants/Mushroom.png" id="10_mushroom"]
+[ext_resource type="PackedScene" path="res://ui/components/settings_panel.tscn" id="11_settings_panel"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tree_large"]
+atlas = ExtResource("8_tree")
+region = Rect2(128, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tree_med"]
+atlas = ExtResource("8_tree")
+region = Rect2(64, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dandelion_bloom"]
+atlas = ExtResource("9_dandelion")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dandelion_puff"]
+atlas = ExtResource("9_dandelion")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mushroom_cluster"]
+atlas = ExtResource("10_mushroom")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_play_normal"]
 atlas = ExtResource("3_play_btn")
-region = Rect2(3, 34, 90, 27)
+region = Rect2(0, 0, 110, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_play_hover"]
+atlas = ExtResource("3_play_btn")
+region = Rect2(110, 0, 110, 36)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_play_pressed"]
 atlas = ExtResource("3_play_btn")
-region = Rect2(99, 36, 90, 25)
-margin = Rect2(0, 0.5, 0, 0)
+region = Rect2(220, 0, 110, 36)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hint_pill"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.984314, 0.941176, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.690196, 0.556863, 0.396078, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="StartMenu" type="Control" unique_id=155229656]
 layout_mode = 3
@@ -24,41 +70,250 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1805044986]
+[node name="MeadowBackdrop" type="Control" parent="." unique_id=1805044986]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.909804, 0.831373, 0.721569, 1)
+script = ExtResource("5_backdrop")
+
+[node name="SceneryLeft" type="Control" parent="." unique_id=1805044990]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -260.0
+offset_right = 300.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="TreeBack" type="TextureRect" parent="SceneryLeft"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 140.0
+offset_bottom = 216.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_tree_large")
+stretch_mode = 5
+
+[node name="TreeFront" type="TextureRect" parent="SceneryLeft"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 108.0
+offset_top = 74.0
+offset_right = 204.0
+offset_bottom = 218.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_tree_med")
+stretch_mode = 5
+
+[node name="MushroomPatch" type="TextureRect" parent="SceneryLeft"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 68.0
+offset_top = 186.0
+offset_right = 124.0
+offset_bottom = 242.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_mushroom_cluster")
+stretch_mode = 5
+
+[node name="DandelionLeft" type="TextureRect" parent="SceneryLeft"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 192.0
+offset_top = 194.0
+offset_right = 240.0
+offset_bottom = 242.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_dandelion_puff")
+stretch_mode = 5
+
+[node name="SceneryRight" type="Control" parent="." unique_id=1805044991]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -260.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="TreeBehindCottage" type="TextureRect" parent="SceneryRight"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 196.0
+offset_top = 12.0
+offset_right = 316.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_tree_large")
+stretch_mode = 5
+
+[node name="CozyCottage" type="TextureRect" parent="SceneryRight"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 42.0
+offset_top = 44.0
+offset_right = 282.0
+offset_bottom = 236.0
+mouse_filter = 2
+texture = ExtResource("7_cottage")
+stretch_mode = 5
+
+[node name="DandelionRight" type="TextureRect" parent="SceneryRight"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 192.0
+offset_right = 64.0
+offset_bottom = 240.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_dandelion_bloom")
+stretch_mode = 5
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1985504835]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1290176192]
 layout_mode = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 16
+alignment = 1
 
-[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=258831230]
+[node name="TitleBlock" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.419608, 0.301961, 0.321569, 1)
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer/TitleBlock" unique_id=258831230]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.984314, 0.941176, 0.9)
+theme_override_colors/font_outline_color = Color(0.980392, 0.941176, 0.843137, 0.95)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 64
 text = "LGD"
 horizontal_alignment = 1
 
-[node name="PlayButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=827605267]
-custom_minimum_size = Vector2(288, 96)
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.380392, 0.266667, 0.203922, 1)
+theme_override_colors/font_outline_color = Color(1, 0.984314, 0.941176, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "A Cozy Meadow & Automation Tale"
+horizontal_alignment = 1
+
+[node name="MenuCard" type="NinePatchRect" parent="CenterContainer/VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(264, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("6_panel_bg")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/VBoxContainer/MenuCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="ButtonStack" type="VBoxContainer" parent="CenterContainer/VBoxContainer/MenuCard/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer/MenuCard/MarginContainer/ButtonStack"]
+visible = false
+custom_minimum_size = Vector2(228, 36)
+layout_mode = 2
+text = "Continue"
+
+[node name="PlayButton" type="TextureButton" parent="CenterContainer/VBoxContainer/MenuCard/MarginContainer/ButtonStack" unique_id=827605267]
+texture_filter = 1
+custom_minimum_size = Vector2(228, 56)
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_play_normal")
 texture_pressed = SubResource("AtlasTexture_play_pressed")
+texture_hover = SubResource("AtlasTexture_play_hover")
 ignore_texture_size = true
-stretch_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/MenuCard/MarginContainer/ButtonStack/PlayButton" unique_id=827605268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
+theme_override_font_sizes/font_size = 24
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer/MenuCard/MarginContainer/ButtonStack"]
+custom_minimum_size = Vector2(228, 36)
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer/MenuCard/MarginContainer/ButtonStack"]
+custom_minimum_size = Vector2(228, 36)
+layout_mode = 2
+text = "Quit"
+
+[node name="ControlsHintBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -34.0
+offset_right = 260.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hint_pill")
+
+[node name="ControlsHintLabel" type="Label" parent="ControlsHintBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.380392, 0.266667, 0.203922, 1)
+theme_override_font_sizes/font_size = 12
+text = "WASD: Move  •  E: Inventory  •  F: Interact  •  G: Dismantle  •  Q: Build"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="WorldListPanel" parent="." unique_id=607825940 instance=ExtResource("4_world_panel")]
+visible = false
+
+[node name="SettingsPanel" parent="." instance=ExtResource("11_settings_panel")]
 visible = false

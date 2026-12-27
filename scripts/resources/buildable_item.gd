@@ -44,3 +44,6 @@ enum BuildableType { PLANT, BUILDING }
 ## Dictionary of required materials: { "item_id": quantity }
 @export var build_costs: Dictionary = {}
 
+## Maximum number of instances allowed in the world (0 = unlimited)
+@export var max_count: int = 0
+

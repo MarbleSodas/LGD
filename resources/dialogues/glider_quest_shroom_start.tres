@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
 [ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
 [ext_resource type="Script" uid="uid://dbe7cvoq4aa2u" path="res://scripts/resources/dialogue_choice.gd" id="2_n1kxg"]
-[ext_resource type="Texture2D" uid="uid://dydsab5msm6v2" path="res://assets/characters/generated_64x64/companion_walk_sheet_64x64.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://resources/ui/glider_portrait.tres" id="3_glider_portrait"]
 
 [sub_resource type="Resource" id="Entry1"]
 script = ExtResource("2_entry")
@@ -15,13 +15,9 @@ script = ExtResource("2_entry")
 text = "Bring me 200 shrooms and I can build a proper base for you."
 metadata/_custom_type_script = "uid://chjekfnu2fuhc"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_main"]
-atlas = ExtResource("3_tex")
-region = Rect2(20, 20, 24, 24)
-
 [resource]
 script = ExtResource("1_res")
 dialogue_id = "glider_quest_shroom_start"
 speaker_name = "Glider"
-portrait = SubResource("AtlasTexture_main")
+portrait = ExtResource("3_glider_portrait")
 entries = Array[ExtResource("2_entry")]([SubResource("Entry1"), SubResource("Entry2")])

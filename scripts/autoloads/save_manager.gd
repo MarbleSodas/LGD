@@ -141,10 +141,13 @@ func save_game(world_id: String) -> bool:
 		# Find Player
 		var player: Node = tree.current_scene.find_child("Hana", true, false) 
 		if player:
+			var save_pos: Vector2 = player.global_position
+			if tree.current_scene.has_method("get_player_save_position"):
+				save_pos = tree.current_scene.call("get_player_save_position")
 			save_data["player"] = {
 				"position": {
-					"x": player.global_position.x,
-					"y": player.global_position.y
+					"x": save_pos.x,
+					"y": save_pos.y
 				}
 			}
 			

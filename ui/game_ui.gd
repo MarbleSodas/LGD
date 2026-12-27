@@ -6,6 +6,8 @@ extends CanvasLayer
 @onready var container_panel: Control = $ContainerPanel
 @onready var processor_menu: Control = $ProcessorMenu
 @onready var rat_manager_panel: RatManagerPanel = $RatManagerPanel
+@onready var taskboard_panel: Control = get_node_or_null("TaskboardPanel") as Control
+@onready var calendar_panel: Control = get_node_or_null("CalendarPanel") as Control
 @onready var pause_menu: Control = $PauseMenu
 @onready var dimming_layer: ColorRect = $DimmingLayer
 
@@ -36,6 +38,14 @@ func close_topmost() -> bool:
 	var quest_panel: Node = get_tree().get_first_node_in_group("quest_panel")
 	if quest_panel and quest_panel.get("is_open") == true and quest_panel.has_method("close"):
 		quest_panel.call("close")
+		return true
+
+	if _is_open(calendar_panel):
+		calendar_panel.call("close")
+		return true
+
+	if _is_open(taskboard_panel):
+		taskboard_panel.call("close")
 		return true
 
 	if _is_open(container_panel):

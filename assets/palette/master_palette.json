@@ -1,159 +1,159 @@
 {
   "name": "LGD Master Palette",
-  "version": 1,
+  "version": 2,
   "locked": true,
-  "locked_on": "2026-12-22",
-  "notes": "Cozy storybook pixel-art palette inspired by Little Witch in the Woods warmth. Ramps run light -> dark (index 0 = highlight, 4 = deepest shadow). Never use pure black (#000000) or pure white (#FFFFFF).",
-  "outline": "#2E2019",
+  "locked_on": "2026-12-25",
+  "notes": "Cozy storybook pastel pixel-art palette (v2, lifted from v1 for softer, airier warmth). Ramps run light -> dark (index 0 = highlight, 4 = deepest shadow). Never use pure black (#000000) or pure white (#FFFFFF).",
+  "outline": "#4A372E",
   "ramps": {
     "parchment": {
       "usage": "Paper, UI panels, cream highlights, cloth",
       "steps": [
-        "#FFF8E7",
-        "#F5E3BE",
-        "#E2C48D",
-        "#C29A63",
-        "#96724A"
+        "#FFFBF0",
+        "#FAF0D7",
+        "#EDD8B0",
+        "#D6B889",
+        "#B08E65"
       ]
     },
     "wood": {
       "usage": "Buildings, tools, furniture, frames",
       "steps": [
-        "#D9A05B",
-        "#B57A47",
-        "#8A5635",
-        "#5E3A26",
-        "#3B2419"
+        "#E8BF87",
+        "#CFA072",
+        "#AC7D59",
+        "#855E46",
+        "#614434"
       ]
     },
     "meadow": {
       "usage": "Grass, crops, sunlit foliage",
       "steps": [
-        "#C7D98C",
-        "#9DBE6B",
-        "#749F54",
-        "#4F7845",
-        "#33523A"
+        "#DDF0B4",
+        "#BEE096",
+        "#98C47B",
+        "#73A168",
+        "#527A56"
       ]
     },
     "forest": {
       "usage": "Canopy shade, hedges, deep leaves",
       "steps": [
-        "#6E9A72",
-        "#4D7A63",
-        "#355A50",
-        "#27403D",
-        "#1B2C30"
+        "#9AC29C",
+        "#78A38A",
+        "#5B8578",
+        "#466863",
+        "#354F52"
       ]
     },
     "stone": {
       "usage": "Rock, clay, paths, ruin stone",
       "steps": [
-        "#E0D6C3",
-        "#C4B7A1",
-        "#9E917C",
-        "#786C5E",
-        "#524A43"
+        "#EFE8DC",
+        "#DCD2C2",
+        "#BEB3A2",
+        "#9A8E80",
+        "#756B62"
       ]
     },
     "water": {
       "usage": "Creek, puddles, blue shadow accents",
       "steps": [
-        "#D6EFE4",
-        "#A5D6CB",
-        "#70B2B0",
-        "#4A8590",
-        "#335C70"
+        "#E6F7F0",
+        "#C2E8DF",
+        "#94CEC9",
+        "#6FA8B0",
+        "#528094"
       ]
     },
     "plum": {
       "usage": "Dusk, cool shadows, night accents",
       "steps": [
-        "#D1B3CC",
-        "#AC8BAE",
-        "#846A90",
-        "#5E4D72",
-        "#3F3457"
+        "#E4CFE0",
+        "#C9AFCB",
+        "#A790B3",
+        "#837299",
+        "#63567D"
       ]
     },
     "gold": {
       "usage": "Ready sparkles, fireflies, warm accents",
       "steps": [
-        "#FFF2C2",
-        "#FFD98A",
-        "#F5B85A",
-        "#D98E3F",
-        "#A6632F"
+        "#FFF7D6",
+        "#FFE7AB",
+        "#FAD082",
+        "#E5AE65",
+        "#BF874E"
       ]
     },
     "berry": {
       "usage": "Ripe fruit, rare blooms, rose accents",
       "steps": [
-        "#F5C6C0",
-        "#D98A8A",
-        "#B85C6E",
-        "#8E4157",
-        "#632C40"
+        "#FBD9D4",
+        "#EBABA8",
+        "#D1818E",
+        "#AE6375",
+        "#85495B"
       ]
     },
     "skin": {
       "usage": "Vera and human skin tones",
       "steps": [
-        "#FFE6CC",
-        "#F4CBA4",
-        "#DCA57B",
-        "#B87F60",
-        "#8C5C48"
+        "#FFF0DF",
+        "#FADDC0",
+        "#E8BE9B",
+        "#CC9A7C",
+        "#A67862"
       ]
     },
     "hair": {
       "usage": "Vera's hair, dark plum locks",
       "steps": [
-        "#7A6A88",
-        "#5E5070",
-        "#463C58",
-        "#332C44",
-        "#241F31"
+        "#A392B3",
+        "#867599",
+        "#6B5C80",
+        "#524666",
+        "#3D344E"
       ]
     },
     "russet": {
       "usage": "Glider fur, leather, warm autumn accents",
       "steps": [
-        "#F0C18C",
-        "#D6945B",
-        "#B06B3F",
-        "#824B2F",
-        "#583023"
+        "#F6D7B2",
+        "#E5B487",
+        "#C98E66",
+        "#A36F52",
+        "#7C5240"
       ]
     },
     "rat": {
       "usage": "Rat helper body, neutral cloth, fur",
       "steps": [
-        "#D2C6B9",
-        "#AD9F92",
-        "#88796E",
-        "#635750",
-        "#443C39"
+        "#E5DDD4",
+        "#CBC0B5",
+        "#ACA096",
+        "#8A7E77",
+        "#69605B"
       ]
     },
     "metal": {
       "usage": "Clean Processor metal, oiled machine parts",
       "steps": [
-        "#F1F5F6",
-        "#CEDADF",
-        "#A3B6BF",
-        "#778C98",
-        "#50616C"
+        "#F5F8F9",
+        "#DCE6EA",
+        "#BACAD2",
+        "#94A8B3",
+        "#6E808C"
       ]
     },
     "ink": {
       "usage": "Coloured outlines, UI text, dark anchors (never pure black)",
       "steps": [
-        "#5A4538",
-        "#46352B",
-        "#3B2A20",
-        "#2E2019",
-        "#211713"
+        "#7A6355",
+        "#665146",
+        "#574338",
+        "#4A372E",
+        "#3A2B24"
       ]
     }
   }

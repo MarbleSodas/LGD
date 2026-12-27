@@ -4,7 +4,7 @@
 
 [sub_resource type="Gradient" id="Gradient_red_border"]
 offsets = PackedFloat32Array(0, 0.53, 1)
-colors = PackedColorArray(1, 0.2, 0.2, 0, 1, 0.2, 0.2, 0, 1, 0.2, 0.2, 0.4)
+colors = PackedColorArray(0.819608, 0.505882, 0.556863, 0, 0.819608, 0.505882, 0.556863, 0, 0.819608, 0.505882, 0.556863, 0.42)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_border"]
 gradient = SubResource("Gradient_red_border")

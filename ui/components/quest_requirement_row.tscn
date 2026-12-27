@@ -1,9 +1,25 @@
 [gd_scene format=3 uid="uid://dmq115e763c0i"]
 
 [ext_resource type="Script" uid="uid://cfnqid51oo2w5" path="res://ui/components/quest_requirement_row.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_card.png" id="2_card"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
+texture = ExtResource("2_card")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="QuestRequirementRow" type="PanelContainer" unique_id=862830555]
-custom_minimum_size = Vector2(0, 40)
+texture_filter = 1
+custom_minimum_size = Vector2(0, 44)
+theme_override_styles/panel = SubResource("StyleBoxTexture_card")
 script = ExtResource("1_script")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2086562593]
@@ -12,6 +28,7 @@ theme_override_constants/separation = 8
 
 [node name="ItemIcon" type="TextureRect" parent="HBoxContainer" unique_id=1811258395]
 unique_name_in_owner = true
+texture_filter = 1
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 expand_mode = 1

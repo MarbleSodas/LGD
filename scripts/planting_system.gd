@@ -8,6 +8,7 @@ extends Node2D
 
 # --- Dependencies (Injected via Editor) ---
 @export var tile_map: TileMapLayer
+@export var ground_decals: TileMapLayer
 @export var ysort_root: Node2D
 @export var player: CharacterBody2D
 @export var ui_root: CanvasLayer
@@ -15,9 +16,16 @@ extends Node2D
 # --- Configuration ---
 @export var tile_size: Vector2 = Vector2(32, 32)
 
+# --- Constants ---
+const STANDARD_GRASS_SOURCE_ID: int = 0
+const STANDARD_GRASS_ATLAS_COORDS: Vector2i = Vector2i(0, 0)
+const MAX_GRASS_VARIANT_COL: int = 3
+
 # --- State ---
 ## Dictionary { Vector2i: Node2D } - Maps coordinates to objects (Plants, Buildings)
 var occupied_tiles: Dictionary = {}
+## Dictionary { Vector2i: Dictionary } - Original ground & decal cell snapshots for occupied tiles
+var _saved_ground_tiles: Dictionary = {}
 
 enum Mode { NONE, PLACE, DELETE }
 var current_mode: Mode = Mode.NONE
@@ -26,9 +34,6 @@ var current_mode: Mode = Mode.NONE
 var placement_manager: PlacementManager
 var deletion_manager: DeletionManager
 var interaction_manager: InteractionManager
-
-# --- Constants ---
-const GRASS_CLEAR_SOURCE_ID: int = 1
 
 func _ready() -> void:
 	add_to_group("planting_system")
@@ -44,6 +49,8 @@ func _resolve_dependencies() -> void:
 	# Fallback search if not assigned in Editor
 	if not tile_map: 
 		tile_map = get_parent().get_node_or_null("TileMapLayer")
+	if not ground_decals and get_parent():
+		ground_decals = get_parent().get_node_or_null("GroundDecals") as TileMapLayer
 	if not ysort_root: 
 		ysort_root = get_parent().get_node_or_null("YSortRoot")
 	if not player and ysort_root: 
@@ -99,7 +106,7 @@ func _scan_existing_objects() -> void:
 	for child in ysort_root.get_children():
 		if child.has_meta("buildable_id") or child is Plant or child is StorageBuilding:
 			var coords: Vector2i = tile_map.local_to_map(child.global_position)
-			occupied_tiles[coords] = child
+			register_object(coords, child)
 
 # --- Mode Management ---
 
@@ -142,7 +149,7 @@ func _input(event: InputEvent) -> void:
 	var rat_manager = get_tree().get_first_node_in_group("rat_manager_panel")
 	if rat_manager and rat_manager.visible: return
 
-	# Global Toggle: Delete Mode (F)
+	# Global Toggle: Delete Mode (G)
 	if event.is_action_pressed("toggle_delete_mode"):
 		if current_mode == Mode.DELETE:
 			set_mode(Mode.NONE)
@@ -173,43 +180,136 @@ func get_object_at(coords: Vector2i) -> Node2D:
 
 ## Register an object at a coordinate (Internal use)
 func register_object(coords: Vector2i, object: Node2D) -> void:
-	if object.has_method("get_occupied_tiles"):
-		var tiles = object.get_occupied_tiles()
-		# Fallback if method returns empty (shouldn't happen for valid objects)
-		if tiles.is_empty():
-			occupied_tiles[coords] = object
-		else:
-			for tile in tiles:
-				occupied_tiles[tile] = object
-	else:
-		occupied_tiles[coords] = object
+	var tiles: Array[Vector2i] = _get_object_tiles(coords, object)
+	for tile in tiles:
+		occupied_tiles[tile] = object
+		_apply_occupied_ground_tile(tile)
 
 ## Remove an object from a coordinate
 func remove_object(coords: Vector2i) -> bool:
 	if not is_tile_occupied(coords): return false
 	
 	var obj: Node2D = occupied_tiles[coords]
-	
-	# Clear ALL occupied tiles for this object
-	if obj.has_method("get_occupied_tiles"):
-		var tiles = obj.get_occupied_tiles()
-		for tile in tiles:
-			occupied_tiles.erase(tile)
-	else:
-		# Fallback cleanup (scan just in case, or assume single tile)
-		# For safety, erase the target coords
-		occupied_tiles.erase(coords)
-		# If it was a multi-tile object without the method (legacy?), we might leave ghosts. 
-		# But we assume all multi-tile objects implement the interface.
+	var tiles: Array[Vector2i] = _get_object_tiles(coords, obj)
+	for tile in tiles:
+		occupied_tiles.erase(tile)
+		_restore_ground_tile(tile)
 	
 	if is_instance_valid(obj):
 		obj.queue_free()
 		
 	return true
 
+## Re-snapshots and flattens ground tiles under all currently occupied tiles.
+## Call after regenerating the ground/decal TileMapLayers (e.g. World._dress_home_meadow).
+func sync_occupied_ground_tiles() -> void:
+	_saved_ground_tiles.clear()
+	for tile in occupied_tiles:
+		if is_instance_valid(occupied_tiles[tile]):
+			_apply_occupied_ground_tile(tile)
+
+func _get_object_tiles(coords: Vector2i, object: Node2D) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	if is_instance_valid(object) and object.has_method("get_occupied_tiles"):
+		var raw_tiles: Array = object.get_occupied_tiles()
+		for tile in raw_tiles:
+			if tile is Vector2i:
+				result.append(tile)
+	if result.is_empty():
+		result.append(coords)
+	return result
+
+func _is_grass_variant_tile(source_id: int, atlas_coords: Vector2i) -> bool:
+	return (
+		source_id == STANDARD_GRASS_SOURCE_ID
+		and atlas_coords.y == 0
+		and atlas_coords.x > 0
+		and atlas_coords.x <= MAX_GRASS_VARIANT_COL
+	)
+
+func _apply_occupied_ground_tile(coords: Vector2i) -> void:
+	if _saved_ground_tiles.has(coords):
+		return
+
+	var modify_ground: bool = false
+	var ground_source: int = -1
+	var ground_atlas: Vector2i = Vector2i(-1, -1)
+	var ground_alt: int = 0
+	if tile_map != null:
+		ground_source = tile_map.get_cell_source_id(coords)
+		ground_atlas = tile_map.get_cell_atlas_coords(coords)
+		ground_alt = tile_map.get_cell_alternative_tile(coords)
+		modify_ground = _is_grass_variant_tile(ground_source, ground_atlas)
+
+	var modify_decal: bool = false
+	var decal_source: int = -1
+	var decal_atlas: Vector2i = Vector2i(-1, -1)
+	var decal_alt: int = 0
+	if ground_decals != null:
+		decal_source = ground_decals.get_cell_source_id(coords)
+		decal_atlas = ground_decals.get_cell_atlas_coords(coords)
+		decal_alt = ground_decals.get_cell_alternative_tile(coords)
+		modify_decal = decal_source != -1
+
+	if not modify_ground and not modify_decal:
+		return
+
+	_saved_ground_tiles[coords] = {
+		"modify_ground": modify_ground,
+		"ground_source": ground_source,
+		"ground_atlas": ground_atlas,
+		"ground_alt": ground_alt,
+		"modify_decal": modify_decal,
+		"decal_source": decal_source,
+		"decal_atlas": decal_atlas,
+		"decal_alt": decal_alt,
+	}
+
+	if modify_ground:
+		tile_map.set_cell(coords, STANDARD_GRASS_SOURCE_ID, STANDARD_GRASS_ATLAS_COORDS)
+	if modify_decal:
+		ground_decals.erase_cell(coords)
+
+func _restore_ground_tile(coords: Vector2i) -> void:
+	if not _saved_ground_tiles.has(coords):
+		return
+
+	var saved: Dictionary = _saved_ground_tiles[coords]
+	_saved_ground_tiles.erase(coords)
+
+	if saved.get("modify_ground", false) and tile_map != null:
+		if saved["ground_source"] == -1:
+			tile_map.erase_cell(coords)
+		else:
+			tile_map.set_cell(coords, saved["ground_source"], saved["ground_atlas"], saved["ground_alt"])
+
+	if saved.get("modify_decal", false) and ground_decals != null:
+		if saved["decal_source"] == -1:
+			ground_decals.erase_cell(coords)
+		else:
+			ground_decals.set_cell(coords, saved["decal_source"], saved["decal_atlas"], saved["decal_alt"])
+
 ## Get the building/object at a tile (Alias)
 func get_building_at_tile(coords: Vector2i) -> Node2D:
 	return get_object_at(coords)
+
+## Count how many unique instances of a buildable_id are currently placed.
+func count_buildables(buildable_id: String) -> int:
+	if buildable_id.is_empty():
+		return 0
+	var seen: Dictionary = {}
+	for obj in occupied_tiles.values():
+		if not is_instance_valid(obj) or seen.has(obj):
+			continue
+		if obj.has_meta("buildable_id") and obj.get_meta("buildable_id") == buildable_id:
+			seen[obj] = true
+	return seen.size()
+
+## Returns true if placing `additional` copies of `item` stays within its max_count limit.
+func can_place_more(item: BuildableItem, additional: int = 1) -> bool:
+	if not item or item.max_count <= 0:
+		return true
+	return count_buildables(item.id) + additional <= item.max_count
 
 ## Plant an item at a specific coordinate programmatically
 func plant_item_at(coords: Vector2i, buildable_id: String) -> bool:
@@ -220,6 +320,10 @@ func plant_item_at(coords: Vector2i, buildable_id: String) -> bool:
 	var item: BuildableItem = Registries.get_buildable(buildable_id)
 	if not item or not item.scene:
 		push_error("PlantingSystem: Unknown or incomplete buildable '%s'." % buildable_id)
+		return false
+
+	if not can_place_more(item, 1):
+		push_warning("PlantingSystem: Cannot plant %s; maximum limit (%d) reached." % [buildable_id, item.max_count])
 		return false
 
 	var footprint: Array[Vector2i] = _get_footprint_offsets(item)
@@ -255,10 +359,6 @@ func plant_item_at(coords: Vector2i, buildable_id: String) -> bool:
 	
 	if instance.has_method("set_placement_data"):
 		instance.set_placement_data(coords, false)
-	
-	# Clear ground tiles based on footprint
-	for offset in footprint:
-		tile_map.set_cell(coords + offset, GRASS_CLEAR_SOURCE_ID, Vector2i.ZERO)
 	
 	ysort_root.add_child(instance)
 	register_object(coords, instance)
@@ -329,6 +429,9 @@ func _clear_existing_objects() -> void:
 			if child.has_meta("buildable_id") and child not in to_free:
 				to_free.append(child)
 
+	for tile in _saved_ground_tiles.keys():
+		_restore_ground_tile(tile)
+
 	occupied_tiles.clear()
 
 	for obj in to_free:
@@ -361,11 +464,6 @@ func from_save_data(data: Dictionary) -> void:
 		# Set placement data (Crucial for multi-tile objects like StoneDeposit)
 		if instance.has_method("set_placement_data"):
 			instance.set_placement_data(coords, false)
-		
-		# Visuals - clear full footprint
-		var offsets = _get_footprint_offsets(item)
-		for off in offsets:
-			tile_map.set_cell(coords + off, GRASS_CLEAR_SOURCE_ID, Vector2i.ZERO)
 		
 		ysort_root.add_child(instance)
 		

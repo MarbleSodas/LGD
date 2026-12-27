@@ -29,6 +29,7 @@ DialogueManager="*res://scripts/autoloads/dialogue_manager.gd"
 QuestManager="*res://scripts/autoloads/quest_manager.gd"
 TipsManager="*res://scripts/autoloads/tips_manager.gd"
 AudioManager="*res://scripts/autoloads/audio_manager.gd"
+SettingsManager="*res://scripts/autoloads/settings_manager.gd"
 MCPGameBridge="res://addons/godot_mcp/game_bridge/mcp_game_bridge.gd"
 
 [display]
@@ -523,9 +524,9 @@ toggle_inventory={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 4194306,
+"physical_keycode": 69,
 "key_label": 0,
-"unicode": 0,
+"unicode": 101,
 "location": 0,
 "echo": false,
 "script": null
@@ -544,9 +545,9 @@ toggle_delete_mode={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 70,
+"physical_keycode": 71,
 "key_label": 0,
-"unicode": 102,
+"unicode": 103,
 "location": 0,
 "echo": false,
 "script": null
@@ -565,9 +566,9 @@ harvest={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 69,
+"physical_keycode": 70,
 "key_label": 0,
-"unicode": 101,
+"unicode": 102,
 "location": 0,
 "echo": false,
 "script": null

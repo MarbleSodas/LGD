@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://dacottageintr"]
+
+[ext_resource type="Script" path="res://scenes/world/cottage_interior.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/CottageInterior.png" id="2_room_tex"]
+[ext_resource type="PackedScene" uid="uid://b8x72j6q5c2k" path="res://ui/components/interact_prompt.tscn" id="3_prompt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(384, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
+size = Vector2(384, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_side"]
+size = Vector2(16, 256)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed_col"]
+size = Vector2(64, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nightstand_col"]
+size = Vector2(22, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bookshelf_col"]
+size = Vector2(42, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plant_col"]
+size = Vector2(20, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed_area"]
+size = Vector2(76, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_calendar_area"]
+size = Vector2(52, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_area"]
+size = Vector2(60, 30)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_interior"]
+vertices = PackedVector2Array(-68, -54, 114, -54, 114, -20, 168, -20, 168, 106, -134, 106, -134, 78, -168, 78, -168, 34, -92, 34, -92, -20, -68, -20)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 11), PackedInt32Array(11, 2, 3, 4, 5, 9), PackedInt32Array(9, 5, 6, 7, 8)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-68, -54, 114, -54, 114, -20, 168, -20, 168, 106, -134, 106, -134, 78, -168, 78, -168, 34, -92, 34, -92, -20, -68, -20)])
+
+[node name="CottageInterior" type="Node2D" unique_id=1938475601]
+visible = false
+script = ExtResource("1_script")
+
+[node name="DarkBackdrop" type="ColorRect" parent="." unique_id=1938475602]
+z_index = -10
+offset_left = -800.0
+offset_top = -600.0
+offset_right = 800.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.227451, 0.168627, 0.141176, 1)
+
+[node name="RoomSprite" type="Sprite2D" parent="." unique_id=1938475603]
+position = Vector2(-192, -128)
+texture = ExtResource("2_room_tex")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1938475604]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls" unique_id=1938475605]
+position = Vector2(0, -95)
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls" unique_id=1938475606]
+position = Vector2(0, 122)
+shape = SubResource("RectangleShape2D_wall_bottom")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls" unique_id=1938475607]
+position = Vector2(-184, 0)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls" unique_id=1938475608]
+position = Vector2(184, 0)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="BedCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475609]
+position = Vector2(-134, -17)
+shape = SubResource("RectangleShape2D_bed_col")
+
+[node name="NightstandCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475610]
+position = Vector2(-86, -41)
+shape = SubResource("RectangleShape2D_nightstand_col")
+
+[node name="BookshelfCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475611]
+position = Vector2(145, -45)
+shape = SubResource("RectangleShape2D_bookshelf_col")
+
+[node name="PlantCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475612]
+position = Vector2(-153, 95)
+shape = SubResource("RectangleShape2D_plant_col")
+
+[node name="BedInteractArea" type="Area2D" parent="." unique_id=1938475613]
+position = Vector2(-134, -14)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedInteractArea" unique_id=1938475614]
+shape = SubResource("RectangleShape2D_bed_area")
+
+[node name="InteractPrompt" parent="BedInteractArea" unique_id=1938475615 instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -46.0
+offset_bottom = -46.0
+
+[node name="CalendarInteractArea" type="Area2D" parent="." unique_id=1938475616]
+position = Vector2(71, -86)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CalendarInteractArea" unique_id=1938475617]
+shape = SubResource("RectangleShape2D_calendar_area")
+
+[node name="InteractPrompt" parent="CalendarInteractArea" unique_id=1938475618 instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -34.0
+offset_bottom = -34.0
+
+[node name="ExitInteractArea" type="Area2D" parent="." unique_id=1938475619]
+position = Vector2(0, 106)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitInteractArea" unique_id=1938475620]
+shape = SubResource("RectangleShape2D_exit_area")
+
+[node name="InteractPrompt" parent="ExitInteractArea" unique_id=1938475621 instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -24.0
+offset_bottom = -24.0
+
+[node name="YSortRoot" type="Node2D" parent="." unique_id=1938475622]
+y_sort_enabled = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1938475623]
+navigation_polygon = SubResource("NavigationPolygon_interior")

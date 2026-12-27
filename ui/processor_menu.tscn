@@ -1,13 +1,20 @@
 [gd_scene format=3 uid="uid://1fo6xvgkohkj"]
 
 [ext_resource type="Script" uid="uid://bihjrydmc3qq5" path="res://ui/processor_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dn2uyaxwgp8sa" path="res://assets/sproutlands/emojis-free/emoji style ui/Inventory_Spritesheet.png" id="2_spritesheet"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_metal.png" id="2_spritesheet"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="3_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
-bg_color = Color(0.639, 0.463, 0.337, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
+bg_color = Color(0.431373, 0.501961, 0.54902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.431373, 0.501961, 0.54902, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="ProcessorMenu" type="Control" unique_id=869774330]
 layout_mode = 3
@@ -34,11 +41,10 @@ offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("2_spritesheet")
-region_rect = Rect2(227, 162, 42, 44)
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=725564846]
 layout_mode = 1
@@ -63,13 +69,13 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_header")
 
 [node name="TitleLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/HeaderPanel" unique_id=189807826]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.918, 0.831, 0.667, 1)
+theme_override_colors/font_color = Color(0.960784, 0.972549, 0.976471, 1)
 text = "PROCESSOR"
 horizontal_alignment = 1
 
 [node name="RecipesLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1441077518]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.25, 0.15, 1)
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
 text = "Recipes"
 
 [node name="RecipeListScroll" type="ScrollContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=204225748]

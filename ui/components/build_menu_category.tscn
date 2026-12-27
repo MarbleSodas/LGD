@@ -16,6 +16,7 @@ theme_override_constants/separation = 0
 script = ExtResource("1_script")
 
 [node name="HeaderPanel" type="NinePatchRect" parent="." unique_id=524160093]
+texture_filter = 1
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -57,7 +58,7 @@ mouse_filter = 2
 
 [node name="ArrowLabel" type="Label" parent="HeaderPanel/HBoxContainer" unique_id=1175727424]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.298, 0.22, 1)
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
 text = "▼"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -65,7 +66,7 @@ vertical_alignment = 1
 [node name="TitleLabel" type="Label" parent="HeaderPanel/HBoxContainer" unique_id=1226305864]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.4, 0.298, 0.22, 1)
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
 theme_override_font_sizes/font_size = 16
 text = "Category Name"
 vertical_alignment = 1

@@ -12,6 +12,7 @@ func enter() -> void:
 	if rat:
 		if rat.visuals:
 			rat.visuals.update_bob(0, false) # Reset bob
+			rat.visuals.play_idle()
 			
 		# Ask for work immediately upon becoming idle
 		if rat.home_building and rat.home_building.has_method("on_rat_idle"):

@@ -5,13 +5,19 @@ extends Resource
 ## Defines the quest details, objectives, and rewards.
 
 @export var id: String = ""
+@export var sort_order: int = 0
 @export var title: String = ""
 @export_multiline var description: String = ""
 
-## Dictionary of required items and their counts.
+## Dictionary of required items to deposit and their counts.
 ## Format: { "item_id": quantity }
-## Example: { "wood": 5, "stone": 2 }
-@export var required_items: Dictionary = {} 
+## Example: { "dandelion_tuft": 10 }
+@export var required_items: Dictionary = {}
+
+## Dictionary of required placed buildings in the world.
+## Format: { "buildable_id": quantity }
+## Example: { "mushroom_house": 1 }
+@export var required_buildings: Dictionary = {}
 
 ## Dictionary of rewards.
 ## Format: { "item_id": quantity }
@@ -20,7 +26,16 @@ extends Resource
 @export var npc_id: String = ""
 @export var unlock_conditions: Array[QuestCondition] = []
 @export_enum("AND", "OR") var condition_operator: String = "AND"
+@export var start_dialogue_id: String = ""
+@export var wait_dialogue_id: String = ""
 @export var reward_dialogue_id: String = ""
+
+## Buildable IDs unlocked when this quest is completed.
+@export var unlock_buildables: Array[String] = []
+## Full res:// paths of processor recipes unlocked when this quest is completed.
+@export var unlock_recipes: Array[String] = []
+## GameState story flags set to true when this quest is completed.
+@export var completion_flags: Array[String] = []
 
 func are_conditions_met() -> bool:
 	if unlock_conditions.is_empty():

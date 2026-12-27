@@ -108,41 +108,77 @@ func _update_preview() -> void:
 				_highlight_plant(hovered_plant)
 
 func _delete_single(coords: Vector2i) -> void:
-	var obj = planting_system.get_object_at(coords)
-	if obj and obj.get("is_permanent"):
+	var obj: Node2D = planting_system.get_object_at(coords)
+	if not obj or obj.get("is_permanent"):
 		return
 
-	if obj:
-		_refund_object(obj)
+	var refunds: Dictionary = _collect_refund_items(obj)
+	if not refunds.is_empty() and not Inventory.can_add_items(refunds):
+		_spawn_status_text(obj.global_position, "Inventory full!")
+		return
+
+	var obj_pos: Vector2 = obj.global_position
 
 	if planting_system.remove_object(coords):
+		obj.set_meta("_refund_handled", true)
+		_grant_refund_items(refunds, obj_pos)
 		_clear_plant_highlight()
 
-func _refund_object(obj: Node2D) -> void:
-	if not is_instance_valid(obj) or not obj.has_meta("buildable_id"):
-		return
-	if obj.has_meta("no_refund"):
-		return
+func _collect_refund_items(obj: Node2D) -> Dictionary:
+	var refunds: Dictionary = {}
+	if not is_instance_valid(obj) or obj.has_meta("no_refund"):
+		return refunds
 
-	var buildable_id: String = obj.get_meta("buildable_id")
-	var buildable: BuildableItem = Registries.get_buildable(buildable_id)
+	if obj.has_meta("buildable_id"):
+		var buildable_id: String = obj.get_meta("buildable_id")
+		var buildable: BuildableItem = Registries.get_buildable(buildable_id)
+		if buildable:
+			_merge_item_counts(refunds, buildable.build_costs)
 
-	if not buildable:
-		return
+	if obj.has_method("get_refund_items"):
+		var stored: Variant = obj.get_refund_items()
+		if stored is Dictionary:
+			_merge_item_counts(refunds, stored)
 
+	return refunds
+
+func _merge_item_counts(target: Dictionary, source: Dictionary) -> void:
+	for item_id in source:
+		var amount: int = int(source[item_id])
+		if amount > 0:
+			target[item_id] = int(target.get(item_id, 0)) + amount
+
+func _grant_refund_items(refunds: Dictionary, world_pos: Vector2) -> void:
 	var y_offset: int = 0
 
-	for material_id in buildable.build_costs:
-		var amount: int = buildable.build_costs[material_id]
+	for material_id in refunds:
+		var amount: int = int(refunds[material_id])
+		if amount <= 0:
+			continue
 		var item: InventoryItem = Registries.get_item(material_id)
 		if item:
 			Inventory.add_item(item, amount)
 
-			var popup = floating_text_scene.instantiate()
-			get_tree().current_scene.add_child(popup)
-			popup.global_position = obj.global_position + Vector2(0, -20 + y_offset)
-			popup.set_content("+" + str(amount), item.icon)
-			y_offset -= 20
+			if get_tree() and get_tree().current_scene:
+				var popup = floating_text_scene.instantiate()
+				get_tree().current_scene.add_child(popup)
+				popup.global_position = world_pos + Vector2(0, -20 + y_offset)
+				popup.set_content("+" + str(amount), item.icon)
+				y_offset -= 20
+
+func _spawn_status_text(world_pos: Vector2, message: String) -> void:
+	if not get_tree() or not get_tree().current_scene:
+		return
+	var popup = floating_text_scene.instantiate()
+	get_tree().current_scene.add_child(popup)
+	popup.global_position = world_pos + Vector2(0, -24)
+	popup.set_content(message, null)
+
+func _refund_object(obj: Node2D) -> void:
+	if not is_instance_valid(obj):
+		return
+	var refunds: Dictionary = _collect_refund_items(obj)
+	_grant_refund_items(refunds, obj.global_position)
 
 # --- Bulk Logic ---
 
@@ -160,28 +196,53 @@ func _cancel_bulk_delete() -> void:
 func _execute_bulk_delete() -> void:
 	if not tile_map: return
 
-	var mouse_pos = get_global_mouse_position()
-	var end_tile = tile_map.local_to_map(mouse_pos)
-	var rect = _get_rect(bulk_start_tile, end_tile)
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var end_tile: Vector2i = tile_map.local_to_map(mouse_pos)
+	var rect: Rect2i = _get_rect(bulk_start_tile, end_tile)
+	_execute_bulk_delete_rect(rect, mouse_pos)
 
-	var to_delete: Array[Vector2i] = []
+func _execute_bulk_delete_rect(rect: Rect2i, fallback_pos: Vector2 = Vector2.ZERO) -> bool:
+	var seen_objects: Dictionary = {}
+	var targets: Array[Dictionary] = []
+	var total_refunds: Dictionary = {}
+
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
-			var coords = Vector2i(x, y)
-			if planting_system.is_tile_occupied(coords):
-				to_delete.append(coords)
+			var coords: Vector2i = Vector2i(x, y)
+			if not planting_system.is_tile_occupied(coords):
+				continue
+			var obj: Node2D = planting_system.get_object_at(coords)
+			if not is_instance_valid(obj) or obj.get("is_permanent"):
+				continue
+			var obj_id: int = obj.get_instance_id()
+			if seen_objects.has(obj_id):
+				continue
+			seen_objects[obj_id] = true
+			var refunds: Dictionary = _collect_refund_items(obj)
+			_merge_item_counts(total_refunds, refunds)
+			targets.append({
+				"coords": coords,
+				"obj": obj,
+				"refunds": refunds,
+				"pos": obj.global_position
+			})
 
-	for coords in to_delete:
-		var obj = planting_system.get_object_at(coords)
-		if obj and obj.get("is_permanent"):
+	if not total_refunds.is_empty() and not Inventory.can_add_items(total_refunds):
+		var feedback_pos: Vector2 = targets[0]["pos"] if not targets.is_empty() else fallback_pos
+		_spawn_status_text(feedback_pos, "Inventory full!")
+		_cancel_bulk_delete()
+		return false
+
+	for entry in targets:
+		var obj: Node2D = entry["obj"]
+		if not is_instance_valid(obj):
 			continue
-
-		if obj:
-			_refund_object(obj)
-
-		planting_system.remove_object(coords)
+		if planting_system.remove_object(entry["coords"]):
+			obj.set_meta("_refund_handled", true)
+			_grant_refund_items(entry["refunds"], entry["pos"])
 
 	_cancel_bulk_delete()
+	return true
 
 func _get_rect(start: Vector2i, end: Vector2i) -> Rect2i:
 	var min_x = mini(start.x, end.x)

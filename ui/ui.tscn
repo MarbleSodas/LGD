@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dti8jq5547sy8" path="res://ui/components/dialogue_box.tscn" id="12_dialogue_box"]
 [ext_resource type="PackedScene" path="res://ui/components/taskboard_panel.tscn" id="13_taskboard_panel"]
 [ext_resource type="PackedScene" path="res://ui/components/calendar_panel.tscn" id="14_calendar_panel"]
+[ext_resource type="PackedScene" path="res://ui/components/quest_tracker.tscn" id="15_quest_tracker"]
 
 [node name="UI" type="CanvasLayer" unique_id=2083994405 groups=["ui_layer"]]
 script = ExtResource("1_game_ui")
@@ -112,6 +113,8 @@ visible = false
 
 [node name="CalendarPanel" parent="." unique_id=1928374710 instance=ExtResource("14_calendar_panel")]
 visible = false
+
+[node name="QuestTracker" parent="." instance=ExtResource("15_quest_tracker")]
 
 [node name="IntroFadeOverlay" type="ColorRect" parent="." unique_id=1505207549]
 visible = false

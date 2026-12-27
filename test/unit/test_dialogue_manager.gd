@@ -183,25 +183,25 @@ func test_null_choice_is_ignored() -> void:
 
 
 func test_line_started_forwards_signal_and_starts_quest() -> void:
-	QuestManager.unlock_quest("quest_shroom_collector")
+	QuestManager.unlock_quest("quest_getting_started")
 	var resource := _make_resource("quest", 2)
-	resource.entries[1].quest_to_start = "quest_shroom_collector"
+	resource.entries[1].quest_to_start = "quest_getting_started"
 	DialogueManager.start_dialogue(resource)
 	watch_signals(DialogueManager)
 	_box.start_line(1)
 	assert_signal_emitted_with_parameters(DialogueManager, "line_started", [1])
-	assert_true(QuestManager.is_quest_active("quest_shroom_collector"))
+	assert_true(QuestManager.is_quest_active("quest_getting_started"))
 
 
 func test_line_completion_quest_event_completes_quest() -> void:
-	QuestManager.unlock_quest("quest_shroom_collector")
-	QuestManager.activate_quest("quest_shroom_collector")
-	QuestManager.deposit_item("quest_shroom_collector", "shroom", 50)
+	QuestManager.unlock_quest("quest_getting_started")
+	QuestManager.activate_quest("quest_getting_started")
+	QuestManager.deposit_item("quest_getting_started", "dandelion_tuft", 10)
 	var resource := _make_resource("reward")
-	resource.entries[0].quest_to_complete = "quest_shroom_collector"
+	resource.entries[0].quest_to_complete = "quest_getting_started"
 	DialogueManager.start_dialogue(resource)
 	_box.start_line(0)
-	assert_true(QuestManager.is_quest_completed("quest_shroom_collector"))
+	assert_true(QuestManager.is_quest_completed("quest_getting_started"))
 
 
 func test_line_event_for_out_of_range_entry_does_not_crash() -> void:

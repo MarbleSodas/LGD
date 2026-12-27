@@ -1,7 +1,7 @@
 extends GutTest
 
-## Integration tests for Glider NPC: intro reward, quest dialogue routing,
-## offerable quest selection, and the build_base house reward.
+## Integration tests for Glider NPC: canonical 3-tuft intro reward & reload
+## reconciliation, Q1-Q4 quest dialogue routing, and cottage schedule.
 
 const WorldFixture = preload("res://test/helpers/world_fixture.gd")
 const GLIDER_SCENE := preload("res://scenes/entities/npcs/glider.tscn")
@@ -49,9 +49,9 @@ var _prev_scene: Node = null
 func before_each() -> void:
 	Inventory.reset()
 	Registries.reset()
-	QuestManager.reset()
 	GameState.reset_progress()
 	DialogueManager.reset()
+	QuestManager.reset()
 	_prev_scene = get_tree().current_scene
 	_fixture = WorldFixture.new()
 	_fixture.setup(32)
@@ -97,7 +97,7 @@ func test_glider_ready_sets_home_position_and_prompt() -> void:
 	assert_false(_glider.interact_prompt.visible)
 
 
-func test_intro_interaction_gives_one_tuft_then_busy_dialogue() -> void:
+func test_intro_interaction_gives_three_tufts_once_and_unlocks_q1() -> void:
 	_glider.interact()
 	assert_true(_glider.is_interacting)
 	assert_true(DialogueManager.is_active())
@@ -105,45 +105,75 @@ func test_intro_interaction_gives_one_tuft_then_busy_dialogue() -> void:
 	_box.finish()
 	assert_false(DialogueManager.is_active())
 	assert_false(_glider.is_interacting)
-	assert_eq(Inventory.count_item("dandelion_tuft"), 1)
-	# Intro is now shown; with no offerable quest the busy dialogue plays.
+	assert_eq(Inventory.count_item("dandelion_tuft"), 3)
+	assert_true(GameState.get_flag("glider_intro_gift_given"))
+	# Calling reconcile_intro_gift again must never duplicate tufts.
+	assert_true(_glider.reconcile_intro_gift())
+	assert_eq(Inventory.count_item("dandelion_tuft"), 3)
+	# Q1 is now unlocked; next talk activates Q1 and shows glider_q1_start.
+	assert_eq(QuestManager.get_quest_state("quest_getting_started"), QuestManager.QuestState.UNLOCKED)
 	_glider.interact()
-	assert_true(DialogueManager.is_active())
-	assert_eq(_box.opened_resources[1].dialogue_id, "glider_busy")
-	_box.finish()
-	_glider.interact()
-	assert_eq(_box.opened_resources[2].dialogue_id, "glider_busy")
+	assert_eq(_box.opened_resources[1].dialogue_id, "glider_q1_start")
+	assert_true(QuestManager.is_quest_active("quest_getting_started"))
 	_box.finish()
 
 
-func test_offerable_quests_route_by_quest_state() -> void:
-	assert_null(_glider._get_offerable_quest())
-	Inventory.add_item(Registries.get_item("shroom"), 1)
-	assert_eq(_glider._get_offerable_quest().id, "quest_shroom_collector")
-	QuestManager.activate_quest("quest_shroom_collector")
-	assert_eq(_glider._get_offerable_quest().id, "quest_shroom_collector")
-	QuestManager.deposit_item("quest_shroom_collector", "shroom", 50)
-	assert_true(QuestManager.complete_quest("quest_shroom_collector"))
-	assert_eq(_glider._get_offerable_quest().id, "build_base")
-	assert_eq(_glider._get_quest_action().action_id, "quest_action")
-	QuestManager.activate_quest("build_base")
-	QuestManager.deposit_item("build_base", "shroom", 200)
-	assert_true(QuestManager.complete_quest("build_base"))
-	await get_tree().process_frame
-	assert_null(_glider._get_offerable_quest())
-
-
-func test_active_shroom_quest_shows_wait_dialogue_then_greeting_menu() -> void:
+func test_mid_intro_save_reload_reconciles_three_tufts() -> void:
+	# Simulate mid-dialogue save: glider_reveal was marked shown at start,
+	# but dialogue_finished never fired before quit/reload.
 	DialogueManager.mark_shown("glider_reveal")
-	QuestManager.unlock_quest("quest_shroom_collector")
-	QuestManager.activate_quest("quest_shroom_collector")
+	assert_false(GameState.get_flag("glider_intro_gift_given"))
+	assert_eq(Inventory.count_item("dandelion_tuft"), 0)
+	assert_true(_glider.reconcile_intro_gift())
+	assert_eq(Inventory.count_item("dandelion_tuft"), 3)
+	assert_true(GameState.get_flag("glider_intro_gift_given"))
+	# Idempotent on repeat reconcile.
+	assert_true(_glider.reconcile_intro_gift())
+	assert_eq(Inventory.count_item("dandelion_tuft"), 3)
+
+
+func test_offerable_quests_route_through_q1_to_q4_then_busy() -> void:
+	assert_null(_glider._get_offerable_quest())
+	DialogueManager.mark_shown("glider_reveal")
+	DialogueManager.dialogue_finished.emit()
+	assert_eq(_glider._get_offerable_quest().id, "quest_getting_started")
+	QuestManager.activate_quest("quest_getting_started")
+	QuestManager.deposit_item("quest_getting_started", "dandelion_tuft", 10)
+	assert_true(QuestManager.complete_quest("quest_getting_started"))
+
+	assert_eq(_glider._get_offerable_quest().id, "quest_shrooms_and_helpers")
+	QuestManager.activate_quest("quest_shrooms_and_helpers")
+	assert_true(_system.plant_item_at(Vector2i(14, 10), "mushroom_house"))
+	assert_true(QuestManager.complete_quest("quest_shrooms_and_helpers"))
+
+	assert_eq(_glider._get_offerable_quest().id, "quest_trees_and_acorns")
+	QuestManager.activate_quest("quest_trees_and_acorns")
+	assert_true(_system.plant_item_at(Vector2i(16, 10), "barrel"))
+	assert_true(QuestManager.complete_quest("quest_trees_and_acorns"))
+
+	assert_eq(_glider._get_offerable_quest().id, "quest_the_processor")
+	assert_eq(_glider._get_quest_action().action_id, "quest_action")
+	QuestManager.activate_quest("quest_the_processor")
+	assert_true(_system.plant_item_at(Vector2i(18, 10), "processor"))
+	assert_true(QuestManager.complete_quest("quest_the_processor"))
+	assert_null(_glider._get_offerable_quest())
+	# With all quests complete, Glider shows busy dialogue.
+	_glider.interact()
+	assert_eq(_box.opened_resources[0].dialogue_id, "glider_busy")
+	_box.finish()
+
+
+func test_active_quest_shows_wait_dialogue_once_then_reaches_action_menu() -> void:
+	DialogueManager.mark_shown("glider_reveal")
+	GameState.set_flag("glider_intro_gift_given", true)
+	QuestManager.unlock_quest("quest_getting_started")
+	QuestManager.activate_quest("quest_getting_started")
 	_glider.interact()
 	assert_true(_glider.is_interacting)
-	assert_eq(_box.opened_resources[0].dialogue_id, "glider_quest_shroom_wait")
+	assert_eq(_box.opened_resources[0].dialogue_id, "glider_q1_wait")
 	_box.finish()
 	assert_false(_glider.is_interacting)
-	# Wait dialogue is shown now; next interaction uses the greeting, which opens
-	# the action menu after it finishes.
+	# Wait dialogue is shown now; next interaction falls through to greeting -> action menu.
 	_glider.interact()
 	assert_eq(_box.opened_resources[1].dialogue_id, "glider_greeting")
 	_box.finish()
@@ -162,34 +192,12 @@ func test_quest_action_opens_deposit_panel_for_active_quest() -> void:
 	var panel: Control = panel_scene.instantiate()
 	add_child_autofree(panel)
 	await get_tree().process_frame
-	var quest := QuestManager.get_quest("quest_shroom_collector")
+	var quest := QuestManager.get_quest("quest_getting_started")
 	assert_not_null(quest)
 	panel.setup(quest)
 	assert_true(panel.is_open)
 	panel.close()
 	assert_false(panel.is_open)
-
-
-func test_build_base_reward_grants_single_no_refund_house() -> void:
-	QuestManager.unlock_quest("quest_shroom_collector")
-	QuestManager.activate_quest("quest_shroom_collector")
-	QuestManager.deposit_item("quest_shroom_collector", "shroom", 50)
-	assert_true(QuestManager.complete_quest("quest_shroom_collector"))
-	assert_eq(QuestManager.get_quest_state("build_base"), QuestManager.QuestState.UNLOCKED)
-	QuestManager.activate_quest("build_base")
-	QuestManager.deposit_item("build_base", "shroom", 200)
-	assert_true(QuestManager.complete_quest("build_base"))
-	await get_tree().process_frame
-	assert_true(GameState.get_flag("glider_house_rewarded"))
-	assert_false(GameState.get_flag("glider_house_reward_pending"))
-	var house: Node2D = _system.get_object_at(Vector2i(12, 10))
-	assert_not_null(house)
-	assert_eq(house.get_meta("buildable_id"), "mushroom_house")
-	assert_true(house.has_meta("no_refund"))
-	assert_eq(get_tree().get_nodes_in_group(MushroomHouse.GROUP_MUSHROOM_HOUSES).size(), 1)
-	# A second grant attempt is a no-op and does not duplicate the house.
-	assert_true(_glider._try_grant_reward_house())
-	assert_eq(get_tree().get_nodes_in_group(MushroomHouse.GROUP_MUSHROOM_HOUSES).size(), 1)
 
 
 func test_player_and_glider_do_not_collide_physically() -> void:

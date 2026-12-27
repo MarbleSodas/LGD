@@ -165,7 +165,7 @@ func test_shipped_dialogues_are_valid() -> void:
 
 
 func test_shipped_quests_are_valid() -> void:
-	for quest_id in ["quest_shroom_collector", "build_base", "test_collect_shrooms"]:
+	for quest_id in ["quest_getting_started", "quest_shrooms_and_helpers", "quest_trees_and_acorns", "quest_the_processor"]:
 		var quest: QuestResource = QuestManager.get_quest(quest_id)
 		assert_not_null(quest, "Missing quest %s" % quest_id)
 		if quest == null:
@@ -174,6 +174,8 @@ func test_shipped_quests_are_valid() -> void:
 		assert_ne(quest.title, "")
 		for item_id in quest.required_items:
 			assert_not_null(Registries.get_item(str(item_id)), "Unknown required item %s in %s" % [item_id, quest_id])
+		for buildable_id in quest.required_buildings:
+			assert_not_null(Registries.get_buildable(str(buildable_id)), "Unknown required building %s in %s" % [buildable_id, quest_id])
 		for reward_id in quest.rewards:
 			assert_not_null(Registries.get_item(str(reward_id)), "Unknown reward item %s in %s" % [reward_id, quest_id])
 		for condition in quest.unlock_conditions:

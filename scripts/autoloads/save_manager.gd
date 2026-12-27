@@ -36,12 +36,28 @@ func get_all_worlds() -> Array[Dictionary]:
 			
 			file_name = dir.get_next()
 	
-	# Sort by last played (newest first)
-	worlds.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: 
-		return Time.get_unix_time_from_datetime_string(a.last_played) > Time.get_unix_time_from_datetime_string(b.last_played)
+	# Sort by last played (most recently played first)
+	worlds.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var a_time := Time.get_unix_time_from_datetime_string(str(a.get("last_played", a.get("created_at", ""))))
+		var b_time := Time.get_unix_time_from_datetime_string(str(b.get("last_played", b.get("created_at", ""))))
+		return a_time > b_time
 	)
-	
+
 	return worlds
+
+
+## Updates the last_played timestamp for a world when it is opened.
+func touch_last_played(world_id: String) -> bool:
+	if world_id.is_empty():
+		return false
+	var world_dir: String = SAVE_DIR + world_id
+	if not DirAccess.dir_exists_absolute(world_dir):
+		return false
+	var metadata: Dictionary = _load_world_metadata(world_id)
+	if metadata.is_empty():
+		return false
+	metadata["last_played"] = Time.get_datetime_string_from_system()
+	return _save_json(world_dir + "/" + METADATA_FILE, metadata)
 
 ## Creates a new world folder and metadata.
 ## Returns the new world ID if successful, empty string if failed.
@@ -71,7 +87,7 @@ func create_world(world_name: String) -> String:
 		"name": world_name,
 		"created_at": current_time,
 		"last_played": current_time,
-		"version": 1
+		"version": 2
 	}
 	
 	if not _save_json(world_dir + "/" + METADATA_FILE, metadata):
@@ -122,7 +138,7 @@ func save_game(world_id: String) -> bool:
 	
 	# 2. Collect Game State
 	var save_data: Dictionary = {
-		"version": 1,
+		"version": 2,
 		"timestamp": Time.get_datetime_string_from_system(),
 		"inventory": Inventory.to_save_data(),
 		"planting": {}, # Will be filled if PlantingSystem is found
@@ -210,6 +226,10 @@ func reset_game_state() -> void:
 func _apply_save_data(data: Dictionary) -> void:
 	# Reset everything first to ensure clean state
 	reset_game_state()
+
+	var save_version: int = int(data.get("version", 1))
+	if save_version < 2:
+		push_warning("SaveManager: Loading pre-v2 save (version %d); unknown legacy quest IDs will be ignored." % save_version)
 
 	# 1. Inventory
 	if data.has("inventory"):

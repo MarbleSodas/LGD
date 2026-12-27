@@ -26,6 +26,9 @@ var _quest_states: Dictionary = {} # { quest_id: QuestState }
 ## Items deposited into quests
 var _quest_deposits: Dictionary = {} # { quest_id: { item_id: count } }
 
+## Active world PlantingSystem used as the single source of truth for build objectives
+var _planting_system: PlantingSystem = null
+
 # For backward compatibility with scripts accessing active_quests directly
 var active_quests: Dictionary :
 	get:
@@ -118,18 +121,79 @@ func get_remaining_required(quest_id: String, item_id: String) -> int:
 	var deposited: int = _quest_deposits.get(quest_id, {}).get(item_id, 0)
 	return maxi(0, int(quest.required_items[item_id]) - deposited)
 
-## Returns true only when the quest is active and every requirement is met.
-func can_complete_quest(quest_id: String) -> bool:
+func register_planting_system(ps: PlantingSystem) -> void:
+	if _planting_system == ps:
+		return
+	if is_instance_valid(_planting_system):
+		if _planting_system.buildable_placed.is_connected(_on_world_buildables_changed):
+			_planting_system.buildable_placed.disconnect(_on_world_buildables_changed)
+		if _planting_system.buildable_removed.is_connected(_on_world_buildables_changed):
+			_planting_system.buildable_removed.disconnect(_on_world_buildables_changed)
+
+	_planting_system = ps
+	if is_instance_valid(_planting_system):
+		if not _planting_system.buildable_placed.is_connected(_on_world_buildables_changed):
+			_planting_system.buildable_placed.connect(_on_world_buildables_changed)
+		if not _planting_system.buildable_removed.is_connected(_on_world_buildables_changed):
+			_planting_system.buildable_removed.connect(_on_world_buildables_changed)
+
+func unregister_planting_system(ps: PlantingSystem) -> void:
+	if _planting_system != ps:
+		return
+	if is_instance_valid(_planting_system):
+		if _planting_system.buildable_placed.is_connected(_on_world_buildables_changed):
+			_planting_system.buildable_placed.disconnect(_on_world_buildables_changed)
+		if _planting_system.buildable_removed.is_connected(_on_world_buildables_changed):
+			_planting_system.buildable_removed.disconnect(_on_world_buildables_changed)
+	_planting_system = null
+
+func _on_world_buildables_changed(buildable_id: String, _coords: Vector2i) -> void:
+	for quest_id in _quest_states:
+		if _quest_states[quest_id] != QuestState.ACTIVE:
+			continue
+		var quest: QuestResource = _all_quests.get(quest_id)
+		if quest and quest.required_buildings.has(buildable_id):
+			quest_updated.emit(quest_id)
+
+## Live count of a placed buildable in the active world.
+func get_building_progress(buildable_id: String) -> int:
+	if buildable_id.is_empty():
+		return 0
+	var ps: PlantingSystem = _planting_system
+	if not is_instance_valid(ps) and get_tree():
+		ps = get_tree().get_first_node_in_group("planting_system") as PlantingSystem
+	if is_instance_valid(ps):
+		return ps.count_buildables(buildable_id)
+	return 0
+
+## Returns "" when the quest is ready to complete, or a reason code:
+## "not_active", "requirements", or "inventory_full".
+func get_completion_block_reason(quest_id: String) -> String:
 	if get_quest_state(quest_id) != QuestState.ACTIVE:
-		return false
+		return "not_active"
 	if not _all_quests.has(quest_id):
-		return false
+		return "not_active"
 	var quest: QuestResource = _all_quests[quest_id]
 	var deposits: Dictionary = _quest_deposits.get(quest_id, {})
 	for req_id in quest.required_items:
 		if int(deposits.get(req_id, 0)) < int(quest.required_items[req_id]):
-			return false
-	return true
+			return "requirements"
+	for buildable_id in quest.required_buildings:
+		if get_building_progress(str(buildable_id)) < int(quest.required_buildings[buildable_id]):
+			return "requirements"
+	if not quest.rewards.is_empty() and Inventory and not Inventory.can_add_items(quest.rewards):
+		return "inventory_full"
+	return ""
+
+## Returns true when all item deposits and build objectives are satisfied
+## (even if completion is temporarily blocked by a full inventory).
+func are_requirements_met(quest_id: String) -> bool:
+	var reason: String = get_completion_block_reason(quest_id)
+	return reason == "" or reason == "inventory_full"
+
+## Returns true only when the quest is active, requirements are met, and rewards fit.
+func can_complete_quest(quest_id: String) -> bool:
+	return get_completion_block_reason(quest_id) == ""
 
 ## Records an already-consumed deposit. Prefer deposit_from_inventory() for
 ## player interactions so the inventory and quest state change transactionally.
@@ -189,19 +253,23 @@ func complete_quest(quest_id: String) -> bool:
 		
 	_quest_states[quest_id] = QuestState.COMPLETED
 	
-	# Distribute Rewards
+	# Distribute Rewards & Story Flags
 	if _all_quests.has(quest_id):
-		var quest = _all_quests[quest_id]
+		var quest: QuestResource = _all_quests[quest_id]
 		for reward_id in quest.rewards:
-			var count = quest.rewards[reward_id]
-			var item = Registries.get_item(reward_id)
+			var count: int = int(quest.rewards[reward_id])
+			var item: InventoryItem = Registries.get_item(reward_id)
 			if item:
-				var added = Inventory.add_item_quantity(item, count)
+				var added: int = Inventory.add_item_quantity(item, count)
 				if added < count:
 					push_warning("QuestManager: Inventory full, could not add full reward " + reward_id)
 				print("Quest Reward: ", reward_id, " x", count)
 			else:
 				push_error("QuestManager: Unknown reward item " + reward_id)
+		if GameState:
+			for flag_name in quest.completion_flags:
+				if not flag_name.is_empty():
+					GameState.set_flag(flag_name, true)
 	
 	quest_completed.emit(quest_id)
 	quest_updated.emit(quest_id)
@@ -240,6 +308,26 @@ func get_active_quests() -> Dictionary:
 func get_completed_quests() -> Dictionary:
 	return completed_quests
 
+func get_completed_quest_resources() -> Array[QuestResource]:
+	var result: Array[QuestResource] = []
+	for quest_id in _quest_states:
+		if _quest_states[quest_id] == QuestState.COMPLETED and _all_quests.has(quest_id):
+			result.append(_all_quests[quest_id])
+	return result
+
+## Returns the highest-priority active quest (lowest sort_order, then id) for HUD tracking.
+func get_primary_active_quest() -> QuestResource:
+	var best: QuestResource = null
+	for quest_id in _quest_states:
+		if _quest_states[quest_id] != QuestState.ACTIVE:
+			continue
+		var quest: QuestResource = _all_quests.get(quest_id)
+		if quest == null:
+			continue
+		if best == null or quest.sort_order < best.sort_order or (quest.sort_order == best.sort_order and quest.id < best.id):
+			best = quest
+	return best
+
 # Save/Load Support
 func to_save_data() -> Dictionary:
 	return {
@@ -248,13 +336,20 @@ func to_save_data() -> Dictionary:
 	}
 
 func from_save_data(data: Dictionary) -> void:
-	if data.has("states"):
-		_quest_states.clear()
+	_quest_states.clear()
+	_quest_deposits.clear()
+
+	if data.has("states") and data["states"] is Dictionary:
 		for key in data["states"]:
-			_quest_states[key] = int(data["states"][key])
+			if _all_quests.has(key):
+				_quest_states[key] = int(data["states"][key])
+			else:
+				push_warning("QuestManager: Ignoring unknown saved quest '%s'." % str(key))
 			
-	if data.has("deposits"):
-		_quest_deposits = data["deposits"].duplicate(true)
+	if data.has("deposits") and data["deposits"] is Dictionary:
+		for key in data["deposits"]:
+			if _all_quests.has(key) and data["deposits"][key] is Dictionary:
+				_quest_deposits[key] = data["deposits"][key].duplicate(true)
 	
 	_check_conditions_for_unlocks()
 

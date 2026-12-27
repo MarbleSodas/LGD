@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestResource" format=3]
+
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="QuestCondition_glider_reveal"]
+script = ExtResource("1_cond")
+condition_type = 2
+target_id = "glider_reveal"
+
+[resource]
+script = ExtResource("2_quest")
+id = "quest_getting_started"
+sort_order = 1
+title = "Getting Started"
+description = "Plant the dandelion tufts Glider gave you, harvest them as they regrow, and bring 10 dandelion tufts back to Glider."
+required_items = {
+"dandelion_tuft": 10
+}
+rewards = {
+"shroom": 3
+}
+npc_id = "glider"
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("QuestCondition_glider_reveal")])
+start_dialogue_id = "glider_q1_start"
+wait_dialogue_id = "glider_q1_wait"
+reward_dialogue_id = "glider_q1_complete"
+completion_flags = Array[String](["herbarium_unlocked"])

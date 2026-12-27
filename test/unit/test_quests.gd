@@ -44,13 +44,13 @@ func test_dialogue_seen_condition() -> void:
 
 
 func test_quest_completed_condition() -> void:
-	var condition := _make_condition(QuestCondition.ConditionType.QUEST_COMPLETED, "quest_shroom_collector")
+	var condition := _make_condition(QuestCondition.ConditionType.QUEST_COMPLETED, "quest_getting_started")
 	assert_false(condition.is_met())
-	QuestManager.unlock_quest("quest_shroom_collector")
-	QuestManager.activate_quest("quest_shroom_collector")
-	Inventory.add_item(Registries.get_item("shroom"), 50)
-	QuestManager.deposit_from_inventory("quest_shroom_collector", "shroom", 50)
-	assert_true(QuestManager.complete_quest("quest_shroom_collector"))
+	QuestManager.unlock_quest("quest_getting_started")
+	QuestManager.activate_quest("quest_getting_started")
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
+	QuestManager.deposit_from_inventory("quest_getting_started", "dandelion_tuft", 10)
+	assert_true(QuestManager.complete_quest("quest_getting_started"))
 	assert_true(condition.is_met())
 
 
@@ -77,32 +77,32 @@ func test_quest_resource_without_conditions_is_met() -> void:
 	assert_true(quest.are_conditions_met())
 
 
-func test_quest_manager_loads_shroom_collector() -> void:
-	var quest: QuestResource = QuestManager.get_quest("quest_shroom_collector")
+func test_quest_manager_loads_getting_started() -> void:
+	var quest: QuestResource = QuestManager.get_quest("quest_getting_started")
 	assert_not_null(quest)
-	assert_eq(quest.id, "quest_shroom_collector")
-	assert_eq(int(quest.required_items.get("shroom", 0)), 50)
+	assert_eq(quest.id, "quest_getting_started")
+	assert_eq(int(quest.required_items.get("dandelion_tuft", 0)), 10)
 
 
 func test_deposit_from_inventory_moves_items_transactionally() -> void:
-	var quest_id := "quest_shroom_collector"
+	var quest_id := "quest_getting_started"
 	QuestManager.unlock_quest(quest_id)
 	QuestManager.activate_quest(quest_id)
-	Inventory.add_item(Registries.get_item("shroom"), 60)
-	var deposited := QuestManager.deposit_from_inventory(quest_id, "shroom", 50)
-	assert_eq(deposited, 50)
-	assert_eq(Inventory.count_item("shroom"), 10)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 15)
+	var deposited := QuestManager.deposit_from_inventory(quest_id, "dandelion_tuft", 10)
+	assert_eq(deposited, 10)
+	assert_eq(Inventory.count_item("dandelion_tuft"), 5)
 	assert_true(QuestManager.can_complete_quest(quest_id))
 	assert_true(QuestManager.complete_quest(quest_id))
 	assert_true(QuestManager.is_quest_completed(quest_id))
-	# Reward is 50 stone.
-	assert_eq(Inventory.count_item("stone"), 50)
+	# Reward is 3 shrooms.
+	assert_eq(Inventory.count_item("shroom"), 3)
 	# Depositing after completion is rejected.
-	assert_eq(QuestManager.deposit_from_inventory(quest_id, "shroom", 1), 0)
+	assert_eq(QuestManager.deposit_from_inventory(quest_id, "dandelion_tuft", 1), 0)
 
 
 func test_quest_save_roundtrip() -> void:
-	var quest_id := "quest_shroom_collector"
+	var quest_id := "quest_getting_started"
 	QuestManager.unlock_quest(quest_id)
 	QuestManager.activate_quest(quest_id)
 	var data := QuestManager.to_save_data()

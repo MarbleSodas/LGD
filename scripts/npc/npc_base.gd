@@ -10,6 +10,7 @@ signal interaction_ended
 @export var greeting_dialogue: DialogueResource # Optional short greeting for repeat interactions
 @export var actions: Array[Resource] = [] # NPCAction resources
 @export var quest: QuestResource
+@export var quest_chain: Array[QuestResource] = []
 @export var action_menu_prompt: String = "What would you like to do?"
 
 var interact_prompt_scene = preload("res://ui/components/interact_prompt.tscn")
@@ -122,10 +123,50 @@ func interact() -> void:
 	else:
 		_open_actions_menu()
 
-## Override in subclasses that offer a chain of quests. The resolved quest is
-## the one shown in the action menu and opened in the deposit panel.
+## Override in subclasses that offer custom quest selection. By default,
+## returns the first UNLOCKED or ACTIVE quest in quest_chain, falling back to quest.
 func _get_offerable_quest() -> QuestResource:
+	for q in quest_chain:
+		if q == null:
+			continue
+		var state: int = QuestManager.get_quest_state(q.id)
+		if state == QuestManager.QuestState.UNLOCKED or state == QuestManager.QuestState.ACTIVE:
+			return q
 	return quest
+
+## Plays a quest's start_dialogue_id or wait_dialogue_id at most once (gated by
+## DialogueManager.has_shown) so subsequent interactions always reach the action menu.
+func _try_play_quest_dialogue() -> bool:
+	var q: QuestResource = _get_offerable_quest()
+	if q == null:
+		return false
+
+	var state: int = QuestManager.get_quest_state(q.id)
+	if state == QuestManager.QuestState.UNLOCKED:
+		QuestManager.activate_quest(q.id)
+		if q.start_dialogue_id != "" and not DialogueManager.has_shown(q.start_dialogue_id):
+			var start_res: DialogueResource = _load_dialogue_by_id(q.start_dialogue_id)
+			if start_res:
+				_start_dialogue(start_res)
+				return true
+	elif state == QuestManager.QuestState.ACTIVE and not QuestManager.are_requirements_met(q.id):
+		if q.wait_dialogue_id != "" and not DialogueManager.has_shown(q.wait_dialogue_id):
+			var wait_res: DialogueResource = _load_dialogue_by_id(q.wait_dialogue_id)
+			if wait_res:
+				_start_dialogue(wait_res)
+				return true
+
+	return false
+
+func _load_dialogue_by_id(dialogue_id: String) -> DialogueResource:
+	var d_path: String = "res://resources/dialogues/" + dialogue_id + ".tres"
+	if not ResourceLoader.exists(d_path):
+		push_error("NPCBase: Missing dialogue resource: " + d_path)
+		return null
+	var res: DialogueResource = load(d_path) as DialogueResource
+	if res == null:
+		push_error("NPCBase: Resource is not a DialogueResource: " + d_path)
+	return res
 
 func _get_quest_action() -> Resource:
 	var offerable_quest: QuestResource = _get_offerable_quest()
@@ -281,10 +322,16 @@ func _close_menu() -> void:
 func _on_quest_submitted(quest_id: String) -> void:
 	# The completed quest ID owns the reward dialogue, never the NPC's export.
 	var completed_quest: QuestResource = QuestManager.get_quest(quest_id)
+	var block_reason: String = QuestManager.get_completion_block_reason(quest_id)
 	if not QuestManager.complete_quest(quest_id):
-		push_warning("NPCBase: Quest %s could not be completed." % quest_id)
+		push_warning("NPCBase: Quest %s could not be completed (%s)." % [quest_id, block_reason])
 		if is_instance_valid(_quest_panel) and _quest_panel.has_method("notify_completion_failed"):
-			_quest_panel.notify_completion_failed("Requirements are not met yet.")
+			var msg: String = (
+				"Make room in your inventory to claim rewards."
+				if block_reason == "inventory_full"
+				else "Requirements are not met yet."
+			)
+			_quest_panel.notify_completion_failed(msg)
 		return
 
 	_close_quest_panel()

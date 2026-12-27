@@ -33,7 +33,7 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("4_hotspot")
 hotspot_type = "door"
-prompt_text = "[F] Enter House"
+prompt_text = "[E] Enter House"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorInteractArea" unique_id=1442019382]
 shape = SubResource("RectangleShape2D_door")
@@ -49,7 +49,7 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("4_hotspot")
 hotspot_type = "taskboard"
-prompt_text = "[F] Taskboard"
+prompt_text = "[E] Taskboard"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TaskboardInteractArea" unique_id=1442019384]
 shape = SubResource("RectangleShape2D_taskboard")

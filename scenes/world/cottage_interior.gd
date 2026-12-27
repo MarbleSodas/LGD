@@ -46,7 +46,7 @@ func _on_keybind_changed(action_name: StringName) -> void:
 
 
 func _refresh_prompts() -> void:
-	var key_label := "F"
+	var key_label := "E"
 	if SettingsManager and SettingsManager.has_method("get_action_key_label"):
 		key_label = SettingsManager.get_action_key_label(&"harvest")
 	_configure_prompt(bed_prompt, "[%s] Rest & Save" % key_label)

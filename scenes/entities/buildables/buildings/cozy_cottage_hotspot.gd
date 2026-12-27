@@ -6,7 +6,7 @@ extends Area2D
 ## of the cottage has its own hover prompt, range check, and action.
 
 @export_enum("door", "taskboard") var hotspot_type: String = "door"
-@export var prompt_text: String = "[F] Enter House"
+@export var prompt_text: String = "[E] Enter House"
 
 @onready var interact_prompt: Control = get_node_or_null("InteractPrompt") as Control
 

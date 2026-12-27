@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://resources/ui/glider_portrait.tres" id="3_portrait"]
+
+[sub_resource type="Resource" id="Entry_1"]
+script = ExtResource("2_entry")
+text = "You built a Processor! I'm so proud of how far you've brought this meadow, Sweetie."
+
+[sub_resource type="Resource" id="Entry_2"]
+script = ExtResource("2_entry")
+text = "Keep an eye out—with things humming along like this, I have a feeling someone else familiar might drop by soon."
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "glider_q4_complete"
+speaker_name = "Glider"
+portrait = ExtResource("3_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry_1"), SubResource("Entry_2")])

@@ -418,6 +418,7 @@ func _spawn_object(tile_coords: Vector2i, world_pos: Vector2) -> void:
 
 	ysort_root.add_child(instance)
 	planting_system.register_object(tile_coords, instance)
+	planting_system.notify_buildable_placed(item.id, tile_coords)
 
 # ------------------------------------------------------------------------------
 # Bulk Logic

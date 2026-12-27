@@ -134,8 +134,8 @@ func test_cozy_cottage_door_and_taskboard_hotspots() -> void:
 	_ui.add_child(taskboard_panel)
 	await get_tree().process_frame
 
-	QuestManager.unlock_quest("quest_shroom_collector")
-	QuestManager.activate_quest("quest_shroom_collector")
+	QuestManager.unlock_quest("quest_getting_started")
+	QuestManager.activate_quest("quest_getting_started")
 
 	assert_false(cottage.taskboard_area.interact_prompt.visible)
 	cottage.taskboard_area.on_hover_enter()

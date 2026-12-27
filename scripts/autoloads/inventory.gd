@@ -85,6 +85,48 @@ func _init_slots() -> void:
 # Public API
 # ------------------------------------------------------------------------------
 
+## Returns true if every item in `items` ({ item_id: count }) fits in the
+## inventory simultaneously without mutating any slots.
+func can_add_items(items: Dictionary) -> bool:
+	if items.is_empty():
+		return true
+
+	var empty_slots: int = 0
+	for slot in _slots:
+		if slot == null:
+			empty_slots += 1
+
+	# Reserve one empty slot while a stack is held on the cursor so
+	# return_held_item() always has a slot to land in.
+	if _held_item != null and empty_slots > 0:
+		empty_slots -= 1
+
+	for item_id in items:
+		var needed: int = int(items[item_id])
+		if needed <= 0:
+			continue
+		var item: InventoryItem = Registries.get_item(str(item_id)) if Registries else null
+		if item == null:
+			continue
+
+		var max_stack: int = maxi(1, item.max_stack)
+		if max_stack > 1:
+			for slot in _slots:
+				if slot != null and slot.item == item and slot.count < max_stack:
+					var space: int = max_stack - int(slot.count)
+					needed -= mini(needed, space)
+					if needed <= 0:
+						break
+
+		if needed > 0:
+			var slots_needed: int = int(ceili(float(needed) / float(max_stack)))
+			if slots_needed > empty_slots:
+				return false
+			empty_slots -= slots_needed
+
+	return true
+
+
 ## Add an item to the inventory.
 ## Returns the slot it was added to, or -1 if full.
 ## If the item is stackable, it will try to stack with existing items first.

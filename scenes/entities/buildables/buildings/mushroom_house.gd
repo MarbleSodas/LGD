@@ -634,3 +634,4 @@ func load_save_data(data: Dictionary) -> void:
 func _exit_tree() -> void:
 	if rat_instance and is_instance_valid(rat_instance):
 		rat_instance.queue_free()
+	rat_instance = null

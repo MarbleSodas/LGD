@@ -230,7 +230,22 @@ func _reset_to_idle() -> void:
 	process_timer.stop()
 	animation_player.play("RESET")
 
+## Aggregates stored input and output items for safe refund on deletion.
+func get_refund_items() -> Dictionary:
+	var refunds: Dictionary = {}
+	for inv in [input_inventory, output_inventory]:
+		if inv == null:
+			continue
+		for i in range(inv.slot_count):
+			var slot: Variant = inv.get_slot(i)
+			if slot != null and slot.item != null and int(slot.count) > 0:
+				var item_id: String = slot.item.id
+				refunds[item_id] = int(refunds.get(item_id, 0)) + int(slot.count)
+	return refunds
+
 func _return_items_to_player() -> void:
+	if has_meta("_refund_handled"):
+		return
 	if not Inventory: return
 
 	# Return input inventory contents

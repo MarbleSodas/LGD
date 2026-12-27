@@ -78,6 +78,18 @@ func _notify_interaction_manager_closed() -> void:
 func get_container() -> ContainerInventory:
 	return container
 
+## Aggregates all stored items for safe refund on deletion.
+func get_refund_items() -> Dictionary:
+	var refunds: Dictionary = {}
+	if not container:
+		return refunds
+	for i in range(container.slot_count):
+		var slot: Variant = container.get_slot(i)
+		if slot != null and slot.item != null and int(slot.count) > 0:
+			var item_id: String = slot.item.id
+			refunds[item_id] = int(refunds.get(item_id, 0)) + int(slot.count)
+	return refunds
+
 ## Returns true if the container has any items to harvest
 func is_harvest_ready() -> bool:
 	if not container: return false

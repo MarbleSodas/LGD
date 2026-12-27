@@ -99,8 +99,21 @@ func _refresh_ui() -> void:
 		row.deposit_requested.connect(_on_deposit_requested)
 		row.setup(item, current_count, required_count, available)
 
+	for buildable_id in current_quest.required_buildings:
+		var required_count: int = int(current_quest.required_buildings[buildable_id])
+		var built_count: int = QuestManager.get_building_progress(str(buildable_id))
+		var buildable: BuildableItem = Registries.get_buildable(str(buildable_id))
+
+		var row: PanelContainer = QuestRequirementRowScene.instantiate()
+		grid_container.add_child(row)
+		row.setup_building(buildable, built_count, required_count)
+
+	var block_reason: String = QuestManager.get_completion_block_reason(current_quest.id)
 	if state == QuestManager.QuestState.ACTIVE:
-		status_label.text = ""
+		if block_reason == "inventory_full":
+			status_label.text = "Make room in your inventory to claim rewards."
+		else:
+			status_label.text = ""
 	elif state == QuestManager.QuestState.UNLOCKED:
 		status_label.text = "Activate this quest before depositing."
 	elif state == QuestManager.QuestState.COMPLETED:
@@ -108,7 +121,7 @@ func _refresh_ui() -> void:
 	else:
 		status_label.text = "Quest unavailable."
 
-	complete_button.disabled = _submitting or not QuestManager.can_complete_quest(current_quest.id)
+	complete_button.disabled = _submitting or block_reason != ""
 
 
 func close() -> void:

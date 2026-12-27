@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://resources/ui/glider_portrait.tres" id="3_portrait"]
+
+[sub_resource type="Resource" id="Entry_1"]
+script = ExtResource("2_entry")
+text = "Aww, look how happy your little helper is! They'll harvest and carry things for you while you explore."
+
+[sub_resource type="Resource" id="Entry_2"]
+script = ExtResource("2_entry")
+text = "Here are a few acorns I've been saving—let's get some sturdy wood growing next."
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "glider_q2_complete"
+speaker_name = "Glider"
+portrait = ExtResource("3_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry_1"), SubResource("Entry_2")])

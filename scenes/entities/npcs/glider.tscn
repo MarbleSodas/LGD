@@ -5,13 +5,12 @@
 [ext_resource type="SpriteFrames" path="res://resources/animations/glider_sprite_frames.tres" id="3_frames"]
 [ext_resource type="Resource" uid="uid://cp3hspel8r6cc" path="res://resources/dialogues/glider_busy.tres" id="3_vvo64"]
 [ext_resource type="Resource" uid="uid://cqw0qsbnrmlwt" path="res://resources/dialogues/glider_reveal.tres" id="4_intro"]
-[ext_resource type="Resource" uid="uid://b8y4g5h2j3k4l" path="res://resources/dialogues/glider_quest_shroom_start.tres" id="4_qfc8p"]
 [ext_resource type="Resource" uid="uid://c8jrqilli36ir" path="res://resources/npc_actions/glider_talk.tres" id="5_action"]
-[ext_resource type="Resource" uid="uid://da05h6i3k4l5m" path="res://resources/dialogues/glider_quest_shroom_wait.tres" id="5_pm2qq"]
 [ext_resource type="Resource" uid="uid://cxtpbjardhir2" path="res://resources/dialogues/simple_greeting.tres" id="6_greeting"]
-[ext_resource type="Resource" uid="uid://d0a6i7j4l5m6n" path="res://resources/dialogues/glider_quest_shroom_complete.tres" id="6_v2juk"]
-[ext_resource type="Resource" path="res://resources/quests/build_base_quest.tres" id="7_5qfwa"]
-[ext_resource type="Resource" path="res://resources/quests/quest_shroom_collector.tres" id="8_h3oeo"]
+[ext_resource type="Resource" path="res://resources/quests/quest_getting_started.tres" id="7_q1"]
+[ext_resource type="Resource" path="res://resources/quests/quest_shrooms_and_helpers.tres" id="8_q2"]
+[ext_resource type="Resource" path="res://resources/quests/quest_trees_and_acorns.tres" id="9_q3"]
+[ext_resource type="Resource" path="res://resources/quests/quest_the_processor.tres" id="10_q4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n7quw"]
 radius = 10.0
@@ -20,14 +19,10 @@ height = 24.0
 [node name="Glider" unique_id=815987891 instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 busy_dialogue = ExtResource("3_vvo64")
-quest_shroom_start = ExtResource("4_qfc8p")
-quest_shroom_wait = ExtResource("5_pm2qq")
-quest_shroom_complete = ExtResource("6_v2juk")
-quest_resource = ExtResource("7_5qfwa")
-shroom_collector_quest = ExtResource("8_h3oeo")
 intro_dialogue = ExtResource("4_intro")
 greeting_dialogue = ExtResource("6_greeting")
 actions = Array[Resource]([ExtResource("5_action")])
+quest_chain = Array[Resource]([ExtResource("7_q1"), ExtResource("8_q2"), ExtResource("9_q3"), ExtResource("10_q4")])
 
 [node name="CollisionShape2D" parent="." index="0"]
 position = Vector2(0, -10)

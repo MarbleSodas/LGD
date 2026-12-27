@@ -29,9 +29,9 @@ const REBINDABLE_ACTIONS: Array[Dictionary] = [
 	{"action": &"Left", "label": "Move Left", "default_key": KEY_A},
 	{"action": &"Right", "label": "Move Right", "default_key": KEY_D},
 	{"action": &"sprint", "label": "Sprint", "default_key": KEY_SHIFT},
-	{"action": &"harvest", "label": "Interact / Harvest", "default_key": KEY_F},
-	{"action": &"toggle_inventory", "label": "Inventory", "default_key": KEY_E},
-	{"action": &"toggle_delete_mode", "label": "Dismantle", "default_key": KEY_G},
+	{"action": &"harvest", "label": "Interact / Harvest", "default_key": KEY_E},
+	{"action": &"toggle_inventory", "label": "Inventory", "default_key": KEY_TAB},
+	{"action": &"toggle_delete_mode", "label": "Dismantle", "default_key": KEY_F},
 	{"action": &"toggle_build_menu", "label": "Build Menu", "default_key": KEY_Q},
 	{"action": &"rotate_build", "label": "Rotate Build", "default_key": KEY_R},
 ]

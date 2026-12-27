@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://resources/ui/glider_portrait.tres" id="3_portrait"]
+
+[sub_resource type="Resource" id="Entry_1"]
+script = ExtResource("2_entry")
+text = "Trees need a little patience, Sweetie. Build a Storage Barrel once you have 20 wood, then come back to me!"
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "glider_q3_wait"
+speaker_name = "Glider"
+portrait = ExtResource("3_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry_1")])

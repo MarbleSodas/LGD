@@ -53,11 +53,12 @@ func test_adding_item_unlocks_buildables() -> void:
 	assert_true(Registries.is_unlocked("cozy_cottage"))
 
 
-func test_processor_requires_wood_and_stone() -> void:
+const WOOD_TO_ACORN := "res://resources/recipes/wood_to_acorn.tres"
+
+func test_processor_is_not_auto_unlocked_by_wood_and_stone() -> void:
 	Inventory.add_item(Registries.get_item("wood"), 1)
-	assert_false(Registries.is_unlocked("processor"))
 	Inventory.add_item(Registries.get_item("stone"), 1)
-	assert_true(Registries.is_unlocked("processor"))
+	assert_false(Registries.is_unlocked("processor"), "Processor is quest-gated by Q3, not wood+stone")
 
 
 func test_hotbar_assignment_and_clearing() -> void:
@@ -75,21 +76,21 @@ func test_hotbar_assignment_and_clearing() -> void:
 
 
 func test_recipe_unlock() -> void:
-	assert_false(Registries.is_recipe_unlocked(Registries.WOOD_TO_ACORN_RECIPE_PATH))
-	Registries.unlock_recipe(Registries.WOOD_TO_ACORN_RECIPE_PATH)
-	assert_true(Registries.is_recipe_unlocked(Registries.WOOD_TO_ACORN_RECIPE_PATH))
+	assert_false(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
+	Registries.unlock_recipe(WOOD_TO_ACORN)
+	assert_true(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
 
 
 func test_save_roundtrip() -> void:
 	Registries.unlock_item("barrel")
-	Registries.unlock_recipe(Registries.WOOD_TO_ACORN_RECIPE_PATH)
+	Registries.unlock_recipe(WOOD_TO_ACORN)
 	var data := Registries.to_save_data()
 	Registries.reset()
 	assert_false(Registries.is_unlocked("barrel"))
-	assert_false(Registries.is_recipe_unlocked(Registries.WOOD_TO_ACORN_RECIPE_PATH))
+	assert_false(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
 	Registries.from_save_data(data)
 	assert_true(Registries.is_unlocked("barrel"))
-	assert_true(Registries.is_recipe_unlocked(Registries.WOOD_TO_ACORN_RECIPE_PATH))
+	assert_true(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
 	assert_eq(Registries.get_hotbar_item(4), Registries.get_buildable("barrel"))
 
 

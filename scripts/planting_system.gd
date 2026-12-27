@@ -6,6 +6,11 @@ extends Node2D
 ## Delegates specific logic to child managers (Placement, Deletion, Interaction).
 ## Maintains the state of the world (occupied tiles).
 
+## Emitted when a buildable is placed live (suppressed during save load)
+signal buildable_placed(buildable_id: String, coords: Vector2i)
+## Emitted when a buildable is removed live (suppressed during save load)
+signal buildable_removed(buildable_id: String, coords: Vector2i)
+
 # --- Dependencies (Injected via Editor) ---
 @export var tile_map: TileMapLayer
 @export var ground_decals: TileMapLayer
@@ -29,6 +34,7 @@ var _saved_ground_tiles: Dictionary = {}
 
 enum Mode { NONE, PLACE, DELETE }
 var current_mode: Mode = Mode.NONE
+var _is_loading: bool = false
 
 # --- Managers ---
 var placement_manager: PlacementManager
@@ -44,6 +50,12 @@ func _ready() -> void:
 	_setup_debug_overlay()
 	_connect_signals()
 	_scan_existing_objects()
+	if QuestManager and QuestManager.has_method("register_planting_system"):
+		QuestManager.register_planting_system(self)
+
+func _exit_tree() -> void:
+	if QuestManager and QuestManager.has_method("unregister_planting_system"):
+		QuestManager.unregister_planting_system(self)
 
 func _resolve_dependencies() -> void:
 	# Fallback search if not assigned in Editor
@@ -149,7 +161,7 @@ func _input(event: InputEvent) -> void:
 	var rat_manager = get_tree().get_first_node_in_group("rat_manager_panel")
 	if rat_manager and rat_manager.visible: return
 
-	# Global Toggle: Delete Mode (G)
+	# Global Toggle: Delete Mode (F)
 	if event.is_action_pressed("toggle_delete_mode"):
 		if current_mode == Mode.DELETE:
 			set_mode(Mode.NONE)
@@ -185,11 +197,20 @@ func register_object(coords: Vector2i, object: Node2D) -> void:
 		occupied_tiles[tile] = object
 		_apply_occupied_ground_tile(tile)
 
+## Notify listeners of a live buildable placement (suppressed during load).
+func notify_buildable_placed(buildable_id: String, coords: Vector2i) -> void:
+	if _is_loading or buildable_id.is_empty():
+		return
+	buildable_placed.emit(buildable_id, coords)
+
 ## Remove an object from a coordinate
 func remove_object(coords: Vector2i) -> bool:
 	if not is_tile_occupied(coords): return false
 	
 	var obj: Node2D = occupied_tiles[coords]
+	var removed_id: String = ""
+	if is_instance_valid(obj) and obj.has_meta("buildable_id"):
+		removed_id = str(obj.get_meta("buildable_id"))
 	var tiles: Array[Vector2i] = _get_object_tiles(coords, obj)
 	for tile in tiles:
 		occupied_tiles.erase(tile)
@@ -197,6 +218,9 @@ func remove_object(coords: Vector2i) -> bool:
 	
 	if is_instance_valid(obj):
 		obj.queue_free()
+
+	if not _is_loading and not removed_id.is_empty():
+		buildable_removed.emit(removed_id, coords)
 		
 	return true
 
@@ -362,6 +386,7 @@ func plant_item_at(coords: Vector2i, buildable_id: String) -> bool:
 	
 	ysort_root.add_child(instance)
 	register_object(coords, instance)
+	notify_buildable_placed(buildable_id, coords)
 	
 	return true
 
@@ -440,6 +465,7 @@ func _clear_existing_objects() -> void:
 func from_save_data(data: Dictionary) -> void:
 	if not data.has("plants"): return
 
+	_is_loading = true
 	# Loading into an already-populated world must not duplicate objects.
 	_clear_existing_objects()
 	
@@ -472,3 +498,4 @@ func from_save_data(data: Dictionary) -> void:
 			instance.load_save_data(entry)
 			
 		register_object(coords, instance)
+	_is_loading = false

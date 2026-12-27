@@ -3,7 +3,9 @@ extends GutTest
 ## Additional Registries coverage: progression signals, active buildable,
 ## recipe fallback/reconciliation, reset behavior, and lookup helpers.
 
-const SHROOM_QUEST := "quest_shroom_collector"
+const Q3_QUEST := "quest_trees_and_acorns"
+const WOOD_TO_ACORN := "res://resources/recipes/wood_to_acorn.tres"
+const WorldFixture = preload("res://test/helpers/world_fixture.gd")
 
 
 func before_each() -> void:
@@ -23,11 +25,15 @@ func after_each() -> void:
 	await get_tree().process_frame
 
 
-func _complete_shroom_quest() -> void:
-	QuestManager.unlock_quest(SHROOM_QUEST)
-	QuestManager.activate_quest(SHROOM_QUEST)
-	QuestManager.deposit_item(SHROOM_QUEST, "shroom", 50)
-	assert_true(QuestManager.complete_quest(SHROOM_QUEST))
+func _complete_q3_quest() -> void:
+	var fixture = WorldFixture.new()
+	fixture.setup(32)
+	add_child_autofree(fixture)
+	await get_tree().process_frame
+	assert_true(fixture.planting_system.plant_item_at(Vector2i(5, 5), "barrel"))
+	QuestManager.unlock_quest(Q3_QUEST)
+	QuestManager.activate_quest(Q3_QUEST)
+	assert_true(QuestManager.complete_quest(Q3_QUEST))
 
 
 func test_set_and_clear_active_buildable_emits() -> void:
@@ -88,25 +94,32 @@ func test_get_buildable_id_from_cost_matches_single_cost_unlocked() -> void:
 	assert_eq(Registries.get_buildable_id_from_cost("wood"), "barrel")
 
 
-func test_recipe_unlocked_by_quest_completion_signal() -> void:
-	assert_false(Registries.is_recipe_unlocked(Registries.WOOD_TO_ACORN_RECIPE_PATH))
-	_complete_shroom_quest()
-	assert_true(Registries.is_recipe_unlocked(Registries.WOOD_TO_ACORN_RECIPE_PATH))
+func test_recipe_and_processor_unlocked_by_q3_completion_signal() -> void:
+	assert_false(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
+	assert_false(Registries.is_unlocked("processor"))
+	await _complete_q3_quest()
+	assert_true(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
+	assert_true(Registries.is_unlocked("processor"))
+	# Verify recipe also passes ProcessorMenu filter logic (L7).
+	var recipe: ProcessorRecipe = load(WOOD_TO_ACORN) as ProcessorRecipe
+	assert_not_null(recipe)
+	assert_true(recipe.is_locked)
+	assert_true(Registries.is_recipe_unlocked(recipe.resource_path))
 
 
-func test_recipe_defensive_fallback_for_legacy_saves() -> void:
-	QuestManager.from_save_data({"states": {SHROOM_QUEST: QuestManager.QuestState.COMPLETED}, "deposits": {}})
-	# Recipe not explicitly in registry unlock list yet, but fallback should report unlocked.
-	assert_false(Registries.to_save_data()["unlocked_recipes"].has(Registries.WOOD_TO_ACORN_RECIPE_PATH))
-	assert_true(Registries.is_recipe_unlocked(Registries.WOOD_TO_ACORN_RECIPE_PATH))
+func test_reconcile_progression_restores_unlocks_from_completed_quests() -> void:
+	QuestManager.from_save_data({"states": {Q3_QUEST: QuestManager.QuestState.COMPLETED}, "deposits": {}})
+	assert_false(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
+	assert_false(Registries.is_unlocked("processor"))
 	Registries.reconcile_progression()
-	assert_true(Registries.to_save_data()["unlocked_recipes"].has(Registries.WOOD_TO_ACORN_RECIPE_PATH))
+	assert_true(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
+	assert_true(Registries.is_unlocked("processor"))
 
 
 func test_from_save_data_without_recipes_clears_recipe_list() -> void:
-	Registries.unlock_recipe(Registries.WOOD_TO_ACORN_RECIPE_PATH)
+	Registries.unlock_recipe(WOOD_TO_ACORN)
 	Registries.from_save_data({"unlocked_buildables": ["dandelion"]})
-	assert_false(Registries.is_recipe_unlocked(Registries.WOOD_TO_ACORN_RECIPE_PATH))
+	assert_false(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
 
 
 func test_from_save_data_restores_hotbar_and_reconciles_inventory_unlocks() -> void:
@@ -136,10 +149,10 @@ func test_reset_emits_registries_reset_and_hotbar_changes() -> void:
 
 
 func test_recipe_unlock_is_idempotent() -> void:
-	Registries.unlock_recipe(Registries.WOOD_TO_ACORN_RECIPE_PATH)
-	Registries.unlock_recipe(Registries.WOOD_TO_ACORN_RECIPE_PATH)
+	Registries.unlock_recipe(WOOD_TO_ACORN)
+	Registries.unlock_recipe(WOOD_TO_ACORN)
 	var recipes: Array = Registries.to_save_data()["unlocked_recipes"]
-	assert_eq(recipes.count(Registries.WOOD_TO_ACORN_RECIPE_PATH), 1)
+	assert_eq(recipes.count(WOOD_TO_ACORN), 1)
 
 
 func test_is_unlocked_for_unknown_id_is_false() -> void:

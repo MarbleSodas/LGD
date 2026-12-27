@@ -16,7 +16,6 @@ signal registries_reset
 const ITEMS_PATH = "res://resources/items/"
 const BUILDABLES_PATH = "res://resources/buildables/"
 const HOTBAR_SIZE = 10
-const WOOD_TO_ACORN_RECIPE_PATH := "res://resources/recipes/wood_to_acorn.tres"
 
 # --- Data Storage ---
 var _inventory_items: Dictionary = {}
@@ -199,14 +198,7 @@ func is_buildable_a_plant(id: String) -> bool:
 # ------------------------------------------------------------------------------
 
 func is_recipe_unlocked(recipe_path: String) -> bool:
-	if recipe_path in _unlocked_recipe_ids:
-		return true
-	# Defensive fallback for saves restored before the persisted unlock existed.
-	return (
-		recipe_path == WOOD_TO_ACORN_RECIPE_PATH
-		and QuestManager != null
-		and QuestManager.is_quest_completed("quest_shroom_collector")
-	)
+	return recipe_path in _unlocked_recipe_ids
 
 func unlock_recipe(recipe_path: String) -> void:
 	if not recipe_path in _unlocked_recipe_ids:
@@ -224,14 +216,27 @@ func _connect_progression_signals() -> void:
 	reconcile_progression()
 
 func _on_quest_completed(quest_id: String) -> void:
-	if quest_id == "quest_shroom_collector":
-		unlock_recipe(WOOD_TO_ACORN_RECIPE_PATH)
+	if QuestManager == null:
+		return
+	var quest: QuestResource = QuestManager.get_quest(quest_id)
+	if quest == null:
+		return
+	_apply_quest_unlocks(quest)
 
-## Repairs progression for old saves and for load orders where quests are
-## restored after the registry state.
+func _apply_quest_unlocks(quest: QuestResource) -> void:
+	for buildable_id in quest.unlock_buildables:
+		if not buildable_id.is_empty():
+			unlock_item(buildable_id)
+	for recipe_path in quest.unlock_recipes:
+		if not recipe_path.is_empty():
+			unlock_recipe(recipe_path)
+
+## Repairs progression for load orders where quests are restored after the registry state.
 func reconcile_progression() -> void:
-	if QuestManager != null and QuestManager.is_quest_completed("quest_shroom_collector"):
-		unlock_recipe(WOOD_TO_ACORN_RECIPE_PATH)
+	if QuestManager == null:
+		return
+	for quest in QuestManager.get_completed_quest_resources():
+		_apply_quest_unlocks(quest)
 
 # ------------------------------------------------------------------------------
 # Unlock Logic
@@ -253,7 +258,6 @@ func _connect_inventory_signals() -> void:
 func _on_inventory_item_added(item: InventoryItem, _slot: int, _count: int) -> void:
 	if item:
 		_check_unlocks_for_item(item.id)
-		_check_complex_unlocks()
 
 func _check_unlocks_for_item(item_id: String) -> void:
 	if _unlock_rules.has(item_id):
@@ -262,14 +266,6 @@ func _check_unlocks_for_item(item_id: String) -> void:
 			if not is_unlocked(buildable_id):
 				unlock_item(buildable_id)
 
-func _check_complex_unlocks() -> void:
-	if not Inventory: return
-	
-	# Processor Unlock: Requires Wood AND Stone
-	if Inventory.has_item("wood") and Inventory.has_item("stone"):
-		if not is_unlocked("processor"):
-			unlock_item("processor")
-
 func _check_all_unlocks() -> void:
 	if not Inventory: return
 	
@@ -277,8 +273,6 @@ func _check_all_unlocks() -> void:
 	for item_id in _unlock_rules:
 		if Inventory.has_item(item_id):
 			_check_unlocks_for_item(item_id)
-	
-	_check_complex_unlocks()
 
 # ------------------------------------------------------------------------------
 # Save/Load Support

@@ -39,6 +39,13 @@ func _ready() -> void:
 	if search_bar:
 		search_bar.text_changed.connect(_on_search_text_changed)
 
+	if SkeinManager:
+		var header_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer/Header")
+		if header_lbl:
+			SkeinManager.bind_text(header_lbl, "UI_BUILD_TITLE")
+		if search_bar:
+			SkeinManager.bind_text(search_bar, "UI_BUILD_SEARCH", "", "placeholder_text")
+
 func _input(event: InputEvent) -> void:
 	if search_bar and search_bar.has_focus():
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

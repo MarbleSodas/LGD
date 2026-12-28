@@ -43,7 +43,24 @@ func _ready() -> void:
 	# Close on background click
 	background.gui_input.connect(_on_background_input)
 
-	if tip_label:
+	_refresh_tip_text()
+	if SkeinManager:
+		var title_lbl: Node = get_node_or_null("CanvasLayer/Overlay/PanelContainer/MarginContainer/VBoxContainer/TitleLabel")
+		if title_lbl:
+			SkeinManager.bind_text(title_lbl, "UI_COMMON_HINT", str(title_lbl.get("text")))
+		if close_button:
+			SkeinManager.bind_text(close_button, "UI_COMMON_GOT_IT", close_button.text)
+		if not SkeinManager.reloaded.is_connected(_refresh_tip_text):
+			SkeinManager.reloaded.connect(_refresh_tip_text)
+
+
+func _refresh_tip_text() -> void:
+	if tip_label == null:
+		return
+	if SkeinManager and not tip_id.is_empty():
+		var tip_data: Dictionary = SkeinManager.get_tip(tip_id, "", tip_text)
+		tip_label.text = String(tip_data.get("body", tip_text))
+	else:
 		tip_label.text = tip_text
 
 func _update_texture() -> void:

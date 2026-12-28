@@ -45,10 +45,11 @@ func setup(item: InventoryItem, deposited: int, required: int, available: int) -
 	var deposit_amount: int = mini(_available, remaining)
 	deposit_button.visible = true
 	deposit_button.disabled = deposit_amount <= 0
+	var dep_lbl: String = SkeinManager.get_ui_text("UI_COMMON_DEPOSIT", "Deposit") if SkeinManager else "Deposit"
 	if deposit_amount > 0:
-		deposit_button.text = "Deposit (%d)" % deposit_amount
+		deposit_button.text = "%s (%d)" % [dep_lbl, deposit_amount]
 	else:
-		deposit_button.text = "Deposit"
+		deposit_button.text = dep_lbl
 
 
 func setup_building(buildable: BuildableItem, built_count: int, required: int) -> void:

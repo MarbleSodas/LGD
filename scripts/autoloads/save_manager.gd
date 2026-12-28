@@ -144,6 +144,7 @@ func save_game(world_id: String) -> bool:
 		"planting": {}, # Will be filled if PlantingSystem is found
 		"tips": TipsManager.to_save_data(),
 		"story_flags": GameState.to_save_data(),
+		"skein_state": SkeinManager.to_save_data() if SkeinManager else {},
 		"dialogue": DialogueManager.to_save_data(),
 		"registries": Registries.to_save_data(),
 		"quests": QuestManager.to_save_data(),
@@ -219,6 +220,8 @@ func reset_game_state() -> void:
 	
 	# 5. Reset world-specific progression without losing the selected world
 	GameState.reset_progress()
+	if SkeinManager:
+		SkeinManager.reset_runtime_state()
 	
 	# 6. Reset Quests
 	QuestManager.reset()
@@ -262,6 +265,13 @@ func _apply_save_data(data: Dictionary) -> void:
 	else:
 		push_warning("SaveManager: Ignoring malformed story_flags save data.")
 		GameState.reset_progress()
+
+	# Apply Skein State (additive; seed Flags.* from GameState for legacy saves)
+	if SkeinManager:
+		var skein_state: Variant = data.get("skein_state", {})
+		if skein_state is Dictionary and not skein_state.is_empty():
+			SkeinManager.from_save_data(skein_state)
+		SkeinManager.sync_flags_from_game_state()
 
 	# Apply Dialogue
 	if data.has("dialogue"):

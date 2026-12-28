@@ -1,0 +1,48 @@
+{
+  "format": "skein.flow",
+  "id": "f77deca4-38f0-5e59-9270-001eff73505f",
+  "name": "glider_q3_complete",
+  "linePrefix": "GLIDER_Q3_COMPLETE",
+  "order": 8,
+  "nodes": {
+    "3a603a97-3336-5b1e-bfad-acfeae9977a2": {
+      "id": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Wonderful! Everything feels so much more organized with a Storage Barrel.",
+        "lineId": "GLIDER_Q3_COMPLETE_01"
+      }
+    },
+    "2b6a2482-efda-588d-80d1-ca58db50d1d8": {
+      "id": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 260
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "You're ready for a Processor now—I've unlocked its blueprint and a recipe to turn wood into acorns!",
+        "lineId": "GLIDER_Q3_COMPLETE_02"
+      }
+    }
+  },
+  "edges": {
+    "4edf99f0-e4c1-5155-9e44-a4efd9379fef": {
+      "id": "4edf99f0-e4c1-5155-9e44-a4efd9379fef",
+      "source": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
+      "target": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "order": 0
+    }
+  },
+  "frames": {},
+  "comments": {},
+  "tests": {}
+}

@@ -1,0 +1,1812 @@
+{
+  "format": "skein.export",
+  "version": 5,
+  "project": {
+    "id": "2582ec9d-71a7-529f-84dc-ae4e2bfe6456",
+    "name": "LGD"
+  },
+  "templates": {
+    "Buildable": {
+      "id": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "name": "Buildable",
+      "properties": {
+        "buildable_id": {
+          "type": "text",
+          "default": ""
+        },
+        "display_name": {
+          "type": "text",
+          "default": ""
+        },
+        "description": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "Character": {
+      "id": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "name": "Character",
+      "properties": {
+        "speaker_label": {
+          "type": "text",
+          "default": ""
+        },
+        "portrait_res": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "Item": {
+      "id": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "name": "Item",
+      "properties": {
+        "item_id": {
+          "type": "text",
+          "default": ""
+        },
+        "display_name": {
+          "type": "text",
+          "default": ""
+        },
+        "description": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "Quest": {
+      "id": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "name": "Quest",
+      "properties": {
+        "quest_id": {
+          "type": "text",
+          "default": ""
+        },
+        "title": {
+          "type": "text",
+          "default": ""
+        },
+        "description": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "Tip": {
+      "id": "6348422b-d2e7-5f7b-802a-1fd9a071b8aa",
+      "name": "Tip",
+      "properties": {
+        "tip_id": {
+          "type": "text",
+          "default": ""
+        },
+        "title": {
+          "type": "text",
+          "default": ""
+        },
+        "body": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "UIString": {
+      "id": "8df99593-b780-504d-8be1-b0293b203b65",
+      "name": "UI String",
+      "properties": {
+        "key": {
+          "type": "text",
+          "default": ""
+        },
+        "text": {
+          "type": "text",
+          "default": ""
+        },
+        "context": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    }
+  },
+  "entities": {
+    "Buildable_barrel": {
+      "id": "cb76fd1e-6346-5078-ba62-81674bbf05bf",
+      "name": "Storage Barrel",
+      "template": "Buildable",
+      "values": {
+        "buildable_id": "barrel",
+        "display_name": "Storage Barrel",
+        "description": ""
+      }
+    },
+    "Buildable_cozy_cottage": {
+      "id": "50ea32f2-0bf3-55bf-8551-7b510f229880",
+      "name": "Cozy Cottage",
+      "template": "Buildable",
+      "values": {
+        "buildable_id": "cozy_cottage",
+        "display_name": "Cozy Cottage",
+        "description": ""
+      }
+    },
+    "Buildable_dandelion": {
+      "id": "324a7144-0bd5-5731-becc-876390542eac",
+      "name": "Dandelion",
+      "template": "Buildable",
+      "values": {
+        "buildable_id": "dandelion",
+        "display_name": "Dandelion",
+        "description": ""
+      }
+    },
+    "Buildable_mushroom_house": {
+      "id": "4119e88e-2cc8-53f1-8a5b-6e82e12f8917",
+      "name": "Mushroom House",
+      "template": "Buildable",
+      "values": {
+        "buildable_id": "mushroom_house",
+        "display_name": "Mushroom House",
+        "description": ""
+      }
+    },
+    "Buildable_mushroom_plant": {
+      "id": "3cb293c2-7d25-581e-8f62-9021b0402897",
+      "name": "Mushroom",
+      "template": "Buildable",
+      "values": {
+        "buildable_id": "mushroom_plant",
+        "display_name": "Mushroom",
+        "description": ""
+      }
+    },
+    "Buildable_processor": {
+      "id": "e348d783-c6b3-532b-98f7-8972676d2200",
+      "name": "Processor",
+      "template": "Buildable",
+      "values": {
+        "buildable_id": "processor",
+        "display_name": "Processor",
+        "description": ""
+      }
+    },
+    "Buildable_stone_deposit": {
+      "id": "945ccfbf-abea-5f6e-be79-098c3694ac8a",
+      "name": "Stone Deposit",
+      "template": "Buildable",
+      "values": {
+        "buildable_id": "stone_deposit",
+        "display_name": "Stone Deposit",
+        "description": ""
+      }
+    },
+    "Buildable_tree": {
+      "id": "d85a269a-d81f-5398-b1de-4a5ff2a3db5b",
+      "name": "Tree",
+      "template": "Buildable",
+      "values": {
+        "buildable_id": "tree",
+        "display_name": "Tree",
+        "description": ""
+      }
+    },
+    "Glider": {
+      "id": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+      "name": "Glider",
+      "template": "Character",
+      "values": {
+        "speaker_label": "Glider",
+        "portrait_res": "res://resources/ui/glider_portrait.tres"
+      }
+    },
+    "GliderUnknown": {
+      "id": "e5facea8-e93b-5af7-b958-b96eb853c607",
+      "name": "??? (Glider)",
+      "template": "Character",
+      "values": {
+        "speaker_label": "???",
+        "portrait_res": "res://resources/ui/glider_portrait.tres"
+      }
+    },
+    "Hana": {
+      "id": "3b51782d-6871-5cfd-8676-db474b982264",
+      "name": "Hana",
+      "template": "Character",
+      "values": {
+        "speaker_label": "Hana",
+        "portrait_res": "res://resources/ui/player_portrait.tres"
+      }
+    },
+    "HanaUnknown": {
+      "id": "44778728-34b3-58a8-b004-b738b28c37be",
+      "name": "??? (Hana)",
+      "template": "Character",
+      "values": {
+        "speaker_label": "???",
+        "portrait_res": "res://resources/ui/player_portrait.tres"
+      }
+    },
+    "Item_acorn": {
+      "id": "e0fefb7e-fa75-57c5-8066-1c8f9b0eb6d4",
+      "name": "Acorn",
+      "template": "Item",
+      "values": {
+        "item_id": "acorn",
+        "display_name": "Acorn",
+        "description": "A small nut from a tree. Can be processed or planted."
+      }
+    },
+    "Item_dandelion_tuft": {
+      "id": "195ae9de-5812-549a-81fb-a6b4fa4ee5ff",
+      "name": "Dandelion Tuft",
+      "template": "Item",
+      "values": {
+        "item_id": "dandelion_tuft",
+        "display_name": "Dandelion Tuft",
+        "description": "A soft tuft from a dandelion."
+      }
+    },
+    "Item_shroom": {
+      "id": "1f783ee4-78a6-590f-afa0-4d38217c4172",
+      "name": "Shroom",
+      "template": "Item",
+      "values": {
+        "item_id": "shroom",
+        "display_name": "Shroom",
+        "description": "A fresh mushroom."
+      }
+    },
+    "Item_stone": {
+      "id": "be5a43d1-23a7-5b9d-9273-a73d805574f8",
+      "name": "Stone",
+      "template": "Item",
+      "values": {
+        "item_id": "stone",
+        "display_name": "Stone",
+        "description": "A solid piece of stone."
+      }
+    },
+    "Item_wood": {
+      "id": "167ec06e-3080-58f3-9442-2f7938ee883e",
+      "name": "Wood",
+      "template": "Item",
+      "values": {
+        "item_id": "wood",
+        "display_name": "Wood",
+        "description": "A standard piece of wood."
+      }
+    },
+    "Quest_quest_getting_started": {
+      "id": "ecece5ba-d0aa-5fec-97f0-545edf255671",
+      "name": "Getting Started",
+      "template": "Quest",
+      "values": {
+        "quest_id": "quest_getting_started",
+        "title": "Getting Started",
+        "description": "Plant the dandelion tufts Glider gave you, harvest them as they regrow, and bring 10 dandelion tufts back to Glider."
+      }
+    },
+    "Quest_quest_shrooms_and_helpers": {
+      "id": "eec26e46-02a4-53f2-825f-af5a0347d484",
+      "name": "Shrooms & Helper Mouse Huts",
+      "template": "Quest",
+      "values": {
+        "quest_id": "quest_shrooms_and_helpers",
+        "title": "Shrooms & Helper Mouse Huts",
+        "description": "Plant your shrooms, harvest more as they regrow, and build a Mushroom House (50 Shrooms) to invite a Helper Rat."
+      }
+    },
+    "Quest_quest_the_processor": {
+      "id": "a5baccec-302e-5070-ad57-005e12173947",
+      "name": "The Processor",
+      "template": "Quest",
+      "values": {
+        "quest_id": "quest_the_processor",
+        "title": "The Processor",
+        "description": "Gather wood, stone, and dandelion tufts to build a Processor (40 Wood, 10 Stone, 200 Dandelion Tufts)."
+      }
+    },
+    "Quest_quest_trees_and_acorns": {
+      "id": "e6e6ade0-a416-58cf-a30f-0a11a7afbefa",
+      "name": "Trees & Acorns",
+      "template": "Quest",
+      "values": {
+        "quest_id": "quest_trees_and_acorns",
+        "title": "Trees & Acorns",
+        "description": "Plant your acorns, chop mature trees for wood, and construct a Storage Barrel (20 Wood)."
+      }
+    },
+    "Tip_build_menu_hotbar_assign": {
+      "id": "6f4e3598-8213-5b83-8fad-7d0dfcb4fedf",
+      "name": "Tip: build_menu_hotbar_assign",
+      "template": "Tip",
+      "values": {
+        "tip_id": "build_menu_hotbar_assign",
+        "title": "Hint",
+        "body": "Press on a hotbar key while hovering over a build selection to assign it to the hotbar"
+      }
+    },
+    "UI_BUILD_SEARCH": {
+      "id": "af7b8e07-82fb-5140-84b0-dffbfd3846f9",
+      "name": "UI_BUILD_SEARCH",
+      "template": "UIString",
+      "values": {
+        "key": "UI_BUILD_SEARCH",
+        "text": "Search...",
+        "context": "Build menu search placeholder"
+      }
+    },
+    "UI_BUILD_TITLE": {
+      "id": "4e91e742-d058-515a-bb00-1536b06e8242",
+      "name": "UI_BUILD_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_BUILD_TITLE",
+        "text": "BUILD",
+        "context": "Build menu header"
+      }
+    },
+    "UI_CALENDAR_GLIDER_PREFIX": {
+      "id": "bdd27ec5-638c-56ad-b003-f2fc3278ff98",
+      "name": "UI_CALENDAR_GLIDER_PREFIX",
+      "template": "UIString",
+      "values": {
+        "key": "UI_CALENDAR_GLIDER_PREFIX",
+        "text": "Glider right now: ",
+        "context": "Prefix before Glider's current schedule phase"
+      }
+    },
+    "UI_CALENDAR_GLIDER_SCHEDULE": {
+      "id": "c6ee6a78-95d3-5385-9a3b-662874e8fa33",
+      "name": "UI_CALENDAR_GLIDER_SCHEDULE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_CALENDAR_GLIDER_SCHEDULE",
+        "text": "Glider's Schedule",
+        "context": "Cottage calendar Glider schedule header"
+      }
+    },
+    "UI_CALENDAR_SEASON": {
+      "id": "d800b7d5-677c-5e54-bf59-fbbd98e14cee",
+      "name": "UI_CALENDAR_SEASON",
+      "template": "UIString",
+      "values": {
+        "key": "UI_CALENDAR_SEASON",
+        "text": "Meadow Season — Day 1",
+        "context": "Cottage calendar season banner"
+      }
+    },
+    "UI_CALENDAR_TITLE": {
+      "id": "12896153-1f76-52a7-b3ed-6882e6edf5f6",
+      "name": "UI_CALENDAR_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_CALENDAR_TITLE",
+        "text": "Cottage Calendar",
+        "context": "Cottage calendar panel header"
+      }
+    },
+    "UI_COMMON_CLOSE": {
+      "id": "cddf91ac-35b1-567c-bb05-92932ee706c2",
+      "name": "UI_COMMON_CLOSE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_COMMON_CLOSE",
+        "text": "Close",
+        "context": "Generic panel Close button"
+      }
+    },
+    "UI_COMMON_COMPLETE": {
+      "id": "1dcac7fd-41b4-524e-a710-6583561c836b",
+      "name": "UI_COMMON_COMPLETE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_COMMON_COMPLETE",
+        "text": "Complete",
+        "context": "Quest deposit Complete button"
+      }
+    },
+    "UI_COMMON_DEPOSIT": {
+      "id": "1112c15b-1971-5f7f-a15b-30a5a4e61f95",
+      "name": "UI_COMMON_DEPOSIT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_COMMON_DEPOSIT",
+        "text": "Deposit",
+        "context": "Quest requirement row Deposit button"
+      }
+    },
+    "UI_COMMON_GOT_IT": {
+      "id": "88908c90-733d-5247-a3ca-8c998493cee2",
+      "name": "UI_COMMON_GOT_IT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_COMMON_GOT_IT",
+        "text": "Got it!",
+        "context": "Tutorial tip acknowledgement button"
+      }
+    },
+    "UI_COMMON_HINT": {
+      "id": "b0ec6326-6ad8-508c-aef0-ea59d479a73f",
+      "name": "UI_COMMON_HINT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_COMMON_HINT",
+        "text": "Hint",
+        "context": "Default tutorial tip header"
+      }
+    },
+    "UI_COMMON_SORT": {
+      "id": "ea124620-c6e6-5b0b-ac18-9a701fe08685",
+      "name": "UI_COMMON_SORT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_COMMON_SORT",
+        "text": "Sort",
+        "context": "Inventory/container Sort button"
+      }
+    },
+    "UI_CONTAINER_TITLE": {
+      "id": "07488ed0-27b4-526a-84f8-f0ba19e94ba7",
+      "name": "UI_CONTAINER_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_CONTAINER_TITLE",
+        "text": "CONTAINER",
+        "context": "Storage container panel header"
+      }
+    },
+    "UI_GLIDER_SCHED_AFTERNOON": {
+      "id": "a761b63a-b063-5116-9c73-9e5af1bdedec",
+      "name": "UI_GLIDER_SCHED_AFTERNOON",
+      "template": "UIString",
+      "values": {
+        "key": "UI_GLIDER_SCHED_AFTERNOON",
+        "text": "Afternoon — Meadow Forage",
+        "context": "Glider afternoon schedule label"
+      }
+    },
+    "UI_GLIDER_SCHED_EVENING": {
+      "id": "893ff8a4-05f1-5116-9e3d-d81a83ac4c94",
+      "name": "UI_GLIDER_SCHED_EVENING",
+      "template": "UIString",
+      "values": {
+        "key": "UI_GLIDER_SCHED_EVENING",
+        "text": "Evening — Indoors at Cottage",
+        "context": "Glider evening schedule label"
+      }
+    },
+    "UI_GLIDER_SCHED_HOME": {
+      "id": "d399b382-aab6-514b-a5b4-935309be4d67",
+      "name": "UI_GLIDER_SCHED_HOME",
+      "template": "UIString",
+      "values": {
+        "key": "UI_GLIDER_SCHED_HOME",
+        "text": "Home Meadow",
+        "context": "Glider schedule label when no cottage is built"
+      }
+    },
+    "UI_GLIDER_SCHED_MORNING": {
+      "id": "4fbd70cb-2e6b-51f3-bc32-e4fab540b916",
+      "name": "UI_GLIDER_SCHED_MORNING",
+      "template": "UIString",
+      "values": {
+        "key": "UI_GLIDER_SCHED_MORNING",
+        "text": "Morning — Cottage Yard",
+        "context": "Glider morning schedule label"
+      }
+    },
+    "UI_HINT_BUILD": {
+      "id": "8025b73d-a7e4-5f05-85e6-35ac1f93436b",
+      "name": "UI_HINT_BUILD",
+      "template": "UIString",
+      "values": {
+        "key": "UI_HINT_BUILD",
+        "text": "Build",
+        "context": "Controls hint label for build menu key"
+      }
+    },
+    "UI_HINT_DISMANTLE": {
+      "id": "01fbcddb-03ff-5b15-9292-aa796bdfe42e",
+      "name": "UI_HINT_DISMANTLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_HINT_DISMANTLE",
+        "text": "Dismantle",
+        "context": "Controls hint label for dismantle key"
+      }
+    },
+    "UI_HINT_INTERACT": {
+      "id": "f610e211-a20f-50a3-afe9-429efc0b4e4a",
+      "name": "UI_HINT_INTERACT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_HINT_INTERACT",
+        "text": "Interact",
+        "context": "Controls hint label for interact key"
+      }
+    },
+    "UI_HINT_INVENTORY": {
+      "id": "6eaac522-6072-52bb-9c81-2d6fb265cf1a",
+      "name": "UI_HINT_INVENTORY",
+      "template": "UIString",
+      "values": {
+        "key": "UI_HINT_INVENTORY",
+        "text": "Inventory",
+        "context": "Controls hint label for inventory key"
+      }
+    },
+    "UI_HINT_MOVE": {
+      "id": "6d970356-9b92-525f-b3c3-29ebe28e61de",
+      "name": "UI_HINT_MOVE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_HINT_MOVE",
+        "text": "WASD: Move",
+        "context": "Start menu controls hint: movement"
+      }
+    },
+    "UI_INVENTORY_TITLE": {
+      "id": "eecca220-69f0-56df-b655-9e116ce72e9e",
+      "name": "UI_INVENTORY_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_INVENTORY_TITLE",
+        "text": "INVENTORY",
+        "context": "Inventory panel header"
+      }
+    },
+    "UI_NPC_ACTION_PROMPT": {
+      "id": "7d1591fc-ef63-5605-a1ac-560bd8fd88ff",
+      "name": "UI_NPC_ACTION_PROMPT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_NPC_ACTION_PROMPT",
+        "text": "What would you like to do?",
+        "context": "NPC action menu default prompt"
+      }
+    },
+    "UI_NPC_QUEST_ACTION": {
+      "id": "14b477ba-8350-50ba-9a3f-ad88d7e4b559",
+      "name": "UI_NPC_QUEST_ACTION",
+      "template": "UIString",
+      "values": {
+        "key": "UI_NPC_QUEST_ACTION",
+        "text": "Quest",
+        "context": "NPC action menu Quest button"
+      }
+    },
+    "UI_PAUSE_QUIT": {
+      "id": "f460efa9-6ab6-57b5-9bec-8139fd50ef61",
+      "name": "UI_PAUSE_QUIT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_PAUSE_QUIT",
+        "text": "Quit Game",
+        "context": "Pause menu Quit Game button"
+      }
+    },
+    "UI_PAUSE_RESUME": {
+      "id": "a654d6bb-aefb-5a63-a015-03c65a0e1a8e",
+      "name": "UI_PAUSE_RESUME",
+      "template": "UIString",
+      "values": {
+        "key": "UI_PAUSE_RESUME",
+        "text": "Resume",
+        "context": "Pause menu Resume button"
+      }
+    },
+    "UI_PAUSE_RETURN_MENU": {
+      "id": "4cf44816-15bd-5f47-a945-3463994a1823",
+      "name": "UI_PAUSE_RETURN_MENU",
+      "template": "UIString",
+      "values": {
+        "key": "UI_PAUSE_RETURN_MENU",
+        "text": "Return to Menu",
+        "context": "Pause menu Return to Menu button"
+      }
+    },
+    "UI_PAUSE_SETTINGS": {
+      "id": "82889033-5fe4-5810-9103-4a7c7b7fd8fb",
+      "name": "UI_PAUSE_SETTINGS",
+      "template": "UIString",
+      "values": {
+        "key": "UI_PAUSE_SETTINGS",
+        "text": "Settings",
+        "context": "Pause menu Settings button"
+      }
+    },
+    "UI_PAUSE_TITLE": {
+      "id": "4cb57150-eaac-50c0-9d50-98f440d66220",
+      "name": "UI_PAUSE_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_PAUSE_TITLE",
+        "text": "PAUSED",
+        "context": "Pause menu header"
+      }
+    },
+    "UI_PROCESSOR_RECIPES": {
+      "id": "2174c3a4-425e-508b-934f-2748b1512bfc",
+      "name": "UI_PROCESSOR_RECIPES",
+      "template": "UIString",
+      "values": {
+        "key": "UI_PROCESSOR_RECIPES",
+        "text": "Recipes",
+        "context": "Processor recipes section header"
+      }
+    },
+    "UI_PROCESSOR_TITLE": {
+      "id": "b25fae77-8863-54f9-ad55-6017e3da9ee2",
+      "name": "UI_PROCESSOR_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_PROCESSOR_TITLE",
+        "text": "PROCESSOR",
+        "context": "Processor menu header"
+      }
+    },
+    "UI_QUEST_REQS_NOT_MET": {
+      "id": "e7cf3d8d-1b6b-5500-92ee-0e5d7707e7fe",
+      "name": "UI_QUEST_REQS_NOT_MET",
+      "template": "UIString",
+      "values": {
+        "key": "UI_QUEST_REQS_NOT_MET",
+        "text": "Requirements are not met yet.",
+        "context": "Quest submission blocked notice"
+      }
+    },
+    "UI_RAT_CONTROLS_HELP": {
+      "id": "4ec1b077-6dcf-593e-be61-4de484dc93cd",
+      "name": "UI_RAT_CONTROLS_HELP",
+      "template": "UIString",
+      "values": {
+        "key": "UI_RAT_CONTROLS_HELP",
+        "text": "L-Click: Manage | R-Click: Output\nCtrl+Drag: Bulk | Range: %d tiles",
+        "context": "Rat manager controls help text"
+      }
+    },
+    "UI_RAT_PRIORITY_HELP": {
+      "id": "f2bdd794-f225-55c1-a369-f352dff6223a",
+      "name": "UI_RAT_PRIORITY_HELP",
+      "template": "UIString",
+      "values": {
+        "key": "UI_RAT_PRIORITY_HELP",
+        "text": "Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder",
+        "context": "Rat manager priority instructions"
+      }
+    },
+    "UI_RAT_TITLE": {
+      "id": "62bfcbf0-e1e9-594b-8060-af09f9c78164",
+      "name": "UI_RAT_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_RAT_TITLE",
+        "text": "RAT MANAGER",
+        "context": "Rat manager panel header"
+      }
+    },
+    "UI_SETTINGS_AUDIO": {
+      "id": "18adec4b-30fc-584a-a7a8-6aaf7635c1d8",
+      "name": "UI_SETTINGS_AUDIO",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_AUDIO",
+        "text": "Audio",
+        "context": "Settings Audio tab"
+      }
+    },
+    "UI_SETTINGS_CONTROLS": {
+      "id": "5b0b00ad-c3f9-589c-95d2-4b6d7d3df843",
+      "name": "UI_SETTINGS_CONTROLS",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_CONTROLS",
+        "text": "Controls",
+        "context": "Settings Controls tab"
+      }
+    },
+    "UI_SETTINGS_DISPLAY": {
+      "id": "7dff0487-cdfa-5582-9f01-6896687a61a7",
+      "name": "UI_SETTINGS_DISPLAY",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_DISPLAY",
+        "text": "Display",
+        "context": "Settings Display tab"
+      }
+    },
+    "UI_SETTINGS_DONE": {
+      "id": "b8054adb-4358-5f31-b9a7-2f394ff81419",
+      "name": "UI_SETTINGS_DONE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_DONE",
+        "text": "Done",
+        "context": "Settings Done button"
+      }
+    },
+    "UI_SETTINGS_OFF": {
+      "id": "df6962ff-9e1b-5a3d-9a00-99976cb9336a",
+      "name": "UI_SETTINGS_OFF",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_OFF",
+        "text": "Off",
+        "context": "Settings toggle Off label"
+      }
+    },
+    "UI_SETTINGS_ON": {
+      "id": "e7930ddc-6179-5048-9292-6c0664495cd8",
+      "name": "UI_SETTINGS_ON",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_ON",
+        "text": "On",
+        "context": "Settings toggle On label"
+      }
+    },
+    "UI_SETTINGS_REBIND_HINT": {
+      "id": "570b2474-cff5-594d-bd81-b849fada0d0d",
+      "name": "UI_SETTINGS_REBIND_HINT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_REBIND_HINT",
+        "text": "Click a key to rebind. Press Esc to cancel.",
+        "context": "Settings key rebinding instruction"
+      }
+    },
+    "UI_SETTINGS_RESET": {
+      "id": "4e2441f4-68fe-54e6-b04a-99a10080eab7",
+      "name": "UI_SETTINGS_RESET",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_RESET",
+        "text": "Reset Defaults",
+        "context": "Settings Reset Defaults button"
+      }
+    },
+    "UI_SETTINGS_TEXT_SPEED": {
+      "id": "6e44a9a9-cdef-5e2c-8e8a-8e71770dd34e",
+      "name": "UI_SETTINGS_TEXT_SPEED",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_TEXT_SPEED",
+        "text": "Dialogue Text Speed",
+        "context": "Settings dialogue text speed label"
+      }
+    },
+    "UI_SETTINGS_TITLE": {
+      "id": "74c08aef-a1b5-553c-a49d-c177b0ee253c",
+      "name": "UI_SETTINGS_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_TITLE",
+        "text": "SETTINGS",
+        "context": "Settings panel header"
+      }
+    },
+    "UI_SETTINGS_VSYNC": {
+      "id": "4788301f-b192-5062-85bb-214fba0342a3",
+      "name": "UI_SETTINGS_VSYNC",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_VSYNC",
+        "text": "V-Sync",
+        "context": "Settings V-Sync label"
+      }
+    },
+    "UI_SETTINGS_WINDOW_MODE": {
+      "id": "74285039-5f39-54e9-b750-ad5656ee93c2",
+      "name": "UI_SETTINGS_WINDOW_MODE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_SETTINGS_WINDOW_MODE",
+        "text": "Window Mode",
+        "context": "Settings Window Mode label"
+      }
+    },
+    "UI_START_CANCEL": {
+      "id": "8f34682e-8be6-5979-b05e-19522cb71df7",
+      "name": "UI_START_CANCEL",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_CANCEL",
+        "text": "Cancel",
+        "context": "Dialog Cancel button"
+      }
+    },
+    "UI_START_CREATE": {
+      "id": "42dc578e-2142-55d4-8db1-b58af041061b",
+      "name": "UI_START_CREATE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_CREATE",
+        "text": "Create",
+        "context": "New world dialog Create button"
+      }
+    },
+    "UI_START_DELETE": {
+      "id": "b60bc526-e984-56cf-aea7-b20af364f6c4",
+      "name": "UI_START_DELETE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_DELETE",
+        "text": "Delete",
+        "context": "Delete world confirmation Delete button"
+      }
+    },
+    "UI_START_DELETE_CONFIRM": {
+      "id": "fd3d884c-cccb-5bfa-922e-d4862a4d6e3c",
+      "name": "UI_START_DELETE_CONFIRM",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_DELETE_CONFIRM",
+        "text": "Delete '%s'?\nThis cannot be undone.",
+        "context": "Delete world confirmation prompt"
+      }
+    },
+    "UI_START_ENTER_WORLD_NAME": {
+      "id": "c7f9e493-a8a8-52ec-b2a0-e0ca418807bd",
+      "name": "UI_START_ENTER_WORLD_NAME",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_ENTER_WORLD_NAME",
+        "text": "Enter World Name:",
+        "context": "New world dialog prompt"
+      }
+    },
+    "UI_START_NEW_WORLD": {
+      "id": "17bcd5b8-6fd0-5702-9786-4eb66c6427f3",
+      "name": "UI_START_NEW_WORLD",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_NEW_WORLD",
+        "text": "NEW WORLD",
+        "context": "World list New World button"
+      }
+    },
+    "UI_START_PLAY": {
+      "id": "14b63b0a-bf05-5cda-a819-c6f625654934",
+      "name": "UI_START_PLAY",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_PLAY",
+        "text": "Play",
+        "context": "Start menu Play button"
+      }
+    },
+    "UI_START_QUIT": {
+      "id": "16c95624-ff70-5ed2-b6f9-fc579582c587",
+      "name": "UI_START_QUIT",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_QUIT",
+        "text": "Quit",
+        "context": "Start menu Quit button"
+      }
+    },
+    "UI_START_SELECT_WORLD": {
+      "id": "039488f3-319c-5a3e-9102-f03f4a3e005e",
+      "name": "UI_START_SELECT_WORLD",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_SELECT_WORLD",
+        "text": "SELECT WORLD",
+        "context": "World list panel header"
+      }
+    },
+    "UI_START_SETTINGS": {
+      "id": "a660cb75-ef37-5ea1-bcaf-88b9d66cb44e",
+      "name": "UI_START_SETTINGS",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_SETTINGS",
+        "text": "Settings",
+        "context": "Start menu Settings button"
+      }
+    },
+    "UI_START_SUBTITLE": {
+      "id": "ec88eb02-b151-541d-acf5-0d9c8a1ead7b",
+      "name": "UI_START_SUBTITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_SUBTITLE",
+        "text": "A Cozy Meadow & Automation Tale",
+        "context": "Start menu subtitle"
+      }
+    },
+    "UI_START_TITLE": {
+      "id": "63f57b3b-d66b-5692-8d00-edd8ece3fc14",
+      "name": "UI_START_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_TITLE",
+        "text": "LGD",
+        "context": "Start menu main title"
+      }
+    },
+    "UI_START_WORLD_PLACEHOLDER": {
+      "id": "dc3a01a8-94ff-53bf-ab2f-3fa432c52564",
+      "name": "UI_START_WORLD_PLACEHOLDER",
+      "template": "UIString",
+      "values": {
+        "key": "UI_START_WORLD_PLACEHOLDER",
+        "text": "New World",
+        "context": "New world name input placeholder"
+      }
+    },
+    "UI_TASKBOARD_EMPTY": {
+      "id": "0d3b8a62-73c4-5027-bf36-89dfbc9070a7",
+      "name": "UI_TASKBOARD_EMPTY",
+      "template": "UIString",
+      "values": {
+        "key": "UI_TASKBOARD_EMPTY",
+        "text": "No quests posted yet. Explore the meadow!",
+        "context": "Cottage taskboard empty state"
+      }
+    },
+    "UI_TASKBOARD_TITLE": {
+      "id": "53a51661-d1ac-5bb4-bc80-0d88084fd8be",
+      "name": "UI_TASKBOARD_TITLE",
+      "template": "UIString",
+      "values": {
+        "key": "UI_TASKBOARD_TITLE",
+        "text": "Cottage Taskboard",
+        "context": "Cottage taskboard panel header"
+      }
+    }
+  },
+  "state": {
+    "variables": {
+      "Command.CompleteQuest": {
+        "type": "text",
+        "default": ""
+      },
+      "Command.StartQuest": {
+        "type": "text",
+        "default": ""
+      },
+      "Flags.bucee_arrived": {
+        "type": "boolean",
+        "default": false
+      },
+      "Flags.dads_notes_unlocked": {
+        "type": "boolean",
+        "default": false
+      },
+      "Flags.glider_intro_gift_given": {
+        "type": "boolean",
+        "default": false
+      },
+      "Flags.helpers_unlocked": {
+        "type": "boolean",
+        "default": false
+      },
+      "Flags.herbarium_unlocked": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "relationships": {},
+    "time": {
+      "phases": [
+        "Dawn",
+        "Day",
+        "Dusk",
+        "Night"
+      ],
+      "labels": [
+        "Dawn",
+        "Day",
+        "Dusk",
+        "Night"
+      ],
+      "minutes": [
+        120,
+        660,
+        120,
+        540
+      ],
+      "dayStart": 300,
+      "start": {
+        "day": 1,
+        "phase": "Day",
+        "minute": 0
+      }
+    },
+    "rules": []
+  },
+  "flows": {
+    "0db5748f-bf8f-5a06-9804-a1831df36bd8": {
+      "id": "0db5748f-bf8f-5a06-9804-a1831df36bd8",
+      "name": "glider_q4_complete",
+      "start": [
+        "cebc7686-d35d-5f91-84f1-c9503bf64301"
+      ],
+      "nodes": {
+        "cebc7686-d35d-5f91-84f1-c9503bf64301": {
+          "id": "cebc7686-d35d-5f91-84f1-c9503bf64301",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "You built a Processor! I'm so proud of how far you've brought this meadow, Sweetie.",
+          "line": "GLIDER_Q4_COMPLETE_01",
+          "next": [
+            "3cae5bd6-7445-5bf8-a144-7c2837093654"
+          ]
+        },
+        "3cae5bd6-7445-5bf8-a144-7c2837093654": {
+          "id": "3cae5bd6-7445-5bf8-a144-7c2837093654",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Keep an eye out—with things humming along like this, I have a feeling someone else familiar might drop by soon.",
+          "line": "GLIDER_Q4_COMPLETE_02",
+          "next": []
+        }
+      }
+    },
+    "16dac862-f1a6-59c2-8a9e-961d8aa0beae": {
+      "id": "16dac862-f1a6-59c2-8a9e-961d8aa0beae",
+      "name": "intro_awakening",
+      "start": [
+        "bdcd77c5-a15f-55ac-891b-b73c8a693511"
+      ],
+      "nodes": {
+        "bdcd77c5-a15f-55ac-891b-b73c8a693511": {
+          "id": "bdcd77c5-a15f-55ac-891b-b73c8a693511",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "...",
+          "line": "INTRO_AWAKENING_01",
+          "next": [
+            "326921fd-cd60-59cc-b173-bfdd4017af02"
+          ]
+        },
+        "326921fd-cd60-59cc-b173-bfdd4017af02": {
+          "id": "326921fd-cd60-59cc-b173-bfdd4017af02",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "Where... am I?",
+          "line": "INTRO_AWAKENING_02",
+          "next": [
+            "b37d0507-41e4-54fd-a33f-73eb43ebfc33"
+          ]
+        },
+        "b37d0507-41e4-54fd-a33f-73eb43ebfc33": {
+          "id": "b37d0507-41e4-54fd-a33f-73eb43ebfc33",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "I was just taking a nap, where... is this?",
+          "line": "INTRO_AWAKENING_03",
+          "next": [
+            "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c"
+          ]
+        },
+        "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c": {
+          "id": "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "...",
+          "line": "INTRO_AWAKENING_04",
+          "next": [
+            "e254de3b-5a08-54a2-8c7f-0fbadea0949d"
+          ]
+        },
+        "e254de3b-5a08-54a2-8c7f-0fbadea0949d": {
+          "id": "e254de3b-5a08-54a2-8c7f-0fbadea0949d",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "Dad always tells me to stay calm and gather some information first. Maybe I can get some information from the Squirrel?",
+          "line": "INTRO_AWAKENING_05",
+          "next": []
+        }
+      }
+    },
+    "32e7b63f-f70a-566a-a869-1f39b29072d0": {
+      "id": "32e7b63f-f70a-566a-a869-1f39b29072d0",
+      "name": "glider_q4_wait",
+      "start": [
+        "c9bae3fe-b9bf-5c4c-b3b4-29fa65def87d"
+      ],
+      "nodes": {
+        "c9bae3fe-b9bf-5c4c-b3b4-29fa65def87d": {
+          "id": "c9bae3fe-b9bf-5c4c-b3b4-29fa65def87d",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "You'll need 40 wood, 10 stone, and 200 dandelion tufts to build the Processor. Your helper rats can lend a paw!",
+          "line": "GLIDER_Q4_WAIT_01",
+          "next": []
+        }
+      }
+    },
+    "3418135a-9259-5d18-84ad-4810659df86b": {
+      "id": "3418135a-9259-5d18-84ad-4810659df86b",
+      "name": "glider_q4_start",
+      "start": [
+        "b74ef7c6-4d8a-5c36-80b1-3baba2034533"
+      ],
+      "nodes": {
+        "b74ef7c6-4d8a-5c36-80b1-3baba2034533": {
+          "id": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "A Processor will let you refine materials into new ones—just check the stone deposits around the meadow for stone.",
+          "line": "GLIDER_Q4_START_01",
+          "next": [
+            "34c593e0-ade1-511d-8072-c34695a9e17b"
+          ]
+        },
+        "34c593e0-ade1-511d-8072-c34695a9e17b": {
+          "id": "34c593e0-ade1-511d-8072-c34695a9e17b",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Build a Processor using 40 wood, 10 stone, and 200 dandelion tufts, and come tell me when it's up and running!",
+          "line": "GLIDER_Q4_START_02",
+          "next": []
+        }
+      }
+    },
+    "3a0072a7-037d-5c02-8e85-265b657d4cf1": {
+      "id": "3a0072a7-037d-5c02-8e85-265b657d4cf1",
+      "name": "glider_q2_complete",
+      "start": [
+        "de5d3b55-94d0-567e-9155-b373659c9cd6"
+      ],
+      "nodes": {
+        "de5d3b55-94d0-567e-9155-b373659c9cd6": {
+          "id": "de5d3b55-94d0-567e-9155-b373659c9cd6",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Aww, look how happy your little helper is! They'll harvest and carry things for you while you explore.",
+          "line": "GLIDER_Q2_COMPLETE_01",
+          "next": [
+            "6ee873ee-d797-550b-b793-e17455524785"
+          ]
+        },
+        "6ee873ee-d797-550b-b793-e17455524785": {
+          "id": "6ee873ee-d797-550b-b793-e17455524785",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Here are a few acorns I've been saving—let's get some sturdy wood growing next.",
+          "line": "GLIDER_Q2_COMPLETE_02",
+          "next": []
+        }
+      }
+    },
+    "4b4aa69b-a7e0-5a88-aa25-99c46b2ed772": {
+      "id": "4b4aa69b-a7e0-5a88-aa25-99c46b2ed772",
+      "name": "glider_busy",
+      "start": [
+        "322f5127-faa6-5c07-9368-5c42c43deec1"
+      ],
+      "nodes": {
+        "322f5127-faa6-5c07-9368-5c42c43deec1": {
+          "id": "322f5127-faa6-5c07-9368-5c42c43deec1",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "I don't have any tasks for you right now, Sweetie. Why don't you explore a bit?",
+          "line": "GLIDER_BUSY_01",
+          "next": []
+        }
+      }
+    },
+    "5c204c3d-a10e-573d-bbe4-712510334846": {
+      "id": "5c204c3d-a10e-573d-bbe4-712510334846",
+      "name": "glider_greeting",
+      "start": [
+        "fffdd005-b308-546d-a190-267a31f2ffff"
+      ],
+      "nodes": {
+        "fffdd005-b308-546d-a190-267a31f2ffff": {
+          "id": "fffdd005-b308-546d-a190-267a31f2ffff",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Hello again, Sweetie! How can I help?",
+          "line": "GLIDER_GREETING_01",
+          "next": []
+        }
+      }
+    },
+    "6d9a398e-5c25-5290-aaf7-373517d0b35b": {
+      "id": "6d9a398e-5c25-5290-aaf7-373517d0b35b",
+      "name": "glider_reveal",
+      "start": [
+        "706d5d6a-00cb-557a-89d0-44cf9684b079"
+      ],
+      "nodes": {
+        "706d5d6a-00cb-557a-89d0-44cf9684b079": {
+          "id": "706d5d6a-00cb-557a-89d0-44cf9684b079",
+          "type": "dialogue",
+          "speaker": "GliderUnknown",
+          "text": "Hey Sweetie!",
+          "line": "GLIDER_REVEAL_01",
+          "next": [
+            "d500949e-595b-5cd8-87a4-bbc2256f9953"
+          ]
+        },
+        "d500949e-595b-5cd8-87a4-bbc2256f9953": {
+          "id": "d500949e-595b-5cd8-87a4-bbc2256f9953",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "Oh! Um, Hi?",
+          "line": "GLIDER_REVEAL_02",
+          "next": [
+            "7a552432-b6e4-57f7-bb90-1e02184a42bb"
+          ]
+        },
+        "7a552432-b6e4-57f7-bb90-1e02184a42bb": {
+          "id": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
+          "type": "dialogue",
+          "speaker": "GliderUnknown",
+          "text": "…",
+          "line": "GLIDER_REVEAL_03",
+          "next": [
+            "9005b662-0570-5e88-9a75-d597f6f1d0b9"
+          ]
+        },
+        "9005b662-0570-5e88-9a75-d597f6f1d0b9": {
+          "id": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "Hello?",
+          "line": "GLIDER_REVEAL_04",
+          "next": [
+            "62d9258d-2c96-5d16-831c-6b1574a7d699"
+          ]
+        },
+        "62d9258d-2c96-5d16-831c-6b1574a7d699": {
+          "id": "62d9258d-2c96-5d16-831c-6b1574a7d699",
+          "type": "dialogue",
+          "speaker": "GliderUnknown",
+          "text": "Oh, sorry about that Sweetie, what’s your name?",
+          "line": "GLIDER_REVEAL_05",
+          "next": [
+            "f98b43f8-6608-538b-8de6-c35ad5227e57"
+          ]
+        },
+        "f98b43f8-6608-538b-8de6-c35ad5227e57": {
+          "id": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "I…don’t remember…",
+          "line": "GLIDER_REVEAL_06",
+          "next": [
+            "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b"
+          ]
+        },
+        "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b": {
+          "id": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
+          "type": "dialogue",
+          "speaker": "GliderUnknown",
+          "text": "Awww, that’s alright Sweetie, my name’s… Glider! Yes, Glider is my name.",
+          "line": "GLIDER_REVEAL_07",
+          "next": [
+            "38486e2b-32fc-5611-ba1e-b818dd0ced2f"
+          ]
+        },
+        "38486e2b-32fc-5611-ba1e-b818dd0ced2f": {
+          "id": "38486e2b-32fc-5611-ba1e-b818dd0ced2f",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "I’ll help you get things started around here. Let me know if you have any questions! Here are some dandelion tufts to get you started.",
+          "line": "GLIDER_REVEAL_08",
+          "next": []
+        }
+      }
+    },
+    "8ac45e95-250d-54c4-a495-04c839ebc03c": {
+      "id": "8ac45e95-250d-54c4-a495-04c839ebc03c",
+      "name": "glider_q3_start",
+      "start": [
+        "3a50ef29-ff76-50f7-b9b2-8b179ac94e02"
+      ],
+      "nodes": {
+        "3a50ef29-ff76-50f7-b9b2-8b179ac94e02": {
+          "id": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Plant those acorns in the meadow. Trees take a little longer to grow, but each mature tree gives 3 wood!",
+          "line": "GLIDER_Q3_START_01",
+          "next": [
+            "b7e2a8ef-8243-598e-af76-dee15693187a"
+          ]
+        },
+        "b7e2a8ef-8243-598e-af76-dee15693187a": {
+          "id": "b7e2a8ef-8243-598e-af76-dee15693187a",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Once you gather 20 wood, build a Storage Barrel so you and your helper rats have a tidy place to keep supplies.",
+          "line": "GLIDER_Q3_START_02",
+          "next": []
+        }
+      }
+    },
+    "9a57436a-9912-5c98-8039-8ae2a4d50095": {
+      "id": "9a57436a-9912-5c98-8039-8ae2a4d50095",
+      "name": "glider_q1_wait",
+      "start": [
+        "ebed8056-5d87-507a-89d9-2ccb3559fe18"
+      ],
+      "nodes": {
+        "ebed8056-5d87-507a-89d9-2ccb3559fe18": {
+          "id": "ebed8056-5d87-507a-89d9-2ccb3559fe18",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Take your time, Sweetie. Plant your tufts and harvest them as they regrow—bring me 10 whenever you're ready.",
+          "line": "GLIDER_Q1_WAIT_01",
+          "next": []
+        }
+      }
+    },
+    "a0ccce04-9809-5a25-9d48-9d7b70896085": {
+      "id": "a0ccce04-9809-5a25-9d48-9d7b70896085",
+      "name": "lgd_arc_overview",
+      "start": [
+        "24e6c8c4-5d90-5a38-b543-cbb71831aae9"
+      ],
+      "nodes": {
+        "24e6c8c4-5d90-5a38-b543-cbb71831aae9": {
+          "id": "24e6c8c4-5d90-5a38-b543-cbb71831aae9",
+          "type": "call",
+          "flow": "16dac862-f1a6-59c2-8a9e-961d8aa0beae",
+          "next": [
+            "8f3e1f4b-7a78-5e79-ace1-ee0e1c1c191d"
+          ]
+        },
+        "8f3e1f4b-7a78-5e79-ace1-ee0e1c1c191d": {
+          "id": "8f3e1f4b-7a78-5e79-ace1-ee0e1c1c191d",
+          "type": "call",
+          "flow": "6d9a398e-5c25-5290-aaf7-373517d0b35b",
+          "next": [
+            "4f2818cd-e60b-579e-87c2-5610b1419238"
+          ]
+        },
+        "4f2818cd-e60b-579e-87c2-5610b1419238": {
+          "id": "4f2818cd-e60b-579e-87c2-5610b1419238",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Flags.glider_intro_gift_given"
+                },
+                "op": "=",
+                "value": {
+                  "lit": true
+                }
+              }
+            ],
+            "source": "Flags.glider_intro_gift_given = true"
+          },
+          "next": [
+            "721c1839-a55a-5b90-8593-96df4a739a1c"
+          ]
+        },
+        "721c1839-a55a-5b90-8593-96df4a739a1c": {
+          "id": "721c1839-a55a-5b90-8593-96df4a739a1c",
+          "type": "call",
+          "flow": "f348c9d3-9f92-5176-8297-4feafbac8cfe",
+          "next": [
+            "e758b677-ac1e-5523-86e8-1ef46de60981"
+          ]
+        },
+        "e758b677-ac1e-5523-86e8-1ef46de60981": {
+          "id": "e758b677-ac1e-5523-86e8-1ef46de60981",
+          "type": "hub",
+          "label": "Q1 Active",
+          "next": [
+            "c4e15739-9923-57b2-9d25-498b1dad5fdb",
+            "108cba20-9841-541e-80e8-f67d50691a3c"
+          ],
+          "choices": [
+            {
+              "id": "50a4cb8e-af41-51c6-9d29-1b366eb6d390",
+              "text": "Check in with Glider (Wait)"
+            },
+            {
+              "id": "fb6be16b-a7e5-5a38-b5c8-762cbf55a61d",
+              "text": "Turn in 10 Dandelion Tufts"
+            }
+          ]
+        },
+        "c4e15739-9923-57b2-9d25-498b1dad5fdb": {
+          "id": "c4e15739-9923-57b2-9d25-498b1dad5fdb",
+          "type": "call",
+          "flow": "9a57436a-9912-5c98-8039-8ae2a4d50095",
+          "next": [
+            "108cba20-9841-541e-80e8-f67d50691a3c"
+          ]
+        },
+        "108cba20-9841-541e-80e8-f67d50691a3c": {
+          "id": "108cba20-9841-541e-80e8-f67d50691a3c",
+          "type": "call",
+          "flow": "d0b710b9-55da-5ba9-8e01-4c8879dff5ca",
+          "next": [
+            "7e647d62-78fd-5265-a441-8ca7c2dd9fcb"
+          ]
+        },
+        "7e647d62-78fd-5265-a441-8ca7c2dd9fcb": {
+          "id": "7e647d62-78fd-5265-a441-8ca7c2dd9fcb",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Flags.herbarium_unlocked"
+                },
+                "op": "=",
+                "value": {
+                  "lit": true
+                }
+              }
+            ],
+            "source": "Flags.herbarium_unlocked = true"
+          },
+          "next": [
+            "1caa4c1d-a835-5eb2-8c6a-9e19a822c9b0"
+          ]
+        },
+        "1caa4c1d-a835-5eb2-8c6a-9e19a822c9b0": {
+          "id": "1caa4c1d-a835-5eb2-8c6a-9e19a822c9b0",
+          "type": "call",
+          "flow": "f8269bc0-7103-5f56-bcda-54d12dd8f658",
+          "next": [
+            "31e19c8d-2f21-5e82-9575-c58c24b1dcbb"
+          ]
+        },
+        "31e19c8d-2f21-5e82-9575-c58c24b1dcbb": {
+          "id": "31e19c8d-2f21-5e82-9575-c58c24b1dcbb",
+          "type": "hub",
+          "label": "Q2 Active",
+          "next": [
+            "c5316cf7-a09d-5e8a-b520-95b4b3b27997",
+            "3dd06403-eb31-5407-8386-92edee95743d"
+          ],
+          "choices": [
+            {
+              "id": "59e21c3a-3174-5cc0-9bc1-f2efea02677b",
+              "text": "Check in with Glider (Wait)"
+            },
+            {
+              "id": "38ad653b-47a9-560f-a8cd-41d575746602",
+              "text": "Complete Shrooms & Helpers"
+            }
+          ]
+        },
+        "c5316cf7-a09d-5e8a-b520-95b4b3b27997": {
+          "id": "c5316cf7-a09d-5e8a-b520-95b4b3b27997",
+          "type": "call",
+          "flow": "ae25baf4-11c9-5d5a-9d02-7d9ab02c2245",
+          "next": [
+            "3dd06403-eb31-5407-8386-92edee95743d"
+          ]
+        },
+        "3dd06403-eb31-5407-8386-92edee95743d": {
+          "id": "3dd06403-eb31-5407-8386-92edee95743d",
+          "type": "call",
+          "flow": "3a0072a7-037d-5c02-8e85-265b657d4cf1",
+          "next": [
+            "e4d11b74-5b48-5786-a8d0-c8d57ef20730"
+          ]
+        },
+        "e4d11b74-5b48-5786-a8d0-c8d57ef20730": {
+          "id": "e4d11b74-5b48-5786-a8d0-c8d57ef20730",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Flags.helpers_unlocked"
+                },
+                "op": "=",
+                "value": {
+                  "lit": true
+                }
+              }
+            ],
+            "source": "Flags.helpers_unlocked = true"
+          },
+          "next": [
+            "c00eaa9b-89a6-509d-947f-cf37efd73985"
+          ]
+        },
+        "c00eaa9b-89a6-509d-947f-cf37efd73985": {
+          "id": "c00eaa9b-89a6-509d-947f-cf37efd73985",
+          "type": "call",
+          "flow": "8ac45e95-250d-54c4-a495-04c839ebc03c",
+          "next": [
+            "38b78a3e-a158-5441-a0de-7d66fcbd0745"
+          ]
+        },
+        "38b78a3e-a158-5441-a0de-7d66fcbd0745": {
+          "id": "38b78a3e-a158-5441-a0de-7d66fcbd0745",
+          "type": "hub",
+          "label": "Q3 Active",
+          "next": [
+            "4b81abaf-4bd7-5e9a-be73-6e00a03ff49e",
+            "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58"
+          ],
+          "choices": [
+            {
+              "id": "0e3ff3f9-c5fe-5830-8481-5939f92317b6",
+              "text": "Check in with Glider (Wait)"
+            },
+            {
+              "id": "51780e0d-6ae1-5dea-9f14-689842197597",
+              "text": "Complete Trees & Acorns"
+            }
+          ]
+        },
+        "4b81abaf-4bd7-5e9a-be73-6e00a03ff49e": {
+          "id": "4b81abaf-4bd7-5e9a-be73-6e00a03ff49e",
+          "type": "call",
+          "flow": "a66367ca-3838-5a2f-8ff2-c22a51a31ee3",
+          "next": [
+            "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58"
+          ]
+        },
+        "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58": {
+          "id": "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58",
+          "type": "call",
+          "flow": "f77deca4-38f0-5e59-9270-001eff73505f",
+          "next": [
+            "3b9bdf9e-097a-5537-aa00-385f8579ea15"
+          ]
+        },
+        "3b9bdf9e-097a-5537-aa00-385f8579ea15": {
+          "id": "3b9bdf9e-097a-5537-aa00-385f8579ea15",
+          "type": "call",
+          "flow": "3418135a-9259-5d18-84ad-4810659df86b",
+          "next": [
+            "705e8b7f-203f-59f6-8604-33efe2e110cf"
+          ]
+        },
+        "705e8b7f-203f-59f6-8604-33efe2e110cf": {
+          "id": "705e8b7f-203f-59f6-8604-33efe2e110cf",
+          "type": "hub",
+          "label": "Q4 Active",
+          "next": [
+            "80c4aacb-b2cd-58f5-a668-60ddad565cc0",
+            "a2b1de7b-437f-5c61-910c-b35092c4f65b"
+          ],
+          "choices": [
+            {
+              "id": "3f356d91-20aa-5456-846f-5e0301917d81",
+              "text": "Check in with Glider (Wait)"
+            },
+            {
+              "id": "a4504d7a-d914-568d-905a-70d600fa11f1",
+              "text": "Complete The Processor"
+            }
+          ]
+        },
+        "80c4aacb-b2cd-58f5-a668-60ddad565cc0": {
+          "id": "80c4aacb-b2cd-58f5-a668-60ddad565cc0",
+          "type": "call",
+          "flow": "32e7b63f-f70a-566a-a869-1f39b29072d0",
+          "next": [
+            "a2b1de7b-437f-5c61-910c-b35092c4f65b"
+          ]
+        },
+        "a2b1de7b-437f-5c61-910c-b35092c4f65b": {
+          "id": "a2b1de7b-437f-5c61-910c-b35092c4f65b",
+          "type": "call",
+          "flow": "0db5748f-bf8f-5a06-9804-a1831df36bd8",
+          "next": [
+            "67a9c890-72a9-5efe-9174-8d34cdc60a60"
+          ]
+        },
+        "67a9c890-72a9-5efe-9174-8d34cdc60a60": {
+          "id": "67a9c890-72a9-5efe-9174-8d34cdc60a60",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Flags.bucee_arrived"
+                },
+                "op": "=",
+                "value": {
+                  "lit": true
+                }
+              },
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Flags.dads_notes_unlocked"
+                },
+                "op": "=",
+                "value": {
+                  "lit": true
+                }
+              }
+            ],
+            "source": "Flags.bucee_arrived = true\nFlags.dads_notes_unlocked = true"
+          },
+          "next": [
+            "e8ce53f6-9197-5d04-a881-a444bd3dade8"
+          ]
+        },
+        "e8ce53f6-9197-5d04-a881-a444bd3dade8": {
+          "id": "e8ce53f6-9197-5d04-a881-a444bd3dade8",
+          "type": "hub",
+          "label": "Post-Arc Glider Talk",
+          "next": [
+            "269dc1db-02ec-5d94-9575-0b54822c429b",
+            "78ffb6b0-a41d-558c-8e87-c42d7b0bb12c"
+          ],
+          "choices": [
+            {
+              "id": "70e218c0-3bdb-5355-a026-f4d41285b6ca",
+              "text": "Repeat Greeting"
+            },
+            {
+              "id": "8efcaa00-8be1-5bb1-a376-b672a7111d47",
+              "text": "No Active Quests (Busy)"
+            }
+          ]
+        },
+        "269dc1db-02ec-5d94-9575-0b54822c429b": {
+          "id": "269dc1db-02ec-5d94-9575-0b54822c429b",
+          "type": "call",
+          "flow": "5c204c3d-a10e-573d-bbe4-712510334846",
+          "next": []
+        },
+        "78ffb6b0-a41d-558c-8e87-c42d7b0bb12c": {
+          "id": "78ffb6b0-a41d-558c-8e87-c42d7b0bb12c",
+          "type": "call",
+          "flow": "4b4aa69b-a7e0-5a88-aa25-99c46b2ed772",
+          "next": []
+        }
+      }
+    },
+    "a66367ca-3838-5a2f-8ff2-c22a51a31ee3": {
+      "id": "a66367ca-3838-5a2f-8ff2-c22a51a31ee3",
+      "name": "glider_q3_wait",
+      "start": [
+        "8f5756f7-1727-5848-8181-82901cbcae63"
+      ],
+      "nodes": {
+        "8f5756f7-1727-5848-8181-82901cbcae63": {
+          "id": "8f5756f7-1727-5848-8181-82901cbcae63",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Trees need a little patience, Sweetie. Build a Storage Barrel once you have 20 wood, then come back to me!",
+          "line": "GLIDER_Q3_WAIT_01",
+          "next": []
+        }
+      }
+    },
+    "ae25baf4-11c9-5d5a-9d02-7d9ab02c2245": {
+      "id": "ae25baf4-11c9-5d5a-9d02-7d9ab02c2245",
+      "name": "glider_q2_wait",
+      "start": [
+        "99cb00cc-d934-5dcd-81d4-fa04a10ab42e"
+      ],
+      "nodes": {
+        "99cb00cc-d934-5dcd-81d4-fa04a10ab42e": {
+          "id": "99cb00cc-d934-5dcd-81d4-fa04a10ab42e",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Once you place a Mushroom House using 50 shrooms, come let me know!",
+          "line": "GLIDER_Q2_WAIT_01",
+          "next": []
+        }
+      }
+    },
+    "d0b710b9-55da-5ba9-8e01-4c8879dff5ca": {
+      "id": "d0b710b9-55da-5ba9-8e01-4c8879dff5ca",
+      "name": "glider_q1_complete",
+      "start": [
+        "8e7b6969-97e8-568e-b68b-a6aa8b050fbf"
+      ],
+      "nodes": {
+        "8e7b6969-97e8-568e-b68b-a6aa8b050fbf": {
+          "id": "8e7b6969-97e8-568e-b68b-a6aa8b050fbf",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Look at you go! You're a natural at tending this meadow.",
+          "line": "GLIDER_Q1_COMPLETE_01",
+          "next": [
+            "6adee26c-feea-52c7-afb1-c6795436ad84"
+          ]
+        },
+        "6adee26c-feea-52c7-afb1-c6795436ad84": {
+          "id": "6adee26c-feea-52c7-afb1-c6795436ad84",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Here are some shrooms to get you started on something even cozier. Talk to me again when you're ready for the next step!",
+          "line": "GLIDER_Q1_COMPLETE_02",
+          "next": []
+        }
+      }
+    },
+    "f348c9d3-9f92-5176-8297-4feafbac8cfe": {
+      "id": "f348c9d3-9f92-5176-8297-4feafbac8cfe",
+      "name": "glider_q1_start",
+      "start": [
+        "9d809202-69c8-5919-878b-10712c532f18"
+      ],
+      "nodes": {
+        "9d809202-69c8-5919-878b-10712c532f18": {
+          "id": "9d809202-69c8-5919-878b-10712c532f18",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Try planting those dandelion tufts in the meadow! Once they bloom, you can harvest them again and again.",
+          "line": "GLIDER_Q1_START_01",
+          "next": [
+            "38e323be-0273-5a47-9bdd-98569846290c"
+          ]
+        },
+        "38e323be-0273-5a47-9bdd-98569846290c": {
+          "id": "38e323be-0273-5a47-9bdd-98569846290c",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Bring me 10 dandelion tufts when you have them, Sweetie. I have something special to share with you.",
+          "line": "GLIDER_Q1_START_02",
+          "next": []
+        }
+      }
+    },
+    "f77deca4-38f0-5e59-9270-001eff73505f": {
+      "id": "f77deca4-38f0-5e59-9270-001eff73505f",
+      "name": "glider_q3_complete",
+      "start": [
+        "3a603a97-3336-5b1e-bfad-acfeae9977a2"
+      ],
+      "nodes": {
+        "3a603a97-3336-5b1e-bfad-acfeae9977a2": {
+          "id": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Wonderful! Everything feels so much more organized with a Storage Barrel.",
+          "line": "GLIDER_Q3_COMPLETE_01",
+          "next": [
+            "2b6a2482-efda-588d-80d1-ca58db50d1d8"
+          ]
+        },
+        "2b6a2482-efda-588d-80d1-ca58db50d1d8": {
+          "id": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "You're ready for a Processor now—I've unlocked its blueprint and a recipe to turn wood into acorns!",
+          "line": "GLIDER_Q3_COMPLETE_02",
+          "next": []
+        }
+      }
+    },
+    "f8269bc0-7103-5f56-bcda-54d12dd8f658": {
+      "id": "f8269bc0-7103-5f56-bcda-54d12dd8f658",
+      "name": "glider_q2_start",
+      "start": [
+        "2dbeb5a9-bb14-54e3-b653-3c98cccfb663"
+      ],
+      "nodes": {
+        "2dbeb5a9-bb14-54e3-b653-3c98cccfb663": {
+          "id": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "You shouldn't have to do all the harvesting by yourself, Sweetie.",
+          "line": "GLIDER_Q2_START_01",
+          "next": [
+            "11d8eaf5-0923-5284-961a-47bf936304a3"
+          ]
+        },
+        "11d8eaf5-0923-5284-961a-47bf936304a3": {
+          "id": "11d8eaf5-0923-5284-961a-47bf936304a3",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Grow those shrooms until you have 50, then build a Mushroom House! A little helper rat will move right in to help tend your crops.",
+          "line": "GLIDER_Q2_START_02",
+          "next": []
+        }
+      }
+    }
+  }
+}

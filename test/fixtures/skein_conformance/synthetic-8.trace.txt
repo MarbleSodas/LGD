@@ -1,0 +1,612 @@
+TAGS Child Shopkeeper,Treasure
+TAGS Keeper Shopkeeper,Quest
+PORTRAIT Keeper media/keeper.f1bbcd88.webp
+IMAGE Keeper 0 media/sketch.0a1b2c3d.png Sketch, first pass
+IMAGE Keeper 1 media/ref.9f8e7d6c.jpg Ref
+TAGS Stranger Brave,Shopkeeper,Treasure,Quest
+S0 day=1 phase=Dawn s=0 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S1 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S2 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S3 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S4 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S5 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S6 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S7 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S8 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S9 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
+S10 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,true,false,true,true,1,0
+S11 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,-9,false,true,true,1,0
+S12 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,-9,false,true,true,1,0
+S13 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,-9,false,true,true,1,0
+S14 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,-9,false,true,true,1,0
+S15 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,-9,false,true,true,1,0
+S16 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,-9,false,true,true,1,0
+S17 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,1,false,true,true,false,true,1,-1,1,false,true,true,false,true,-9,false,true,true,1,0
+S18 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,-9,false,true,true,1,0
+S19 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,false,true,-9,false,true,true,1,0
+S20 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,false,true,-9,false,true,true,1,0
+S21 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,false,true,-9,false,true,true,1,0
+S22 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,false,true,-9,false,true,true,1,0
+S23 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,true,true,-9,false,true,true,1,0
+S24 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,true,true,-9,false,true,true,1,0
+S25 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,true,true,-9,false,true,true,1,0
+S26 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,false,true,-9,false,true,true,1,0
+SAVE {"changes":{"prop:Child.Energy":0,"prop:Child.Title":1,"prop:Fisher.Brave":0,"prop:Fisher.Energy":0,"prop:Fisher.Title":1,"prop:Guild.Power":-2,"prop:Guild.Title":1,"prop:Keeper.Brave":2,"prop:Keeper.Energy":1,"prop:Keeper.Title":1,"prop:Stranger.Title":0,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Fisher:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true,"var:World.Label":2,"var:World.Missing":0,"var:World.Ratio":-9,"var:World.Storm":2},"day":2,"phase":"Dawn","seconds":25890,"rng":3031320257}
+LOG Time → Day 1, Day
+LOG Time → Day 1, Dusk
+LOG Time → Day 1, Night
+LOG Time → Day 2, Dawn
+LOG Rule “Rule 0”
+LOG Rule “Rule 2” for Keeper
+LOG Rule “Rule 2” for Fisher
+LOG Rule “Rule 2” for Child
+LOG Rule “Rule 2” for Stranger
+FLOW flow-0-78914d65 seed=0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Day/0/7:26
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true},"day":4,"phase":"Dusk","seconds":0,"rng":1199754444}
+FLOW flow-0-78914d65 seed=1
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dusk/0/12:31
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true},"day":7,"phase":"Dusk","seconds":0,"rng":758928751}
+FLOW flow-0-78914d65 seed=2
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Day/0/7:26
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true},"day":4,"phase":"Day","seconds":0,"rng":2213634369}
+FLOW flow-0-78914d65 seed=3
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dusk/0/12:31
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true},"day":8,"phase":"Dawn","seconds":0,"rng":3604398790}
+FLOW flow-0-78914d65 seed=4
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Day/0/7:26
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":false},"day":4,"phase":"Day","seconds":0,"rng":3227538595}
+FLOW flow-0-78914d65 seed=5
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=0 t=7/Dusk/0/12:31
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true},"day":7,"phase":"Dusk","seconds":0,"rng":2786737203}
+FLOW flow-1-b4c38880 seed=0
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":24301}
+FLOW flow-1-b4c38880 seed=1
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":2654435761}
+FLOW flow-1-b4c38880 seed=2
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":1013904226}
+FLOW flow-1-b4c38880 seed=3
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":3668339987}
+FLOW flow-1-b4c38880 seed=4
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":2027808452}
+FLOW flow-1-b4c38880 seed=5
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":387276917}
+FLOW flow-2-53170311 seed=0
+LINE f2n0-01eb9211 Keeper "Line f2n0-01eb9211 true" #L_f2n0-01eb9211 [0:f2n4-391ddfea:#-] playing=flow-2-53170311 flow=flow-2-53170311 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Day/0/7:26
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true,"visit:f2n0-01eb9211":1,"visit:f2n4-391ddfea":1},"day":4,"phase":"Dusk","seconds":0,"rng":1199754444}
+FLOW flow-2-53170311 seed=1
+LINE f2n0-01eb9211 Keeper "Line f2n0-01eb9211 true" #L_f2n0-01eb9211 [0:f2n4-391ddfea:#-] playing=flow-2-53170311 flow=flow-2-53170311 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dusk/0/12:31
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true,"visit:f2n0-01eb9211":1,"visit:f2n4-391ddfea":1},"day":7,"phase":"Dusk","seconds":0,"rng":758928751}
+FLOW flow-2-53170311 seed=2
+LINE f2n0-01eb9211 Keeper "Line f2n0-01eb9211 true" #L_f2n0-01eb9211 [0:f2n4-391ddfea:#-] playing=flow-2-53170311 flow=flow-2-53170311 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Day/0/7:26
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true,"visit:f2n0-01eb9211":1,"visit:f2n4-391ddfea":1},"day":4,"phase":"Day","seconds":0,"rng":2213634369}
+FLOW flow-2-53170311 seed=3
+LINE f2n0-01eb9211 Keeper "Line f2n0-01eb9211 true" #L_f2n0-01eb9211 [0:f2n4-391ddfea:#-] playing=flow-2-53170311 flow=flow-2-53170311 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dusk/0/12:31
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true,"visit:f2n0-01eb9211":1,"visit:f2n4-391ddfea":1},"day":8,"phase":"Dawn","seconds":0,"rng":3604398790}
+FLOW flow-2-53170311 seed=4
+LINE f2n0-01eb9211 Keeper "Line f2n0-01eb9211 true" #L_f2n0-01eb9211 [0:f2n4-391ddfea:#-] playing=flow-2-53170311 flow=flow-2-53170311 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Day/0/7:26
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Night/0/14:54
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Day/0/7:26
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":false,"visit:f2n0-01eb9211":1,"visit:f2n4-391ddfea":1},"day":4,"phase":"Day","seconds":0,"rng":3227538595}
+FLOW flow-2-53170311 seed=5
+LINE f2n0-01eb9211 Keeper "Line f2n0-01eb9211 true" #L_f2n0-01eb9211 [0:f2n4-391ddfea:#-] playing=flow-2-53170311 flow=flow-2-53170311 depth=0 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=1/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=2/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=3/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=4/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=5/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=6/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dawn/0/0:0
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dusk/0/12:31
+CHOICE f0n0-700e3ff3 [0:f0n0-700e3ff3:Hub f0n0-700e3ff3#-] playing=flow-0-78914d65 flow=flow-0-78914d65 depth=1 t=7/Dusk/0/12:31
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Title":1,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true,"visit:f2n0-01eb9211":1,"visit:f2n4-391ddfea":1},"day":7,"phase":"Dusk","seconds":0,"rng":2786737203}
+FLOW flow-3-590c231d seed=0
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick  f3n6-3053b363~1#C_f3n6-3053b363_1 | 1:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/1200/0:20
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Day/1200/7:46
+LINE f3n1-be538a94 Child "Line f3n1-be538a94Calm. Day time 0.5" #L_f3n1-be538a94 [0:f3n7-d40a23e0:#-] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Day/2400/8:6
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Day/3600/8:26
+END f3n6-3053b363 playing=- flow=flow-3-590c231d depth=0 t=1/Dusk/0/12:31
+SAVE {"changes":{"prop:Fisher.Brave":-1,"prop:Keeper.Energy":0,"var:World.Label":2,"var:World.Missing":true,"var:World.Storm":2,"visit:f3n0-8a11283e":1,"visit:f3n6-3053b363~1":1,"visit:f3n6-3053b363~2":1},"day":1,"phase":"Dusk","seconds":0,"rng":24301}
+FLOW flow-3-590c231d seed=1
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick  f3n6-3053b363~1#C_f3n6-3053b363_1 | 1:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/1200/0:20
+LINE f3n1-be538a94 Child "Line f3n1-be538a94Calm. Dawn time 0.5" #L_f3n1-be538a94 [0:f3n7-d40a23e0:#-] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/2400/0:40
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick  f3n6-3053b363~1#C_f3n6-3053b363_1] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/3600/1:0
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dusk/1200/12:51
+END f3n6-3053b363 playing=- flow=flow-3-590c231d depth=0 t=1/Dusk/1200/12:51
+SAVE {"changes":{"prop:Fisher.Brave":-1,"prop:Keeper.Energy":0,"var:World.Label":2,"var:World.Missing":true,"var:World.Storm":2,"visit:f3n0-8a11283e":1,"visit:f3n6-3053b363~1":1,"visit:f3n6-3053b363~2":1},"day":1,"phase":"Dusk","seconds":1200,"rng":2654435761}
+FLOW flow-3-590c231d seed=2
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick  f3n6-3053b363~1#C_f3n6-3053b363_1 | 1:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/1200/0:20
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/2400/0:40
+LINE f3n1-be538a94 Child "Line f3n1-be538a94Calm. Day time 0.5" #L_f3n1-be538a94 [0:f3n7-d40a23e0:#-] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Day/1200/7:46
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Day/2400/8:6
+END f3n6-3053b363 playing=- flow=flow-3-590c231d depth=0 t=1/Day/2400/8:6
+SAVE {"changes":{"prop:Fisher.Brave":-1,"prop:Keeper.Energy":0,"var:World.Label":2,"var:World.Missing":true,"var:World.Storm":2,"visit:f3n0-8a11283e":1,"visit:f3n6-3053b363~1":1,"visit:f3n6-3053b363~2":1},"day":1,"phase":"Day","seconds":2400,"rng":1013904226}
+FLOW flow-3-590c231d seed=3
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick  f3n6-3053b363~1#C_f3n6-3053b363_1 | 1:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/1200/0:20
+LINE f3n1-be538a94 Child "Line f3n1-be538a94Calm. Dusk time 0.5" #L_f3n1-be538a94 [0:f3n7-d40a23e0:#-] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dusk/1200/12:51
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick true f3n6-3053b363~1#C_f3n6-3053b363_1] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dusk/2400/13:11
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dusk/3600/13:31
+END f3n6-3053b363 playing=- flow=flow-3-590c231d depth=0 t=2/Dawn/0/0:0
+SAVE {"changes":{"prop:Child.Title":1,"prop:Fisher.Brave":-1,"prop:Fisher.Title":1,"prop:Keeper.Energy":0,"prop:Keeper.Title":1,"prop:Stranger.Title":1,"rel:Character->Character.Trust:Child:Stranger":0,"rel:Character->Character.Trust:Keeper:Fisher":true,"var:World.Label":2,"var:World.Missing":true,"var:World.Storm":2,"visit:f3n0-8a11283e":1,"visit:f3n6-3053b363~1":1,"visit:f3n6-3053b363~2":1},"day":2,"phase":"Dawn","seconds":0,"rng":1204938504}
+FLOW flow-3-590c231d seed=4
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick  f3n6-3053b363~1#C_f3n6-3053b363_1 | 1:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/1200/0:20
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/2400/0:40
+LINE f3n1-be538a94 Child "Line f3n1-be538a94Calm. Dawn time 0.5" #L_f3n1-be538a94 [0:f3n7-d40a23e0:#-] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/3600/1:0
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Day/1200/7:46
+END f3n6-3053b363 playing=- flow=flow-3-590c231d depth=0 t=1/Day/1200/7:46
+SAVE {"changes":{"prop:Fisher.Brave":-1,"prop:Keeper.Energy":0,"var:World.Label":2,"var:World.Missing":true,"var:World.Storm":2,"visit:f3n0-8a11283e":1,"visit:f3n6-3053b363~1":1,"visit:f3n6-3053b363~2":1},"day":1,"phase":"Day","seconds":1200,"rng":2027808452}
+FLOW flow-3-590c231d seed=5
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick  f3n6-3053b363~1#C_f3n6-3053b363_1 | 1:f3n4-941fe2cd:Pick f3n6-3053b363~2#C_f3n6-3053b363_2] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/1200/0:20
+LINE f3n1-be538a94 Child "Line f3n1-be538a94Calm. Dawn time 0.5" #L_f3n1-be538a94 [0:f3n7-d40a23e0:#-] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dawn/2400/0:40
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [0:f3n7-d40a23e0:Pick true f3n6-3053b363~1#C_f3n6-3053b363_1] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dusk/1200/12:51
+LINE f3n6-3053b363 Stranger "Line f3n6-3053b363" #L_f3n6-3053b363 [] playing=flow-3-590c231d flow=flow-3-590c231d depth=0 t=1/Dusk/2400/13:11
+END f3n6-3053b363 playing=- flow=flow-3-590c231d depth=0 t=1/Dusk/2400/13:11
+SAVE {"changes":{"prop:Fisher.Brave":-1,"prop:Keeper.Energy":0,"var:World.Label":2,"var:World.Missing":true,"var:World.Storm":2,"visit:f3n0-8a11283e":1,"visit:f3n6-3053b363~1":1,"visit:f3n6-3053b363~2":1},"day":1,"phase":"Dusk","seconds":2400,"rng":387276917}
+RESTORE true false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,true,true,true,false,true,-9,false,true,true,1,0
+EDGE0 1 Day 0 7:26
+DAYS0 5 Day 3810 8:29
+EDGE1 1 Dawn 26700 7:25
+DAYS1 5 Day 3750 8:28

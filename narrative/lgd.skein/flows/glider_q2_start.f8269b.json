@@ -1,0 +1,48 @@
+{
+  "format": "skein.flow",
+  "id": "f8269bc0-7103-5f56-bcda-54d12dd8f658",
+  "name": "glider_q2_start",
+  "linePrefix": "GLIDER_Q2_START",
+  "order": 6,
+  "nodes": {
+    "2dbeb5a9-bb14-54e3-b653-3c98cccfb663": {
+      "id": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "You shouldn't have to do all the harvesting by yourself, Sweetie.",
+        "lineId": "GLIDER_Q2_START_01"
+      }
+    },
+    "11d8eaf5-0923-5284-961a-47bf936304a3": {
+      "id": "11d8eaf5-0923-5284-961a-47bf936304a3",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 260
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Grow those shrooms until you have 50, then build a Mushroom House! A little helper rat will move right in to help tend your crops.",
+        "lineId": "GLIDER_Q2_START_02"
+      }
+    }
+  },
+  "edges": {
+    "2ba66099-6943-58b7-9a87-ef83fcffbca5": {
+      "id": "2ba66099-6943-58b7-9a87-ef83fcffbca5",
+      "source": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
+      "target": "11d8eaf5-0923-5284-961a-47bf936304a3",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "order": 0
+    }
+  },
+  "frames": {},
+  "comments": {},
+  "tests": {}
+}

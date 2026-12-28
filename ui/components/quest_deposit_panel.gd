@@ -28,6 +28,9 @@ func _ready() -> void:
 	add_to_group("quest_panel")
 	complete_button.pressed.connect(_on_complete_pressed)
 	close_button.pressed.connect(_on_close_pressed)
+	if SkeinManager:
+		SkeinManager.bind_text(complete_button, "UI_COMMON_COMPLETE")
+		SkeinManager.bind_text(close_button, "UI_COMMON_CLOSE")
 	complete_button.disabled = true
 	_resolve_game_ui()
 

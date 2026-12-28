@@ -1,0 +1,1370 @@
+{
+  "format": "skein.project",
+  "schemaVersion": 10,
+  "meta": {
+    "id": "2582ec9d-71a7-529f-84dc-ae4e2bfe6456",
+    "name": "LGD",
+    "description": "Single source of truth for all player-facing text in LGD.",
+    "createdAt": "2026-12-26T00:00:00.000Z"
+  },
+  "templates": {
+    "7afad206-fe53-5829-9cdd-61f2a0aceacb": {
+      "id": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "name": "Character",
+      "technicalName": "Character",
+      "order": 0,
+      "properties": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": {
+          "id": "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0",
+          "name": "Speaker Label",
+          "technicalName": "speaker_label",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 0
+        },
+        "e4172de4-dd04-585a-8072-be6595673266": {
+          "id": "e4172de4-dd04-585a-8072-be6595673266",
+          "name": "Portrait Resource",
+          "technicalName": "portrait_res",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": false,
+          "order": 1
+        }
+      }
+    },
+    "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c": {
+      "id": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "name": "Quest",
+      "technicalName": "Quest",
+      "order": 1,
+      "properties": {
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": {
+          "id": "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01",
+          "name": "Quest ID",
+          "technicalName": "quest_id",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": false,
+          "order": 0
+        },
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": {
+          "id": "adf77ff7-24c1-5cad-871e-2570c52fe206",
+          "name": "Title",
+          "technicalName": "title",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 1
+        },
+        "71a6d191-bfd3-5831-a925-046413836ebc": {
+          "id": "71a6d191-bfd3-5831-a925-046413836ebc",
+          "name": "Description",
+          "technicalName": "description",
+          "type": "longText",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 2
+        }
+      }
+    },
+    "66fb8fee-6378-5cf1-82fd-ff246543c753": {
+      "id": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "name": "Item",
+      "technicalName": "Item",
+      "order": 2,
+      "properties": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": {
+          "id": "1299f46d-fe28-5693-9250-f89868c5567f",
+          "name": "Item ID",
+          "technicalName": "item_id",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": false,
+          "order": 0
+        },
+        "bc8f7254-b028-5642-9d01-e7291db25108": {
+          "id": "bc8f7254-b028-5642-9d01-e7291db25108",
+          "name": "Display Name",
+          "technicalName": "display_name",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 1
+        },
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": {
+          "id": "19542565-f489-5271-8cd2-3e2cc5d9a576",
+          "name": "Description",
+          "technicalName": "description",
+          "type": "longText",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 2
+        }
+      }
+    },
+    "76f8bba2-44cc-512e-bcf4-bf87c37c157e": {
+      "id": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "name": "Buildable",
+      "technicalName": "Buildable",
+      "order": 3,
+      "properties": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": {
+          "id": "b7ce805b-794f-550d-a6d3-33e300679766",
+          "name": "Buildable ID",
+          "technicalName": "buildable_id",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": false,
+          "order": 0
+        },
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": {
+          "id": "9d231830-c6f8-5321-92eb-a5e8746b81e9",
+          "name": "Display Name",
+          "technicalName": "display_name",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 1
+        },
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": {
+          "id": "e445be71-7866-50f1-a934-d0af04a6aaa2",
+          "name": "Description",
+          "technicalName": "description",
+          "type": "longText",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 2
+        }
+      }
+    },
+    "8df99593-b780-504d-8be1-b0293b203b65": {
+      "id": "8df99593-b780-504d-8be1-b0293b203b65",
+      "name": "UI String",
+      "technicalName": "UIString",
+      "order": 4,
+      "properties": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": {
+          "id": "357cb8bd-a55e-59a0-8841-1b5d3434a8a3",
+          "name": "Key",
+          "technicalName": "key",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": false,
+          "order": 0
+        },
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": {
+          "id": "70667ac2-0174-5bbd-a0e2-aa33f0d16532",
+          "name": "Text",
+          "technicalName": "text",
+          "type": "longText",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 1
+        },
+        "ff292839-5fb1-59ea-8c51-267993068623": {
+          "id": "ff292839-5fb1-59ea-8c51-267993068623",
+          "name": "Context",
+          "technicalName": "context",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": false,
+          "order": 2
+        }
+      }
+    },
+    "6348422b-d2e7-5f7b-802a-1fd9a071b8aa": {
+      "id": "6348422b-d2e7-5f7b-802a-1fd9a071b8aa",
+      "name": "Tip",
+      "technicalName": "Tip",
+      "order": 5,
+      "properties": {
+        "9bfb5126-920c-5dca-a8aa-e3a742f6ed08": {
+          "id": "9bfb5126-920c-5dca-a8aa-e3a742f6ed08",
+          "name": "Tip ID",
+          "technicalName": "tip_id",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": false,
+          "order": 0
+        },
+        "d3ddee2e-71ee-5992-a6e5-5476ad457bbd": {
+          "id": "d3ddee2e-71ee-5992-a6e5-5476ad457bbd",
+          "name": "Title",
+          "technicalName": "title",
+          "type": "text",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 1
+        },
+        "c29ee8cb-68f3-5524-b8e1-f399e0b8c4ec": {
+          "id": "c29ee8cb-68f3-5524-b8e1-f399e0b8c4ec",
+          "name": "Body",
+          "technicalName": "body",
+          "type": "longText",
+          "defaultValue": "",
+          "mutable": false,
+          "translatable": true,
+          "order": 2
+        }
+      }
+    }
+  },
+  "entities": {
+    "d51eae8d-767c-5c3e-9562-afb8fed770f8": {
+      "id": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+      "name": "Glider",
+      "technicalName": "Glider",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "order": 0,
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Glider",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/glider_portrait.tres"
+      }
+    },
+    "e5facea8-e93b-5af7-b958-b96eb853c607": {
+      "id": "e5facea8-e93b-5af7-b958-b96eb853c607",
+      "name": "??? (Glider)",
+      "technicalName": "GliderUnknown",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "order": 1,
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "???",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/glider_portrait.tres"
+      }
+    },
+    "3b51782d-6871-5cfd-8676-db474b982264": {
+      "id": "3b51782d-6871-5cfd-8676-db474b982264",
+      "name": "Hana",
+      "technicalName": "Hana",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "order": 2,
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Hana",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/player_portrait.tres"
+      }
+    },
+    "44778728-34b3-58a8-b004-b738b28c37be": {
+      "id": "44778728-34b3-58a8-b004-b738b28c37be",
+      "name": "??? (Hana)",
+      "technicalName": "HanaUnknown",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "order": 3,
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "???",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/player_portrait.tres"
+      }
+    },
+    "ecece5ba-d0aa-5fec-97f0-545edf255671": {
+      "id": "ecece5ba-d0aa-5fec-97f0-545edf255671",
+      "name": "Getting Started",
+      "technicalName": "Quest_quest_getting_started",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "order": 4,
+      "values": {
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_getting_started",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Getting Started",
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Plant the dandelion tufts Glider gave you, harvest them as they regrow, and bring 10 dandelion tufts back to Glider."
+      }
+    },
+    "eec26e46-02a4-53f2-825f-af5a0347d484": {
+      "id": "eec26e46-02a4-53f2-825f-af5a0347d484",
+      "name": "Shrooms & Helper Mouse Huts",
+      "technicalName": "Quest_quest_shrooms_and_helpers",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "order": 5,
+      "values": {
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_shrooms_and_helpers",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Shrooms & Helper Mouse Huts",
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Plant your shrooms, harvest more as they regrow, and build a Mushroom House (50 Shrooms) to invite a Helper Rat."
+      }
+    },
+    "a5baccec-302e-5070-ad57-005e12173947": {
+      "id": "a5baccec-302e-5070-ad57-005e12173947",
+      "name": "The Processor",
+      "technicalName": "Quest_quest_the_processor",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "order": 6,
+      "values": {
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_the_processor",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "The Processor",
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Gather wood, stone, and dandelion tufts to build a Processor (40 Wood, 10 Stone, 200 Dandelion Tufts)."
+      }
+    },
+    "e6e6ade0-a416-58cf-a30f-0a11a7afbefa": {
+      "id": "e6e6ade0-a416-58cf-a30f-0a11a7afbefa",
+      "name": "Trees & Acorns",
+      "technicalName": "Quest_quest_trees_and_acorns",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "order": 7,
+      "values": {
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_trees_and_acorns",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Trees & Acorns",
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Plant your acorns, chop mature trees for wood, and construct a Storage Barrel (20 Wood)."
+      }
+    },
+    "e0fefb7e-fa75-57c5-8066-1c8f9b0eb6d4": {
+      "id": "e0fefb7e-fa75-57c5-8066-1c8f9b0eb6d4",
+      "name": "Acorn",
+      "technicalName": "Item_acorn",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "order": 8,
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "acorn",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Acorn",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A small nut from a tree. Can be processed or planted."
+      }
+    },
+    "195ae9de-5812-549a-81fb-a6b4fa4ee5ff": {
+      "id": "195ae9de-5812-549a-81fb-a6b4fa4ee5ff",
+      "name": "Dandelion Tuft",
+      "technicalName": "Item_dandelion_tuft",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "order": 9,
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "dandelion_tuft",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Dandelion Tuft",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A soft tuft from a dandelion."
+      }
+    },
+    "1f783ee4-78a6-590f-afa0-4d38217c4172": {
+      "id": "1f783ee4-78a6-590f-afa0-4d38217c4172",
+      "name": "Shroom",
+      "technicalName": "Item_shroom",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "order": 10,
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "shroom",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Shroom",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A fresh mushroom."
+      }
+    },
+    "be5a43d1-23a7-5b9d-9273-a73d805574f8": {
+      "id": "be5a43d1-23a7-5b9d-9273-a73d805574f8",
+      "name": "Stone",
+      "technicalName": "Item_stone",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "order": 11,
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "stone",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Stone",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A solid piece of stone."
+      }
+    },
+    "167ec06e-3080-58f3-9442-2f7938ee883e": {
+      "id": "167ec06e-3080-58f3-9442-2f7938ee883e",
+      "name": "Wood",
+      "technicalName": "Item_wood",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "order": 12,
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "wood",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Wood",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A standard piece of wood."
+      }
+    },
+    "cb76fd1e-6346-5078-ba62-81674bbf05bf": {
+      "id": "cb76fd1e-6346-5078-ba62-81674bbf05bf",
+      "name": "Storage Barrel",
+      "technicalName": "Buildable_barrel",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "order": 13,
+      "values": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": "barrel",
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Storage Barrel",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "50ea32f2-0bf3-55bf-8551-7b510f229880": {
+      "id": "50ea32f2-0bf3-55bf-8551-7b510f229880",
+      "name": "Cozy Cottage",
+      "technicalName": "Buildable_cozy_cottage",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "order": 14,
+      "values": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": "cozy_cottage",
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Cozy Cottage",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "324a7144-0bd5-5731-becc-876390542eac": {
+      "id": "324a7144-0bd5-5731-becc-876390542eac",
+      "name": "Dandelion",
+      "technicalName": "Buildable_dandelion",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "order": 15,
+      "values": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": "dandelion",
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Dandelion",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "4119e88e-2cc8-53f1-8a5b-6e82e12f8917": {
+      "id": "4119e88e-2cc8-53f1-8a5b-6e82e12f8917",
+      "name": "Mushroom House",
+      "technicalName": "Buildable_mushroom_house",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "order": 16,
+      "values": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": "mushroom_house",
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Mushroom House",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "3cb293c2-7d25-581e-8f62-9021b0402897": {
+      "id": "3cb293c2-7d25-581e-8f62-9021b0402897",
+      "name": "Mushroom",
+      "technicalName": "Buildable_mushroom_plant",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "order": 17,
+      "values": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": "mushroom_plant",
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Mushroom",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "e348d783-c6b3-532b-98f7-8972676d2200": {
+      "id": "e348d783-c6b3-532b-98f7-8972676d2200",
+      "name": "Processor",
+      "technicalName": "Buildable_processor",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "order": 18,
+      "values": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": "processor",
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Processor",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "945ccfbf-abea-5f6e-be79-098c3694ac8a": {
+      "id": "945ccfbf-abea-5f6e-be79-098c3694ac8a",
+      "name": "Stone Deposit",
+      "technicalName": "Buildable_stone_deposit",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "order": 19,
+      "values": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": "stone_deposit",
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Stone Deposit",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "d85a269a-d81f-5398-b1de-4a5ff2a3db5b": {
+      "id": "d85a269a-d81f-5398-b1de-4a5ff2a3db5b",
+      "name": "Tree",
+      "technicalName": "Buildable_tree",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "order": 20,
+      "values": {
+        "b7ce805b-794f-550d-a6d3-33e300679766": "tree",
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Tree",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "6f4e3598-8213-5b83-8fad-7d0dfcb4fedf": {
+      "id": "6f4e3598-8213-5b83-8fad-7d0dfcb4fedf",
+      "name": "Tip: build_menu_hotbar_assign",
+      "technicalName": "Tip_build_menu_hotbar_assign",
+      "templateId": "6348422b-d2e7-5f7b-802a-1fd9a071b8aa",
+      "order": 21,
+      "values": {
+        "9bfb5126-920c-5dca-a8aa-e3a742f6ed08": "build_menu_hotbar_assign",
+        "d3ddee2e-71ee-5992-a6e5-5476ad457bbd": "Hint",
+        "c29ee8cb-68f3-5524-b8e1-f399e0b8c4ec": "Press on a hotbar key while hovering over a build selection to assign it to the hotbar"
+      }
+    },
+    "af7b8e07-82fb-5140-84b0-dffbfd3846f9": {
+      "id": "af7b8e07-82fb-5140-84b0-dffbfd3846f9",
+      "name": "UI_BUILD_SEARCH",
+      "technicalName": "UI_BUILD_SEARCH",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 22,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_BUILD_SEARCH",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Search...",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Build menu search placeholder"
+      }
+    },
+    "4e91e742-d058-515a-bb00-1536b06e8242": {
+      "id": "4e91e742-d058-515a-bb00-1536b06e8242",
+      "name": "UI_BUILD_TITLE",
+      "technicalName": "UI_BUILD_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 23,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_BUILD_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "BUILD",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Build menu header"
+      }
+    },
+    "bdd27ec5-638c-56ad-b003-f2fc3278ff98": {
+      "id": "bdd27ec5-638c-56ad-b003-f2fc3278ff98",
+      "name": "UI_CALENDAR_GLIDER_PREFIX",
+      "technicalName": "UI_CALENDAR_GLIDER_PREFIX",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 24,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_GLIDER_PREFIX",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Glider right now: ",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Prefix before Glider's current schedule phase"
+      }
+    },
+    "c6ee6a78-95d3-5385-9a3b-662874e8fa33": {
+      "id": "c6ee6a78-95d3-5385-9a3b-662874e8fa33",
+      "name": "UI_CALENDAR_GLIDER_SCHEDULE",
+      "technicalName": "UI_CALENDAR_GLIDER_SCHEDULE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 25,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_GLIDER_SCHEDULE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Glider's Schedule",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Cottage calendar Glider schedule header"
+      }
+    },
+    "d800b7d5-677c-5e54-bf59-fbbd98e14cee": {
+      "id": "d800b7d5-677c-5e54-bf59-fbbd98e14cee",
+      "name": "UI_CALENDAR_SEASON",
+      "technicalName": "UI_CALENDAR_SEASON",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 26,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_SEASON",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Meadow Season — Day 1",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Cottage calendar season banner"
+      }
+    },
+    "12896153-1f76-52a7-b3ed-6882e6edf5f6": {
+      "id": "12896153-1f76-52a7-b3ed-6882e6edf5f6",
+      "name": "UI_CALENDAR_TITLE",
+      "technicalName": "UI_CALENDAR_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 27,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Cottage Calendar",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Cottage calendar panel header"
+      }
+    },
+    "cddf91ac-35b1-567c-bb05-92932ee706c2": {
+      "id": "cddf91ac-35b1-567c-bb05-92932ee706c2",
+      "name": "UI_COMMON_CLOSE",
+      "technicalName": "UI_COMMON_CLOSE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 28,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_COMMON_CLOSE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Close",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Generic panel Close button"
+      }
+    },
+    "1dcac7fd-41b4-524e-a710-6583561c836b": {
+      "id": "1dcac7fd-41b4-524e-a710-6583561c836b",
+      "name": "UI_COMMON_COMPLETE",
+      "technicalName": "UI_COMMON_COMPLETE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 29,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_COMMON_COMPLETE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Complete",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit Complete button"
+      }
+    },
+    "1112c15b-1971-5f7f-a15b-30a5a4e61f95": {
+      "id": "1112c15b-1971-5f7f-a15b-30a5a4e61f95",
+      "name": "UI_COMMON_DEPOSIT",
+      "technicalName": "UI_COMMON_DEPOSIT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 30,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_COMMON_DEPOSIT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Deposit",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest requirement row Deposit button"
+      }
+    },
+    "88908c90-733d-5247-a3ca-8c998493cee2": {
+      "id": "88908c90-733d-5247-a3ca-8c998493cee2",
+      "name": "UI_COMMON_GOT_IT",
+      "technicalName": "UI_COMMON_GOT_IT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 31,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_COMMON_GOT_IT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Got it!",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Tutorial tip acknowledgement button"
+      }
+    },
+    "b0ec6326-6ad8-508c-aef0-ea59d479a73f": {
+      "id": "b0ec6326-6ad8-508c-aef0-ea59d479a73f",
+      "name": "UI_COMMON_HINT",
+      "technicalName": "UI_COMMON_HINT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 32,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_COMMON_HINT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Hint",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Default tutorial tip header"
+      }
+    },
+    "ea124620-c6e6-5b0b-ac18-9a701fe08685": {
+      "id": "ea124620-c6e6-5b0b-ac18-9a701fe08685",
+      "name": "UI_COMMON_SORT",
+      "technicalName": "UI_COMMON_SORT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 33,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_COMMON_SORT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Sort",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Inventory/container Sort button"
+      }
+    },
+    "07488ed0-27b4-526a-84f8-f0ba19e94ba7": {
+      "id": "07488ed0-27b4-526a-84f8-f0ba19e94ba7",
+      "name": "UI_CONTAINER_TITLE",
+      "technicalName": "UI_CONTAINER_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 34,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CONTAINER_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "CONTAINER",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Storage container panel header"
+      }
+    },
+    "a761b63a-b063-5116-9c73-9e5af1bdedec": {
+      "id": "a761b63a-b063-5116-9c73-9e5af1bdedec",
+      "name": "UI_GLIDER_SCHED_AFTERNOON",
+      "technicalName": "UI_GLIDER_SCHED_AFTERNOON",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 35,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_GLIDER_SCHED_AFTERNOON",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Afternoon — Meadow Forage",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Glider afternoon schedule label"
+      }
+    },
+    "893ff8a4-05f1-5116-9e3d-d81a83ac4c94": {
+      "id": "893ff8a4-05f1-5116-9e3d-d81a83ac4c94",
+      "name": "UI_GLIDER_SCHED_EVENING",
+      "technicalName": "UI_GLIDER_SCHED_EVENING",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 36,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_GLIDER_SCHED_EVENING",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Evening — Indoors at Cottage",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Glider evening schedule label"
+      }
+    },
+    "d399b382-aab6-514b-a5b4-935309be4d67": {
+      "id": "d399b382-aab6-514b-a5b4-935309be4d67",
+      "name": "UI_GLIDER_SCHED_HOME",
+      "technicalName": "UI_GLIDER_SCHED_HOME",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 37,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_GLIDER_SCHED_HOME",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Home Meadow",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Glider schedule label when no cottage is built"
+      }
+    },
+    "4fbd70cb-2e6b-51f3-bc32-e4fab540b916": {
+      "id": "4fbd70cb-2e6b-51f3-bc32-e4fab540b916",
+      "name": "UI_GLIDER_SCHED_MORNING",
+      "technicalName": "UI_GLIDER_SCHED_MORNING",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 38,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_GLIDER_SCHED_MORNING",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Morning — Cottage Yard",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Glider morning schedule label"
+      }
+    },
+    "8025b73d-a7e4-5f05-85e6-35ac1f93436b": {
+      "id": "8025b73d-a7e4-5f05-85e6-35ac1f93436b",
+      "name": "UI_HINT_BUILD",
+      "technicalName": "UI_HINT_BUILD",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 39,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HINT_BUILD",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Build",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Controls hint label for build menu key"
+      }
+    },
+    "01fbcddb-03ff-5b15-9292-aa796bdfe42e": {
+      "id": "01fbcddb-03ff-5b15-9292-aa796bdfe42e",
+      "name": "UI_HINT_DISMANTLE",
+      "technicalName": "UI_HINT_DISMANTLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 40,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HINT_DISMANTLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Dismantle",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Controls hint label for dismantle key"
+      }
+    },
+    "f610e211-a20f-50a3-afe9-429efc0b4e4a": {
+      "id": "f610e211-a20f-50a3-afe9-429efc0b4e4a",
+      "name": "UI_HINT_INTERACT",
+      "technicalName": "UI_HINT_INTERACT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 41,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HINT_INTERACT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Interact",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Controls hint label for interact key"
+      }
+    },
+    "6eaac522-6072-52bb-9c81-2d6fb265cf1a": {
+      "id": "6eaac522-6072-52bb-9c81-2d6fb265cf1a",
+      "name": "UI_HINT_INVENTORY",
+      "technicalName": "UI_HINT_INVENTORY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 42,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HINT_INVENTORY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Inventory",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Controls hint label for inventory key"
+      }
+    },
+    "6d970356-9b92-525f-b3c3-29ebe28e61de": {
+      "id": "6d970356-9b92-525f-b3c3-29ebe28e61de",
+      "name": "UI_HINT_MOVE",
+      "technicalName": "UI_HINT_MOVE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 43,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HINT_MOVE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "WASD: Move",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Start menu controls hint: movement"
+      }
+    },
+    "eecca220-69f0-56df-b655-9e116ce72e9e": {
+      "id": "eecca220-69f0-56df-b655-9e116ce72e9e",
+      "name": "UI_INVENTORY_TITLE",
+      "technicalName": "UI_INVENTORY_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 44,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_INVENTORY_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "INVENTORY",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Inventory panel header"
+      }
+    },
+    "7d1591fc-ef63-5605-a1ac-560bd8fd88ff": {
+      "id": "7d1591fc-ef63-5605-a1ac-560bd8fd88ff",
+      "name": "UI_NPC_ACTION_PROMPT",
+      "technicalName": "UI_NPC_ACTION_PROMPT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 45,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_NPC_ACTION_PROMPT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "What would you like to do?",
+        "ff292839-5fb1-59ea-8c51-267993068623": "NPC action menu default prompt"
+      }
+    },
+    "14b477ba-8350-50ba-9a3f-ad88d7e4b559": {
+      "id": "14b477ba-8350-50ba-9a3f-ad88d7e4b559",
+      "name": "UI_NPC_QUEST_ACTION",
+      "technicalName": "UI_NPC_QUEST_ACTION",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 46,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_NPC_QUEST_ACTION",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Quest",
+        "ff292839-5fb1-59ea-8c51-267993068623": "NPC action menu Quest button"
+      }
+    },
+    "f460efa9-6ab6-57b5-9bec-8139fd50ef61": {
+      "id": "f460efa9-6ab6-57b5-9bec-8139fd50ef61",
+      "name": "UI_PAUSE_QUIT",
+      "technicalName": "UI_PAUSE_QUIT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 47,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_PAUSE_QUIT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Quit Game",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu Quit Game button"
+      }
+    },
+    "a654d6bb-aefb-5a63-a015-03c65a0e1a8e": {
+      "id": "a654d6bb-aefb-5a63-a015-03c65a0e1a8e",
+      "name": "UI_PAUSE_RESUME",
+      "technicalName": "UI_PAUSE_RESUME",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 48,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_PAUSE_RESUME",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Resume",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu Resume button"
+      }
+    },
+    "4cf44816-15bd-5f47-a945-3463994a1823": {
+      "id": "4cf44816-15bd-5f47-a945-3463994a1823",
+      "name": "UI_PAUSE_RETURN_MENU",
+      "technicalName": "UI_PAUSE_RETURN_MENU",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 49,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_PAUSE_RETURN_MENU",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Return to Menu",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu Return to Menu button"
+      }
+    },
+    "82889033-5fe4-5810-9103-4a7c7b7fd8fb": {
+      "id": "82889033-5fe4-5810-9103-4a7c7b7fd8fb",
+      "name": "UI_PAUSE_SETTINGS",
+      "technicalName": "UI_PAUSE_SETTINGS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 50,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_PAUSE_SETTINGS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Settings",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu Settings button"
+      }
+    },
+    "4cb57150-eaac-50c0-9d50-98f440d66220": {
+      "id": "4cb57150-eaac-50c0-9d50-98f440d66220",
+      "name": "UI_PAUSE_TITLE",
+      "technicalName": "UI_PAUSE_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 51,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_PAUSE_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "PAUSED",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu header"
+      }
+    },
+    "2174c3a4-425e-508b-934f-2748b1512bfc": {
+      "id": "2174c3a4-425e-508b-934f-2748b1512bfc",
+      "name": "UI_PROCESSOR_RECIPES",
+      "technicalName": "UI_PROCESSOR_RECIPES",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 52,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_PROCESSOR_RECIPES",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Recipes",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Processor recipes section header"
+      }
+    },
+    "b25fae77-8863-54f9-ad55-6017e3da9ee2": {
+      "id": "b25fae77-8863-54f9-ad55-6017e3da9ee2",
+      "name": "UI_PROCESSOR_TITLE",
+      "technicalName": "UI_PROCESSOR_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 53,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_PROCESSOR_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "PROCESSOR",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Processor menu header"
+      }
+    },
+    "e7cf3d8d-1b6b-5500-92ee-0e5d7707e7fe": {
+      "id": "e7cf3d8d-1b6b-5500-92ee-0e5d7707e7fe",
+      "name": "UI_QUEST_REQS_NOT_MET",
+      "technicalName": "UI_QUEST_REQS_NOT_MET",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 54,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_REQS_NOT_MET",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Requirements are not met yet.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest submission blocked notice"
+      }
+    },
+    "4ec1b077-6dcf-593e-be61-4de484dc93cd": {
+      "id": "4ec1b077-6dcf-593e-be61-4de484dc93cd",
+      "name": "UI_RAT_CONTROLS_HELP",
+      "technicalName": "UI_RAT_CONTROLS_HELP",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 55,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_RAT_CONTROLS_HELP",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "L-Click: Manage | R-Click: Output\nCtrl+Drag: Bulk | Range: %d tiles",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager controls help text"
+      }
+    },
+    "f2bdd794-f225-55c1-a369-f352dff6223a": {
+      "id": "f2bdd794-f225-55c1-a369-f352dff6223a",
+      "name": "UI_RAT_PRIORITY_HELP",
+      "technicalName": "UI_RAT_PRIORITY_HELP",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 56,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_RAT_PRIORITY_HELP",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager priority instructions"
+      }
+    },
+    "62bfcbf0-e1e9-594b-8060-af09f9c78164": {
+      "id": "62bfcbf0-e1e9-594b-8060-af09f9c78164",
+      "name": "UI_RAT_TITLE",
+      "technicalName": "UI_RAT_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 57,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_RAT_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "RAT MANAGER",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager panel header"
+      }
+    },
+    "18adec4b-30fc-584a-a7a8-6aaf7635c1d8": {
+      "id": "18adec4b-30fc-584a-a7a8-6aaf7635c1d8",
+      "name": "UI_SETTINGS_AUDIO",
+      "technicalName": "UI_SETTINGS_AUDIO",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 58,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_AUDIO",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Audio",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings Audio tab"
+      }
+    },
+    "5b0b00ad-c3f9-589c-95d2-4b6d7d3df843": {
+      "id": "5b0b00ad-c3f9-589c-95d2-4b6d7d3df843",
+      "name": "UI_SETTINGS_CONTROLS",
+      "technicalName": "UI_SETTINGS_CONTROLS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 59,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_CONTROLS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Controls",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings Controls tab"
+      }
+    },
+    "7dff0487-cdfa-5582-9f01-6896687a61a7": {
+      "id": "7dff0487-cdfa-5582-9f01-6896687a61a7",
+      "name": "UI_SETTINGS_DISPLAY",
+      "technicalName": "UI_SETTINGS_DISPLAY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 60,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_DISPLAY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Display",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings Display tab"
+      }
+    },
+    "b8054adb-4358-5f31-b9a7-2f394ff81419": {
+      "id": "b8054adb-4358-5f31-b9a7-2f394ff81419",
+      "name": "UI_SETTINGS_DONE",
+      "technicalName": "UI_SETTINGS_DONE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 61,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_DONE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Done",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings Done button"
+      }
+    },
+    "df6962ff-9e1b-5a3d-9a00-99976cb9336a": {
+      "id": "df6962ff-9e1b-5a3d-9a00-99976cb9336a",
+      "name": "UI_SETTINGS_OFF",
+      "technicalName": "UI_SETTINGS_OFF",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 62,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_OFF",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Off",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings toggle Off label"
+      }
+    },
+    "e7930ddc-6179-5048-9292-6c0664495cd8": {
+      "id": "e7930ddc-6179-5048-9292-6c0664495cd8",
+      "name": "UI_SETTINGS_ON",
+      "technicalName": "UI_SETTINGS_ON",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 63,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_ON",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "On",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings toggle On label"
+      }
+    },
+    "570b2474-cff5-594d-bd81-b849fada0d0d": {
+      "id": "570b2474-cff5-594d-bd81-b849fada0d0d",
+      "name": "UI_SETTINGS_REBIND_HINT",
+      "technicalName": "UI_SETTINGS_REBIND_HINT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 64,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_REBIND_HINT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Click a key to rebind. Press Esc to cancel.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings key rebinding instruction"
+      }
+    },
+    "4e2441f4-68fe-54e6-b04a-99a10080eab7": {
+      "id": "4e2441f4-68fe-54e6-b04a-99a10080eab7",
+      "name": "UI_SETTINGS_RESET",
+      "technicalName": "UI_SETTINGS_RESET",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 65,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_RESET",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Reset Defaults",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings Reset Defaults button"
+      }
+    },
+    "6e44a9a9-cdef-5e2c-8e8a-8e71770dd34e": {
+      "id": "6e44a9a9-cdef-5e2c-8e8a-8e71770dd34e",
+      "name": "UI_SETTINGS_TEXT_SPEED",
+      "technicalName": "UI_SETTINGS_TEXT_SPEED",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 66,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_TEXT_SPEED",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Dialogue Text Speed",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings dialogue text speed label"
+      }
+    },
+    "74c08aef-a1b5-553c-a49d-c177b0ee253c": {
+      "id": "74c08aef-a1b5-553c-a49d-c177b0ee253c",
+      "name": "UI_SETTINGS_TITLE",
+      "technicalName": "UI_SETTINGS_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 67,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "SETTINGS",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings panel header"
+      }
+    },
+    "4788301f-b192-5062-85bb-214fba0342a3": {
+      "id": "4788301f-b192-5062-85bb-214fba0342a3",
+      "name": "UI_SETTINGS_VSYNC",
+      "technicalName": "UI_SETTINGS_VSYNC",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 68,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_VSYNC",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "V-Sync",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings V-Sync label"
+      }
+    },
+    "74285039-5f39-54e9-b750-ad5656ee93c2": {
+      "id": "74285039-5f39-54e9-b750-ad5656ee93c2",
+      "name": "UI_SETTINGS_WINDOW_MODE",
+      "technicalName": "UI_SETTINGS_WINDOW_MODE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 69,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_SETTINGS_WINDOW_MODE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Window Mode",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Settings Window Mode label"
+      }
+    },
+    "8f34682e-8be6-5979-b05e-19522cb71df7": {
+      "id": "8f34682e-8be6-5979-b05e-19522cb71df7",
+      "name": "UI_START_CANCEL",
+      "technicalName": "UI_START_CANCEL",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 70,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_CANCEL",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Cancel",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Dialog Cancel button"
+      }
+    },
+    "42dc578e-2142-55d4-8db1-b58af041061b": {
+      "id": "42dc578e-2142-55d4-8db1-b58af041061b",
+      "name": "UI_START_CREATE",
+      "technicalName": "UI_START_CREATE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 71,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_CREATE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Create",
+        "ff292839-5fb1-59ea-8c51-267993068623": "New world dialog Create button"
+      }
+    },
+    "b60bc526-e984-56cf-aea7-b20af364f6c4": {
+      "id": "b60bc526-e984-56cf-aea7-b20af364f6c4",
+      "name": "UI_START_DELETE",
+      "technicalName": "UI_START_DELETE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 72,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_DELETE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Delete",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Delete world confirmation Delete button"
+      }
+    },
+    "fd3d884c-cccb-5bfa-922e-d4862a4d6e3c": {
+      "id": "fd3d884c-cccb-5bfa-922e-d4862a4d6e3c",
+      "name": "UI_START_DELETE_CONFIRM",
+      "technicalName": "UI_START_DELETE_CONFIRM",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 73,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_DELETE_CONFIRM",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Delete '%s'?\nThis cannot be undone.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Delete world confirmation prompt"
+      }
+    },
+    "c7f9e493-a8a8-52ec-b2a0-e0ca418807bd": {
+      "id": "c7f9e493-a8a8-52ec-b2a0-e0ca418807bd",
+      "name": "UI_START_ENTER_WORLD_NAME",
+      "technicalName": "UI_START_ENTER_WORLD_NAME",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 74,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_ENTER_WORLD_NAME",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Enter World Name:",
+        "ff292839-5fb1-59ea-8c51-267993068623": "New world dialog prompt"
+      }
+    },
+    "17bcd5b8-6fd0-5702-9786-4eb66c6427f3": {
+      "id": "17bcd5b8-6fd0-5702-9786-4eb66c6427f3",
+      "name": "UI_START_NEW_WORLD",
+      "technicalName": "UI_START_NEW_WORLD",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 75,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_NEW_WORLD",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "NEW WORLD",
+        "ff292839-5fb1-59ea-8c51-267993068623": "World list New World button"
+      }
+    },
+    "14b63b0a-bf05-5cda-a819-c6f625654934": {
+      "id": "14b63b0a-bf05-5cda-a819-c6f625654934",
+      "name": "UI_START_PLAY",
+      "technicalName": "UI_START_PLAY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 76,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_PLAY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Play",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Start menu Play button"
+      }
+    },
+    "16c95624-ff70-5ed2-b6f9-fc579582c587": {
+      "id": "16c95624-ff70-5ed2-b6f9-fc579582c587",
+      "name": "UI_START_QUIT",
+      "technicalName": "UI_START_QUIT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 77,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_QUIT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Quit",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Start menu Quit button"
+      }
+    },
+    "039488f3-319c-5a3e-9102-f03f4a3e005e": {
+      "id": "039488f3-319c-5a3e-9102-f03f4a3e005e",
+      "name": "UI_START_SELECT_WORLD",
+      "technicalName": "UI_START_SELECT_WORLD",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 78,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_SELECT_WORLD",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "SELECT WORLD",
+        "ff292839-5fb1-59ea-8c51-267993068623": "World list panel header"
+      }
+    },
+    "a660cb75-ef37-5ea1-bcaf-88b9d66cb44e": {
+      "id": "a660cb75-ef37-5ea1-bcaf-88b9d66cb44e",
+      "name": "UI_START_SETTINGS",
+      "technicalName": "UI_START_SETTINGS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 79,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_SETTINGS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Settings",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Start menu Settings button"
+      }
+    },
+    "ec88eb02-b151-541d-acf5-0d9c8a1ead7b": {
+      "id": "ec88eb02-b151-541d-acf5-0d9c8a1ead7b",
+      "name": "UI_START_SUBTITLE",
+      "technicalName": "UI_START_SUBTITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 80,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_SUBTITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "A Cozy Meadow & Automation Tale",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Start menu subtitle"
+      }
+    },
+    "63f57b3b-d66b-5692-8d00-edd8ece3fc14": {
+      "id": "63f57b3b-d66b-5692-8d00-edd8ece3fc14",
+      "name": "UI_START_TITLE",
+      "technicalName": "UI_START_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 81,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "LGD",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Start menu main title"
+      }
+    },
+    "dc3a01a8-94ff-53bf-ab2f-3fa432c52564": {
+      "id": "dc3a01a8-94ff-53bf-ab2f-3fa432c52564",
+      "name": "UI_START_WORLD_PLACEHOLDER",
+      "technicalName": "UI_START_WORLD_PLACEHOLDER",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 82,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_WORLD_PLACEHOLDER",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "New World",
+        "ff292839-5fb1-59ea-8c51-267993068623": "New world name input placeholder"
+      }
+    },
+    "0d3b8a62-73c4-5027-bf36-89dfbc9070a7": {
+      "id": "0d3b8a62-73c4-5027-bf36-89dfbc9070a7",
+      "name": "UI_TASKBOARD_EMPTY",
+      "technicalName": "UI_TASKBOARD_EMPTY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 83,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_TASKBOARD_EMPTY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "No quests posted yet. Explore the meadow!",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Cottage taskboard empty state"
+      }
+    },
+    "53a51661-d1ac-5bb4-bc80-0d88084fd8be": {
+      "id": "53a51661-d1ac-5bb4-bc80-0d88084fd8be",
+      "name": "UI_TASKBOARD_TITLE",
+      "technicalName": "UI_TASKBOARD_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "order": 84,
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_TASKBOARD_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Cottage Taskboard",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Cottage taskboard panel header"
+      }
+    }
+  },
+  "tags": {},
+  "folders": {},
+  "media": {},
+  "state": {
+    "variables": {
+      "422c9867-104d-591a-b0aa-af60ba6f270a": {
+        "id": "422c9867-104d-591a-b0aa-af60ba6f270a",
+        "name": "bucee_arrived",
+        "technicalName": "bucee_arrived",
+        "namespace": "Flags",
+        "type": "boolean",
+        "defaultValue": false,
+        "mutable": true,
+        "order": 0
+      },
+      "e5788f83-1d06-574b-ae28-00f97910d0e2": {
+        "id": "e5788f83-1d06-574b-ae28-00f97910d0e2",
+        "name": "dads_notes_unlocked",
+        "technicalName": "dads_notes_unlocked",
+        "namespace": "Flags",
+        "type": "boolean",
+        "defaultValue": false,
+        "mutable": true,
+        "order": 1
+      },
+      "51363efd-c640-5946-b231-4adcdfd95b25": {
+        "id": "51363efd-c640-5946-b231-4adcdfd95b25",
+        "name": "glider_intro_gift_given",
+        "technicalName": "glider_intro_gift_given",
+        "namespace": "Flags",
+        "type": "boolean",
+        "defaultValue": false,
+        "mutable": true,
+        "order": 2
+      },
+      "180a9b43-404f-5cf9-b4bf-728639752a65": {
+        "id": "180a9b43-404f-5cf9-b4bf-728639752a65",
+        "name": "helpers_unlocked",
+        "technicalName": "helpers_unlocked",
+        "namespace": "Flags",
+        "type": "boolean",
+        "defaultValue": false,
+        "mutable": true,
+        "order": 3
+      },
+      "1f1ff62a-9913-5e7d-8c05-b38c04795cf6": {
+        "id": "1f1ff62a-9913-5e7d-8c05-b38c04795cf6",
+        "name": "herbarium_unlocked",
+        "technicalName": "herbarium_unlocked",
+        "namespace": "Flags",
+        "type": "boolean",
+        "defaultValue": false,
+        "mutable": true,
+        "order": 4
+      },
+      "c1edddd8-ef86-5f12-a8eb-cc6220e769a0": {
+        "id": "c1edddd8-ef86-5f12-a8eb-cc6220e769a0",
+        "name": "StartQuest",
+        "technicalName": "StartQuest",
+        "namespace": "Command",
+        "type": "text",
+        "defaultValue": "",
+        "mutable": true,
+        "order": 5
+      },
+      "ca4f09b5-df4c-5419-a7e6-3a2b556f9b2e": {
+        "id": "ca4f09b5-df4c-5419-a7e6-3a2b556f9b2e",
+        "name": "CompleteQuest",
+        "technicalName": "CompleteQuest",
+        "namespace": "Command",
+        "type": "text",
+        "defaultValue": "",
+        "mutable": true,
+        "order": 6
+      }
+    },
+    "relationships": {},
+    "time": {
+      "enabled": false,
+      "phases": {
+        "c8e93d0f-ec65-54fc-8036-9d3c70b42789": {
+          "id": "c8e93d0f-ec65-54fc-8036-9d3c70b42789",
+          "label": "Dawn",
+          "technicalName": "Dawn",
+          "minutes": 120,
+          "order": 0
+        },
+        "98e9f10c-443b-52f5-a8aa-bb9317693dd2": {
+          "id": "98e9f10c-443b-52f5-a8aa-bb9317693dd2",
+          "label": "Day",
+          "technicalName": "Day",
+          "minutes": 660,
+          "order": 1
+        },
+        "2800d50f-04e2-571c-85a2-4a9e58fa36d9": {
+          "id": "2800d50f-04e2-571c-85a2-4a9e58fa36d9",
+          "label": "Dusk",
+          "technicalName": "Dusk",
+          "minutes": 120,
+          "order": 2
+        },
+        "d5a8abc4-96c5-5f66-afda-efedc79fa8a5": {
+          "id": "d5a8abc4-96c5-5f66-afda-efedc79fa8a5",
+          "label": "Night",
+          "technicalName": "Night",
+          "minutes": 540,
+          "order": 3
+        }
+      },
+      "startDay": 1,
+      "startPhaseId": "98e9f10c-443b-52f5-a8aa-bb9317693dd2",
+      "startMinute": 0,
+      "dayStart": 300,
+      "activities": {}
+    },
+    "rules": {}
+  },
+  "scenarios": {},
+  "languages": {
+    "source": "en",
+    "targets": []
+  }
+}

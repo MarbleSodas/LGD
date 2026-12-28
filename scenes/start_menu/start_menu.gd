@@ -19,6 +19,19 @@ func _ready() -> void:
 	if SettingsManager and not SettingsManager.keybind_changed.is_connected(_on_keybind_changed):
 		SettingsManager.keybind_changed.connect(_on_keybind_changed)
 
+	if SkeinManager:
+		var title_lbl: Node = get_node_or_null("CenterContainer/VBoxContainer/TitleBlock/Title")
+		var subtitle_lbl: Node = get_node_or_null("CenterContainer/VBoxContainer/TitleBlock/Subtitle")
+		if title_lbl:
+			SkeinManager.bind_text(title_lbl, "UI_START_TITLE", str(title_lbl.get("text")))
+		if subtitle_lbl:
+			SkeinManager.bind_text(subtitle_lbl, "UI_START_SUBTITLE", str(subtitle_lbl.get("text")))
+		SkeinManager.bind_text(play_btn, "UI_START_PLAY", play_btn.text)
+		SkeinManager.bind_text(settings_btn, "UI_START_SETTINGS", settings_btn.text)
+		SkeinManager.bind_text(quit_btn, "UI_START_QUIT", quit_btn.text)
+		if not SkeinManager.reloaded.is_connected(_refresh_controls_hint):
+			SkeinManager.reloaded.connect(_refresh_controls_hint)
+
 	_refresh_controls_hint()
 
 
@@ -41,9 +54,14 @@ func _refresh_controls_hint() -> void:
 		interact_key = SettingsManager.get_action_key_label(&"harvest")
 		dismantle_key = SettingsManager.get_action_key_label(&"toggle_delete_mode")
 		build_key = SettingsManager.get_action_key_label(&"toggle_build_menu")
+	var move_txt: String = SkeinManager.get_ui_text("UI_HINT_MOVE", "WASD: Move") if SkeinManager else "WASD: Move"
+	var inv_lbl: String = SkeinManager.get_ui_text("UI_HINT_INVENTORY", "Inventory") if SkeinManager else "Inventory"
+	var int_lbl: String = SkeinManager.get_ui_text("UI_HINT_INTERACT", "Interact") if SkeinManager else "Interact"
+	var dis_lbl: String = SkeinManager.get_ui_text("UI_HINT_DISMANTLE", "Dismantle") if SkeinManager else "Dismantle"
+	var bld_lbl: String = SkeinManager.get_ui_text("UI_HINT_BUILD", "Build") if SkeinManager else "Build"
 	controls_hint_label.text = (
-		"WASD: Move  •  %s: Inventory  •  %s: Interact  •  %s: Dismantle  •  %s: Build"
-		% [inv_key, interact_key, dismantle_key, build_key]
+		"%s  •  %s: %s  •  %s: %s  •  %s: %s  •  %s: %s"
+		% [move_txt, inv_key, inv_lbl, interact_key, int_lbl, dismantle_key, dis_lbl, build_key, bld_lbl]
 	)
 
 

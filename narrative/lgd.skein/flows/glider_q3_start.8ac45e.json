@@ -1,0 +1,48 @@
+{
+  "format": "skein.flow",
+  "id": "8ac45e95-250d-54c4-a495-04c839ebc03c",
+  "name": "glider_q3_start",
+  "linePrefix": "GLIDER_Q3_START",
+  "order": 9,
+  "nodes": {
+    "3a50ef29-ff76-50f7-b9b2-8b179ac94e02": {
+      "id": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Plant those acorns in the meadow. Trees take a little longer to grow, but each mature tree gives 3 wood!",
+        "lineId": "GLIDER_Q3_START_01"
+      }
+    },
+    "b7e2a8ef-8243-598e-af76-dee15693187a": {
+      "id": "b7e2a8ef-8243-598e-af76-dee15693187a",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 260
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Once you gather 20 wood, build a Storage Barrel so you and your helper rats have a tidy place to keep supplies.",
+        "lineId": "GLIDER_Q3_START_02"
+      }
+    }
+  },
+  "edges": {
+    "7d655c0e-e21c-535d-a041-8540a8599ca2": {
+      "id": "7d655c0e-e21c-535d-a041-8540a8599ca2",
+      "source": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
+      "target": "b7e2a8ef-8243-598e-af76-dee15693187a",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "order": 0
+    }
+  },
+  "frames": {},
+  "comments": {},
+  "tests": {}
+}

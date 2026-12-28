@@ -1,0 +1,26 @@
+{
+  "format": "skein.flow",
+  "id": "a66367ca-3838-5a2f-8ff2-c22a51a31ee3",
+  "name": "glider_q3_wait",
+  "linePrefix": "GLIDER_Q3_WAIT",
+  "order": 10,
+  "nodes": {
+    "8f5756f7-1727-5848-8181-82901cbcae63": {
+      "id": "8f5756f7-1727-5848-8181-82901cbcae63",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Trees need a little patience, Sweetie. Build a Storage Barrel once you have 20 wood, then come back to me!",
+        "lineId": "GLIDER_Q3_WAIT_01"
+      }
+    }
+  },
+  "edges": {},
+  "frames": {},
+  "comments": {},
+  "tests": {}
+}

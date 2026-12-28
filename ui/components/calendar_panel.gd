@@ -19,6 +19,11 @@ func _ready() -> void:
 	add_to_group("calendar_panel")
 	visible = false
 	close_button.pressed.connect(close)
+	if SkeinManager:
+		var title_lbl: Node = get_node_or_null("MarginContainer/VBoxContainer/HeaderPanel/TitleLabel")
+		if title_lbl:
+			SkeinManager.bind_text(title_lbl, "UI_CALENDAR_TITLE")
+		SkeinManager.bind_text(close_button, "UI_COMMON_CLOSE", close_button.text)
 	_resolve_game_ui()
 
 
@@ -49,19 +54,23 @@ func close() -> void:
 
 
 func refresh() -> void:
-	day_label.text = "Meadow Season — Day 1\nAuto-save runs daily at 7:00 AM.\nRest in your bed anytime to save manually."
+	var season_hdr: String = SkeinManager.get_ui_text("UI_CALENDAR_SEASON", "Meadow Season — Day 1") if SkeinManager else "Meadow Season — Day 1"
+	day_label.text = "%s\nAuto-save runs daily at 7:00 AM.\nRest in your bed anytime to save manually." % season_hdr
+	var sched_hdr: String = SkeinManager.get_ui_text("UI_CALENDAR_GLIDER_SCHEDULE", "Glider's Schedule") if SkeinManager else "Glider's Schedule"
 	schedule_label.text = (
-		"Glider's Schedule:\n"
+		"%s:\n" % sched_hdr
 		+ "  • Morning (7:00 AM): Cottage Yard\n"
 		+ "  • Afternoon (12:00 PM): Meadow Forage\n"
 		+ "  • Evening (5:00 PM): Indoors at Cottage"
 	)
 
+	var prefix: String = SkeinManager.get_ui_text("UI_CALENDAR_GLIDER_PREFIX", "Glider right now: ") if SkeinManager else "Glider right now: "
 	var glider: Node = get_tree().get_first_node_in_group("glider") if is_inside_tree() else null
 	if glider and glider.has_method("get_schedule_label"):
-		status_label.text = "Glider right now: " + str(glider.get_schedule_label())
+		status_label.text = prefix + str(glider.get_schedule_label())
 	else:
-		status_label.text = "Glider right now: Home Meadow"
+		var home_lbl: String = SkeinManager.get_ui_text("UI_GLIDER_SCHED_HOME", "Home Meadow") if SkeinManager else "Home Meadow"
+		status_label.text = prefix + home_lbl
 
 
 func _resolve_game_ui() -> void:

@@ -1,0 +1,175 @@
+TAGS Child Brave,Shopkeeper
+TAGS Stranger Brave,Quest
+PORTRAIT Stranger media/stranger.9e3779b1.webp
+S0 day=1 phase=Dusk s=4215 0,true,true,true,0.5,false,0,true,true,true,false,1,true,"Calm",true,0,false,true,"3",1,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S1 day=1 phase=Dusk s=4215 0,true,true,true,0.5,false,0,true,true,true,false,1,true,"Calm",true,0,false,true,"3",1,true,1,false,0.5,0,0,0,null,true,-2,0,false
+S2 day=1 phase=Dusk s=4215 0,true,true,true,0.5,false,0,true,true,true,false,1,true,"Calm",true,0,false,false,"3",1,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S3 day=1 phase=Dusk s=4215 0,true,true,true,0.5,false,0,true,true,true,false,1,true,"Calm",true,0,false,false,"3",1,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S4 day=2 phase=Dawn s=0 0,true,false,true,0.5,false,0,true,true,false,false,0,true,"Calm",true,0,false,false,"3",2,true,1,true,0.5,0,0,0,null,false,-2,0,true
+S5 day=2 phase=Day s=0 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S6 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S7 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S8 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S9 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S10 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,false,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S11 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S12 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S13 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S14 day=2 phase=Day s=30 0,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S15 day=2 phase=Day s=30 -5,true,true,true,0.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S16 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S17 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S18 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S19 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S20 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S21 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S22 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S23 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S24 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S25 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S26 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S27 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S28 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S29 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S30 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S31 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S32 day=2 phase=Day s=30 -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S33 day=2 phase=Day s=30 -5,true,true,true,-7.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S34 day=2 phase=Day s=30 -5,true,true,true,-7.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S35 day=2 phase=Day s=30 -5,true,true,true,-7.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S36 day=2 phase=Day s=30 -5,true,true,true,-7.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S37 day=2 phase=Day s=30 -5,true,true,true,-7.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,false,"3",2,true,2,false,0.5,0,0,0,null,false,-2,0,false
+S38 day=2 phase=Day s=30 -5,true,true,true,-7.5,false,0,true,true,true,false,0,true,"Calm",true,0,true,false,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S39 day=2 phase=Day s=30 -5,true,true,true,0,false,0,true,true,true,false,0,false,"Calm",true,0,false,false,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+S40 day=2 phase=Day s=30 -5,true,true,true,0,false,0,true,true,true,false,0,false,"Calm",true,0,false,false,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+SAVE {"changes":{"prop:$self.Brave":-1,"prop:Child.Brave":1,"prop:Child.Mood":0,"prop:Child.Title":0,"prop:Fisher.Brave":2,"prop:Fisher.Energy":1,"prop:Fisher.Mood":6.5,"prop:Keeper.Mood":0,"prop:Stranger.Title":0,"prop:Watch.Power":9,"rel:Character->Character.Trust:$self:Fisher":0,"rel:Character->Character.Trust:Keeper:Watch":true,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Guild":true,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Count":6,"var:World.Label":true,"var:World.Missing":1,"var:World.Ratio":0,"var:World.Storm":1.1},"day":2,"phase":"Day","seconds":30,"rng":3527697233}
+LOG Time → Day 1, Night
+LOG Rule “Rule 1” for Keeper
+LOG Rule “Rule 1” for Stranger
+LOG Rule “Rule 1” for Fisher
+LOG Rule “Rule 1” for Child
+LOG Time → Day 2, Dawn
+LOG Rule “Rule 1” for Keeper
+LOG Rule “Rule 1” for Stranger
+LOG Rule “Rule 1” for Fisher
+LOG Rule “Rule 1” for Child
+LOG Time → Day 2, Day
+LOG Rule “Rule 1” for Keeper
+LOG Rule “Rule 1” for Stranger
+LOG Rule “Rule 1” for Fisher
+LOG Rule “Rule 1” for Child
+FLOW flow-0-103669bf seed=0
+LINE f0n5-d0380877 Child "Line f0n5-d0380877Dusk time.Dusk time.0." #L_f0n5-d0380877 [0:f0n7-af4c9920:#-] playing=flow-0-103669bf flow=flow-0-103669bf depth=0 t=1/Dusk/4215/11:33
+END f0n7-af4c9920 playing=- flow=flow-0-103669bf depth=0 t=2/Day/30/5:48
+SAVE {"changes":{"prop:Child.Brave":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"var:World.Label":0,"var:World.Storm":32},"day":2,"phase":"Day","seconds":30,"rng":24301}
+FLOW flow-0-103669bf seed=1
+LINE f0n5-d0380877 Child "Line f0n5-d0380877Dusk time.Dusk time.0." #L_f0n5-d0380877 [0:f0n7-af4c9920:#-] playing=flow-0-103669bf flow=flow-0-103669bf depth=0 t=1/Dusk/4215/11:33
+END f0n7-af4c9920 playing=- flow=flow-0-103669bf depth=0 t=2/Day/30/5:48
+SAVE {"changes":{"prop:Child.Brave":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"var:World.Label":0,"var:World.Storm":32},"day":2,"phase":"Day","seconds":30,"rng":2654435761}
+FLOW flow-0-103669bf seed=2
+LINE f0n5-d0380877 Child "Line f0n5-d0380877Dusk time.Dusk time.0." #L_f0n5-d0380877 [0:f0n7-af4c9920:#-] playing=flow-0-103669bf flow=flow-0-103669bf depth=0 t=1/Dusk/4215/11:33
+END f0n7-af4c9920 playing=- flow=flow-0-103669bf depth=0 t=2/Day/30/5:48
+SAVE {"changes":{"prop:Child.Brave":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"var:World.Label":0,"var:World.Storm":32},"day":2,"phase":"Day","seconds":30,"rng":1013904226}
+FLOW flow-0-103669bf seed=3
+LINE f0n5-d0380877 Child "Line f0n5-d0380877Dusk time.Dusk time.0." #L_f0n5-d0380877 [0:f0n7-af4c9920:#-] playing=flow-0-103669bf flow=flow-0-103669bf depth=0 t=1/Dusk/4215/11:33
+END f0n7-af4c9920 playing=- flow=flow-0-103669bf depth=0 t=3/Day/30/5:48
+SAVE {"changes":{"prop:Child.Brave":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"var:World.Label":0,"var:World.Storm":32},"day":3,"phase":"Day","seconds":30,"rng":3668339987}
+FLOW flow-0-103669bf seed=4
+LINE f0n5-d0380877 Child "Line f0n5-d0380877Dusk time.Dusk time.0." #L_f0n5-d0380877 [0:f0n7-af4c9920:#-] playing=flow-0-103669bf flow=flow-0-103669bf depth=0 t=1/Dusk/4215/11:33
+END f0n7-af4c9920 playing=- flow=flow-0-103669bf depth=0 t=2/Day/30/5:48
+SAVE {"changes":{"prop:Child.Brave":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"var:World.Label":0,"var:World.Storm":32},"day":2,"phase":"Day","seconds":30,"rng":2027808452}
+FLOW flow-0-103669bf seed=5
+LINE f0n5-d0380877 Child "Line f0n5-d0380877Dusk time.Dusk time.0." #L_f0n5-d0380877 [0:f0n7-af4c9920:#-] playing=flow-0-103669bf flow=flow-0-103669bf depth=0 t=1/Dusk/4215/11:33
+END f0n7-af4c9920 playing=- flow=flow-0-103669bf depth=0 t=2/Day/30/5:48
+SAVE {"changes":{"prop:Child.Brave":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"var:World.Label":0,"var:World.Storm":32},"day":2,"phase":"Day","seconds":30,"rng":387276917}
+FLOW flow-1-0f2a54ae seed=0
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Night/0/13:33
+LINE f1n8-36ec2ca8 Keeper "Line f1n8-36ec2ca8" #- [0:f1n6-4c77bd7a:#- | 1:f1n5-e69847f1:Hub f1n5-e69847f1#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Night/0/13:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=1 t=1/Night/5410/15:3
+END f1n3-3b4ad6d6 playing=- flow=flow-1-0f2a54ae depth=0 t=2/Dawn/0/0:0
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":2,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":-6.5,"var:World.Storm":false,"visit:f1n3-3b4ad6d6":1,"visit:f1n5-e69847f1~2":1,"visit:f1n8-36ec2ca8":1,"visit:f2n1-ba9ccfcf":1,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":1,"visit:f2n6-ad8d682c":1,"visit:f3n0-37a2a4ef":1},"day":2,"phase":"Dawn","seconds":0,"rng":24301}
+FLOW flow-1-0f2a54ae seed=1
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+LINE f1n8-36ec2ca8 Keeper "Line f1n8-36ec2ca8" #- [0:f1n6-4c77bd7a:#- | 1:f1n5-e69847f1:Hub f1n5-e69847f1#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=1 t=1/Dusk/9625/13:3
+END f1n3-3b4ad6d6 playing=- flow=flow-1-0f2a54ae depth=0 t=2/Dawn/0/0:0
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":2,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":-6.5,"var:World.Storm":false,"visit:f1n3-3b4ad6d6":1,"visit:f1n5-e69847f1~2":1,"visit:f1n8-36ec2ca8":1,"visit:f2n1-ba9ccfcf":1,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":1,"visit:f2n6-ad8d682c":1,"visit:f3n0-37a2a4ef":1},"day":2,"phase":"Dawn","seconds":0,"rng":2654435761}
+FLOW flow-1-0f2a54ae seed=2
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+LINE f1n8-36ec2ca8 Keeper "Line f1n8-36ec2ca8" #- [0:f1n6-4c77bd7a:#- | 1:f1n5-e69847f1:Hub f1n5-e69847f1#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Night/0/13:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=1 t=1/Night/5410/15:3
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=1 t=1/Night/5416/15:3
+END f1n3-3b4ad6d6 playing=- flow=flow-1-0f2a54ae depth=0 t=2/Dawn/0/0:0
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":-13.5,"var:World.Storm":false,"visit:f1n3-3b4ad6d6":1,"visit:f1n5-e69847f1~2":1,"visit:f1n8-36ec2ca8":1,"visit:f2n1-ba9ccfcf":2,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":2,"visit:f2n6-ad8d682c":2,"visit:f3n0-37a2a4ef":1},"day":2,"phase":"Dawn","seconds":0,"rng":1013904226}
+FLOW flow-1-0f2a54ae seed=3
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+END f1n5-e69847f1 playing=- flow=flow-1-0f2a54ae depth=0 t=2/Dawn/0/0:0
+SAVE {"changes":{"rel:Character->Faction.Loyal:Fisher:Guild":1,"var:World.Count":1,"var:World.Label":0,"var:World.Storm":false,"visit:f1n5-e69847f1~2":1},"day":2,"phase":"Dawn","seconds":0,"rng":3668339987}
+FLOW flow-1-0f2a54ae seed=4
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+LINE f1n8-36ec2ca8 Keeper "Line f1n8-36ec2ca8" #- [0:f1n6-4c77bd7a:#- | 1:f1n5-e69847f1:Hub f1n5-e69847f1#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=1 t=1/Night/5410/15:3
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=1 t=1/Night/5416/15:3
+END f1n3-3b4ad6d6 playing=- flow=flow-1-0f2a54ae depth=0 t=1/Night/5416/15:3
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Count":7,"var:World.Label":false,"var:World.Ratio":-13.5,"var:World.Storm":false,"visit:f1n3-3b4ad6d6":1,"visit:f1n5-e69847f1~2":1,"visit:f1n8-36ec2ca8":1,"visit:f2n1-ba9ccfcf":2,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":2,"visit:f2n6-ad8d682c":2,"visit:f3n0-37a2a4ef":1},"day":1,"phase":"Night","seconds":5416,"rng":2027808452}
+FLOW flow-1-0f2a54ae seed=5
+CHOICE f1n5-e69847f1 [0:f1n5-e69847f1:Hub f1n5-e69847f1#- | 1:f1n8-36ec2ca8:Pick 0.33 f1n5-e69847f1~2#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+LINE f1n8-36ec2ca8 Keeper "Line f1n8-36ec2ca8" #- [0:f1n6-4c77bd7a:#- | 1:f1n5-e69847f1:Hub f1n5-e69847f1#-] playing=flow-1-0f2a54ae flow=flow-1-0f2a54ae depth=0 t=1/Dusk/4215/11:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=1 t=2/Dawn/5410/1:30
+END f1n3-3b4ad6d6 playing=- flow=flow-1-0f2a54ae depth=0 t=2/Dawn/5410/1:30
+SAVE {"changes":{"rel:Character->Faction.Loyal:Fisher:Guild":1,"var:World.Count":7,"var:World.Label":0,"var:World.Storm":false,"visit:f1n3-3b4ad6d6":1,"visit:f1n5-e69847f1~2":1,"visit:f1n8-36ec2ca8":1,"visit:f2n1-ba9ccfcf":1,"visit:f3n0-37a2a4ef":1},"day":2,"phase":"Dawn","seconds":5410,"rng":387276917}
+FLOW flow-2-fb1efe0d seed=0
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4221/11:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Night/6/13:33
+END f2n1-ba9ccfcf playing=- flow=flow-2-fb1efe0d depth=0 t=1/Night/6/13:33
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Label":false,"var:World.Ratio":-1.5,"visit:f2n1-ba9ccfcf":2,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":2,"visit:f2n6-ad8d682c":2},"day":1,"phase":"Night","seconds":6,"rng":24301}
+FLOW flow-2-fb1efe0d seed=1
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4221/11:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4227/11:33
+END f2n1-ba9ccfcf playing=- flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4227/11:33
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Label":false,"var:World.Ratio":-1.5,"visit:f2n1-ba9ccfcf":2,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":2,"visit:f2n6-ad8d682c":2},"day":1,"phase":"Dusk","seconds":4227,"rng":2654435761}
+FLOW flow-2-fb1efe0d seed=2
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4221/11:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4227/11:33
+END f2n1-ba9ccfcf playing=- flow=flow-2-fb1efe0d depth=0 t=1/Night/0/13:33
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Label":0,"var:World.Ratio":-1.5,"visit:f2n1-ba9ccfcf":2,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":2,"visit:f2n6-ad8d682c":2},"day":1,"phase":"Night","seconds":0,"rng":1013904226}
+FLOW flow-2-fb1efe0d seed=3
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4221/11:33
+END f2n1-ba9ccfcf playing=- flow=flow-2-fb1efe0d depth=0 t=2/Dawn/0/0:0
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":2,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Label":0,"var:World.Ratio":-0.5,"visit:f2n1-ba9ccfcf":1,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":1,"visit:f2n6-ad8d682c":1},"day":2,"phase":"Dawn","seconds":0,"rng":3668339987}
+FLOW flow-2-fb1efe0d seed=4
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4221/11:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4227/11:33
+END f2n1-ba9ccfcf playing=- flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4227/11:33
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Label":false,"var:World.Ratio":-1.5,"visit:f2n1-ba9ccfcf":2,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":2,"visit:f2n6-ad8d682c":2},"day":1,"phase":"Dusk","seconds":4227,"rng":2027808452}
+FLOW flow-2-fb1efe0d seed=5
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [0:f2n0-c68369a6:#-] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4221/11:33
+LINE f2n1-ba9ccfcf Fisher "Line f2n1-ba9ccfcf" #L_f2n1-ba9ccfcf [] playing=flow-2-fb1efe0d flow=flow-2-fb1efe0d depth=0 t=1/Dusk/4227/11:33
+END f2n1-ba9ccfcf playing=- flow=flow-2-fb1efe0d depth=0 t=2/Dawn/0/0:0
+SAVE {"changes":{"prop:Fisher.Energy":0,"prop:Watch.Power":1,"rel:Character->Faction.Loyal:Fisher:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":0,"var:World.Label":0,"var:World.Ratio":-1.5,"visit:f2n1-ba9ccfcf":2,"visit:f2n1-ba9ccfcf~1":1,"visit:f2n3-4f1c1d62":2,"visit:f2n6-ad8d682c":2},"day":2,"phase":"Dawn","seconds":0,"rng":387276917}
+FLOW flow-3-fa559b2c seed=0
+END f3n7-f9922c93 playing=- flow=flow-3-fa559b2c depth=0 t=1/Dusk/9619/13:3
+SAVE {"changes":{"visit:f3n0-37a2a4ef":1},"day":1,"phase":"Dusk","seconds":9619,"rng":24301}
+FLOW flow-3-fa559b2c seed=1
+END f3n7-f9922c93 playing=- flow=flow-3-fa559b2c depth=0 t=1/Dusk/9619/13:3
+SAVE {"changes":{"visit:f3n0-37a2a4ef":1},"day":1,"phase":"Dusk","seconds":9619,"rng":2654435761}
+FLOW flow-3-fa559b2c seed=2
+END f3n7-f9922c93 playing=- flow=flow-3-fa559b2c depth=0 t=1/Dusk/9619/13:3
+SAVE {"changes":{"visit:f3n0-37a2a4ef":1},"day":1,"phase":"Dusk","seconds":9619,"rng":1013904226}
+FLOW flow-3-fa559b2c seed=3
+END f3n7-f9922c93 playing=- flow=flow-3-fa559b2c depth=0 t=1/Dusk/9619/13:3
+SAVE {"changes":{"visit:f3n0-37a2a4ef":1},"day":1,"phase":"Dusk","seconds":9619,"rng":3668339987}
+FLOW flow-3-fa559b2c seed=4
+END f3n7-f9922c93 playing=- flow=flow-3-fa559b2c depth=0 t=1/Dusk/9619/13:3
+SAVE {"changes":{"visit:f3n0-37a2a4ef":1},"day":1,"phase":"Dusk","seconds":9619,"rng":2027808452}
+FLOW flow-3-fa559b2c seed=5
+END f3n7-f9922c93 playing=- flow=flow-3-fa559b2c depth=0 t=1/Dusk/9619/13:3
+SAVE {"changes":{"visit:f3n0-37a2a4ef":1},"day":1,"phase":"Dusk","seconds":9619,"rng":387276917}
+RESTORE true -5,true,true,true,-6.5,false,0,true,true,true,false,0,true,"Calm",true,0,false,true,"3",2,true,1,false,0.5,0,0,0,null,false,-2,0,false
+EDGE0 1 Night 0 13:33
+DAYS0 6 Dawn 18330 5:5
+EDGE1 1 Dusk 11340 13:32
+DAYS1 6 Dawn 18270 5:4

@@ -30,6 +30,14 @@ func _ready() -> void:
 
 	btn_close.pressed.connect(close)
 
+	if SkeinManager:
+		var title_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/HeaderPanel/TitleLabel")
+		if title_lbl:
+			SkeinManager.bind_text(title_lbl, "UI_RAT_TITLE")
+		SkeinManager.bind_text(priority_label, "UI_RAT_PRIORITY_HELP")
+		SkeinManager.bind_text(hint_label, "UI_RAT_CONTROLS_HELP")
+		SkeinManager.bind_text(btn_close, "UI_COMMON_CLOSE")
+
 func _process(_delta: float) -> void:
 	if not visible or not current_house: return
 
@@ -107,7 +115,11 @@ func _update_ui() -> void:
 
 	sources_label.text = "Sources: %d / %d" % [current_house.get_source_count(), current_house.MAX_SOURCES]
 	output_label.text = "Outputs: %d / %d" % [current_house.get_output_count(), current_house.MAX_OUTPUTS]
-	hint_label.text = "L-Click: Manage | R-Click: Output\nCtrl+Drag: Bulk | Range: %d tiles" % current_house.OPERATING_RANGE_TILES
+	var controls_tpl: String = SkeinManager.get_ui_text(
+		"UI_RAT_CONTROLS_HELP",
+		"L-Click: Manage | R-Click: Output\nCtrl+Drag: Bulk | Range: %d tiles"
+	) if SkeinManager else "L-Click: Manage | R-Click: Output\nCtrl+Drag: Bulk | Range: %d tiles"
+	hint_label.text = controls_tpl % current_house.OPERATING_RANGE_TILES if controls_tpl.contains("%d") else controls_tpl
 	_update_priority_label()
 
 func _update_priority_label() -> void:
@@ -120,7 +132,10 @@ func _update_priority_label() -> void:
 	if priority > 0:
 		priority_label.text = "Output #%d (badge # = deposit priority)\nR-Click: unassign | Re-add to change priority" % priority
 	else:
-		priority_label.text = "Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder"
+		priority_label.text = SkeinManager.get_ui_text(
+			"UI_RAT_PRIORITY_HELP",
+			"Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder"
+		) if SkeinManager else "Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder"
 
 func _input(event: InputEvent) -> void:
 	if not visible or not current_house: return

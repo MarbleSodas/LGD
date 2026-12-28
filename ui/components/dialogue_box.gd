@@ -5,6 +5,8 @@ signal line_started(index: int)
 signal dialogue_completed
 signal action_selected(action_id: String)
 signal choice_selected(choice: DialogueChoice)
+signal skein_advance_requested
+signal skein_choice_selected(index: int)
 
 @onready var speaker_label = %SpeakerLabel
 @onready var dialogue_label = %DialogueLabel
@@ -25,6 +27,8 @@ var current_dialogue: DialogueResource
 var current_line_index: int = 0
 var is_typing: bool = false
 var is_open: bool = false
+var _skein_mode: bool = false
+var _skein_choices: Array[Dictionary] = []
 
 var _type_tween: Tween
 var _close_tween: Tween
@@ -101,6 +105,8 @@ func open(dialogue: DialogueResource, animate: bool = true) -> void:
 		_close_tween.kill()
 
 	current_dialogue = dialogue
+	_skein_mode = false
+	_skein_choices.clear()
 	_clear_choices()
 
 	# Guard against empty dialogues which would otherwise block player movement
@@ -147,6 +153,8 @@ func open(dialogue: DialogueResource, animate: bool = true) -> void:
 func close() -> void:
 	if not is_open: return  # Prevent double-close
 	is_open = false
+	_skein_mode = false
+	_skein_choices.clear()
 	_clear_choices()
 
 	# Kill any existing close tween to prevent stale callbacks
@@ -166,6 +174,8 @@ func advance() -> void:
 
 	if is_typing:
 		_skip_typing()
+	elif _skein_mode:
+		skein_advance_requested.emit()
 	elif current_dialogue:
 		current_line_index += 1
 		if current_line_index < current_dialogue.entries.size():
@@ -175,6 +185,110 @@ func advance() -> void:
 			emit_signal("dialogue_completed")
 	else:
 		pass
+
+
+func show_skein_beat(
+	beat: Dictionary,
+	speaker_name: String,
+	portrait_tex: Texture2D,
+	beat_index: int,
+	animate: bool = false
+) -> void:
+	if _close_tween and _close_tween.is_valid():
+		_close_tween.kill()
+
+	_skein_mode = true
+	current_dialogue = null
+	current_line_index = beat_index
+	_skein_choices.clear()
+	_clear_choices()
+
+	is_open = true
+	visible = true
+	overlay.visible = true
+	if action_buttons_container:
+		action_buttons_container.visible = false
+
+	portrait_container.visible = true
+	background.visible = true
+	content.add_theme_constant_override("margin_left", 0)
+	speaker_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+
+	if animate:
+		dialogue_panel.modulate.a = 0.0
+		dialogue_panel.position.y += 20
+		var tween: Tween = create_tween()
+		tween.parallel().tween_property(dialogue_panel, "modulate:a", 1.0, 0.2)
+		tween.parallel().tween_property(dialogue_panel, "position:y", dialogue_panel.position.y - 20, 0.2)
+	else:
+		dialogue_panel.modulate.a = 1.0
+
+	var raw_choices: Array = beat.get("choices", [])
+	for c_v: Variant in raw_choices:
+		if c_v is Dictionary:
+			_skein_choices.append(c_v)
+
+	var kind: String = String(beat.get("kind", ""))
+	if kind == "choice":
+		is_typing = false
+		continue_indicator.visible = false
+		_show_skein_choices()
+		return
+
+	speaker_label.text = speaker_name
+	portrait.texture = portrait_tex if portrait_tex else default_portrait
+	is_typing = true
+	continue_indicator.visible = false
+
+	emit_signal("line_started", beat_index)
+
+	dialogue_label.text = String(beat.get("text", ""))
+	var parsed_len: int = dialogue_label.get_parsed_text().length()
+	dialogue_label.visible_characters = 0
+
+	if _type_tween and _type_tween.is_valid():
+		_type_tween.kill()
+
+	var chars_per_second: float = 35.0
+	if SettingsManager:
+		chars_per_second = SettingsManager.text_speed_cps
+
+	if chars_per_second <= 0.0 or parsed_len <= 0:
+		dialogue_label.visible_characters = -1
+		_on_typing_finished()
+	else:
+		_type_tween = create_tween()
+		var duration: float = parsed_len / chars_per_second
+		_type_tween.tween_property(dialogue_label, "visible_characters", parsed_len, duration)
+		_type_tween.tween_callback(_on_typing_finished)
+
+
+func _show_skein_choices() -> void:
+	_clear_choices()
+	var first_button: Button = null
+	for choice: Dictionary in _skein_choices:
+		var button: Button = ACTION_BUTTON_SCENE.instantiate()
+		button.text = String(choice.get("text", ""))
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size = Vector2(0, 32)
+		var idx: int = int(choice.get("index", 0))
+		button.pressed.connect(func():
+			_clear_choices()
+			skein_choice_selected.emit(idx)
+		)
+		choice_list.add_child(button)
+		if first_button == null:
+			first_button = button
+
+	if first_button == null:
+		choice_list.visible = false
+		continue_indicator.visible = true
+		return
+
+	choice_list.visible = true
+	continue_indicator.visible = false
+	first_button.grab_focus()
 
 func _show_current_entry() -> void:
 	is_typing = true
@@ -233,6 +347,8 @@ func open_custom(name_text: String, portrait_texture: Texture2D) -> void:
 
 	# Clear stale dialogue state so advance() doesn't auto-close action menus
 	current_dialogue = null
+	_skein_mode = false
+	_skein_choices.clear()
 	current_line_index = 0
 	is_open = true
 	visible = true
@@ -270,6 +386,13 @@ func _skip_typing() -> void:
 func _on_typing_finished() -> void:
 	is_typing = false
 	emit_signal("line_displayed")
+
+	if _skein_mode:
+		if _skein_choices.size() > 1:
+			_show_skein_choices()
+			return
+		continue_indicator.visible = true
+		return
 
 	var entry: DialogueEntry = _current_entry()
 	if entry and _has_visible_choices(entry):

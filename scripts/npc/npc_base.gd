@@ -179,7 +179,7 @@ func _get_quest_action() -> Resource:
 
 	if state == QuestManager.QuestState.UNLOCKED or state == QuestManager.QuestState.ACTIVE:
 		var action = NPCAction.new()
-		action.display_name = "Quest"
+		action.display_name = SkeinManager.get_ui_text("UI_NPC_QUEST_ACTION", "Quest") if SkeinManager else "Quest"
 		action.action_id = "quest_action"
 		return action
 
@@ -231,7 +231,8 @@ func _on_dialogue_finished() -> void:
 
 func _show_actions_in_box(display_actions: Array) -> void:
 	if DialogueManager.dialogue_box:
-		DialogueManager.dialogue_box.show_actions(display_actions, action_menu_prompt)
+		var prompt_txt: String = SkeinManager.get_ui_text("UI_NPC_ACTION_PROMPT", action_menu_prompt) if SkeinManager else action_menu_prompt
+		DialogueManager.dialogue_box.show_actions(display_actions, prompt_txt)
 
 		# We need to listen for selection OR close
 		if not DialogueManager.dialogue_box.action_selected.is_connected(_on_action_selected):
@@ -329,7 +330,7 @@ func _on_quest_submitted(quest_id: String) -> void:
 			var msg: String = (
 				"Make room in your inventory to claim rewards."
 				if block_reason == "inventory_full"
-				else "Requirements are not met yet."
+				else (SkeinManager.get_ui_text("UI_QUEST_REQS_NOT_MET", "Requirements are not met yet.") if SkeinManager else "Requirements are not met yet.")
 			)
 			_quest_panel.notify_completion_failed(msg)
 		return

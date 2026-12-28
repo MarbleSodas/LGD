@@ -73,6 +73,8 @@ func _load_inventory_items() -> void:
 				var load_path = ITEMS_PATH + file_name.replace(".remap", "")
 				var item = load(load_path) as InventoryItem
 				if item and item.id != "":
+					if SkeinManager:
+						SkeinManager.apply_item_overlay(item)
 					_inventory_items[item.id] = item
 			file_name = dir.get_next()
 	else:
@@ -98,6 +100,8 @@ func _load_buildables() -> void:
 				var load_path: String = BUILDABLES_PATH + file_name.replace(".remap", "")
 				var item: BuildableItem = load(load_path) as BuildableItem
 				if item and item.id != "":
+					if SkeinManager:
+						SkeinManager.apply_buildable_overlay(item)
 					_buildable_items[item.id] = item
 			file_name = dir.get_next()
 	else:

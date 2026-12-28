@@ -77,6 +77,8 @@ func _scan_quests() -> void:
 				var path = QUESTS_PATH + file_name.replace(".remap", "")
 				var quest = load(path) as QuestResource
 				if quest and quest.id != "":
+					if SkeinManager:
+						SkeinManager.apply_quest_overlay(quest)
 					_all_quests[quest.id] = quest
 			file_name = dir.get_next()
 	else:

@@ -29,6 +29,10 @@ func _ready() -> void:
 	visible = false # Hide initially
 	close_button.pressed.connect(close)
 	sort_button.pressed.connect(_on_sort_pressed)
+	if SkeinManager:
+		SkeinManager.bind_text(title_label, "UI_CONTAINER_TITLE")
+		SkeinManager.bind_text(sort_button, "UI_COMMON_SORT")
+		SkeinManager.bind_text(close_button, "UI_COMMON_CLOSE")
 	_game_ui = get_parent() as GameUI
 
 func _on_sort_pressed() -> void:
@@ -41,7 +45,10 @@ func open(container: ContainerInventory, title: String = "Container", building: 
 
 	current_container = container
 	source_building = building
-	title_label.text = title.to_upper()
+	if title == "Container" and SkeinManager:
+		title_label.text = SkeinManager.get_ui_text("UI_CONTAINER_TITLE", "CONTAINER").to_upper()
+	else:
+		title_label.text = title.to_upper()
 
 	_populate_container_slots()
 

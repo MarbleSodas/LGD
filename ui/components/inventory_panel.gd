@@ -32,6 +32,12 @@ func _ready() -> void:
 
 	sort_button.pressed.connect(_on_sort_pressed)
 
+	if SkeinManager:
+		var header_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/HeaderPanel/Header")
+		if header_lbl:
+			SkeinManager.bind_text(header_lbl, "UI_INVENTORY_TITLE")
+		SkeinManager.bind_text(sort_button, "UI_COMMON_SORT")
+
 	cursor_preview.visible = false
 	cursor_preview.size = Vector2(48, 48) # Match slot size
 	cursor_preview.z_index = 100 # Ensure cursor is always on top of other UI panels

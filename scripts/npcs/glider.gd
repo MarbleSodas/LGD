@@ -106,13 +106,13 @@ func is_scheduled_indoors() -> bool:
 func get_schedule_label() -> String:
 	match schedule_phase:
 		SchedulePhase.MORNING_MEADOW:
-			return "Morning — Cottage Yard"
+			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_MORNING", "Morning — Cottage Yard") if SkeinManager else "Morning — Cottage Yard"
 		SchedulePhase.AFTERNOON_FORAGE:
-			return "Afternoon — Meadow Forage"
+			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_AFTERNOON", "Afternoon — Meadow Forage") if SkeinManager else "Afternoon — Meadow Forage"
 		SchedulePhase.EVENING_INDOORS:
-			return "Evening — Indoors at Cottage"
+			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_EVENING", "Evening — Indoors at Cottage") if SkeinManager else "Evening — Indoors at Cottage"
 		_:
-			return "Home Meadow"
+			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_HOME", "Home Meadow") if SkeinManager else "Home Meadow"
 
 func enter_interior(walk_rect: Rect2, spawn_pos: Vector2) -> void:
 	is_indoors = true

@@ -1,0 +1,48 @@
+{
+  "format": "skein.flow",
+  "id": "f348c9d3-9f92-5176-8297-4feafbac8cfe",
+  "name": "glider_q1_start",
+  "linePrefix": "GLIDER_Q1_START",
+  "order": 3,
+  "nodes": {
+    "9d809202-69c8-5919-878b-10712c532f18": {
+      "id": "9d809202-69c8-5919-878b-10712c532f18",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Try planting those dandelion tufts in the meadow! Once they bloom, you can harvest them again and again.",
+        "lineId": "GLIDER_Q1_START_01"
+      }
+    },
+    "38e323be-0273-5a47-9bdd-98569846290c": {
+      "id": "38e323be-0273-5a47-9bdd-98569846290c",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 260
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Bring me 10 dandelion tufts when you have them, Sweetie. I have something special to share with you.",
+        "lineId": "GLIDER_Q1_START_02"
+      }
+    }
+  },
+  "edges": {
+    "dfb839a4-5415-514f-9fba-09dd4ccccb9a": {
+      "id": "dfb839a4-5415-514f-9fba-09dd4ccccb9a",
+      "source": "9d809202-69c8-5919-878b-10712c532f18",
+      "target": "38e323be-0273-5a47-9bdd-98569846290c",
+      "sourceHandle": null,
+      "targetHandle": null,
+      "order": 0
+    }
+  },
+  "frames": {},
+  "comments": {},
+  "tests": {}
+}

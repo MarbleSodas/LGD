@@ -19,6 +19,12 @@ func _ready() -> void:
 	add_to_group("taskboard_panel")
 	visible = false
 	close_button.pressed.connect(close)
+	if SkeinManager:
+		var title_lbl: Node = get_node_or_null("MarginContainer/VBoxContainer/HeaderPanel/TitleLabel")
+		if title_lbl:
+			SkeinManager.bind_text(title_lbl, "UI_TASKBOARD_TITLE")
+		SkeinManager.bind_text(empty_label, "UI_TASKBOARD_EMPTY", empty_label.text)
+		SkeinManager.bind_text(close_button, "UI_COMMON_CLOSE", close_button.text)
 	_resolve_game_ui()
 
 	if QuestManager and not QuestManager.quest_updated.is_connected(_on_quest_changed):

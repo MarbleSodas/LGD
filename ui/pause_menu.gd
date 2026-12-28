@@ -7,10 +7,23 @@ func _ready() -> void:
 	visible = false
 
 	# Connect buttons
-	$CenterContainer/Panel/MarginContainer/VBoxContainer/ResumeButton.pressed.connect(resume)
-	$CenterContainer/Panel/MarginContainer/VBoxContainer/SettingsButton.pressed.connect(_on_settings_pressed)
-	$CenterContainer/Panel/MarginContainer/VBoxContainer/MainMenuButton.pressed.connect(quit_to_menu)
-	$CenterContainer/Panel/MarginContainer/VBoxContainer/QuitButton.pressed.connect(quit_game)
+	var resume_btn: Button = $CenterContainer/Panel/MarginContainer/VBoxContainer/ResumeButton
+	var settings_btn: Button = $CenterContainer/Panel/MarginContainer/VBoxContainer/SettingsButton
+	var menu_btn: Button = $CenterContainer/Panel/MarginContainer/VBoxContainer/MainMenuButton
+	var quit_btn: Button = $CenterContainer/Panel/MarginContainer/VBoxContainer/QuitButton
+	resume_btn.pressed.connect(resume)
+	settings_btn.pressed.connect(_on_settings_pressed)
+	menu_btn.pressed.connect(quit_to_menu)
+	quit_btn.pressed.connect(quit_game)
+
+	if SkeinManager:
+		var title_lbl: Node = get_node_or_null("CenterContainer/Panel/MarginContainer/VBoxContainer/HeaderPanel/Label")
+		if title_lbl:
+			SkeinManager.bind_text(title_lbl, "UI_PAUSE_TITLE", str(title_lbl.get("text")))
+		SkeinManager.bind_text(resume_btn, "UI_PAUSE_RESUME", resume_btn.text)
+		SkeinManager.bind_text(settings_btn, "UI_PAUSE_SETTINGS", settings_btn.text)
+		SkeinManager.bind_text(menu_btn, "UI_PAUSE_RETURN_MENU", menu_btn.text)
+		SkeinManager.bind_text(quit_btn, "UI_PAUSE_QUIT", quit_btn.text)
 
 func _input(event: InputEvent) -> void:
 	if not visible:

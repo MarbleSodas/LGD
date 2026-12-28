@@ -74,6 +74,29 @@ func _ready() -> void:
 	vsync_check.toggled.connect(_on_vsync_toggled)
 	text_speed_option.item_selected.connect(_on_text_speed_selected)
 
+	if SkeinManager:
+		var title_lbl: Node = get_node_or_null("CenterContainer/Panel/MarginContainer/VBoxContainer/HeaderPanel/Header/Title")
+		var wm_lbl: Node = get_node_or_null("CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/WindowModeRow/Label")
+		var vs_lbl: Node = get_node_or_null("CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/VsyncRow/Label")
+		var ts_lbl: Node = get_node_or_null("CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/TextSpeedRow/Label")
+		var hint_lbl: Node = get_node_or_null("CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/ControlsSection/HintLabel")
+		if title_lbl:
+			SkeinManager.bind_text(title_lbl, "UI_SETTINGS_TITLE")
+		SkeinManager.bind_text(audio_tab_btn, "UI_SETTINGS_AUDIO")
+		SkeinManager.bind_text(display_tab_btn, "UI_SETTINGS_DISPLAY")
+		SkeinManager.bind_text(controls_tab_btn, "UI_SETTINGS_CONTROLS")
+		if wm_lbl:
+			SkeinManager.bind_text(wm_lbl, "UI_SETTINGS_WINDOW_MODE")
+		if vs_lbl:
+			SkeinManager.bind_text(vs_lbl, "UI_SETTINGS_VSYNC")
+		SkeinManager.bind_text(vsync_check, "UI_SETTINGS_ON")
+		if ts_lbl:
+			SkeinManager.bind_text(ts_lbl, "UI_SETTINGS_TEXT_SPEED")
+		if hint_lbl:
+			SkeinManager.bind_text(hint_lbl, "UI_SETTINGS_REBIND_HINT")
+		SkeinManager.bind_text(reset_button, "UI_SETTINGS_RESET")
+		SkeinManager.bind_text(done_button, "UI_SETTINGS_DONE")
+
 	_select_tab(TAB_AUDIO)
 	_sync_from_manager()
 
@@ -245,7 +268,9 @@ func _sync_from_manager() -> void:
 	window_mode_option.select(mode_idx)
 
 	vsync_check.button_pressed = SettingsManager.vsync_enabled
-	vsync_check.text = "On" if SettingsManager.vsync_enabled else "Off"
+	var on_txt: String = SkeinManager.get_ui_text("UI_SETTINGS_ON", "On") if SkeinManager else "On"
+	var off_txt: String = SkeinManager.get_ui_text("UI_SETTINGS_OFF", "Off") if SkeinManager else "Off"
+	vsync_check.text = on_txt if SettingsManager.vsync_enabled else off_txt
 
 	var speed_idx: int = 1
 	for i in range(TEXT_SPEED_OPTIONS.size()):
@@ -298,7 +323,9 @@ func _on_window_mode_selected(index: int) -> void:
 
 
 func _on_vsync_toggled(toggled_on: bool) -> void:
-	vsync_check.text = "On" if toggled_on else "Off"
+	var on_txt: String = SkeinManager.get_ui_text("UI_SETTINGS_ON", "On") if SkeinManager else "On"
+	var off_txt: String = SkeinManager.get_ui_text("UI_SETTINGS_OFF", "Off") if SkeinManager else "Off"
+	vsync_check.text = on_txt if toggled_on else off_txt
 	if _suppress_signals or not SettingsManager:
 		return
 	SettingsManager.set_vsync_enabled(toggled_on)

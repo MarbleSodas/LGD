@@ -21,6 +21,7 @@ buses/gui_theme_bus="UI"
 
 [autoload]
 
+SkeinManager="*res://scripts/autoloads/skein_manager.gd"
 Registries="*res://scripts/autoloads/registries.gd"
 Inventory="*res://scripts/autoloads/inventory.gd"
 GameState="*res://scripts/autoloads/game_state.gd"

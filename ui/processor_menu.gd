@@ -41,6 +41,15 @@ func _ready() -> void:
 
 	close_button.pressed.connect(close)
 
+	if SkeinManager:
+		var title_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/HeaderPanel/TitleLabel")
+		var recipes_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/RecipesLabel")
+		if title_lbl:
+			SkeinManager.bind_text(title_lbl, "UI_PROCESSOR_TITLE")
+		if recipes_lbl:
+			SkeinManager.bind_text(recipes_lbl, "UI_PROCESSOR_RECIPES")
+		SkeinManager.bind_text(close_button, "UI_COMMON_CLOSE")
+
 func _process(_delta: float) -> void:
 	if is_open and is_instance_valid(current_building):
 		if current_building.has_method("get_processing_progress"):

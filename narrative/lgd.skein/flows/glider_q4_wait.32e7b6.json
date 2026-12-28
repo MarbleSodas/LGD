@@ -1,0 +1,26 @@
+{
+  "format": "skein.flow",
+  "id": "32e7b63f-f70a-566a-a869-1f39b29072d0",
+  "name": "glider_q4_wait",
+  "linePrefix": "GLIDER_Q4_WAIT",
+  "order": 13,
+  "nodes": {
+    "c9bae3fe-b9bf-5c4c-b3b4-29fa65def87d": {
+      "id": "c9bae3fe-b9bf-5c4c-b3b4-29fa65def87d",
+      "type": "dialogue",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "data": {
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "You'll need 40 wood, 10 stone, and 200 dandelion tufts to build the Processor. Your helper rats can lend a paw!",
+        "lineId": "GLIDER_Q4_WAIT_01"
+      }
+    }
+  },
+  "edges": {},
+  "frames": {},
+  "comments": {},
+  "tests": {}
+}

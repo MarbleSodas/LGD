@@ -1,0 +1,176 @@
+{
+  "edges": {
+    "3e2a089c-1742-5f6f-bdf0-72b44457d1cf": {
+      "id": "3e2a089c-1742-5f6f-bdf0-72b44457d1cf",
+      "order": 0,
+      "source": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
+      "sourceHandle": null,
+      "target": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
+      "targetHandle": null
+    },
+    "5dc89aca-c614-5b37-9e68-ad00a298dc9f": {
+      "id": "5dc89aca-c614-5b37-9e68-ad00a298dc9f",
+      "order": 0,
+      "source": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
+      "sourceHandle": null,
+      "target": "62d9258d-2c96-5d16-831c-6b1574a7d699",
+      "targetHandle": null
+    },
+    "7f5a43fb-7749-5e5e-980d-869ca47080d9": {
+      "id": "7f5a43fb-7749-5e5e-980d-869ca47080d9",
+      "order": 0,
+      "source": "d500949e-595b-5cd8-87a4-bbc2256f9953",
+      "sourceHandle": null,
+      "target": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
+      "targetHandle": null
+    },
+    "87d61d24-a8f0-5d78-81ac-e2c74d7b9fb7": {
+      "id": "87d61d24-a8f0-5d78-81ac-e2c74d7b9fb7",
+      "order": 0,
+      "source": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+      "sourceHandle": null,
+      "target": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
+      "targetHandle": null
+    },
+    "89c7ca5e-3bac-5e50-a1e5-f1f280e96566": {
+      "id": "89c7ca5e-3bac-5e50-a1e5-f1f280e96566",
+      "order": 0,
+      "source": "62d9258d-2c96-5d16-831c-6b1574a7d699",
+      "sourceHandle": null,
+      "target": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+      "targetHandle": null
+    },
+    "8ecd01cc-8305-5a7e-9af7-078aca3f437e": {
+      "id": "8ecd01cc-8305-5a7e-9af7-078aca3f437e",
+      "order": 0,
+      "source": "706d5d6a-00cb-557a-89d0-44cf9684b079",
+      "sourceHandle": null,
+      "target": "d500949e-595b-5cd8-87a4-bbc2256f9953",
+      "targetHandle": null
+    },
+    "d3208fed-e1e0-539a-8ef7-fa557b75c1bc": {
+      "id": "d3208fed-e1e0-539a-8ef7-fa557b75c1bc",
+      "order": 0,
+      "source": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
+      "sourceHandle": null,
+      "target": "38486e2b-32fc-5611-ba1e-b818dd0ced2f",
+      "targetHandle": null
+    }
+  },
+  "folderId": null,
+  "format": "skein.flow",
+  "frames": {},
+  "id": "6d9a398e-5c25-5290-aaf7-373517d0b35b",
+  "linePrefix": "GLIDER_REVEAL",
+  "name": "glider_reveal",
+  "nodes": {
+    "38486e2b-32fc-5611-ba1e-b818dd0ced2f": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_REVEAL_08",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "I’ll help you get things started around here. Let me know if you have any questions! Here are some dandelion tufts to get you started."
+      },
+      "id": "38486e2b-32fc-5611-ba1e-b818dd0ced2f",
+      "position": {
+        "x": 120,
+        "y": 1340
+      },
+      "type": "dialogue"
+    },
+    "62d9258d-2c96-5d16-831c-6b1574a7d699": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_05",
+        "speakerId": "e5facea8-e93b-5af7-b958-b96eb853c607",
+        "text": "Oh, sorry about that Sweetie, what’s your name?"
+      },
+      "id": "62d9258d-2c96-5d16-831c-6b1574a7d699",
+      "position": {
+        "x": 120,
+        "y": 800
+      },
+      "type": "dialogue"
+    },
+    "706d5d6a-00cb-557a-89d0-44cf9684b079": {
+      "data": {
+        "isStart": true,
+        "lineId": "GLIDER_REVEAL_01",
+        "speakerId": "e5facea8-e93b-5af7-b958-b96eb853c607",
+        "startOrder": 0,
+        "text": "Hey Sweetie!"
+      },
+      "id": "706d5d6a-00cb-557a-89d0-44cf9684b079",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "type": "dialogue"
+    },
+    "7a552432-b6e4-57f7-bb90-1e02184a42bb": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_03",
+        "speakerId": "e5facea8-e93b-5af7-b958-b96eb853c607",
+        "text": "…"
+      },
+      "id": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
+      "position": {
+        "x": 120,
+        "y": 440
+      },
+      "type": "dialogue"
+    },
+    "9005b662-0570-5e88-9a75-d597f6f1d0b9": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_04",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "Hello?"
+      },
+      "id": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
+      "position": {
+        "x": 120,
+        "y": 620
+      },
+      "type": "dialogue"
+    },
+    "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_07",
+        "speakerId": "e5facea8-e93b-5af7-b958-b96eb853c607",
+        "text": "Awww, that’s alright Sweetie, my name’s… Glider! Yes, Glider is my name."
+      },
+      "id": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
+      "position": {
+        "x": 120,
+        "y": 1160
+      },
+      "type": "dialogue"
+    },
+    "d500949e-595b-5cd8-87a4-bbc2256f9953": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_02",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "Oh! Um, Hi?"
+      },
+      "id": "d500949e-595b-5cd8-87a4-bbc2256f9953",
+      "position": {
+        "x": 120,
+        "y": 260
+      },
+      "type": "dialogue"
+    },
+    "f98b43f8-6608-538b-8de6-c35ad5227e57": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_06",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "I…don’t remember…"
+      },
+      "id": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+      "position": {
+        "x": 120,
+        "y": 980
+      },
+      "type": "dialogue"
+    }
+  },
+  "order": 14
+}

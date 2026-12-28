@@ -1,0 +1,28 @@
+{
+  "edges": {},
+  "folderId": null,
+  "format": "skein.flow",
+  "frames": {},
+  "id": "9a57436a-9912-5c98-8039-8ae2a4d50095",
+  "linePrefix": "GLIDER_Q1_WAIT",
+  "name": "glider_q1_wait",
+  "nodes": {
+    "ebed8056-5d87-507a-89d9-2ccb3559fe18": {
+      "data": {
+        "isEnd": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q1_WAIT_01",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 0,
+        "text": "Take your time, Sweetie. Plant your tufts and harvest them as they regrow. Bring me some whenever you're ready."
+      },
+      "id": "ebed8056-5d87-507a-89d9-2ccb3559fe18",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "type": "dialogue"
+    }
+  },
+  "order": 4
+}

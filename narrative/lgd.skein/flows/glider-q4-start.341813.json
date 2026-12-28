@@ -1,0 +1,47 @@
+{
+  "edges": {
+    "2eceab11-c000-5a9b-ac90-7d94e82f0583": {
+      "id": "2eceab11-c000-5a9b-ac90-7d94e82f0583",
+      "order": 0,
+      "source": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
+      "sourceHandle": null,
+      "target": "34c593e0-ade1-511d-8072-c34695a9e17b",
+      "targetHandle": null
+    }
+  },
+  "folderId": null,
+  "format": "skein.flow",
+  "frames": {},
+  "id": "3418135a-9259-5d18-84ad-4810659df86b",
+  "linePrefix": "GLIDER_Q4_START",
+  "name": "glider_q4_start",
+  "nodes": {
+    "34c593e0-ade1-511d-8072-c34695a9e17b": {
+      "data": {
+        "lineId": "GLIDER_Q4_START_02",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Build a Processor using 40 wood, 10 stone, and 200 dandelion tufts, and come tell me when it's up and running!"
+      },
+      "id": "34c593e0-ade1-511d-8072-c34695a9e17b",
+      "position": {
+        "x": 120,
+        "y": 260
+      },
+      "type": "dialogue"
+    },
+    "b74ef7c6-4d8a-5c36-80b1-3baba2034533": {
+      "data": {
+        "lineId": "GLIDER_Q4_START_01",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "A Processor will let you refine materials into new ones—just check the stone deposits around the meadow for stone."
+      },
+      "id": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "type": "dialogue"
+    }
+  },
+  "order": 12
+}

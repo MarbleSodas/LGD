@@ -12,6 +12,7 @@ display_name = "Mushroom House"
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")
 preview_texture = ExtResource("2_icon")
+placement_offset = Vector2(0, 15)
 ignore_system_offset = true
 build_costs = {
 "shroom": 50

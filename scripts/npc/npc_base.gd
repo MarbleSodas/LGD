@@ -118,8 +118,6 @@ func interact() -> void:
 
 	if use_intro and intro_dialogue:
 		_start_dialogue(intro_dialogue)
-	elif greeting_dialogue:
-		_start_dialogue(greeting_dialogue, true)
 	else:
 		_open_actions_menu()
 
@@ -134,7 +132,7 @@ func _get_offerable_quest() -> QuestResource:
 			return q
 	return quest
 
-## Plays a quest's start_dialogue_id or wait_dialogue_id at most once (gated by
+## Plays a quest's start_dialogue_id at most once (gated by
 ## DialogueManager.has_shown) so subsequent interactions always reach the action menu.
 func _try_play_quest_dialogue() -> bool:
 	var q: QuestResource = _get_offerable_quest()
@@ -148,12 +146,6 @@ func _try_play_quest_dialogue() -> bool:
 			var start_res: DialogueResource = _load_dialogue_by_id(q.start_dialogue_id)
 			if start_res:
 				_start_dialogue(start_res)
-				return true
-	elif state == QuestManager.QuestState.ACTIVE and not QuestManager.are_requirements_met(q.id):
-		if q.wait_dialogue_id != "" and not DialogueManager.has_shown(q.wait_dialogue_id):
-			var wait_res: DialogueResource = _load_dialogue_by_id(q.wait_dialogue_id)
-			if wait_res:
-				_start_dialogue(wait_res)
 				return true
 
 	return false
@@ -229,9 +221,20 @@ func _on_dialogue_finished() -> void:
 	# (User requested to exit instead of returning to action menu)
 	_end_interaction()
 
+func _get_action_menu_prompt() -> String:
+	if greeting_dialogue and not greeting_dialogue.entries.is_empty():
+		var first_entry: DialogueEntry = greeting_dialogue.entries[0]
+		if first_entry:
+			var greeting_text: String = tr(first_entry.translation_key) if first_entry.translation_key != "" else first_entry.text
+			if not greeting_text.is_empty():
+				return greeting_text
+	if not action_menu_prompt.is_empty() and action_menu_prompt != "What would you like to do?":
+		return action_menu_prompt
+	return SkeinManager.get_ui_text("UI_NPC_ACTION_PROMPT", action_menu_prompt) if SkeinManager else action_menu_prompt
+
 func _show_actions_in_box(display_actions: Array) -> void:
 	if DialogueManager.dialogue_box:
-		var prompt_txt: String = SkeinManager.get_ui_text("UI_NPC_ACTION_PROMPT", action_menu_prompt) if SkeinManager else action_menu_prompt
+		var prompt_txt: String = _get_action_menu_prompt()
 		DialogueManager.dialogue_box.show_actions(display_actions, prompt_txt)
 
 		# We need to listen for selection OR close
@@ -249,10 +252,20 @@ func _open_actions_menu() -> void:
 		if intro_dialogue:
 			s_name = intro_dialogue.speaker_name
 			s_portrait = intro_dialogue.portrait
+		elif greeting_dialogue:
+			s_name = greeting_dialogue.speaker_name
+			s_portrait = greeting_dialogue.portrait
 
 		DialogueManager.start_custom(s_name, s_portrait)
 
-		var display_actions = actions.duplicate()
+		var display_actions: Array = []
+		for act in actions:
+			if act is NPCAction and act.action_id == "talk" and SkeinManager:
+				var localized_talk: NPCAction = act.duplicate()
+				localized_talk.display_name = SkeinManager.get_ui_text("UI_NPC_TALK_ACTION", act.display_name)
+				display_actions.append(localized_talk)
+			else:
+				display_actions.append(act)
 		var quest_action = _get_quest_action()
 		if quest_action:
 			display_actions.append(quest_action)
@@ -327,11 +340,17 @@ func _on_quest_submitted(quest_id: String) -> void:
 	if not QuestManager.complete_quest(quest_id):
 		push_warning("NPCBase: Quest %s could not be completed (%s)." % [quest_id, block_reason])
 		if is_instance_valid(_quest_panel) and _quest_panel.has_method("notify_completion_failed"):
-			var msg: String = (
-				"Make room in your inventory to claim rewards."
-				if block_reason == "inventory_full"
-				else (SkeinManager.get_ui_text("UI_QUEST_REQS_NOT_MET", "Requirements are not met yet.") if SkeinManager else "Requirements are not met yet.")
+			var inv_full_msg: String = (
+				SkeinManager.get_ui_text("UI_QUEST_INVENTORY_FULL", "Make room in your inventory to claim rewards.")
+				if SkeinManager
+				else "Make room in your inventory to claim rewards."
 			)
+			var reqs_msg: String = (
+				SkeinManager.get_ui_text("UI_QUEST_REQS_NOT_MET", "Requirements are not met yet.")
+				if SkeinManager
+				else "Requirements are not met yet."
+			)
+			var msg: String = inv_full_msg if block_reason == "inventory_full" else reqs_msg
 			_quest_panel.notify_completion_failed(msg)
 		return
 
@@ -492,9 +511,9 @@ func is_trapped_by_placed_objects() -> bool:
 			return false
 	return true
 
-func _find_steered_direction(base_dir: Vector2, allow_walkthrough_placed: bool) -> Vector2:
+func _find_steered_direction(base_dir: Vector2, allow_walkthrough_placed: bool, feeler_length: float = FEELER_LENGTH) -> Vector2:
 	var origin: Vector2 = global_position + Vector2(0.0, -8.0)
-	if has_clear_path(origin, origin + base_dir * FEELER_LENGTH, allow_walkthrough_placed):
+	if has_clear_path(origin, origin + base_dir * feeler_length, allow_walkthrough_placed):
 		return base_dir
 
 	# Try progressively wider angles, favoring the previous turn side to prevent oscillation.
@@ -502,7 +521,7 @@ func _find_steered_direction(base_dir: Vector2, allow_walkthrough_placed: bool) 
 	for deg in angles_deg:
 		for s in [_last_steer_sign, -_last_steer_sign]:
 			var candidate: Vector2 = base_dir.rotated(deg_to_rad(deg * s))
-			if has_clear_path(origin, origin + candidate * FEELER_LENGTH, allow_walkthrough_placed):
+			if has_clear_path(origin, origin + candidate * feeler_length, allow_walkthrough_placed):
 				_last_steer_sign = s
 				return candidate
 
@@ -510,19 +529,19 @@ func _find_steered_direction(base_dir: Vector2, allow_walkthrough_placed: bool) 
 
 ## Steers `desired_dir` smoothly around nearby obstacles and player-placed objects.
 ## Only steps through walk-through placed objects if trapped with no clear way out.
-func compute_steered_direction(desired_dir: Vector2) -> Vector2:
+func compute_steered_direction(desired_dir: Vector2, feeler_length: float = FEELER_LENGTH) -> Vector2:
 	if desired_dir.length_squared() < 0.0001:
 		return Vector2.ZERO
 	var base_dir: Vector2 = desired_dir.normalized()
 	if not is_inside_tree():
 		return base_dir
 
-	var strict_dir: Vector2 = _find_steered_direction(base_dir, false)
+	var strict_dir: Vector2 = _find_steered_direction(base_dir, false, feeler_length)
 	if strict_dir != Vector2.ZERO:
 		return strict_dir
 
 	if is_trapped_by_placed_objects():
-		return _find_steered_direction(base_dir, true)
+		return _find_steered_direction(base_dir, true, feeler_length)
 
 	# Surrounded by solid obstacles: signal blocked so wander state can repick/idle.
 	return Vector2.ZERO

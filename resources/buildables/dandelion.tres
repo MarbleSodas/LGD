@@ -18,6 +18,7 @@ preview_texture = ExtResource("2_icon")
 preview_frame = 2
 preview_hframes = 3
 preview_offset = Vector2(0, -12)
+placement_offset = Vector2(0, 3)
 build_costs = {
 "dandelion_tuft": 1
 }

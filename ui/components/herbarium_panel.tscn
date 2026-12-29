@@ -1,0 +1,509 @@
+[gd_scene format=3 uid="uid://c8herbariumpnl"]
+
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/components/herbarium_panel.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_leather_cover"]
+bg_color = Color(0.321569, 0.2, 0.137255, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0.517647, 0.372549, 0.239216, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 8.0
+content_margin_top = 7.0
+content_margin_right = 8.0
+content_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_leather_trim"]
+bg_color = Color(0.266667, 0.164706, 0.113725, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.619608, 0.466667, 0.301961, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_paper_stack"]
+bg_color = Color(0.831373, 0.745098, 0.592157, 1)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.686275, 0.584314, 0.435294, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_left_page"]
+bg_color = Color(0.945098, 0.894118, 0.784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 0
+border_width_bottom = 1
+border_color = Color(0.752941, 0.654902, 0.498039, 1)
+corner_radius_top_left = 2
+corner_radius_bottom_left = 2
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_right_page"]
+bg_color = Color(0.956863, 0.909804, 0.807843, 1)
+border_width_left = 0
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.752941, 0.654902, 0.498039, 1)
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_specimen_frame"]
+bg_color = Color(0.901961, 0.835294, 0.705882, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.654902, 0.533333, 0.376471, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aged_rule"]
+bg_color = Color(0.698039, 0.584314, 0.427451, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aged_note_box"]
+bg_color = Color(0.917647, 0.858824, 0.733333, 0.85)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.717647, 0.6, 0.443137, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_flip_page"]
+bg_color = Color(0.952941, 0.901961, 0.796078, 1)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.686275, 0.572549, 0.415686, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast_default"]
+bg_color = Color(0.952941, 0.913725, 0.819608, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45098, 0.317647, 0.231373, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+
+[node name="HerbariumPanel" type="Control" unique_id=1928375100]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="BookSpread" type="HBoxContainer" parent="." unique_id=1928375190]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(822, 424)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -392.0
+offset_top = -212.0
+offset_right = 430.0
+offset_bottom = 212.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -2
+
+[node name="BookFrame" type="PanelContainer" parent="BookSpread" unique_id=1928375101]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(720, 424)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_leather_cover")
+
+[node name="LeatherTrim" type="PanelContainer" parent="BookSpread/BookFrame" unique_id=1928375150]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_leather_trim")
+
+[node name="PaperStack" type="PanelContainer" parent="BookSpread/BookFrame/LeatherTrim" unique_id=1928375102]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_paper_stack")
+
+[node name="PageLayer" type="Control" parent="BookSpread/BookFrame/LeatherTrim/PaperStack" unique_id=1928375151]
+layout_mode = 2
+
+[node name="PagesHBox" type="HBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer" unique_id=1928375110]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="LeftPage" type="PanelContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox" unique_id=1928375111]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.88
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_left_page")
+
+[node name="LeftVBox" type="VBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage" unique_id=1928375112]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TitleLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox" unique_id=1928375106]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.301961, 0.192157, 0.12549, 1)
+theme_override_font_sizes/font_size = 15
+text = "HERBARIUM"
+horizontal_alignment = 1
+
+[node name="AgedSubtitleLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox" unique_id=1928375152]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.431373, 0.301961, 1)
+theme_override_font_sizes/font_size = 9
+text = "— Vera's Field Journal —"
+horizontal_alignment = 1
+
+[node name="LeftRule" type="Panel" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox" unique_id=1928375140]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aged_rule")
+
+[node name="SearchInput" type="LineEdit" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox" unique_id=1928375107]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+placeholder_text = "Search entries..."
+clear_button_enabled = true
+
+[node name="TabProgressLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox" unique_id=1928375113]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.317647, 0.231373, 1)
+theme_override_font_sizes/font_size = 10
+text = "Pressed: 0 / 0"
+
+[node name="EntryScroll" type="ScrollContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox" unique_id=1928375114]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="EntryListVBox" type="VBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox/EntryScroll" unique_id=1928375115]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="LeftBottomRule" type="Panel" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox" unique_id=1928375153]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aged_rule")
+
+[node name="FooterLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/LeftPage/LeftVBox" unique_id=1928375133]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.478431, 0.352941, 0.254902, 1)
+theme_override_font_sizes/font_size = 10
+text = "Entries: 0/0"
+horizontal_alignment = 1
+
+[node name="BookSpine" type="HBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox" unique_id=1928375141]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="LeftGutterOuter" type="ColorRect" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/BookSpine" unique_id=1928375154]
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.870588, 0.796078, 0.654902, 1)
+
+[node name="LeftGutterInner" type="ColorRect" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/BookSpine" unique_id=1928375155]
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.764706, 0.662745, 0.498039, 1)
+
+[node name="SpineCrease" type="ColorRect" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/BookSpine" unique_id=1928375156]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.45098, 0.32549, 0.215686, 1)
+
+[node name="RightGutterInner" type="ColorRect" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/BookSpine" unique_id=1928375157]
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.764706, 0.662745, 0.498039, 1)
+
+[node name="RightGutterOuter" type="ColorRect" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/BookSpine" unique_id=1928375158]
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.878431, 0.807843, 0.67451, 1)
+
+[node name="RightPage" type="PanelContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox" unique_id=1928375116]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.12
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_right_page")
+
+[node name="RightVBox" type="VBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage" unique_id=1928375142]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RightTopBar" type="HBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox" unique_id=1928375143]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BackButton" type="Button" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/RightTopBar" unique_id=1928375120]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "← Back"
+
+[node name="ChapterHeaderLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/RightTopBar" unique_id=1928375144]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.501961, 0.368627, 0.258824, 1)
+theme_override_font_sizes/font_size = 11
+text = "Field Notes"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/RightTopBar" unique_id=1928375108]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 22)
+layout_mode = 2
+text = "Close"
+
+[node name="RightRule" type="Panel" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox" unique_id=1928375145]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aged_rule")
+
+[node name="DetailScroll" type="ScrollContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox" unique_id=1928375117]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="DetailVBox" type="VBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll" unique_id=1928375118]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DetailTopRow" type="HBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox" unique_id=1928375119]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SpecimenFrame" type="PanelContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox/DetailTopRow" unique_id=1928375146]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_specimen_frame")
+
+[node name="DetailIcon" type="TextureRect" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox/DetailTopRow/SpecimenFrame" unique_id=1928375121]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleVBox" type="VBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox/DetailTopRow" unique_id=1928375122]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="DetailTitleLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox/DetailTopRow/TitleVBox" unique_id=1928375123]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.227451, 0.14902, 0.101961, 1)
+theme_override_font_sizes/font_size = 15
+text = "Select an Entry"
+autowrap_mode = 3
+
+[node name="DetailSubtitleLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox/DetailTopRow/TitleVBox" unique_id=1928375124]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.521569, 0.368627, 0.27451, 1)
+theme_override_font_sizes/font_size = 11
+text = ""
+autowrap_mode = 3
+
+[node name="NoteBox" type="PanelContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox" unique_id=1928375159]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aged_note_box")
+
+[node name="DetailDescLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox/NoteBox" unique_id=1928375125]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.258824, 0.176471, 0.12549, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 3
+
+[node name="DetailSourceHeader" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox" unique_id=1928375126]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.317647, 0.231373, 1)
+theme_override_font_sizes/font_size = 11
+text = "Where Found / Uses:"
+
+[node name="DetailSourceLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox" unique_id=1928375127]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.26, 0.2, 1)
+theme_override_font_sizes/font_size = 11
+text = ""
+autowrap_mode = 3
+
+[node name="MemoryRewardBox" type="VBoxContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox" unique_id=1928375128]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MemoryProgressLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox/MemoryRewardBox" unique_id=1928375129]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.317647, 0.231373, 1)
+theme_override_font_sizes/font_size = 11
+text = "Chapter Progress: 0 / 0"
+
+[node name="ClaimRewardButton" type="Button" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox/MemoryRewardBox" unique_id=1928375130]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Claim Reward"
+
+[node name="LinksHeader" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox" unique_id=1928375131]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.317647, 0.231373, 1)
+theme_override_font_sizes/font_size = 11
+text = "Related Entries:"
+
+[node name="LinksFlow" type="HFlowContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox/DetailScroll/DetailVBox" unique_id=1928375132]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="PageNumberLabel" type="Label" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer/PagesHBox/RightPage/RightVBox" unique_id=1928375160]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.431373, 0.301961, 1)
+theme_override_font_sizes/font_size = 10
+text = "p. 1"
+horizontal_alignment = 2
+
+[node name="PageFlipOverlay" type="PanelContainer" parent="BookSpread/BookFrame/LeatherTrim/PaperStack/PageLayer" unique_id=1928375161]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_flip_page")
+
+[node name="BookmarkMargin" type="MarginContainer" parent="BookSpread" unique_id=1928375147]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+theme_override_constants/margin_top = 24
+
+[node name="TabsVBox" type="VBoxContainer" parent="BookSpread/BookmarkMargin" unique_id=1928375109]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DiscoveryToast" type="PanelContainer" parent="." unique_id=1928375134]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -288.0
+offset_top = 14.0
+offset_right = -12.0
+offset_bottom = 54.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast_default")
+
+[node name="ToastLabel" type="Label" parent="DiscoveryToast" unique_id=1928375135]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
+theme_override_font_sizes/font_size = 12
+text = "Herbarium Updated"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

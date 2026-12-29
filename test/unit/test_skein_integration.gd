@@ -199,9 +199,11 @@ func test_skein_choices_flags_and_commands_integration() -> void:
 	assert_true(changes.get("var:Flags.test_choice_flag", false), "Flags.* must persist in save data")
 
 	# Verify Command.CompleteQuest completes an eligible active quest and does not persist
-	QuestManager.deposit_item("quest_getting_started", "dandelion_tuft", 10)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
 	SkeinManager.world.set_var("Command.CompleteQuest", "quest_getting_started")
 	DialogueManager._execute_skein_commands(SkeinManager.consume_commands())
+	assert_true(QuestManager.is_quest_completed("quest_getting_started"))
+	assert_eq(Inventory.count_item("dandelion_tuft"), 0)
 	assert_false(SkeinManager.to_save_data().get("changes", {}).has("var:Command.CompleteQuest"))
 
 
@@ -284,10 +286,45 @@ func test_master_overview_flow_connects_entire_arc_and_sets_flags() -> void:
 		steps += 1
 	assert_eq(String(beat.get("kind", "")), "end", "Master overview flow must reach end cleanly")
 	assert_gt(line_count, 20, "Master overview flow must play through all connected dialogue flows")
-	assert_eq(choice_hubs, 5, "Master overview flow must present Q1-Q4 + Post-Arc hubs")
+	assert_eq(choice_hubs, 1, "Master overview flow must present Post-Arc hub without wait-dialogue branches")
+	assert_false(SkeinManager.has_flow("glider_q1_wait"))
+	assert_false(SkeinManager.has_flow("glider_q2_wait"))
+	assert_false(SkeinManager.has_flow("glider_q3_wait"))
+	assert_false(SkeinManager.has_flow("glider_q4_wait"))
+	assert_false(SkeinManager.has_flow("glider_cottage_wait"))
 	SkeinManager.sync_flags_to_game_state()
 	assert_true(GameState.get_flag("glider_intro_gift_given"))
+	assert_true(GameState.get_flag("mushroom_cottage_built"))
 	assert_true(GameState.get_flag("herbarium_unlocked"))
 	assert_true(GameState.get_flag("helpers_unlocked"))
 	assert_true(GameState.get_flag("bucee_arrived"))
 	assert_true(GameState.get_flag("dads_notes_unlocked"))
+
+
+func test_journal_and_calendar_event_overlays_load_and_update_on_reload() -> void:
+	assert_true(SkeinManager.is_loaded())
+	assert_true(SkeinManager.has_flow("bucee_intro"), "Bucee intro flow must be exported")
+	assert_true(SkeinManager.has_flow("bucee_store_start"), "Bucee store start flow must be exported")
+
+	var orig_entry: Dictionary = HerbariumManager.get_entry("flora_dandelion")
+	assert_false(orig_entry.is_empty())
+	assert_false(SkeinManager.get_journal_entry_values("flora_dandelion").is_empty())
+	assert_false(SkeinManager.get_calendar_event_values("glider_birthday").is_empty())
+
+	var modified: Dictionary = SkeinManager.database.data.duplicate(true)
+	modified["entities"]["Journal_flora_dandelion"]["values"]["description"] = "Skein-edited meadow dandelion note."
+	modified["entities"]["Event_glider_birthday"]["values"]["title"] = "Glider's Special Day"
+
+	assert_true(SkeinManager.load_export_from_dict(modified, "<test_journal_calendar_overlay>"))
+	assert_eq(
+		HerbariumManager.get_entry_description(HerbariumManager.get_entry("flora_dandelion")),
+		"Skein-edited meadow dandelion note.",
+		"Herbarium journal entry description must update live on Skein reload"
+	)
+	var events_day1: Array[Dictionary] = TimeManager.get_events_for_day(1)
+	var found_birthday: bool = false
+	for ev in events_day1:
+		if str(ev.get("id", "")) == "glider_birthday":
+			assert_eq(str(ev.get("title", "")), "Glider's Special Day")
+			found_birthday = true
+	assert_true(found_birthday, "CalendarEvent overlay must apply to TimeManager events")

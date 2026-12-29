@@ -1,25 +1,23 @@
-[gd_resource type="Resource" script_class="QuestResource" format=3]
+[gd_resource type="Resource" script_class="QuestResource" format=3 uid="uid://c7pn600xmamvc"]
 
 [ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
 [ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
 
-[sub_resource type="Resource" id="QuestCondition_q3_complete"]
+[sub_resource type="Resource" id="QuestCondition_q4_cottage_complete"]
 script = ExtResource("1_cond")
 condition_type = 1
-target_id = "quest_trees_and_acorns"
+target_id = "quest_mushroom_cottage"
 
 [resource]
 script = ExtResource("2_quest")
 id = "quest_the_processor"
-sort_order = 4
+sort_order = 5
 title = "The Processor"
 description = "Gather wood, stone, and dandelion tufts to build a Processor (40 Wood, 10 Stone, 200 Dandelion Tufts)."
 required_buildings = {
 "processor": 1
 }
 npc_id = "glider"
-unlock_conditions = Array[ExtResource("1_cond")]([SubResource("QuestCondition_q3_complete")])
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("QuestCondition_q4_cottage_complete")])
 start_dialogue_id = "glider_q4_start"
-wait_dialogue_id = "glider_q4_wait"
 reward_dialogue_id = "glider_q4_complete"
-completion_flags = Array[String](["bucee_arrived", "dads_notes_unlocked"])

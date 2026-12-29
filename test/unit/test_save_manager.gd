@@ -119,7 +119,7 @@ func test_save_and_load_roundtrip_restores_progress() -> void:
 	Registries.unlock_recipe(wood_to_acorn)
 	QuestManager.unlock_quest("quest_getting_started")
 	QuestManager.activate_quest("quest_getting_started")
-	QuestManager.deposit_item("quest_getting_started", "dandelion_tuft", 3)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 3)
 	assert_true(SaveManager.save_game(world_id))
 	var save_path: String = SaveManager.SAVE_DIR + world_id + "/" + SaveManager.SAVE_FILE
 	assert_true(FileAccess.file_exists(save_path))
@@ -151,7 +151,7 @@ func test_pre_v2_save_strips_unknown_legacy_quest_ids() -> void:
 	assert_true(SaveManager.load_game(world_id))
 	assert_eq(QuestManager.get_quest_state("quest_shroom_collector"), QuestManager.QuestState.LOCKED)
 	assert_true(QuestManager.is_quest_active("quest_getting_started"))
-	assert_eq(QuestManager.get_remaining_required("quest_getting_started", "dandelion_tuft"), 6)
+	assert_eq(QuestManager.get_remaining_required("quest_getting_started", "dandelion_tuft"), 10)
 
 
 func test_load_rejects_non_dictionary_json() -> void:

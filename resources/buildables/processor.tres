@@ -12,6 +12,7 @@ display_name = "Processor"
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")
 preview_texture = ExtResource("2_icon")
+placement_offset = Vector2(0, 14)
 build_costs = {
 "dandelion_tuft": 200,
 "stone": 10,

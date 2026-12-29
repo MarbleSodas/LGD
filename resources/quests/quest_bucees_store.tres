@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestResource" format=3 uid="uid://bwvrfbeesw3lh"]
+
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="QuestCondition_processor_complete"]
+script = ExtResource("1_cond")
+condition_type = 1
+target_id = "quest_the_processor"
+
+[sub_resource type="Resource" id="QuestCondition_bucee_arrived"]
+script = ExtResource("1_cond")
+condition_type = 3
+target_id = "bucee_arrived"
+
+[resource]
+script = ExtResource("2_quest")
+id = "quest_bucees_store"
+sort_order = 6
+title = "Setting Up Shop"
+description = "Build Bucee's Store so Bucee can open the meadow trader shop (100 Wood, 40 Stone, 1,000 Dandelion Tufts, 200 Shrooms)."
+required_buildings = {
+"bucees_store": 1
+}
+npc_id = "bucee"
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("QuestCondition_processor_complete"), SubResource("QuestCondition_bucee_arrived")])
+start_dialogue_id = "bucee_store_start"
+reward_dialogue_id = "bucee_store_complete"
+completion_flags = Array[String](["bucees_store_built"])

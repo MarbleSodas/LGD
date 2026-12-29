@@ -87,12 +87,39 @@ func _init_slots() -> void:
 
 ## Returns true if every item in `items` ({ item_id: count }) fits in the
 ## inventory simultaneously without mutating any slots.
-func can_add_items(items: Dictionary) -> bool:
+## If `consume_first` ({ item_id: count }) is provided, simulates consuming those
+## items first so space freed by a turn-in counts toward fitting rewards.
+func can_add_items(items: Dictionary, consume_first: Dictionary = {}) -> bool:
 	if items.is_empty():
 		return true
 
+	var sim_slots: Array = []
+	sim_slots.resize(_slots.size())
+	for i in range(_slots.size()):
+		var slot: Variant = _slots[i]
+		if slot != null:
+			sim_slots[i] = {"item": slot.item, "count": int(slot.count)}
+		else:
+			sim_slots[i] = null
+
+	for consume_id in consume_first:
+		var to_remove: int = int(consume_first[consume_id])
+		if to_remove <= 0:
+			continue
+		var id_str: String = str(consume_id)
+		for i in range(sim_slots.size()):
+			if to_remove <= 0:
+				break
+			var slot: Variant = sim_slots[i]
+			if slot != null and slot.item.id == id_str:
+				var take: int = mini(to_remove, int(slot.count))
+				slot.count -= take
+				to_remove -= take
+				if slot.count <= 0:
+					sim_slots[i] = null
+
 	var empty_slots: int = 0
-	for slot in _slots:
+	for slot in sim_slots:
 		if slot == null:
 			empty_slots += 1
 
@@ -111,7 +138,7 @@ func can_add_items(items: Dictionary) -> bool:
 
 		var max_stack: int = maxi(1, item.max_stack)
 		if max_stack > 1:
-			for slot in _slots:
+			for slot in sim_slots:
 				if slot != null and slot.item == item and slot.count < max_stack:
 					var space: int = max_stack - int(slot.count)
 					needed -= mini(needed, space)

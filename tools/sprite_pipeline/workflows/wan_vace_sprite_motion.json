@@ -1,0 +1,287 @@
+{
+  "last_node_id": 145,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 108,
+      "type": "UNETLoader",
+      "pos": [-720, 40],
+      "size": [360, 82],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "slot_index": 0, "links": [1]}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "UNETLoader"},
+      "widgets_values": ["wan2.1_vace_1.3B_fp16.safetensors", "default"]
+    },
+    {
+      "id": 48,
+      "type": "ModelSamplingSD3",
+      "pos": [-330, 40],
+      "size": [220, 58],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "slot_index": 0, "links": [2]}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "ModelSamplingSD3"},
+      "widgets_values": [8.0]
+    },
+    {
+      "id": 111,
+      "type": "CLIPLoader",
+      "pos": [-720, 180],
+      "size": [370, 106],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "slot_index": 0, "links": [3, 4]}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["umt5_xxl_fp8_e4m3fn_scaled.safetensors", "wan", "default"]
+    },
+    {
+      "id": 105,
+      "type": "VAELoader",
+      "pos": [-720, 330],
+      "size": [350, 58],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{"name": "VAE", "type": "VAE", "slot_index": 0, "links": [7, 8]}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "VAELoader"},
+      "widgets_values": ["wan_2.1_vae.safetensors"]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [-80, 150],
+      "size": [470, 230],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "slot_index": 0, "links": [5]}],
+      "title": "Positive: locked sprite walk cycle",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "CLIPTextEncode"},
+      "widgets_values": ["A fixed-camera orthographic side-view character performs the exact clean six-phase walk cycle shown in the full-color control video: contact, recoil, passing, high point, opposite contact, recovery. Preserve the reference character and control video's exact identity, aubergine hair, cream floral-hem dress, bare feet, head-to-body ratio, hair length, dress length, costume, colors, face, limb count, body volume, pixel-art proportions, and ground baseline. Planted foot supports the body while the other bare foot lifts and passes beneath it. Subtle opposite arm swing, restrained body bob, plain dark background, no camera movement."]
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [-80, 410],
+      "size": [470, 200],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "slot_index": 0, "links": [6]}],
+      "title": "Negative: identity and gait drift",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "CLIPTextEncode"},
+      "widgets_values": ["camera movement, zoom, pan, rotation, perspective change, white background, background motion, body morphing, changing proportions, changing costume, changing hair length, changing face, shoes, boots, stockings, backpack, new accessories, extra limbs, missing limbs, fused feet, duplicated feet, foot sliding, floating support foot, crossed legs, teleporting limbs, changing dress length, changing colors, inconsistent lighting, blur, motion smear, text, watermark, scenery"]
+    },
+    {
+      "id": 134,
+      "type": "LoadImage",
+      "pos": [-720, 500],
+      "size": [300, 330],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [12]},
+        {"name": "MASK", "type": "MASK", "links": null}
+      ],
+      "title": "Locked character identity reference",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "LoadImage"},
+      "widgets_values": ["lgd_vace_reference.png", "image"]
+    },
+    {
+      "id": 145,
+      "type": "LoadVideo",
+      "pos": [-360, 660],
+      "size": [300, 330],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{"name": "VIDEO", "type": "VIDEO", "links": [9]}],
+      "title": "49-frame six-pose motion guide",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.38", "Node name for S&R": "LoadVideo"},
+      "widgets_values": ["lgd_vace_control.mp4", "image"]
+    },
+    {
+      "id": 144,
+      "type": "GetVideoComponents",
+      "pos": [-10, 680],
+      "size": [210, 80],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [{"name": "video", "type": "VIDEO", "link": 9}],
+      "outputs": [
+        {"name": "images", "type": "IMAGE", "links": [10]},
+        {"name": "audio", "type": "AUDIO", "links": null},
+        {"name": "fps", "type": "FLOAT", "links": null}
+      ],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.38", "Node name for S&R": "GetVideoComponents"},
+      "widgets_values": []
+    },
+    {
+      "id": 147,
+      "type": "Canny",
+      "pos": [250, 680],
+      "size": [270, 82],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11]}],
+      "title": "Optional Canny control (bypassed by default)",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "Canny"},
+      "widgets_values": [0.25, 0.55]
+    },
+    {
+      "id": 49,
+      "type": "WanVaceToVideo",
+      "pos": [470, 100],
+      "size": [330, 270],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 5},
+        {"name": "negative", "type": "CONDITIONING", "link": 6},
+        {"name": "vae", "type": "VAE", "link": 7},
+        {"name": "control_video", "shape": 7, "type": "IMAGE", "link": 11},
+        {"name": "control_masks", "shape": 7, "type": "MASK", "link": null},
+        {"name": "reference_image", "shape": 7, "type": "IMAGE", "link": 12}
+      ],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [13]},
+        {"name": "negative", "type": "CONDITIONING", "links": [14]},
+        {"name": "latent", "type": "LATENT", "links": [15]},
+        {"name": "trim_latent", "type": "INT", "links": [16]}
+      ],
+      "title": "Wan-VACE 1.3B: 512 square / 49 frames",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "WanVaceToVideo"},
+      "widgets_values": [512, 512, 49, 1, 1.0]
+    },
+    {
+      "id": 3,
+      "type": "KSampler",
+      "pos": [860, 100],
+      "size": [320, 270],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 13},
+        {"name": "negative", "type": "CONDITIONING", "link": 14},
+        {"name": "latent_image", "type": "LATENT", "link": 15}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "slot_index": 0, "links": [17]}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "KSampler"},
+      "widgets_values": [7314119, "fixed", 20, 6.0, "uni_pc", "simple", 1.0]
+    },
+    {
+      "id": 58,
+      "type": "TrimVideoLatent",
+      "pos": [1230, 100],
+      "size": [280, 70],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 17},
+        {"name": "trim_amount", "type": "INT", "widget": {"name": "trim_amount"}, "link": 16}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [18]}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "TrimVideoLatent"},
+      "widgets_values": [0]
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [1230, 220],
+      "size": [220, 70],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 18},
+        {"name": "vae", "type": "VAE", "link": 8}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [19]}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "VAEDecode"},
+      "widgets_values": []
+    },
+    {
+      "id": 68,
+      "type": "CreateVideo",
+      "pos": [1510, 220],
+      "size": [280, 90],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 19},
+        {"name": "audio", "shape": 7, "type": "AUDIO", "link": null}
+      ],
+      "outputs": [{"name": "VIDEO", "type": "VIDEO", "links": [20]}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.34", "Node name for S&R": "CreateVideo"},
+      "widgets_values": [16]
+    },
+    {
+      "id": 114,
+      "type": "SaveVideo",
+      "pos": [1840, 170],
+      "size": [520, 500],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [{"name": "video", "type": "VIDEO", "link": 20}],
+      "outputs": [],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.38", "Node name for S&R": "SaveVideo"},
+      "widgets_values": ["video/lgd_sprite_motion", "auto", "auto"]
+    }
+  ],
+  "links": [
+    [1, 108, 0, 48, 0, "MODEL"],
+    [2, 48, 0, 3, 0, "MODEL"],
+    [3, 111, 0, 6, 0, "CLIP"],
+    [4, 111, 0, 7, 0, "CLIP"],
+    [5, 6, 0, 49, 0, "CONDITIONING"],
+    [6, 7, 0, 49, 1, "CONDITIONING"],
+    [7, 105, 0, 49, 2, "VAE"],
+    [8, 105, 0, 8, 1, "VAE"],
+    [9, 145, 0, 144, 0, "VIDEO"],
+    [10, 144, 0, 147, 0, "IMAGE"],
+    [11, 147, 0, 49, 3, "IMAGE"],
+    [12, 134, 0, 49, 5, "IMAGE"],
+    [13, 49, 0, 3, 1, "CONDITIONING"],
+    [14, 49, 1, 3, 2, "CONDITIONING"],
+    [15, 49, 2, 3, 3, "LATENT"],
+    [16, 49, 3, 58, 1, "INT"],
+    [17, 3, 0, 58, 0, "LATENT"],
+    [18, 58, 0, 8, 0, "LATENT"],
+    [19, 8, 0, 68, 0, "IMAGE"],
+    [20, 68, 0, 114, 0, "VIDEO"]
+  ],
+  "groups": [
+    {"id": 1, "title": "Official Wan-VACE 1.3B model stack", "bounding": [-760, -10, 680, 430], "color": "#3f789e", "font_size": 24, "flags": {}},
+    {"id": 2, "title": "Locked identity + six-pose control loop", "bounding": [-760, 460, 1320, 560], "color": "#8a6d3b", "font_size": 24, "flags": {}},
+    {"id": 3, "title": "Motion-reference generation", "bounding": [430, 40, 1970, 650], "color": "#596b3f", "font_size": 24, "flags": {}}
+  ],
+  "config": {},
+  "extra": {
+    "ds": {"scale": 0.65, "offset": [760, 430]},
+    "frontendVersion": "1.27.10",
+    "node_versions": {"comfy-core": "0.3.34"}
+  },
+  "version": 0.4
+}

@@ -18,7 +18,7 @@ preview_texture = ExtResource("2_icon")
 preview_frame = 2
 preview_hframes = 3
 preview_offset = Vector2(0, -32)
-placement_offset = Vector2(0, 16)
+placement_offset = Vector2(0, 14)
 ignore_system_offset = true
 build_costs = {
 "acorn": 1

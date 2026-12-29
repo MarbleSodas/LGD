@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://resources/ui/glider_portrait.tres" id="3_portrait"]
+
+[sub_resource type="Resource" id="Entry_1"]
+script = ExtResource("2_entry")
+text = "Look at this place, Sweetie—a real Mushroom Cottage of our own! It already feels like home."
+
+[sub_resource type="Resource" id="Entry_2"]
+script = ExtResource("2_entry")
+text = "I tucked something away for when we had a proper table to spread it out on. Here—it's a Herbarium."
+
+[sub_resource type="Resource" id="Entry_3"]
+script = ExtResource("2_entry")
+text = "Whenever you discover a new plant, material, or structure, it'll press a little page in here for you. Press [J] anytime to flip through it!"
+
+[sub_resource type="Resource" id="Entry_4"]
+script = ExtResource("2_entry")
+text = "Next up, we're ready to build a Processor—talk to me whenever you'd like to get started."
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "glider_cottage_complete"
+speaker_name = "Glider"
+portrait = ExtResource("3_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry_1"), SubResource("Entry_2"), SubResource("Entry_3"), SubResource("Entry_4")])

@@ -1,8 +1,8 @@
 extends GutTest
 
-## Additional coverage for QuestManager: unlock/activation chain, deposits,
-## completion rewards, conditions, backward-compatible getters, signals, save/load,
-## and built-in quest data.
+## Additional coverage for QuestManager: unlock/activation chain, live inventory
+## requirements, completion rewards, conditions, backward-compatible getters,
+## signals, save/load, and built-in quest data.
 
 const Q1 := "quest_getting_started"
 const Q2 := "quest_shrooms_and_helpers"
@@ -86,41 +86,13 @@ func test_remaining_required_and_unknown_quest() -> void:
 	assert_eq(QuestManager.get_remaining_required(Q1, "wood"), 0)
 	_unlock_and_activate(Q1)
 	assert_eq(QuestManager.get_remaining_required(Q1, "dandelion_tuft"), 10)
-	assert_eq(QuestManager.deposit_item(Q1, "dandelion_tuft", 4), 4)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 4)
 	assert_eq(QuestManager.get_remaining_required(Q1, "dandelion_tuft"), 6)
-	assert_eq(QuestManager.deposit_item(Q1, "wood", 5), 0, "Unrequested item rejected")
-	assert_eq(QuestManager.deposit_item(Q1, "dandelion_tuft", 0), 0)
-	assert_eq(QuestManager.deposit_item(Q1, "dandelion_tuft", -4), 0)
-
-
-func test_deposit_caps_at_remaining_requirement() -> void:
-	_unlock_and_activate(Q1)
-	assert_eq(QuestManager.deposit_item(Q1, "dandelion_tuft", 999), 10)
+	Inventory.add_item(Registries.get_item("wood"), 5)
+	assert_eq(QuestManager.get_remaining_required(Q1, "dandelion_tuft"), 6, "Unrequested item does not affect progress")
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 20)
 	assert_eq(QuestManager.get_remaining_required(Q1, "dandelion_tuft"), 0)
-	assert_eq(QuestManager.deposit_item(Q1, "dandelion_tuft", 1), 0)
 	assert_true(QuestManager.can_complete_quest(Q1))
-
-
-func test_deposit_rejected_when_not_active_or_locked() -> void:
-	assert_eq(QuestManager.deposit_item(Q1, "dandelion_tuft", 5), 0)
-	QuestManager.unlock_quest(Q1)
-	assert_eq(QuestManager.deposit_item(Q1, "dandelion_tuft", 5), 0)
-	assert_eq(QuestManager.deposit_from_inventory(Q1, "dandelion_tuft", 5), 0)
-	assert_eq(QuestManager.deposit_from_inventory("unknown_quest", "dandelion_tuft", 5), 0)
-	assert_eq(QuestManager.deposit_from_inventory(Q1, "dandelion_tuft", 0), 0)
-
-
-func test_deposit_from_inventory_limited_by_inventory_count() -> void:
-	_unlock_and_activate(Q1)
-	Inventory.add_item(Registries.get_item("dandelion_tuft"), 6)
-	assert_eq(QuestManager.deposit_from_inventory(Q1, "dandelion_tuft", 10), 6)
-	assert_eq(Inventory.count_item("dandelion_tuft"), 0)
-	assert_eq(QuestManager.get_remaining_required(Q1, "dandelion_tuft"), 4)
-	assert_eq(QuestManager.deposit_from_inventory(Q1, "dandelion_tuft", 5), 0)
-	# Unrequested item is not consumed.
-	Inventory.add_item(Registries.get_item("wood"), 4)
-	assert_eq(QuestManager.deposit_from_inventory(Q1, "wood", 4), 0)
-	assert_eq(Inventory.count_item("wood"), 4)
 
 
 func test_complete_quest_requires_active_and_met_requirements() -> void:
@@ -129,11 +101,12 @@ func test_complete_quest_requires_active_and_met_requirements() -> void:
 	assert_false(QuestManager.can_complete_quest(Q1))
 	assert_false(QuestManager.check_quest_completion(Q1))
 	assert_false(QuestManager.complete_quest(Q1))
-	QuestManager.deposit_item(Q1, "dandelion_tuft", 10)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
 	watch_signals(QuestManager)
 	assert_true(QuestManager.check_quest_completion(Q1))
 	assert_true(QuestManager.complete_quest(Q1))
 	assert_true(QuestManager.is_quest_completed(Q1))
+	assert_eq(Inventory.count_item("dandelion_tuft"), 0, "Required items must be removed on completion")
 	assert_false(QuestManager.complete_quest(Q1), "Cannot complete twice")
 	assert_signal_emitted_with_parameters(QuestManager, "quest_completed", [Q1])
 	assert_signal_emitted_with_parameters(QuestManager, "quest_updated", [Q1])
@@ -141,10 +114,11 @@ func test_complete_quest_requires_active_and_met_requirements() -> void:
 
 func test_complete_q1_distributes_shrooms_sets_flag_and_unlocks_q2() -> void:
 	_unlock_and_activate(Q1)
-	QuestManager.deposit_item(Q1, "dandelion_tuft", 10)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
 	assert_true(QuestManager.complete_quest(Q1))
+	assert_eq(Inventory.count_item("dandelion_tuft"), 0)
 	assert_eq(Inventory.count_item("shroom"), 3, "Reward shrooms should be granted")
-	assert_true(GameState.get_flag("herbarium_unlocked"))
+	assert_false(GameState.get_flag("herbarium_unlocked"), "Herbarium unlocks after Q4 Mushroom Cottage")
 	assert_eq(QuestManager.get_quest_state(Q2), QuestManager.QuestState.UNLOCKED)
 
 
@@ -152,11 +126,11 @@ func test_backward_compatible_active_and_completed_getters() -> void:
 	assert_eq(QuestManager.active_quests, {})
 	assert_eq(QuestManager.completed_quests, {})
 	_unlock_and_activate(Q1)
-	QuestManager.deposit_item(Q1, "dandelion_tuft", 4)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 4)
 	var active: Dictionary = QuestManager.get_active_quests()
 	assert_true(active.has(Q1))
 	assert_eq(int(active[Q1]["current_items"].get("dandelion_tuft", 0)), 4)
-	QuestManager.deposit_item(Q1, "dandelion_tuft", 6)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 6)
 	QuestManager.complete_quest(Q1)
 	assert_false(QuestManager.active_quests.has(Q1))
 	assert_true(QuestManager.get_completed_quests().has(Q1))
@@ -178,26 +152,20 @@ func test_unlock_conditions_react_to_dialogue_seen() -> void:
 
 func test_save_data_is_deep_copied_and_restored() -> void:
 	_unlock_and_activate(Q1)
-	QuestManager.deposit_item(Q1, "dandelion_tuft", 4)
 	var data: Dictionary = QuestManager.to_save_data()
 	var probe: Dictionary = data["states"]
 	probe[Q1] = QuestManager.QuestState.LOCKED
-	probe = data["deposits"]
-	probe[Q1]["dandelion_tuft"] = 99
 	assert_true(QuestManager.is_quest_active(Q1), "Save data mutation must not affect live state")
-	assert_eq(QuestManager.get_remaining_required(Q1, "dandelion_tuft"), 6)
 	data["states"][Q1] = QuestManager.QuestState.ACTIVE
-	data["deposits"][Q1]["dandelion_tuft"] = 4
 	QuestManager.reset()
 	assert_eq(QuestManager.get_quest_state(Q1), QuestManager.QuestState.LOCKED)
 	QuestManager.from_save_data(data)
 	assert_true(QuestManager.is_quest_active(Q1))
-	assert_eq(QuestManager.get_remaining_required(Q1, "dandelion_tuft"), 6)
 
 
-func test_reset_clears_states_and_deposits() -> void:
+func test_reset_clears_states() -> void:
 	_unlock_and_activate(Q1)
-	QuestManager.deposit_item(Q1, "dandelion_tuft", 10)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
 	QuestManager.complete_quest(Q1)
 	QuestManager.reset()
 	assert_eq(QuestManager.get_quest_state(Q1), QuestManager.QuestState.LOCKED)

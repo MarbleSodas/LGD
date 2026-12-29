@@ -23,8 +23,8 @@ const STAGE_COLLISION_SIZES: Dictionary = {
 	2: Vector2(18, 10),
 }
 const STAGE_COLLISION_POSITIONS: Dictionary = {
-	1: Vector2(0, -6),
-	2: Vector2(0, -7),
+	1: Vector2(0, -4),
+	2: Vector2(0, -5),
 }
 
 func _update_collision() -> void:

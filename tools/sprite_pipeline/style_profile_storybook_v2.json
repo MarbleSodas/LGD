@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "profile_id": "lgd-cozy-storybook-v2-review",
+  "description": "Approved 2026-07-31 style direction: warm storybook clusters, stronger material separation, restrained botanical detail, and native-grid animation review presets.",
+  "reference_assets": [
+    "art_review/proposed_style_board_v01.png",
+    "assets/player/Player_Idle.png",
+    "assets/characters/Glider.png",
+    "assets/objects/buildings/Rat.png"
+  ],
+  "rendering": {
+    "reference_viewport": [1024, 512],
+    "texture_filter": "nearest",
+    "alpha_values": [0, 255],
+    "dithering": false,
+    "light_direction": "upper-left",
+    "anchor": "bottom-center",
+    "concept_background": "#FF00FF"
+  },
+  "palette_file": "palettes/lgd_storybook_v2.hex",
+  "prompt": {
+    "positive": "original cozy woodland storybook pixel-art game sprite, compact friendly proportions, deliberate crisp square pixel clusters, strong readable silhouette, warm charcoal and umber selective outlines, muted pine and sage shadows, dusty coral accents, honey-gold focal highlights, warm cream fabric and fur, cool lavender-gray stone, upper-left key light, three-value material ramps, subtle asymmetry, one tiny botanical or crafted detail, restrained native-scale detail, orthographic game view, isolated subject on a plain solid bright magenta background, no ground plane",
+    "negative": "photograph, photorealistic, 3d render, painterly brushwork, vector art, smooth gradient, antialiasing, subpixel detail, noisy texture, dithering, pillow shading, excessive black outline, bloom, glow, depth of field, cast shadow on background, scenery, icon badge, circular backdrop, frame, pedestal, text, watermark, signature, oversized head, oversized hat, costume clutter",
+    "roles": {
+      "character": "tiny young woodland character, readable face and hands, stable bottom-center foot contact, compact clothing folds, hair and charm as the focal details",
+      "npc": "friendly compact non-player character, expressive face, clear tail and limb silhouette, stable bottom-center ground contact",
+      "small_npc": "small working animal character, bold side silhouette, expressive eye and ears, readable tail, stable bottom-center ground contact",
+      "item": "single centered inventory object, bold readable silhouette, minimal internal detail",
+      "plant": "organic stepped silhouette, clear growth stage readability, stable soil contact",
+      "tall_plant": "tall organic stepped silhouette, clear growth stage readability, stable soil contact",
+      "world_object": "compact construction, readable material separation, stable ground footprint",
+      "wide_world_object": "wide low construction spanning multiple ground cells, readable material separation, stable ground footprint",
+      "ground_tile": "seamless flat ground tile, no transparency, low contrast away from focal objects",
+      "ui": "high-contrast compact interface symbol, readable at native size"
+    }
+  },
+  "roles": {
+    "character": {"frame_size": [64, 64], "max_colors_per_frame": 8, "palette_file": "palettes/hana_storybook_v2.hex", "require_transparency": true},
+    "npc": {"frame_size": [32, 64], "max_colors_per_frame": 8, "require_transparency": true},
+    "small_npc": {"frame_size": [32, 32], "max_colors_per_frame": 8, "require_transparency": true},
+    "item": {"frame_size": [32, 32], "max_colors_per_frame": 6, "require_transparency": true},
+    "plant": {"frame_size": [32, 32], "max_colors_per_frame": 8, "require_transparency": true},
+    "tall_plant": {"frame_size": [32, 64], "max_colors_per_frame": 8, "require_transparency": true},
+    "world_object": {"frame_size": [32, 32], "max_colors_per_frame": 8, "require_transparency": true},
+    "wide_world_object": {"frame_size": [64, 32], "max_colors_per_frame": 8, "require_transparency": true},
+    "ground_tile": {"frame_size": [32, 32], "max_colors_per_frame": 4, "require_transparency": false},
+    "ui": {"frame_size": [16, 16], "max_colors_per_frame": 8, "require_transparency": true}
+  },
+  "animation_presets": {
+    "character_idle_review": {"role": "character", "frame_size": [64, 64], "frames": 6, "fps": 6.0, "loop": true, "anchor_tolerance_x": 0, "anchor_tolerance_y": 0},
+    "character_walk_review": {"role": "character", "frame_size": [64, 64], "frames": 8, "fps": 8.0, "loop": true, "anchor_tolerance_x": 2, "anchor_tolerance_y": 1},
+    "character_gather_review": {"role": "character", "frame_size": [64, 64], "frames": 8, "fps": 8.0, "loop": false, "anchor_tolerance_x": 2, "anchor_tolerance_y": 1},
+    "npc_idle_review": {"role": "npc", "frame_size": [32, 64], "frames": 6, "fps": 6.0, "loop": true, "anchor_tolerance_x": 1, "anchor_tolerance_y": 0},
+    "npc_walk_review": {"role": "npc", "frame_size": [32, 64], "frames": 8, "fps": 8.0, "loop": true, "anchor_tolerance_x": 2, "anchor_tolerance_y": 1},
+    "npc_talk_review": {"role": "npc", "frame_size": [32, 64], "frames": 6, "fps": 6.0, "loop": true, "anchor_tolerance_x": 1, "anchor_tolerance_y": 0},
+    "small_npc_idle_review": {"role": "small_npc", "frame_size": [32, 32], "frames": 6, "fps": 6.0, "loop": true, "anchor_tolerance_x": 1, "anchor_tolerance_y": 0},
+    "small_npc_scurry_review": {"role": "small_npc", "frame_size": [32, 32], "frames": 8, "fps": 10.0, "loop": true, "anchor_tolerance_x": 2, "anchor_tolerance_y": 1},
+    "small_npc_harvest_review": {"role": "small_npc", "frame_size": [32, 32], "frames": 8, "fps": 8.0, "loop": false, "anchor_tolerance_x": 2, "anchor_tolerance_y": 1}
+  }
+}

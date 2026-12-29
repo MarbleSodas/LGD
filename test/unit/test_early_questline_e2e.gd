@@ -6,7 +6,6 @@ extends GutTest
 
 const WorldFixture = preload("res://test/helpers/world_fixture.gd")
 const GLIDER_SCENE := preload("res://scenes/entities/npcs/glider.tscn")
-const TRACKER_SCENE := preload("res://ui/components/quest_tracker.tscn")
 const WOOD_TO_ACORN := "res://resources/recipes/wood_to_acorn.tres"
 
 
@@ -41,7 +40,6 @@ var _fixture
 var _system: PlantingSystem
 var _glider
 var _box: FakeDialogueBox
-var _tracker: Control
 var _prev_scene: Node = null
 
 
@@ -50,6 +48,7 @@ func before_each() -> void:
 	Registries.reset()
 	QuestManager.reset()
 	GameState.reset_progress()
+	TimeManager.reset()
 	DialogueManager.reset()
 	_prev_scene = get_tree().current_scene
 	_fixture = WorldFixture.new()
@@ -65,8 +64,6 @@ func before_each() -> void:
 	_box = FakeDialogueBox.new()
 	add_child_autofree(_box)
 	DialogueManager.register_dialogue_box(_box)
-	_tracker = TRACKER_SCENE.instantiate()
-	add_child_autofree(_tracker)
 	await get_tree().process_frame
 
 
@@ -82,6 +79,7 @@ func after_each() -> void:
 	Registries.reset()
 	QuestManager.reset()
 	GameState.reset_progress()
+	TimeManager.reset()
 
 
 ## Consumes real build_costs from Inventory and places the buildable via PlantingSystem.
@@ -114,7 +112,6 @@ func test_full_early_questline_reachable_from_zero_without_cheats() -> void:
 	assert_true(_system.plant_item_at(Vector2i(20, 20), "stone_deposit"))
 	var stone_node: Node2D = _system.get_object_at(Vector2i(20, 20))
 	assert_true(Inventory.is_empty())
-	assert_false(_tracker.visible)
 
 	# --- Q0: Intro with Glider (+3 Dandelion Tufts) ---
 	_glider.interact()
@@ -123,12 +120,11 @@ func test_full_early_questline_reachable_from_zero_without_cheats() -> void:
 	assert_eq(Inventory.count_item("dandelion_tuft"), 3)
 	assert_eq(QuestManager.get_quest_state("quest_getting_started"), QuestManager.QuestState.UNLOCKED)
 
-	# --- Q1: Getting Started (Deposit 10 Dandelion Tufts -> Reward 3 Shrooms) ---
+	# --- Q1: Getting Started (Bring 10 Dandelion Tufts -> Reward 3 Shrooms) ---
 	_glider.interact()
 	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q1_start")
 	_box.finish()
 	assert_true(QuestManager.is_quest_active("quest_getting_started"))
-	assert_true(_tracker.visible)
 
 	var dandelions: Array[Plant] = []
 	for i in range(3):
@@ -138,10 +134,10 @@ func test_full_early_questline_reachable_from_zero_without_cheats() -> void:
 		for d in dandelions:
 			_harvest_plant(d)
 	assert_eq(Inventory.count_item("dandelion_tuft"), 12)
-	assert_eq(QuestManager.deposit_from_inventory("quest_getting_started", "dandelion_tuft", 10), 10)
 	assert_true(QuestManager.complete_quest("quest_getting_started"))
+	assert_eq(Inventory.count_item("dandelion_tuft"), 2, "Turning in Q1 consumes 10 tufts from inventory")
 	assert_eq(Inventory.count_item("shroom"), 3)
-	assert_true(GameState.get_flag("herbarium_unlocked"))
+	assert_false(GameState.get_flag("herbarium_unlocked"), "Herbarium unlocks after Q4 Mushroom Cottage, not Q1")
 	assert_true(Registries.is_unlocked("mushroom_plant"))
 	assert_true(Registries.is_unlocked("mushroom_house"))
 
@@ -183,21 +179,43 @@ func test_full_early_questline_reachable_from_zero_without_cheats() -> void:
 	assert_false(Registries.is_unlocked("processor"))
 	_player_build_at(Vector2i(10, 7), "barrel")
 	assert_true(QuestManager.complete_quest("quest_trees_and_acorns"))
+	assert_true(Registries.is_unlocked("cozy_cottage"))
+	assert_false(Registries.is_unlocked("processor"))
+
+	# --- Q4: The Mushroom Cottage (Build 1x Cozy Cottage -> Unlocks Herbarium + Processor) ---
+	QuestManager.activate_quest("quest_mushroom_cottage")
+	for _cycle in range(3):
+		for t in trees:
+			_harvest_plant(t)
+	for _cycle in range(7):
+		for m in mushrooms:
+			_harvest_plant(m)
+	# 33 dandelion cycles on 3 plants -> 2 + 99 = 101 tufts (>= 100 for cottage).
+	for _cycle in range(33):
+		for d in dandelions:
+			_harvest_plant(d)
+	assert_gte(Inventory.count_item("wood"), 30)
+	assert_gte(Inventory.count_item("shroom"), 20)
+	assert_gte(Inventory.count_item("dandelion_tuft"), 100)
+	_player_build_at(Vector2i(16, 4), "cozy_cottage")
+	assert_true(QuestManager.complete_quest("quest_mushroom_cottage"))
+	assert_true(GameState.get_flag("mushroom_cottage_built"))
+	assert_true(GameState.get_flag("herbarium_unlocked"))
 	assert_true(Registries.is_unlocked("processor"))
 	assert_true(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
 
-	# --- Q4: The Processor (Build 1x Processor: 40 Wood, 10 Stone, 200 Tufts) ---
+	# --- Q5: The Processor (Build 1x Processor: 40 Wood, 10 Stone, 200 Tufts) ---
 	QuestManager.activate_quest("quest_the_processor")
-	# 4 more wood cycles -> 7 + 36 = 43 wood.
-	for _cycle in range(4):
+	# 5 more wood cycles -> >= 40 wood.
+	for _cycle in range(5):
 		for t in trees:
 			_harvest_plant(t)
 	# 10 stone harvests from starter stone deposit.
 	for _s in range(10):
 		var s_res: Dictionary = stone_node.harvest()
 		Inventory.add_item(Registries.get_item(str(s_res["item_id"])), int(s_res["amount"]))
-	# 66 dandelion cycles on 3 plants -> 2 + 198 = 200 tufts.
-	for _cycle in range(66):
+	# 67 dandelion cycles on 3 plants -> 1 + 201 = 202 tufts (>= 200 for processor).
+	for _cycle in range(67):
 		for d in dandelions:
 			_harvest_plant(d)
 
@@ -206,17 +224,29 @@ func test_full_early_questline_reachable_from_zero_without_cheats() -> void:
 	assert_gte(Inventory.count_item("dandelion_tuft"), 200)
 	_player_build_at(Vector2i(12, 7), "processor")
 	assert_true(QuestManager.complete_quest("quest_the_processor"))
+	assert_true(TimeManager.is_time_active())
+	assert_eq(TimeManager.current_day, 1)
+	assert_eq(TimeManager.bucee_arrival_day, 2)
+	assert_false(GameState.get_flag("bucee_arrived"), "Bucee should not arrive immediately on Day 1")
+	assert_false(GameState.get_flag("dads_notes_unlocked"), "Dad's Notes should unlock when Bucee arrives on Day 2")
+	assert_eq(QuestManager.get_quest_state("quest_bucees_store"), QuestManager.QuestState.LOCKED)
+
+	# Rolling over to Year 1 Day 2 triggers Bucee's arrival.
+	TimeManager.advance_to_next_day()
+	assert_eq(TimeManager.current_day, 2)
 	assert_true(GameState.get_flag("bucee_arrived"))
 	assert_true(GameState.get_flag("dads_notes_unlocked"))
-	assert_false(_tracker.visible, "HUD tracker hides once no active quests remain")
+	assert_eq(QuestManager.get_quest_state("quest_bucees_store"), QuestManager.QuestState.UNLOCKED)
 
 
 func test_full_inventory_blocks_reward_quest_completion_without_losing_rewards() -> void:
 	QuestManager.unlock_quest("quest_getting_started")
 	QuestManager.activate_quest("quest_getting_started")
-	QuestManager.deposit_item("quest_getting_started", "dandelion_tuft", 10)
+	var tuft: InventoryItem = Registries.get_item("dandelion_tuft")
 	var stone: InventoryItem = Registries.get_item("stone")
-	for i in range(Inventory._slots.size()):
+	# Slot 0 holds 15 tufts (5 remain after consuming 10, so no slot is freed).
+	Inventory._slots[0] = {"item": tuft, "count": 15}
+	for i in range(1, Inventory._slots.size()):
 		Inventory._slots[i] = {"item": stone, "count": stone.max_stack}
 
 	assert_true(QuestManager.are_requirements_met("quest_getting_started"))
@@ -224,8 +254,11 @@ func test_full_inventory_blocks_reward_quest_completion_without_losing_rewards()
 	assert_false(QuestManager.can_complete_quest("quest_getting_started"))
 	assert_false(QuestManager.complete_quest("quest_getting_started"))
 	assert_true(QuestManager.is_quest_active("quest_getting_started"))
+	assert_eq(Inventory.count_item("dandelion_tuft"), 15, "Blocked turn-in must not consume items")
 
-	Inventory.clear_slot(0)
+	# Exact stack of 10 tufts frees slot 0 on turn-in, so rewards fit even when all slots are full.
+	Inventory._slots[0] = {"item": tuft, "count": 10}
 	assert_eq(QuestManager.get_completion_block_reason("quest_getting_started"), "")
 	assert_true(QuestManager.complete_quest("quest_getting_started"))
+	assert_eq(Inventory.count_item("dandelion_tuft"), 0)
 	assert_eq(Inventory.count_item("shroom"), 3)

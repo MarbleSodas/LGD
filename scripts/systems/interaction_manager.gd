@@ -52,10 +52,11 @@ func activate() -> void:
 	queue_redraw()
 
 func deactivate() -> void:
-	if hovered_object and hovered_object.has_method("on_hover_exit"):
+	if is_instance_valid(hovered_object) and hovered_object.has_method("on_hover_exit"):
 		hovered_object.on_hover_exit()
 	_cancel_harvest()
 	hovered_object = null
+	hovered_tile = Vector2i(-999, -999)
 	queue_redraw()
 
 func update(delta: float) -> void:
@@ -97,55 +98,94 @@ func handle_input(event: InputEvent) -> void:
 
 # --- Logic ---
 
+func _set_hovered_object(new_object: Node2D, new_tile: Vector2i) -> void:
+	if new_object != hovered_object:
+		if is_instance_valid(hovered_object) and hovered_object.has_method("on_hover_exit"):
+			hovered_object.on_hover_exit()
+		hovered_object = new_object
+		if is_instance_valid(hovered_object) and hovered_object.has_method("on_hover_enter"):
+			hovered_object.on_hover_enter()
+	hovered_tile = new_tile
+
 func _update_hover() -> void:
 	if not tile_map: return
 
-	var mouse_pos = get_global_mouse_position()
+	var mouse_pos: Vector2 = get_global_mouse_position()
 
-	# Priority 1: Check for interactable entities (NPCs)
-	var entity = _get_entity_under_mouse(mouse_pos)
-	if entity:
-		if entity != hovered_object:
-			if hovered_object and hovered_object.has_method("on_hover_exit"):
-				hovered_object.on_hover_exit()
-			hovered_object = entity
-			hovered_tile = Vector2i(-999, -999) # Invalid tile
-			if hovered_object.has_method("on_hover_enter"):
-				hovered_object.on_hover_enter()
-			queue_redraw()
-
-		# Update center for drawing highlight
+	# Priority 1: In-range mouse-hovered entity (e.g. NPC), excluding proximity hotspots.
+	var entity: Node2D = _get_entity_under_mouse(mouse_pos)
+	if entity and _is_in_range(entity):
+		_set_hovered_object(entity, Vector2i(-999, -999))
 		current_tile_center = entity.global_position
-
-		# Redraw if needed (e.g. range changes)
-		if hovered_object:
-			queue_redraw()
+		queue_redraw()
 		return
 
-	# Priority 2: Check Tiles
-	var tile_coords = tile_map.local_to_map(mouse_pos)
-	current_tile_center = tile_map.map_to_local(tile_coords)
+	# Priority 2: In-range mouse-hovered tile object (excluding CozyCottage, whose
+	# door and taskboard use proximity prompts instead of tile highlights).
+	var tile_coords: Vector2i = tile_map.local_to_map(mouse_pos)
+	var tile_center: Vector2 = tile_map.map_to_local(tile_coords)
+	var tile_obj: Node2D = planting_system.get_object_at(tile_coords)
+	if tile_obj is CozyCottage:
+		tile_obj = null
 
-	if tile_coords != hovered_tile or (hovered_object and not hovered_object is Node2D): # Force update if switching from entity
-		if hovered_object and hovered_object.has_method("on_hover_exit"):
-			hovered_object.on_hover_exit()
-
-		hovered_tile = tile_coords
-		hovered_object = planting_system.get_object_at(tile_coords)
-
-		if hovered_object and hovered_object.has_method("on_hover_enter"):
-			hovered_object.on_hover_enter()
-
+	if tile_obj and _is_in_range(tile_obj):
+		_set_hovered_object(tile_obj, tile_coords)
+		current_tile_center = tile_center
+		if is_harvesting and harvest_target and not _is_in_range(harvest_target):
+			_cancel_harvest()
 		queue_redraw()
+		return
+
+	# Priority 3: Proximity-based hotspots (e.g. CozyCottage door and taskboard).
+	var proximity_hotspot: Node2D = _get_closest_proximity_hotspot()
+	if proximity_hotspot:
+		_set_hovered_object(proximity_hotspot, Vector2i(-999, -999))
+		current_tile_center = proximity_hotspot.global_position
+		if is_harvesting and harvest_target and not _is_in_range(harvest_target):
+			_cancel_harvest()
+		queue_redraw()
+		return
+
+	# Fallback: Out-of-range mouse hover (yellow indicator for distant targets).
+	if entity:
+		_set_hovered_object(entity, Vector2i(-999, -999))
+		current_tile_center = entity.global_position
+		queue_redraw()
+		return
+
+	current_tile_center = tile_center
+	_set_hovered_object(tile_obj, tile_coords)
 
 	# If moving while harvesting, check range break
 	if is_harvesting and harvest_target:
 		if not _is_in_range(harvest_target):
 			_cancel_harvest()
 
-	# Always redraw if hovering to update dynamic range color
-	if hovered_object:
-		queue_redraw()
+	# Always redraw to update dynamic range color or clear stale highlight
+	queue_redraw()
+
+func _get_closest_proximity_hotspot() -> Node2D:
+	if not is_inside_tree() or not interact_area:
+		return null
+	if current_interacting_building != null:
+		return null
+	if DialogueManager and DialogueManager.is_active():
+		return null
+
+	var interact_pos: Vector2 = interact_area.global_position
+	var best: Node2D = null
+	var best_dist: float = INTERACT_RANGE
+	for node in get_tree().get_nodes_in_group(CozyCottageHotspot.GROUP_PROXIMITY_HOTSPOTS):
+		if not (node is Node2D) or not is_instance_valid(node) or node.is_queued_for_deletion():
+			continue
+		var hotspot: Node2D = node as Node2D
+		if not hotspot.is_visible_in_tree():
+			continue
+		var dist: float = interact_pos.distance_to(hotspot.global_position)
+		if dist <= best_dist:
+			best_dist = dist
+			best = hotspot
+	return best
 
 func _get_entity_under_mouse(pos: Vector2) -> Node2D:
 	var space_state = get_world_2d().direct_space_state
@@ -158,6 +198,8 @@ func _get_entity_under_mouse(pos: Vector2) -> Node2D:
 	var results = space_state.intersect_point(query)
 	for result in results:
 		var collider = result.collider
+		if collider is CozyCottageHotspot:
+			continue
 		if collider.has_method("interact") and not collider.has_method("harvest"): # Distinguish from plants if needed
 			return collider
 	return null
@@ -303,7 +345,9 @@ func on_building_closed(building: Node2D) -> void:
 # --- Visuals ---
 
 func _draw_interaction_highlight() -> void:
-	if not hovered_object: return
+	if not is_instance_valid(hovered_object): return
+	if hovered_object is CozyCottage or hovered_object is CozyCottageHotspot:
+		return
 
 	var in_range = _is_in_range(hovered_object)
 	var col = interact_highlight_color

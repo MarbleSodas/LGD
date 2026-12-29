@@ -1,10 +1,10 @@
 extends PanelContainer
 
-## Panel for depositing items required for a quest.
+## Panel for reviewing and turning in a quest.
 ##
-## Requirement rows are read-only. Deposits are explicit button presses (or a
-## verified player-inventory drag) that consume from the inventory and record
-## the quest deposit transactionally.
+## Requirement rows display live progress directly from the player's inventory
+## and placed buildings. Required items are removed from the inventory only when
+## the quest is completed.
 
 signal quest_submitted(quest_id: String)
 signal panel_closed
@@ -77,9 +77,9 @@ func _refresh_ui() -> void:
 		child.queue_free()
 
 	if not current_quest:
-		title_label.text = "Quest"
+		title_label.text = SkeinManager.get_ui_text("UI_NPC_QUEST_ACTION", "Quest") if SkeinManager else "Quest"
 		description_label.text = ""
-		status_label.text = "No quest selected."
+		status_label.text = SkeinManager.get_ui_text("UI_QUEST_NO_SELECTION", "No quest selected.") if SkeinManager else "No quest selected."
 		complete_button.disabled = true
 		return
 
@@ -87,20 +87,15 @@ func _refresh_ui() -> void:
 	description_label.text = current_quest.description
 
 	var state: int = QuestManager.get_quest_state(current_quest.id)
-	var is_active: bool = state == QuestManager.QuestState.ACTIVE
-	var quest_data: Dictionary = QuestManager.get_active_quests().get(current_quest.id, {})
-	var deposited_items: Dictionary = quest_data.get("current_items", {})
 
 	for item_id in current_quest.required_items:
 		var required_count: int = int(current_quest.required_items[item_id])
-		var current_count: int = int(deposited_items.get(item_id, 0))
-		var available: int = Inventory.count_item(item_id) if is_active else 0
-		var item: InventoryItem = Registries.get_item(item_id)
+		var current_count: int = QuestManager.get_item_progress(str(item_id))
+		var item: InventoryItem = Registries.get_item(str(item_id))
 
 		var row: PanelContainer = QuestRequirementRowScene.instantiate()
 		grid_container.add_child(row)
-		row.deposit_requested.connect(_on_deposit_requested)
-		row.setup(item, current_count, required_count, available)
+		row.setup(item, current_count, required_count)
 
 	for buildable_id in current_quest.required_buildings:
 		var required_count: int = int(current_quest.required_buildings[buildable_id])
@@ -114,15 +109,25 @@ func _refresh_ui() -> void:
 	var block_reason: String = QuestManager.get_completion_block_reason(current_quest.id)
 	if state == QuestManager.QuestState.ACTIVE:
 		if block_reason == "inventory_full":
-			status_label.text = "Make room in your inventory to claim rewards."
+			var full_default: String = "Make room in your inventory to claim rewards."
+			status_label.text = (
+				SkeinManager.get_ui_text("UI_QUEST_INVENTORY_FULL", full_default)
+				if SkeinManager
+				else full_default
+			)
 		else:
 			status_label.text = ""
 	elif state == QuestManager.QuestState.UNLOCKED:
-		status_label.text = "Activate this quest before depositing."
+		var act_default: String = "Activate this quest before turning it in."
+		status_label.text = (
+			SkeinManager.get_ui_text("UI_QUEST_ACTIVATE_FIRST", act_default)
+			if SkeinManager
+			else act_default
+		)
 	elif state == QuestManager.QuestState.COMPLETED:
-		status_label.text = "Quest completed."
+		status_label.text = SkeinManager.get_ui_text("UI_QUEST_COMPLETED", "Quest completed.") if SkeinManager else "Quest completed."
 	else:
-		status_label.text = "Quest unavailable."
+		status_label.text = SkeinManager.get_ui_text("UI_QUEST_UNAVAILABLE", "Quest unavailable.") if SkeinManager else "Quest unavailable."
 
 	complete_button.disabled = _submitting or block_reason != ""
 
@@ -146,9 +151,11 @@ func close() -> void:
 
 ## Called by NPCBase when QuestManager refuses completion so the player can
 ## retry without reopening the panel.
-func notify_completion_failed(message: String = "Could not complete the quest.") -> void:
+func notify_completion_failed(message: String = "") -> void:
 	_submitting = false
 	_refresh_ui()
+	if message.is_empty():
+		message = SkeinManager.get_ui_text("UI_QUEST_COMPLETE_FAILED", "Could not complete the quest.") if SkeinManager else "Could not complete the quest."
 	status_label.text = message
 
 
@@ -165,19 +172,6 @@ func _set_status(message: String) -> void:
 	status_label.text = message
 
 
-func _on_deposit_requested(item_id: String, amount: int) -> void:
-	if not current_quest or not QuestManager.is_quest_active(current_quest.id):
-		_set_status("This quest is not active.")
-		return
-
-	var accepted: int = QuestManager.deposit_from_inventory(current_quest.id, item_id, amount)
-	_refresh_ui()
-	if accepted > 0:
-		_set_status("Deposited %d %s." % [accepted, item_id])
-	else:
-		_set_status("No %s available to deposit." % item_id)
-
-
 func _on_quest_updated(quest_id: String) -> void:
 	if current_quest and quest_id == current_quest.id:
 		_refresh_ui()
@@ -186,42 +180,6 @@ func _on_quest_updated(quest_id: String) -> void:
 func _on_inventory_changed(_slot: int, _item: InventoryItem, _count: int) -> void:
 	if is_open and current_quest:
 		_refresh_ui()
-
-
-# ------------------------------------------------------------------------------
-# Drag and Drop Handling
-# ------------------------------------------------------------------------------
-
-func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	if typeof(data) != TYPE_DICTIONARY:
-		return false
-	if data.get("source", "") != "player_inventory":
-		return false
-	if not current_quest or not QuestManager.is_quest_active(current_quest.id):
-		return false
-
-	var dropped_item: Variant = data.get("item")
-	if not dropped_item is InventoryItem:
-		return false
-	if not current_quest.required_items.has(dropped_item.id):
-		return false
-
-	var amount: int = int(data.get("count", 0))
-	if amount <= 0 or Inventory.count_item(dropped_item.id) < amount:
-		return false
-	return QuestManager.get_remaining_required(current_quest.id, dropped_item.id) > 0
-
-
-func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	if not _can_drop_data(_at_position, data):
-		return
-
-	var dropped_item: InventoryItem = data["item"]
-	var amount: int = int(data.get("count", 0))
-	var accepted: int = QuestManager.deposit_from_inventory(current_quest.id, dropped_item.id, amount)
-	_refresh_ui()
-	if accepted > 0:
-		_set_status("Deposited %d %s." % [accepted, dropped_item.id])
 
 
 # ------------------------------------------------------------------------------
@@ -234,7 +192,7 @@ func _on_complete_pressed() -> void:
 
 	if not QuestManager.can_complete_quest(current_quest.id):
 		_refresh_ui()
-		_set_status("Still missing required items.")
+		_set_status(SkeinManager.get_ui_text("UI_QUEST_MISSING_ITEMS", "Still missing required items.") if SkeinManager else "Still missing required items.")
 		return
 
 	_submitting = true

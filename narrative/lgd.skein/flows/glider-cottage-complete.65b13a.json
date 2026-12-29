@@ -1,0 +1,92 @@
+{
+  "edges": {
+    "54a4bb14-33f9-5da3-93b2-1e00e12d7857": {
+      "id": "54a4bb14-33f9-5da3-93b2-1e00e12d7857",
+      "order": 0,
+      "source": "fc465b40-0f9c-575c-803e-3af7eaaab771",
+      "sourceHandle": null,
+      "target": "4596658d-55e6-5cca-8e69-859f683b1b4a",
+      "targetHandle": null
+    },
+    "c241a4d9-7039-5660-a501-9b782185dd77": {
+      "id": "c241a4d9-7039-5660-a501-9b782185dd77",
+      "order": 0,
+      "source": "e90dd4ed-c163-53b1-93f5-0757d64aaa20",
+      "sourceHandle": null,
+      "target": "fc465b40-0f9c-575c-803e-3af7eaaab771",
+      "targetHandle": null
+    },
+    "ccc0c461-1765-56d9-9914-d24b44d07d9e": {
+      "id": "ccc0c461-1765-56d9-9914-d24b44d07d9e",
+      "order": 0,
+      "source": "4596658d-55e6-5cca-8e69-859f683b1b4a",
+      "sourceHandle": null,
+      "target": "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128",
+      "targetHandle": null
+    }
+  },
+  "folderId": null,
+  "format": "skein.flow",
+  "frames": {},
+  "id": "65b13a59-09ab-5bb8-b932-06a0d373f601",
+  "linePrefix": "GLIDER_COTTAGE_COMPLETE",
+  "name": "glider_cottage_complete",
+  "nodes": {
+    "4596658d-55e6-5cca-8e69-859f683b1b4a": {
+      "data": {
+        "lineId": "GLIDER_COTTAGE_COMPLETE_03",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Whenever you discover a new plant, material, or structure, it'll press a little page in here for you. Press [J] anytime to flip through it!"
+      },
+      "id": "4596658d-55e6-5cca-8e69-859f683b1b4a",
+      "position": {
+        "x": 120,
+        "y": 440
+      },
+      "type": "dialogue"
+    },
+    "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_COTTAGE_COMPLETE_04",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Next up, we're ready to build a Processor—talk to me whenever you'd like to get started."
+      },
+      "id": "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128",
+      "position": {
+        "x": 120,
+        "y": 620
+      },
+      "type": "dialogue"
+    },
+    "e90dd4ed-c163-53b1-93f5-0757d64aaa20": {
+      "data": {
+        "isStart": true,
+        "lineId": "GLIDER_COTTAGE_COMPLETE_01",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 0,
+        "text": "Look at this place, Sweetie—a real Mushroom Cottage of our own! It already feels like home."
+      },
+      "id": "e90dd4ed-c163-53b1-93f5-0757d64aaa20",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "type": "dialogue"
+    },
+    "fc465b40-0f9c-575c-803e-3af7eaaab771": {
+      "data": {
+        "lineId": "GLIDER_COTTAGE_COMPLETE_02",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "I tucked something away for when we had a proper table to spread it out on. Here—it's a Herbarium."
+      },
+      "id": "fc465b40-0f9c-575c-803e-3af7eaaab771",
+      "position": {
+        "x": 120,
+        "y": 260
+      },
+      "type": "dialogue"
+    }
+  },
+  "order": 17
+}

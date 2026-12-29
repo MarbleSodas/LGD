@@ -40,9 +40,15 @@ const TEXT_SPEED_OPTIONS: Array[Dictionary] = [
 @onready var display_section: VBoxContainer = $CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection
 @onready var controls_section: VBoxContainer = $CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/ControlsSection
 
-@onready var window_mode_option: OptionButton = $CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/WindowModeRow/WindowModeOption
-@onready var vsync_check: CheckButton = $CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/VsyncRow/VsyncCheck
-@onready var text_speed_option: OptionButton = $CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/TextSpeedRow/TextSpeedOption
+@onready var window_mode_option: OptionButton = (
+	$CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/WindowModeRow/WindowModeOption
+)
+@onready var vsync_check: CheckButton = (
+	$CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/VsyncRow/VsyncCheck
+)
+@onready var text_speed_option: OptionButton = (
+	$CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/DisplaySection/TextSpeedRow/TextSpeedOption
+)
 
 @onready var controls_list: VBoxContainer = $CenterContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/Sections/ControlsSection/ControlsList
 @onready var reset_button: Button = $CenterContainer/Panel/MarginContainer/VBoxContainer/Footer/ResetButton

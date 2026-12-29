@@ -1,0 +1,104 @@
+{
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 7312026,
+      "steps": 28,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": ["4", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0]
+    },
+    "_meta": {
+      "title": "Draft cozy pixel-art concept"
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "_meta": {
+      "title": "SDXL base checkpoint"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "1024px generation canvas"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "close-up of a single acorn with a broad cap, centered, filling the frame, isolated on solid light gray background, cozy woodland pixel art, chunky pixels, limited palette, crisp stepped silhouette, selective dark cocoa and walnut outlines, sage and moss shadows, warm cream and caramel midtones, dusty coral and honey-gold accents, upper-left key light, no scenery, no ground plane",
+      "clip": ["4", 1]
+    },
+    "_meta": {
+      "title": "Positive: subject + cozy palette recipe"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "photograph, photorealistic, 3d render, painterly brushwork, vector art, smooth gradient, antialiasing, subpixel detail, noisy texture, dithering, pillow shading, excessive black outline, bloom, glow, depth of field, cast shadow on background, scenery, collection, set, many objects, icon badge, circular backdrop, frame, pedestal, text, watermark, signature, neon, oversaturated, anime shading, soft airbrush",
+      "clip": ["4", 1]
+    },
+    "_meta": {
+      "title": "Negative: anti-aliasing and non-pixel drift"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    },
+    "_meta": {
+      "title": "Decode draft"
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "LGD/cozy_pixel_draft",
+      "images": ["11", 0]
+    },
+    "_meta": {
+      "title": "Save palette-reduced draft"
+    }
+  },
+  "10": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": ["8", 0],
+      "upscale_method": "nearest-exact",
+      "width": 256,
+      "height": 256,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Reduce to a readable pixel preview"
+    }
+  },
+  "11": {
+    "class_type": "ImageQuantize",
+    "inputs": {
+      "image": ["10", 0],
+      "colors": 16,
+      "dither": "none"
+    },
+    "_meta": {
+      "title": "Quantize without dithering"
+    }
+  }
+}

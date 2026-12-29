@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="NPCAction" format=3]
+
+[ext_resource type="Script" uid="uid://cs56a3mjthr78" path="res://scripts/resources/npc_action.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+action_id = "talk"
+display_name = "Talk"

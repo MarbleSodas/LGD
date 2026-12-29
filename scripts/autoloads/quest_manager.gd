@@ -23,9 +23,6 @@ var _all_quests: Dictionary = {} # { quest_id: QuestResource }
 ## Current states of all quests
 var _quest_states: Dictionary = {} # { quest_id: QuestState }
 
-## Items deposited into quests
-var _quest_deposits: Dictionary = {} # { quest_id: { item_id: count } }
-
 ## Active world PlantingSystem used as the single source of truth for build objectives
 var _planting_system: PlantingSystem = null
 
@@ -35,8 +32,16 @@ var active_quests: Dictionary :
 		var active = {}
 		for q_id in _quest_states:
 			if _quest_states[q_id] == QuestState.ACTIVE:
+				var current_items := {}
+				var quest: QuestResource = _all_quests.get(q_id)
+				if quest:
+					for item_id in quest.required_items:
+						current_items[item_id] = mini(
+							get_item_progress(str(item_id)),
+							int(quest.required_items[item_id])
+						)
 				active[q_id] = {
-					"current_items": _quest_deposits.get(q_id, {})
+					"current_items": current_items
 				}
 		return active
 
@@ -105,23 +110,27 @@ func activate_quest(quest_id: String) -> void:
 		return
 		
 	_quest_states[quest_id] = QuestState.ACTIVE
-	if not _quest_deposits.has(quest_id):
-		_quest_deposits[quest_id] = {}
 
 	quest_activated.emit(quest_id)
 	quest_started.emit(quest_id) # Compatibility
 	quest_updated.emit(quest_id)
 	print("Quest Activated: ", quest_id)
 
-## Returns how many more of an item the quest still needs.
+## Live count of an item currently in the player's inventory.
+func get_item_progress(item_id: String) -> int:
+	if item_id.is_empty() or not Inventory:
+		return 0
+	return Inventory.count_item(item_id)
+
+## Returns how many more of an item the player needs in their inventory for this quest.
 func get_remaining_required(quest_id: String, item_id: String) -> int:
 	if not _all_quests.has(quest_id):
 		return 0
 	var quest: QuestResource = _all_quests[quest_id]
 	if not quest.required_items.has(item_id):
 		return 0
-	var deposited: int = _quest_deposits.get(quest_id, {}).get(item_id, 0)
-	return maxi(0, int(quest.required_items[item_id]) - deposited)
+	var current: int = get_item_progress(item_id)
+	return maxi(0, int(quest.required_items[item_id]) - current)
 
 func register_planting_system(ps: PlantingSystem) -> void:
 	if _planting_system == ps:
@@ -176,18 +185,21 @@ func get_completion_block_reason(quest_id: String) -> String:
 	if not _all_quests.has(quest_id):
 		return "not_active"
 	var quest: QuestResource = _all_quests[quest_id]
-	var deposits: Dictionary = _quest_deposits.get(quest_id, {})
 	for req_id in quest.required_items:
-		if int(deposits.get(req_id, 0)) < int(quest.required_items[req_id]):
+		if get_item_progress(str(req_id)) < int(quest.required_items[req_id]):
 			return "requirements"
 	for buildable_id in quest.required_buildings:
 		if get_building_progress(str(buildable_id)) < int(quest.required_buildings[buildable_id]):
 			return "requirements"
-	if not quest.rewards.is_empty() and Inventory and not Inventory.can_add_items(quest.rewards):
+	if (
+		not quest.rewards.is_empty()
+		and Inventory
+		and not Inventory.can_add_items(quest.rewards, quest.required_items)
+	):
 		return "inventory_full"
 	return ""
 
-## Returns true when all item deposits and build objectives are satisfied
+## Returns true when all item and build objectives are satisfied
 ## (even if completion is temporarily blocked by a full inventory).
 func are_requirements_met(quest_id: String) -> bool:
 	var reason: String = get_completion_block_reason(quest_id)
@@ -197,67 +209,28 @@ func are_requirements_met(quest_id: String) -> bool:
 func can_complete_quest(quest_id: String) -> bool:
 	return get_completion_block_reason(quest_id) == ""
 
-## Records an already-consumed deposit. Prefer deposit_from_inventory() for
-## player interactions so the inventory and quest state change transactionally.
-## Returns the amount actually recorded.
-func deposit_item(quest_id: String, item_id: String, count: int) -> int:
-	if get_quest_state(quest_id) != QuestState.ACTIVE or count <= 0:
-		return 0
-	if not _all_quests.has(quest_id):
-		return 0
-
-	var quest: QuestResource = _all_quests[quest_id]
-	if not quest.required_items.has(item_id):
-		return 0
-
-	var accepted: int = mini(count, get_remaining_required(quest_id, item_id))
-	if accepted <= 0:
-		return 0
-		
-	if not _quest_deposits.has(quest_id):
-		_quest_deposits[quest_id] = {}
-		
-	var current: int = _quest_deposits[quest_id].get(item_id, 0)
-	_quest_deposits[quest_id][item_id] = current + accepted
-	
-	quest_updated.emit(quest_id)
-	print("Quest Deposit: ", quest_id, " | ", item_id, " +", accepted)
-	return accepted
-
-## Consumes up to requested_count from the player inventory and records the
-## deposit. Returns the accepted count so callers can report failures.
-func deposit_from_inventory(quest_id: String, item_id: String, requested_count: int) -> int:
-	if get_quest_state(quest_id) != QuestState.ACTIVE or requested_count <= 0:
-		return 0
-	if not _all_quests.has(quest_id):
-		return 0
-
-	var quest: QuestResource = _all_quests[quest_id]
-	if not quest.required_items.has(item_id):
-		return 0
-
-	var to_deposit: int = mini(requested_count, get_remaining_required(quest_id, item_id))
-	to_deposit = mini(to_deposit, Inventory.count_item(item_id))
-	if to_deposit <= 0:
-		return 0
-
-	if not Inventory.consume_item(item_id, to_deposit):
-		return 0
-
-	return deposit_item(quest_id, item_id, to_deposit)
-
 func check_quest_completion(quest_id: String) -> bool:
 	return can_complete_quest(quest_id)
 
 func complete_quest(quest_id: String) -> bool:
 	if not can_complete_quest(quest_id):
 		return false
-		
+
+	var quest: QuestResource = _all_quests.get(quest_id)
+	if quest:
+		for req_id in quest.required_items:
+			var req_count: int = int(quest.required_items[req_id])
+			if req_count > 0 and (not Inventory or not Inventory.consume_item(str(req_id), req_count)):
+				push_error(
+					"QuestManager: Failed to consume required item '%s' x%d for quest '%s'."
+					% [str(req_id), req_count, quest_id]
+				)
+				return false
+
 	_quest_states[quest_id] = QuestState.COMPLETED
-	
+
 	# Distribute Rewards & Story Flags
-	if _all_quests.has(quest_id):
-		var quest: QuestResource = _all_quests[quest_id]
+	if quest:
 		for reward_id in quest.rewards:
 			var count: int = int(quest.rewards[reward_id])
 			var item: InventoryItem = Registries.get_item(reward_id)
@@ -272,7 +245,7 @@ func complete_quest(quest_id: String) -> bool:
 			for flag_name in quest.completion_flags:
 				if not flag_name.is_empty():
 					GameState.set_flag(flag_name, true)
-	
+
 	quest_completed.emit(quest_id)
 	quest_updated.emit(quest_id)
 	print("Quest Completed: ", quest_id)
@@ -333,13 +306,11 @@ func get_primary_active_quest() -> QuestResource:
 # Save/Load Support
 func to_save_data() -> Dictionary:
 	return {
-		"states": _quest_states.duplicate(),
-		"deposits": _quest_deposits.duplicate(true)
+		"states": _quest_states.duplicate()
 	}
 
 func from_save_data(data: Dictionary) -> void:
 	_quest_states.clear()
-	_quest_deposits.clear()
 
 	if data.has("states") and data["states"] is Dictionary:
 		for key in data["states"]:
@@ -347,15 +318,9 @@ func from_save_data(data: Dictionary) -> void:
 				_quest_states[key] = int(data["states"][key])
 			else:
 				push_warning("QuestManager: Ignoring unknown saved quest '%s'." % str(key))
-			
-	if data.has("deposits") and data["deposits"] is Dictionary:
-		for key in data["deposits"]:
-			if _all_quests.has(key) and data["deposits"][key] is Dictionary:
-				_quest_deposits[key] = data["deposits"][key].duplicate(true)
-	
+
 	_check_conditions_for_unlocks()
 
 func reset() -> void:
 	_quest_states.clear()
-	_quest_deposits.clear()
 	_check_conditions_for_unlocks()

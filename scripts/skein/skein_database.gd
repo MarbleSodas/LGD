@@ -14,6 +14,8 @@ var _quests_by_id: Dictionary = {}       # quest_id -> entity dict
 var _items_by_id: Dictionary = {}        # item_id -> entity dict
 var _buildables_by_id: Dictionary = {}   # buildable_id -> entity dict
 var _tips_by_id: Dictionary = {}         # tip_id -> entity dict
+var _journal_by_id: Dictionary = {}      # entry_id -> entity dict
+var _calendar_events_by_id: Dictionary = {} # event_id -> entity dict
 var _ui_strings: Dictionary = {}         # key -> text
 
 
@@ -121,6 +123,24 @@ func get_tip_entity(tip_id: String) -> Dictionary:
 	return t if t is Dictionary else {}
 
 
+func get_journal_entity(entry_id: String) -> Dictionary:
+	var j: Variant = _journal_by_id.get(entry_id, null)
+	return j if j is Dictionary else {}
+
+
+func get_all_journal_entities() -> Dictionary:
+	return _journal_by_id
+
+
+func get_calendar_event_entity(event_id: String) -> Dictionary:
+	var ev: Variant = _calendar_events_by_id.get(event_id, null)
+	return ev if ev is Dictionary else {}
+
+
+func get_all_calendar_event_entities() -> Dictionary:
+	return _calendar_events_by_id
+
+
 func get_all_ui_strings() -> Dictionary:
 	return _ui_strings
 
@@ -139,6 +159,8 @@ func _clear() -> void:
 	_items_by_id.clear()
 	_buildables_by_id.clear()
 	_tips_by_id.clear()
+	_journal_by_id.clear()
+	_calendar_events_by_id.clear()
 	_ui_strings.clear()
 
 
@@ -184,6 +206,14 @@ func _index() -> void:
 				var tid: String = String(vals.get("tip_id", ""))
 				if not tid.is_empty():
 					_tips_by_id[tid] = ent
+			"JournalEntry":
+				var jeid: String = String(vals.get("entry_id", ""))
+				if not jeid.is_empty():
+					_journal_by_id[jeid] = ent
+			"CalendarEvent":
+				var ceid: String = String(vals.get("event_id", ""))
+				if not ceid.is_empty():
+					_calendar_events_by_id[ceid] = ent
 			"UIString":
 				var ukey: String = String(vals.get("key", tech))
 				var utext: Variant = vals.get("text", null)

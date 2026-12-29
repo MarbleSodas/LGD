@@ -1,0 +1,28 @@
+{
+  "edges": {},
+  "folderId": null,
+  "format": "skein.flow",
+  "frames": {},
+  "id": "d5e8dee3-5c37-5616-b210-6795bd670835",
+  "linePrefix": "BUCEE_STORE_COMPLETE",
+  "name": "bucee_store_complete",
+  "nodes": {
+    "2f6aac1b-5cc9-5987-b12d-19e320e600e3": {
+      "data": {
+        "isEnd": true,
+        "isStart": true,
+        "lineId": "BUCEE_STORE_COMPLETE_01",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 0,
+        "text": "Now that's a solid build—square corners, clean lines, zero wobbly boards. Bucee's Store is officially open for business!"
+      },
+      "id": "2f6aac1b-5cc9-5987-b12d-19e320e600e3",
+      "position": {
+        "x": 120,
+        "y": 80
+      },
+      "type": "dialogue"
+    }
+  },
+  "order": 20
+}

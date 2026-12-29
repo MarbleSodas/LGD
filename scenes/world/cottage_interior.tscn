@@ -1,43 +1,67 @@
 [gd_scene format=3 uid="uid://dacottageintr"]
 
-[ext_resource type="Script" path="res://scenes/world/cottage_interior.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/objects/buildings/CottageInterior.png" id="2_room_tex"]
+[ext_resource type="Script" uid="uid://08cj3ld67ecf" path="res://scenes/world/cottage_interior.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dkfa3ycx8jh4" path="res://assets/objects/buildings/CottageInterior.png" id="2_room_tex"]
 [ext_resource type="PackedScene" uid="uid://b8x72j6q5c2k" path="res://ui/components/interact_prompt.tscn" id="3_prompt"]
+[ext_resource type="Texture2D" uid="uid://dqf5qh56gj7e" path="res://assets/objects/buildings/cottage/CottageBed.png" id="4_bed_tex"]
+[ext_resource type="Texture2D" uid="uid://cfhm8rsd3dunh" path="res://assets/objects/buildings/cottage/CottageCalendar.png" id="5_calendar_tex"]
+[ext_resource type="Texture2D" uid="uid://dbhygxhyhsdiy" path="res://assets/objects/buildings/cottage/BasementHatch.png" id="6_hatch_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
-size = Vector2(384, 66)
+size = Vector2(640, 182)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
-size = Vector2(384, 16)
+size = Vector2(640, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_side"]
-size = Vector2(16, 256)
+size = Vector2(18, 416)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bed_col"]
-size = Vector2(64, 80)
+size = Vector2(64, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nightstand_col"]
-size = Vector2(22, 26)
+size = Vector2(32, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fireplace_col"]
+size = Vector2(124, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_armchair_col"]
+size = Vector2(56, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table_col"]
+size = Vector2(76, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bookshelf_col"]
-size = Vector2(42, 34)
+size = Vector2(84, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter_col"]
+size = Vector2(128, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chest_col"]
+size = Vector2(40, 58)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plant_col"]
-size = Vector2(20, 18)
+size = Vector2(106, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate_col"]
+size = Vector2(76, 58)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bed_area"]
-size = Vector2(76, 92)
+size = Vector2(84, 114)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_calendar_area"]
-size = Vector2(52, 56)
+size = Vector2(60, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hatch_area"]
+size = Vector2(72, 68)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_area"]
-size = Vector2(60, 30)
+size = Vector2(92, 32)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_interior"]
-vertices = PackedVector2Array(-68, -54, 114, -54, 114, -20, 168, -20, 168, 106, -134, 106, -134, 78, -168, 78, -168, 34, -92, 34, -92, -20, -68, -20)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 11), PackedInt32Array(11, 2, 3, 4, 5, 9), PackedInt32Array(9, 5, 6, 7, 8)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-68, -54, 114, -54, 114, -20, 168, -20, 168, 106, -134, 106, -134, 78, -168, 78, -168, 34, -92, 34, -92, -20, -68, -20)])
+vertices = PackedVector2Array(-184, -20, -56, -20, -56, -10, 82, -10, 82, -20, 196, -20, 196, 10, 168, 10, 168, 92, 218, 92, 218, 180, -190, 180, -190, 128, -254, 128, -254, 70, -294, 70, -294, 56, -220, 56, -220, 0, -184, 0)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 19), PackedInt32Array(19, 2, 3, 18), PackedInt32Array(4, 5, 6, 3), PackedInt32Array(3, 6, 7, 8), PackedInt32Array(18, 3, 8, 9, 10, 11, 17), PackedInt32Array(17, 11, 12, 13, 14), PackedInt32Array(17, 14, 15, 16)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-184, -20, -56, -20, -56, -10, 82, -10, 82, -20, 196, -20, 196, 10, 168, 10, 168, 92, 218, 92, 218, 180, -190, 180, -190, 128, -254, 128, -254, 70, -294, 70, -294, 56, -220, 56, -220, 0, -184, 0)])
 
 [node name="CottageInterior" type="Node2D" unique_id=1938475601]
 visible = false
@@ -45,80 +69,130 @@ script = ExtResource("1_script")
 
 [node name="DarkBackdrop" type="ColorRect" parent="." unique_id=1938475602]
 z_index = -10
-offset_left = -800.0
-offset_top = -600.0
-offset_right = 800.0
-offset_bottom = 600.0
+offset_left = -1000.0
+offset_top = -700.0
+offset_right = 1000.0
+offset_bottom = 700.0
 mouse_filter = 2
 color = Color(0.227451, 0.168627, 0.141176, 1)
 
 [node name="RoomSprite" type="Sprite2D" parent="." unique_id=1938475603]
-position = Vector2(-192, -128)
+position = Vector2(-320, -208)
 texture = ExtResource("2_room_tex")
 centered = false
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1938475604]
 
 [node name="TopWall" type="CollisionShape2D" parent="Walls" unique_id=1938475605]
-position = Vector2(0, -95)
+position = Vector2(0, -117)
 shape = SubResource("RectangleShape2D_wall_top")
 
 [node name="BottomWall" type="CollisionShape2D" parent="Walls" unique_id=1938475606]
-position = Vector2(0, 122)
+position = Vector2(0, 198)
 shape = SubResource("RectangleShape2D_wall_bottom")
 
 [node name="LeftWall" type="CollisionShape2D" parent="Walls" unique_id=1938475607]
-position = Vector2(-184, 0)
+position = Vector2(-311, 0)
 shape = SubResource("RectangleShape2D_wall_side")
 
 [node name="RightWall" type="CollisionShape2D" parent="Walls" unique_id=1938475608]
-position = Vector2(184, 0)
+position = Vector2(311, 0)
 shape = SubResource("RectangleShape2D_wall_side")
 
 [node name="BedCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475609]
-position = Vector2(-134, -17)
+position = Vector2(-260, 0)
 shape = SubResource("RectangleShape2D_bed_col")
 
 [node name="NightstandCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475610]
-position = Vector2(-86, -41)
+position = Vector2(-209, -20)
 shape = SubResource("RectangleShape2D_nightstand_col")
 
+[node name="FireplaceCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475624]
+position = Vector2(14, -10)
+scale = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_fireplace_col")
+
+[node name="ArmchairCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475625]
+position = Vector2(-89, 64)
+shape = SubResource("RectangleShape2D_armchair_col")
+
+[node name="TeaTableCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475626]
+position = Vector2(0, 76)
+shape = SubResource("RectangleShape2D_table_col")
+
 [node name="BookshelfCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475611]
-position = Vector2(145, -45)
+position = Vector2(245, -22)
 shape = SubResource("RectangleShape2D_bookshelf_col")
 
+[node name="CounterCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475627]
+position = Vector2(238, 62)
+shape = SubResource("RectangleShape2D_counter_col")
+
+[node name="ChestCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475628]
+position = Vector2(-282, 107)
+shape = SubResource("RectangleShape2D_chest_col")
+
 [node name="PlantCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475612]
-position = Vector2(-153, 95)
+position = Vector2(-275, 150)
+scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_plant_col")
 
+[node name="CrateCollision" type="CollisionShape2D" parent="Walls" unique_id=1938475629]
+position = Vector2(264, 157)
+shape = SubResource("RectangleShape2D_crate_col")
+
 [node name="BedInteractArea" type="Area2D" parent="." unique_id=1938475613]
-position = Vector2(-134, -14)
+position = Vector2(-260, 0)
 collision_layer = 2
 collision_mask = 0
+
+[node name="BedSprite" type="Sprite2D" parent="BedInteractArea" unique_id=1938475634]
+position = Vector2(0, -1)
+texture = ExtResource("4_bed_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BedInteractArea" unique_id=1938475614]
 shape = SubResource("RectangleShape2D_bed_area")
 
 [node name="InteractPrompt" parent="BedInteractArea" unique_id=1938475615 instance=ExtResource("3_prompt")]
 z_index = 20
-offset_top = -46.0
-offset_bottom = -46.0
+offset_top = -62.0
+offset_bottom = -62.0
 
 [node name="CalendarInteractArea" type="Area2D" parent="." unique_id=1938475616]
-position = Vector2(71, -86)
+position = Vector2(117, -42)
 collision_layer = 2
 collision_mask = 0
+
+[node name="CalendarSprite" type="Sprite2D" parent="CalendarInteractArea" unique_id=1938475635]
+position = Vector2(0, -63)
+texture = ExtResource("5_calendar_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CalendarInteractArea" unique_id=1938475617]
 shape = SubResource("RectangleShape2D_calendar_area")
 
 [node name="InteractPrompt" parent="CalendarInteractArea" unique_id=1938475618 instance=ExtResource("3_prompt")]
 z_index = 20
-offset_top = -34.0
-offset_bottom = -34.0
+offset_top = -94.0
+offset_bottom = -94.0
+
+[node name="BasementHatchInteractArea" type="Area2D" parent="." unique_id=1938475631]
+position = Vector2(152, 137)
+collision_layer = 2
+collision_mask = 0
+
+[node name="HatchSprite" type="Sprite2D" parent="BasementHatchInteractArea" unique_id=1938475636]
+texture = ExtResource("6_hatch_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasementHatchInteractArea" unique_id=1938475632]
+shape = SubResource("RectangleShape2D_hatch_area")
+
+[node name="InteractPrompt" parent="BasementHatchInteractArea" unique_id=1938475633 instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -38.0
+offset_bottom = -38.0
 
 [node name="ExitInteractArea" type="Area2D" parent="." unique_id=1938475619]
-position = Vector2(0, 106)
+position = Vector2(0, 174)
 collision_layer = 2
 collision_mask = 0
 
@@ -127,8 +201,8 @@ shape = SubResource("RectangleShape2D_exit_area")
 
 [node name="InteractPrompt" parent="ExitInteractArea" unique_id=1938475621 instance=ExtResource("3_prompt")]
 z_index = 20
-offset_top = -24.0
-offset_bottom = -24.0
+offset_top = -28.0
+offset_bottom = -28.0
 
 [node name="YSortRoot" type="Node2D" parent="." unique_id=1938475622]
 y_sort_enabled = true

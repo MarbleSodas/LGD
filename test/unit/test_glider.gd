@@ -19,6 +19,7 @@ class FakeDialogueBox:
 	var opened_resources: Array = []
 	var custom_speakers: Array = []
 	var action_lists: Array = []
+	var action_prompts: Array = []
 
 	func open(resource: DialogueResource, _reset: bool = true) -> void:
 		opened_resources.append(resource)
@@ -31,8 +32,9 @@ class FakeDialogueBox:
 	func close() -> void:
 		visible = false
 
-	func show_actions(actions: Array, _prompt: String) -> void:
+	func show_actions(actions: Array, prompt: String) -> void:
 		action_lists.append(actions)
+		action_prompts.append(prompt)
 
 	func finish() -> void:
 		dialogue_completed.emit()
@@ -138,7 +140,7 @@ func test_offerable_quests_route_through_q1_to_q4_then_busy() -> void:
 	DialogueManager.dialogue_finished.emit()
 	assert_eq(_glider._get_offerable_quest().id, "quest_getting_started")
 	QuestManager.activate_quest("quest_getting_started")
-	QuestManager.deposit_item("quest_getting_started", "dandelion_tuft", 10)
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
 	assert_true(QuestManager.complete_quest("quest_getting_started"))
 
 	assert_eq(_glider._get_offerable_quest().id, "quest_shrooms_and_helpers")
@@ -150,6 +152,12 @@ func test_offerable_quests_route_through_q1_to_q4_then_busy() -> void:
 	QuestManager.activate_quest("quest_trees_and_acorns")
 	assert_true(_system.plant_item_at(Vector2i(16, 10), "barrel"))
 	assert_true(QuestManager.complete_quest("quest_trees_and_acorns"))
+
+	assert_eq(_glider._get_offerable_quest().id, "quest_mushroom_cottage")
+	QuestManager.activate_quest("quest_mushroom_cottage")
+	assert_true(_system.plant_item_at(Vector2i(10, 14), "cozy_cottage"))
+	assert_true(QuestManager.complete_quest("quest_mushroom_cottage"))
+	assert_true(GameState.get_flag("herbarium_unlocked"))
 
 	assert_eq(_glider._get_offerable_quest().id, "quest_the_processor")
 	assert_eq(_glider._get_quest_action().action_id, "quest_action")
@@ -163,27 +171,36 @@ func test_offerable_quests_route_through_q1_to_q4_then_busy() -> void:
 	_box.finish()
 
 
-func test_active_quest_shows_wait_dialogue_once_then_reaches_action_menu() -> void:
+func test_active_quest_reaches_action_menu_directly_without_wait_dialogue() -> void:
 	DialogueManager.mark_shown("glider_reveal")
 	GameState.set_flag("glider_intro_gift_given", true)
 	QuestManager.unlock_quest("quest_getting_started")
 	QuestManager.activate_quest("quest_getting_started")
+	# Active quest skips wait dialogue and opens the action menu directly
+	# with Glider's greeting as the initial prompt and both Talk & Quest actions.
 	_glider.interact()
-	assert_true(_glider.is_interacting)
-	assert_eq(_box.opened_resources[0].dialogue_id, "glider_q1_wait")
-	_box.finish()
-	assert_false(_glider.is_interacting)
-	# Wait dialogue is shown now; next interaction falls through to greeting -> action menu.
-	_glider.interact()
-	assert_eq(_box.opened_resources[1].dialogue_id, "glider_greeting")
-	_box.finish()
+	assert_eq(_box.opened_resources.size(), 0)
 	assert_eq(_box.custom_speakers.size(), 1)
 	assert_eq(_box.action_lists.size(), 1)
-	assert_true(_box.action_lists[0].has(_glider.actions[0]))
+	assert_eq(_box.action_prompts[0], "Hello again, Sweetie! How can I help?")
+	var has_talk_action: bool = false
+	var has_quest_action: bool = false
+	for act in _box.action_lists[0]:
+		if act.action_id == "talk":
+			has_talk_action = true
+		if act.action_id == "quest_action":
+			has_quest_action = true
+	assert_true(has_talk_action, "Action menu must include the Talk option")
+	assert_true(has_quest_action, "Action menu must include the Quest option while a quest is active")
 	assert_true(_glider.is_interacting)
-	_glider._on_action_selected("leave")
+	# Selecting Talk plays the active quest start dialogue (no wait dialogue) and exits when finished.
+	_glider._on_action_selected("talk")
+	assert_eq(_box.opened_resources.size(), 1)
+	assert_eq(_box.opened_resources[0].dialogue_id, "glider_q1_start")
+	_box.finish()
 	assert_false(_glider.is_interacting)
 	assert_false(DialogueManager.is_active())
+	assert_eq(_box.action_lists.size(), 1, "Talk should exit conversation rather than looping back to the menu")
 
 
 func test_quest_action_opens_deposit_panel_for_active_quest() -> void:
@@ -194,8 +211,14 @@ func test_quest_action_opens_deposit_panel_for_active_quest() -> void:
 	await get_tree().process_frame
 	var quest := QuestManager.get_quest("quest_getting_started")
 	assert_not_null(quest)
+	QuestManager.unlock_quest(quest.id)
+	QuestManager.activate_quest(quest.id)
 	panel.setup(quest)
 	assert_true(panel.is_open)
+	assert_true(panel.complete_button.disabled)
+	# Adding required items to inventory fills the row and enables Complete automatically.
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
+	assert_false(panel.complete_button.disabled)
 	panel.close()
 	assert_false(panel.is_open)
 
@@ -323,3 +346,110 @@ func test_glider_avoids_walkthrough_plants_unless_trapped_and_never_enters_solid
 	await get_tree().physics_frame
 	assert_true(_glider.is_trapped_by_placed_objects())
 	assert_eq(_glider.compute_steered_direction(Vector2.RIGHT), Vector2.ZERO, "Glider must never walk into solid placed buildings even when trapped")
+
+
+func test_glider_walks_around_cottage_to_enter_front_door() -> void:
+	assert_true(_system.plant_item_at(Vector2i(14, 14), "cozy_cottage"))
+	await get_tree().process_frame
+	_glider._sync_cottage_schedule()
+
+	var cottage: CozyCottage = get_tree().get_first_node_in_group(CozyCottage.GROUP_PLAYER_HOME) as CozyCottage
+	assert_not_null(cottage)
+	var approach_pos: Vector2 = cottage.get_door_approach_position()
+
+	# Place Glider directly behind (north of) the cottage so straight-line movement would hit the back wall.
+	_glider.global_position = cottage.global_position + Vector2(0.0, -76.0)
+	await get_tree().physics_frame
+
+	watch_signals(_glider)
+	_glider.set_schedule_phase(_glider.SchedulePhase.EVENING_INDOORS)
+	_glider.begin_walk_to_door_enter(approach_pos)
+	assert_eq(_glider.door_transit, _glider.DoorTransit.WALKING_TO_ENTER)
+
+	var entered: bool = false
+	for _step in range(360):
+		_glider._physics_process(1.0 / 60.0)
+		if _glider.door_transit == _glider.DoorTransit.NONE:
+			entered = true
+			break
+
+	assert_true(entered, "Glider should route around the cottage and reach the front door")
+	assert_signal_emitted(_glider, "door_entered_cottage")
+	assert_lt(_glider.global_position.distance_to(approach_pos), _glider.DOOR_ARRIVAL_DISTANCE + 4.0)
+	assert_eq(_glider.facing, "up")
+
+
+func test_glider_enters_interior_walks_into_room_and_exits_through_door() -> void:
+	assert_true(_system.plant_item_at(Vector2i(14, 14), "cozy_cottage"))
+	await get_tree().process_frame
+	_glider._sync_cottage_schedule()
+
+	var cottage: CozyCottage = get_tree().get_first_node_in_group(CozyCottage.GROUP_PLAYER_HOME) as CozyCottage
+	assert_not_null(cottage)
+
+	var interior_scene: PackedScene = load("res://scenes/world/cottage_interior.tscn")
+	var interior: CottageInterior = interior_scene.instantiate() as CottageInterior
+	interior.position = Vector2(20000.0, 20000.0)
+	_fixture.add_child(interior)
+	await get_tree().physics_frame
+
+	# Enter interior at the doormat; Glider should walk smoothly into the room rather than teleporting.
+	var door_entry: Vector2 = interior.get_door_entry_position()
+	var walk_rect: Rect2 = interior.get_glider_walk_rect_global()
+	_glider.set_schedule_phase(_glider.SchedulePhase.EVENING_INDOORS)
+	_glider.reparent(interior.ysort_root, false)
+	_glider.enter_interior(walk_rect, door_entry)
+	assert_true(_glider.is_indoors)
+	assert_eq(_glider.global_position, door_entry)
+	assert_eq(_glider.door_transit, _glider.DoorTransit.WALKING_INTO_ROOM)
+
+	for _step in range(300):
+		_glider._physics_process(1.0 / 60.0)
+		if _glider.door_transit == _glider.DoorTransit.NONE:
+			break
+	assert_eq(_glider.door_transit, _glider.DoorTransit.NONE, "Glider should finish walking from the door into the room")
+	assert_true(walk_rect.has_point(_glider.global_position), "Glider should arrive inside the indoor walk rect")
+
+	# Schedule switches back to morning: is_indoors must remain true until Glider actually exits through the door.
+	_glider.set_schedule_phase(_glider.SchedulePhase.MORNING_MEADOW)
+	assert_true(_glider.is_indoors, "Changing schedule must not clear is_indoors before Glider walks out the door")
+
+	watch_signals(_glider)
+	_glider.begin_walk_to_door_exit(door_entry)
+	assert_eq(_glider.door_transit, _glider.DoorTransit.WALKING_TO_EXIT)
+
+	var exited: bool = false
+	for _step in range(300):
+		_glider._physics_process(1.0 / 60.0)
+		if _glider.door_transit == _glider.DoorTransit.NONE:
+			exited = true
+			break
+
+	assert_true(exited, "Glider should walk around interior furniture to reach the exit door")
+	assert_signal_emitted(_glider, "door_exited_cottage")
+	assert_lt(_glider.global_position.distance_to(door_entry), _glider.DOOR_ARRIVAL_DISTANCE + 4.0)
+
+	# Exiting places Glider outside the front door and restores the exterior morning home_position.
+	var exterior_door_pos: Vector2 = cottage.get_door_approach_position()
+	_glider.reparent(_system.ysort_root, false)
+	_glider.exit_interior(exterior_door_pos)
+	assert_false(_glider.is_indoors)
+	assert_eq(_glider.global_position, exterior_door_pos)
+	assert_eq(_glider.home_position, cottage.get_door_position() + Vector2(0.0, 64.0))
+	assert_eq(_glider.facing, "down")
+	assert_true(_glider.is_position_walkable(exterior_door_pos), "Exterior door exit position should be clear of cottage collision")
+
+
+func test_glider_cancel_door_transit_restores_state_machine() -> void:
+	assert_true(_system.plant_item_at(Vector2i(14, 14), "cozy_cottage"))
+	await get_tree().process_frame
+	_glider._sync_cottage_schedule()
+
+	var cottage: CozyCottage = get_tree().get_first_node_in_group(CozyCottage.GROUP_PLAYER_HOME) as CozyCottage
+	_glider.begin_walk_to_door_enter(cottage.get_door_approach_position())
+	assert_eq(_glider.door_transit, _glider.DoorTransit.WALKING_TO_ENTER)
+	assert_false(_glider.state_machine.is_physics_processing())
+
+	_glider.cancel_door_transit()
+	assert_eq(_glider.door_transit, _glider.DoorTransit.NONE)
+	assert_true(_glider.state_machine.is_physics_processing())

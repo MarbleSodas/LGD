@@ -16,6 +16,6 @@ Game-ready transparent PNG sprite sheets following `docs/ART_STYLE_GUIDE.md` (v0
 
 ## Verification
 
-- Palette lock: 0 off-palette pixels across both sheets (18 v2 palette colors used)
+- Palette lock: 0 off-palette pixels across both sheets (flat pastel v2 palette: 9–10 colors, no gradient/AA fringe pixels)
 - Alpha lock: binary `[0, 255]` only
 - Grounding & proportions: feet anchored at `y = 29..30`, sprite height `23..24` px (idle) / `22..25` px (walk), uniform 1 px `#4A372E` outline

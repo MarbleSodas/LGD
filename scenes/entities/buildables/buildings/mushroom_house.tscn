@@ -11,9 +11,10 @@ script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1918822426]
 texture = ExtResource("2_texture")
+offset = Vector2(0, -15)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1238692082]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=234283080]
-position = Vector2(0, 8.5)
+position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_house")

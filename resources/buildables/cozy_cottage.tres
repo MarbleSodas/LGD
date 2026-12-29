@@ -12,10 +12,12 @@ display_name = "Cozy Cottage"
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")
 preview_texture = ExtResource("2_icon")
-preview_offset = Vector2(0, -16)
+preview_offset = Vector2(0, -48)
+placement_offset = Vector2(0, 14)
 ignore_system_offset = true
-footprint_size = Vector2i(5, 3)
+footprint_size = Vector2i(5, 2)
 build_costs = {
+"dandelion_tuft": 100,
 "shroom": 20,
 "wood": 30
 }

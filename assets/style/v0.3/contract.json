@@ -1,0 +1,126 @@
+{
+  "schema": "lgd.art_contract.v1",
+  "contract_version": "0.3",
+  "guide_file": "../../../docs/ART_STYLE_GUIDE.md",
+  "palette_file": "../../palette/master_palette.json",
+  "master": {
+    "palette_version": 1,
+    "locked": true,
+    "locked_on": "2026-12-22",
+    "outline": "#2E2019",
+    "ramps": 15,
+    "steps_per_ramp": 5,
+    "colors": 75,
+    "unique_colors": true
+  },
+  "resample": "box",
+  "alpha": {
+    "threshold": 128
+  },
+  "outline": {
+    "enabled": true,
+    "color": "ink:3",
+    "connectivity": 4,
+    "thickness": 1
+  },
+  "night_bands": [
+    "#FFE3C8",
+    "#FFF6E6",
+    "#FFFFFF",
+    "#FFD9A0",
+    "#C9A6C8",
+    "#6E7FA8"
+  ],
+  "generated": {
+    "preview_suffix": "_preview4x",
+    "nightbands_suffix": "_nightbands",
+    "require_provenance": true
+  },
+  "asset_classes": {
+    "character_vera": {
+      "frame_size": [32, 64],
+      "allowed_ramps": ["skin", "hair", "parchment", "ink", "berry", "meadow"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      },
+      "baseline": {
+        "feet_y": 62,
+        "outline_y": 63,
+        "tolerance_px": 1
+      },
+      "sheet": {
+        "cols": 4,
+        "rows": 4,
+        "left_row": 1,
+        "right_row": 2,
+        "mirror_check": true
+      }
+    },
+    "character_glider": {
+      "frame_size": [32, 64],
+      "allowed_ramps": ["russet", "parchment", "wood", "gold", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      },
+      "baseline": {
+        "feet_y": 62,
+        "outline_y": 63,
+        "tolerance_px": 1
+      },
+      "sheet": {
+        "cols": 4,
+        "rows": 4,
+        "left_row": 1,
+        "right_row": 2,
+        "mirror_check": true
+      }
+    },
+    "character_rat": {
+      "frame_size": [32, 64],
+      "allowed_ramps": ["rat", "wood", "metal", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      },
+      "baseline": {
+        "feet_y": 62,
+        "outline_y": 63,
+        "tolerance_px": 1
+      },
+      "sheet": {
+        "cols": 4,
+        "rows": 4,
+        "left_row": 1,
+        "right_row": 2,
+        "mirror_check": true
+      }
+    },
+    "character_father": {
+      "frame_size": [32, 64],
+      "allowed_ramps": ["wood", "russet", "parchment", "skin", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      },
+      "baseline": {
+        "feet_y": 62,
+        "outline_y": 63,
+        "tolerance_px": 1
+      }
+    },
+    "ui_icon": {
+      "frame_size": [32, 32],
+      "allowed_ramps": ["parchment", "wood", "ink", "gold", "meadow"],
+      "icon_padding": 2
+    },
+    "ground_tile": {
+      "frame_size": [32, 32],
+      "allowed_ramps": ["meadow", "forest", "stone", "water", "wood", "ink"],
+      "outline": {
+        "enabled": false
+      }
+    }
+  }
+}

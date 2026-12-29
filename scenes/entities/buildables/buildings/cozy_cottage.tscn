@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scenes/entities/buildables/buildings/cozy_cottage_hotspot.gd" id="4_hotspot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cottage"]
-size = Vector2(152, 88)
+size = Vector2(152, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(28, 44)
@@ -18,17 +18,18 @@ size = Vector2(34, 52)
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=756982258]
-position = Vector2(-80, -80)
+position = Vector2(-80, -126)
 texture = ExtResource("2_texture")
 centered = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1822739196]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=964751789]
+position = Vector2(0, -30)
 shape = SubResource("RectangleShape2D_cottage")
 
 [node name="DoorInteractArea" type="Area2D" parent="." unique_id=1442019381]
-position = Vector2(-17, 20)
+position = Vector2(-17, -26)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("4_hotspot")
@@ -44,7 +45,7 @@ offset_top = -30.0
 offset_bottom = -30.0
 
 [node name="TaskboardInteractArea" type="Area2D" parent="." unique_id=1442019383]
-position = Vector2(59, 16)
+position = Vector2(59, -30)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("4_hotspot")

@@ -242,6 +242,26 @@ func get_tip(tip_id: String, fallback_title: String = "", fallback_body: String 
 	return {"title": fallback_title, "body": fallback_body}
 
 
+func get_journal_entry_values(entry_id: String) -> Dictionary:
+	if not is_loaded() or entry_id.is_empty():
+		return {}
+	var ent: Dictionary = database.get_journal_entity(entry_id)
+	if ent.is_empty():
+		return {}
+	var vals: Variant = ent.get("values", null)
+	return vals if vals is Dictionary else {}
+
+
+func get_calendar_event_values(event_id: String) -> Dictionary:
+	if not is_loaded() or event_id.is_empty():
+		return {}
+	var ent: Dictionary = database.get_calendar_event_entity(event_id)
+	if ent.is_empty():
+		return {}
+	var vals: Variant = ent.get("values", null)
+	return vals if vals is Dictionary else {}
+
+
 # ------------------------------------------------------------------------------
 # Reversible Resource Text Overlays (.tres)
 # ------------------------------------------------------------------------------

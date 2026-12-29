@@ -34,6 +34,7 @@ const REBINDABLE_ACTIONS: Array[Dictionary] = [
 	{"action": &"toggle_delete_mode", "label": "Dismantle", "default_key": KEY_F},
 	{"action": &"toggle_build_menu", "label": "Build Menu", "default_key": KEY_Q},
 	{"action": &"rotate_build", "label": "Rotate Build", "default_key": KEY_R},
+	{"action": &"toggle_herbarium", "label": "Herbarium", "default_key": KEY_J},
 ]
 
 const AUDIO_BUS_DEFAULTS: Dictionary = {

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dl26oebdec7b4" path="res://ui/ui.tscn" id="4_ui"]
 [ext_resource type="Script" uid="uid://sh72rhmxm7tq" path="res://scripts/planting_system.gd" id="5_planting"]
 [ext_resource type="PackedScene" uid="uid://fvrwtpfoxy1o" path="res://scenes/entities/npcs/glider.tscn" id="6_glider"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npcs/bucee.tscn" id="8_bucee"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_npc"]
 vertices = PackedVector2Array(7680, 7680, -7680, 7680, -7680, -7680, 7680, -7680)
@@ -29,7 +30,9 @@ position = Vector2(320, 200)
 
 [node name="Glider" parent="YSortRoot" unique_id=175038588 instance=ExtResource("6_glider")]
 position = Vector2(360, 200)
-action_menu_prompt = "How can I help?"
+
+[node name="Bucee" parent="YSortRoot" instance=ExtResource("8_bucee")]
+position = Vector2(424, 210)
 
 [node name="UI" parent="." unique_id=876084924 instance=ExtResource("4_ui")]
 

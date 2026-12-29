@@ -1,0 +1,114 @@
+{
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 1,
+      "steps": 28,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": ["4", 0],
+      "positive": ["12", 0],
+      "negative": ["12", 1],
+      "latent_image": ["5", 0]
+    },
+    "_meta": {
+      "title": "Sample controlled sprite concept"
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "_meta": {
+      "title": "SDXL checkpoint"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Generation canvas"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "pixel art game sprite, centered subject, orthographic view, clean silhouette, limited color ramps, plain background",
+      "clip": ["4", 1]
+    },
+    "_meta": {
+      "title": "Positive prompt"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "photograph, photorealistic, smooth gradients, anti-aliasing, blur, text, watermark, signature, perspective distortion, cluttered background",
+      "clip": ["4", 1]
+    },
+    "_meta": {
+      "title": "Negative prompt"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    },
+    "_meta": {
+      "title": "Decode"
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "LGD/controlled_sprite_concept",
+      "images": ["8", 0]
+    },
+    "_meta": {
+      "title": "Save controlled concept"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "guide.png"
+    },
+    "_meta": {
+      "title": "Blender Canny or line guide"
+    }
+  },
+  "11": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnet-canny-sdxl-1.0.safetensors"
+    },
+    "_meta": {
+      "title": "Canny ControlNet"
+    }
+  },
+  "12": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "control_net": ["11", 0],
+      "image": ["10", 0],
+      "strength": 0.65,
+      "start_percent": 0.0,
+      "end_percent": 0.7,
+      "vae": ["4", 2]
+    },
+    "_meta": {
+      "title": "Apply geometry control"
+    }
+  }
+}

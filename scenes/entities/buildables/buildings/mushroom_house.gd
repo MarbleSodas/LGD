@@ -16,13 +16,14 @@ const MAX_SOURCES: int = 10
 const MAX_OUTPUTS: int = 10
 const OPERATING_RANGE_TILES: int = 30
 const CHECK_INTERVAL: float = 1.0 # Check for work every second
-const FRONT_DOOR_OFFSET: Vector2 = Vector2(0, 20)
+const FRONT_DOOR_OFFSET: Vector2 = Vector2(0, 5)
 
 const GROUP_MUSHROOM_HOUSES: String = "mushroom_houses"
 const GROUP_UI_LAYER: String = "ui_layer"
 const GROUP_PLANTING_SYSTEM: String = "planting_system"
 
 @export var rat_scene: PackedScene = preload("res://scenes/entities/npcs/rat_assistant.tscn")
+const PRIORITY_BADGE_FONT: Font = preload("res://assets/sproutlands/fonts/friendlyscribbles.ttf")
 
 # -- Dependencies --
 var planting_system: PlantingSystem
@@ -61,9 +62,9 @@ func _ready() -> void:
 
 	# Find dependencies
 	var root: Node = get_tree().current_scene
-	if root.has_node("PlantingSystem"):
+	if root and root.has_node("PlantingSystem"):
 		planting_system = root.get_node("PlantingSystem")
-	elif root.name == "PlantingSystem":
+	elif root and root.name == "PlantingSystem":
 		planting_system = root
 
 	# Fallback
@@ -186,7 +187,7 @@ func _draw_overlay() -> void:
 		_visuals_overlay.draw_rect(Rect2(pos - half_ts, ts), border, false, 2.0)
 
 	# Draw outputs (Gold/Orange) with priority badges
-	var priority_font: Font = ThemeDB.fallback_font
+	var priority_font: Font = PRIORITY_BADGE_FONT if PRIORITY_BADGE_FONT else ThemeDB.fallback_font
 	for i in range(assigned_outputs.size()):
 		var out: Vector2i = assigned_outputs[i]
 		var pos: Vector2 = to_local(tile_map.map_to_local(out))

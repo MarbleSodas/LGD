@@ -8,10 +8,11 @@ size = Vector2(24, 14)
 
 [node name="Barrel" type="Sprite2D" unique_id=1310940884]
 texture = ExtResource("2_texture")
+offset = Vector2(0, -14)
 script = ExtResource("1_script")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=795596874]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=106766315]
-position = Vector2(0, 8)
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_barrel")

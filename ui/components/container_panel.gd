@@ -80,11 +80,7 @@ func open(container: ContainerInventory, title: String = "Container", building: 
 	_tween.tween_property(panel, "offset_right", target_right, SLIDE_DURATION)
 
 	# Also ensure Inventory Panel is open
-	var inventory_panel = get_tree().get_first_node_in_group("inventory_panel")
-	if not inventory_panel:
-		# Fallback: try to find it in parent (UI)
-		inventory_panel = get_parent().get_node_or_null("InventoryPanel")
-
+	var inventory_panel: Node = _get_inventory_panel()
 	if inventory_panel and inventory_panel.has_method("open"):
 		if not inventory_panel.is_open:
 			inventory_panel.open()
@@ -102,6 +98,11 @@ func close() -> void:
 	if Inventory and Inventory.is_holding_item():
 		Inventory.return_held_item()
 
+	# Close Inventory Panel along with the container panel
+	var inventory_panel: Node = _get_inventory_panel()
+	if inventory_panel and inventory_panel.has_method("close"):
+		inventory_panel.close()
+
 	if _game_ui:
 		_game_ui.set_modal_presentation(false, SLIDE_DURATION * 0.5)
 
@@ -115,6 +116,12 @@ func close() -> void:
 	_tween.tween_property(panel, "offset_left", -PANEL_WIDTH, SLIDE_DURATION)
 	_tween.tween_property(panel, "offset_right", 0.0, SLIDE_DURATION)
 	_tween.tween_callback(func(): visible = false)
+
+func _get_inventory_panel() -> Node:
+	var inventory_panel: Node = get_tree().get_first_node_in_group("inventory_panel")
+	if not inventory_panel and get_parent():
+		inventory_panel = get_parent().get_node_or_null("InventoryPanel")
+	return inventory_panel
 
 func _populate_container_slots() -> void:
 	# Clear existing
@@ -136,4 +143,4 @@ func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("toggle_inventory"):
 		close()
-		# Note: We don't consume the event here so InventoryPanel can also close if it wants to
+		get_viewport().set_input_as_handled()

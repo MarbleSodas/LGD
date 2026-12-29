@@ -8,22 +8,30 @@ extends Node2D
 signal exit_requested
 signal bed_saved(success: bool)
 signal calendar_opened
+signal basement_requested
 
-const ROOM_RECT_LOCAL: Rect2 = Rect2(-192.0, -128.0, 384.0, 256.0)
-const PLAYER_SPAWN_LOCAL: Vector2 = Vector2(0.0, 82.0)
-const GLIDER_SPAWN_LOCAL: Vector2 = Vector2(102.0, 24.0)
-const GLIDER_WALK_RECT_LOCAL: Rect2 = Rect2(36.0, -20.0, 126.0, 118.0)
-const INTERACT_RANGE: float = 84.0
+const ROOM_RECT_LOCAL: Rect2 = Rect2(-320.0, -208.0, 640.0, 416.0)
+const PLAYER_SPAWN_LOCAL: Vector2 = Vector2(0.0, 154.0)
+const GLIDER_SPAWN_LOCAL: Vector2 = Vector2(112.0, 48.0)
+const GLIDER_WALK_RECT_LOCAL: Rect2 = Rect2(60.0, 16.0, 100.0, 88.0)
+const INTERACT_RANGE: float = 92.0
+const HOVER_HIGHLIGHT_MODULATE: Color = Color(1.08, 1.06, 1.02, 1.0)
 const FLOATING_TEXT_SCENE := preload("res://ui/components/floating_text.tscn")
 
 @onready var room_sprite: Sprite2D = $RoomSprite
 @onready var ysort_root: Node2D = $YSortRoot
 @onready var bed_area: Area2D = $BedInteractArea
 @onready var calendar_area: Area2D = $CalendarInteractArea
+@onready var basement_area: Area2D = $BasementHatchInteractArea
 @onready var exit_area: Area2D = $ExitInteractArea
+
+@onready var bed_sprite: Sprite2D = $BedInteractArea/BedSprite
+@onready var calendar_sprite: Sprite2D = $CalendarInteractArea/CalendarSprite
+@onready var hatch_sprite: Sprite2D = $BasementHatchInteractArea/HatchSprite
 
 @onready var bed_prompt: Control = $BedInteractArea/InteractPrompt
 @onready var calendar_prompt: Control = $CalendarInteractArea/InteractPrompt
+@onready var basement_prompt: Control = $BasementHatchInteractArea/InteractPrompt
 @onready var exit_prompt: Control = $ExitInteractArea/InteractPrompt
 
 var _active: bool = false
@@ -51,6 +59,7 @@ func _refresh_prompts() -> void:
 		key_label = SettingsManager.get_action_key_label(&"harvest")
 	_configure_prompt(bed_prompt, "[%s] Rest & Save" % key_label)
 	_configure_prompt(calendar_prompt, "[%s] Calendar" % key_label)
+	_configure_prompt(basement_prompt, "[%s] Basement Hatch" % key_label)
 	_configure_prompt(exit_prompt, "[%s] Leave Cottage" % key_label)
 
 
@@ -73,6 +82,10 @@ func deactivate() -> void:
 
 
 func get_spawn_position() -> Vector2:
+	return to_global(PLAYER_SPAWN_LOCAL)
+
+
+func get_door_entry_position() -> Vector2:
 	return to_global(PLAYER_SPAWN_LOCAL)
 
 
@@ -125,7 +138,7 @@ func _find_interact_target() -> Node2D:
 		return null
 
 	var mouse_pos: Vector2 = get_global_mouse_position()
-	var candidates: Array[Node2D] = [bed_area, calendar_area, exit_area]
+	var candidates: Array[Node2D] = [bed_area, calendar_area, basement_area, exit_area]
 	for child in ysort_root.get_children():
 		if child is NPCBase and child.visible:
 			candidates.append(child)
@@ -176,6 +189,8 @@ func _interact_with_target(target: Node2D) -> void:
 		save_at_bed()
 	elif target == calendar_area:
 		open_calendar()
+	elif target == basement_area:
+		request_basement()
 	elif target == exit_area:
 		request_exit()
 	elif target is NPCBase:
@@ -206,6 +221,11 @@ func open_calendar() -> void:
 		calendar_opened.emit()
 	else:
 		push_warning("CottageInterior: CalendarPanel not found in UI.")
+
+
+func request_basement() -> void:
+	_spawn_feedback("Basement Hatch — Kevin's Workshop", basement_area.global_position + Vector2(0.0, -36.0))
+	basement_requested.emit()
 
 
 func request_exit() -> void:
@@ -247,12 +267,25 @@ func _set_target_prompt(target: Node2D, shown: bool) -> void:
 		else:
 			target.on_hover_exit()
 		return
+	var sprite: Sprite2D = _get_target_sprite(target)
+	if sprite:
+		sprite.modulate = HOVER_HIGHLIGHT_MODULATE if shown else Color.WHITE
 	var prompt: Control = target.get_node_or_null("InteractPrompt") as Control
 	if prompt:
 		if shown and prompt.has_method("show_prompt"):
 			prompt.show_prompt()
 		elif not shown and prompt.has_method("hide_prompt"):
 			prompt.hide_prompt()
+
+
+func _get_target_sprite(target: Node2D) -> Sprite2D:
+	if target == bed_area:
+		return bed_sprite
+	if target == calendar_area:
+		return calendar_sprite
+	if target == basement_area:
+		return hatch_sprite
+	return null
 
 
 func _clear_hover() -> void:
@@ -265,9 +298,14 @@ func _play_save_pulse() -> void:
 		return
 	if _save_pulse_tween:
 		_save_pulse_tween.kill()
-	room_sprite.modulate = Color(1.12, 1.08, 0.96, 1.0)
+	room_sprite.modulate = Color(1.08, 1.05, 0.98, 1.0)
 	_save_pulse_tween = create_tween()
+	_save_pulse_tween.set_parallel(true)
 	_save_pulse_tween.tween_property(room_sprite, "modulate", Color.WHITE, 0.35)
+	if is_instance_valid(bed_sprite):
+		bed_sprite.modulate = Color(1.18, 1.14, 1.0, 1.0)
+		var rest_color: Color = HOVER_HIGHLIGHT_MODULATE if _hovered_target == bed_area else Color.WHITE
+		_save_pulse_tween.tween_property(bed_sprite, "modulate", rest_color, 0.35)
 
 
 func _spawn_feedback(message: String, world_pos: Vector2) -> void:

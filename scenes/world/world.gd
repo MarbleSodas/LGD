@@ -9,6 +9,8 @@ const WATER_TILE_TEXTURE = preload("res://assets/world/WaterTile.png")
 const GRASS_TILE_TEXTURE = preload("res://assets/world/Grass_0.png")
 const ResourceRingGeneratorScript = preload("res://scripts/world/resource_ring_generator.gd")
 const COTTAGE_INTERIOR_SCENE = preload("res://scenes/world/cottage_interior.tscn")
+const COTTAGE_FADE_DURATION: float = 0.22
+const COTTAGE_FADE_COLOR: Color = Color(0.14, 0.10, 0.08, 1.0)
 
 const AUTO_SAVE_INTERVAL: float = 60.0
 const SCENE_START_MENU: String = "res://scenes/start_menu/start_menu.tscn"
@@ -66,6 +68,11 @@ var is_inside_cottage: bool = false
 var cottage_interior: CottageInterior = null
 var _active_cottage: CozyCottage = null
 var _exterior_return_pos: Vector2 = Vector2.ZERO
+var _is_cottage_transitioning: bool = false
+var _transition_fade_layer: CanvasLayer = null
+var _transition_fade_rect: ColorRect = null
+var _daytime_modulate: CanvasModulate = null
+var _occlusion_fader: PlayerOcclusionFader = null
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -105,6 +112,22 @@ func _ready() -> void:
 	if glider and glider.has_signal("schedule_phase_changed"):
 		if not glider.schedule_phase_changed.is_connected(_on_glider_schedule_changed):
 			glider.schedule_phase_changed.connect(_on_glider_schedule_changed)
+	if glider and glider.has_signal("door_entered_cottage"):
+		if not glider.door_entered_cottage.is_connected(_on_glider_door_entered):
+			glider.door_entered_cottage.connect(_on_glider_door_entered)
+	if glider and glider.has_signal("door_exited_cottage"):
+		if not glider.door_exited_cottage.is_connected(_on_glider_door_exited):
+			glider.door_exited_cottage.connect(_on_glider_door_exited)
+
+	if TimeManager:
+		if not TimeManager.day_started.is_connected(_on_day_started):
+			TimeManager.day_started.connect(_on_day_started)
+		if not TimeManager.time_changed.is_connected(_on_time_changed):
+			TimeManager.time_changed.connect(_on_time_changed)
+		if not TimeManager.time_system_unlocked.is_connected(_on_time_system_unlocked):
+			TimeManager.time_system_unlocked.connect(_on_time_system_unlocked)
+	_setup_daytime_lighting()
+	_setup_player_occlusion_fader()
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -293,11 +316,15 @@ func _clamp_player_to_land() -> void:
 # Cozy Cottage Interior & Glider Indoor/Outdoor Sync
 # ------------------------------------------------------------------------------
 
+const COTTAGE_INTERIOR_WORLD_OFFSET: Vector2 = Vector2(20000.0, 20000.0)
+
+
 func _ensure_cottage_interior() -> CottageInterior:
 	if is_instance_valid(cottage_interior):
 		return cottage_interior
 	cottage_interior = COTTAGE_INTERIOR_SCENE.instantiate() as CottageInterior
 	cottage_interior.name = "CottageInterior"
+	cottage_interior.position = COTTAGE_INTERIOR_WORLD_OFFSET
 	cottage_interior.visible = false
 	add_child(cottage_interior)
 	if not cottage_interior.exit_requested.is_connected(exit_cottage):
@@ -306,7 +333,19 @@ func _ensure_cottage_interior() -> CottageInterior:
 
 
 func enter_cottage(cottage: CozyCottage) -> void:
-	if is_inside_cottage or player == null or not is_instance_valid(player):
+	if is_inside_cottage or _is_cottage_transitioning or player == null or not is_instance_valid(player):
+		return
+	_run_cottage_transition(_perform_enter_cottage.bind(cottage))
+
+
+func exit_cottage() -> void:
+	if not is_inside_cottage or _is_cottage_transitioning:
+		return
+	_run_cottage_transition(_perform_exit_cottage)
+
+
+func _perform_enter_cottage(cottage: CozyCottage) -> void:
+	if player == null or not is_instance_valid(player) or not is_instance_valid(cottage):
 		return
 
 	var interior: CottageInterior = _ensure_cottage_interior()
@@ -331,13 +370,11 @@ func enter_cottage(cottage: CozyCottage) -> void:
 
 	interior.activate(player)
 	_apply_interior_camera_limits(interior)
-	_sync_glider_location()
+	_snap_camera_to_player()
+	_update_daytime_lighting()
 
 
-func exit_cottage() -> void:
-	if not is_inside_cottage:
-		return
-
+func _perform_exit_cottage() -> void:
 	is_inside_cottage = false
 	if is_instance_valid(cottage_interior):
 		cottage_interior.deactivate()
@@ -357,7 +394,83 @@ func exit_cottage() -> void:
 		planting_system.set_process_input(true)
 
 	_apply_camera_limits()
-	_sync_glider_location()
+	_snap_camera_to_player()
+	_update_daytime_lighting()
+
+
+func _ensure_transition_fade_overlay() -> ColorRect:
+	if is_instance_valid(_transition_fade_rect):
+		return _transition_fade_rect
+	_transition_fade_layer = CanvasLayer.new()
+	_transition_fade_layer.name = "CottageTransitionFadeLayer"
+	_transition_fade_layer.layer = 100
+	add_child(_transition_fade_layer)
+
+	_transition_fade_rect = ColorRect.new()
+	_transition_fade_rect.name = "FadeRect"
+	_transition_fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_transition_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_transition_fade_rect.color = Color(COTTAGE_FADE_COLOR.r, COTTAGE_FADE_COLOR.g, COTTAGE_FADE_COLOR.b, 0.0)
+	_transition_fade_rect.visible = false
+	_transition_fade_layer.add_child(_transition_fade_rect)
+	return _transition_fade_rect
+
+
+func _run_cottage_transition(swap_callback: Callable) -> void:
+	if not is_inside_tree():
+		swap_callback.call()
+		return
+
+	_is_cottage_transitioning = true
+	var should_restore_movement: bool = false
+	if player != null and is_instance_valid(player) and player.has_method("lock_movement"):
+		should_restore_movement = player.get("movement_enabled") == true
+		player.lock_movement()
+
+	var fade_rect: ColorRect = _ensure_transition_fade_overlay()
+	fade_rect.color = Color(COTTAGE_FADE_COLOR.r, COTTAGE_FADE_COLOR.g, COTTAGE_FADE_COLOR.b, 0.0)
+	fade_rect.visible = true
+
+	var fade_out: Tween = create_tween()
+	fade_out.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	fade_out.tween_property(fade_rect, "color:a", 1.0, COTTAGE_FADE_DURATION)
+	await fade_out.finished
+
+	if not is_inside_tree():
+		_is_cottage_transitioning = false
+		return
+
+	swap_callback.call()
+	# Wait one frame while fully obscured so the snapped Camera2D settles before fading back in.
+	await get_tree().process_frame
+	if not is_inside_tree():
+		_is_cottage_transitioning = false
+		return
+	_snap_camera_to_player()
+
+	var fade_in: Tween = create_tween()
+	fade_in.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	fade_in.tween_property(fade_rect, "color:a", 0.0, COTTAGE_FADE_DURATION)
+	await fade_in.finished
+
+	if is_instance_valid(fade_rect):
+		fade_rect.visible = false
+	if should_restore_movement and player != null and is_instance_valid(player) and player.has_method("unlock_movement"):
+		player.unlock_movement()
+	_is_cottage_transitioning = false
+
+
+func _snap_camera_to_player() -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	player.reset_physics_interpolation()
+	var camera := player.get_node_or_null("Camera2D") as Camera2D
+	if camera == null:
+		return
+	camera.reset_physics_interpolation()
+	camera.force_update_scroll()
+	camera.reset_smoothing()
+	camera.force_update_scroll()
 
 
 func get_player_save_position() -> Vector2:
@@ -392,23 +505,62 @@ func _on_glider_schedule_changed(_phase: int) -> void:
 	_sync_glider_location()
 
 
+func _get_player_cottage() -> CozyCottage:
+	if is_instance_valid(_active_cottage):
+		return _active_cottage
+	if not is_inside_tree():
+		return null
+	return get_tree().get_first_node_in_group(CozyCottage.GROUP_PLAYER_HOME) as CozyCottage
+
+
 func _sync_glider_location() -> void:
 	if not is_instance_valid(glider):
 		return
-	if glider.has_method("is_scheduled_indoors") and glider.is_scheduled_indoors():
-		var interior: CottageInterior = _ensure_cottage_interior()
-		if glider.get_parent() != interior.ysort_root:
-			glider.reparent(interior.ysort_root, false)
-		if glider.has_method("enter_interior"):
-			glider.enter_interior(interior.get_glider_walk_rect_global(), interior.get_glider_spawn_position())
+	var wants_indoors: bool = glider.has_method("is_scheduled_indoors") and glider.is_scheduled_indoors()
+	var currently_indoors: bool = glider.get("is_indoors") == true
+	if wants_indoors and not currently_indoors:
+		if glider.door_transit == glider.DoorTransit.WALKING_TO_ENTER:
+			return
+		var cottage: CozyCottage = _get_player_cottage()
+		if is_instance_valid(cottage) and glider.has_method("begin_walk_to_door_enter"):
+			glider.begin_walk_to_door_enter(cottage.get_door_approach_position())
+	elif not wants_indoors and currently_indoors:
+		if glider.schedule_phase == glider.SchedulePhase.NO_HOUSE or not is_instance_valid(cottage_interior):
+			_on_glider_door_exited()
+			return
+		if glider.door_transit == glider.DoorTransit.WALKING_TO_EXIT:
+			return
+		if glider.has_method("begin_walk_to_door_exit"):
+			glider.begin_walk_to_door_exit(cottage_interior.get_door_entry_position())
 	else:
-		if ysort_root and glider.get_parent() != ysort_root:
-			glider.reparent(ysort_root, false)
-			var outdoor_pos: Vector2 = glider.home_position
-			if is_instance_valid(_active_cottage):
-				outdoor_pos = _active_cottage.get_door_position() + Vector2(0.0, 64.0)
-			if glider.has_method("exit_interior"):
-				glider.exit_interior(outdoor_pos)
+		if (
+			(glider.door_transit == glider.DoorTransit.WALKING_TO_ENTER or glider.door_transit == glider.DoorTransit.WALKING_TO_EXIT)
+			and glider.has_method("cancel_door_transit")
+		):
+			glider.cancel_door_transit()
+
+
+func _on_glider_door_entered() -> void:
+	if not is_instance_valid(glider):
+		return
+	var interior: CottageInterior = _ensure_cottage_interior()
+	if glider.get_parent() != interior.ysort_root:
+		glider.reparent(interior.ysort_root, false)
+	if glider.has_method("enter_interior"):
+		glider.enter_interior(interior.get_glider_walk_rect_global(), interior.get_door_entry_position())
+
+
+func _on_glider_door_exited() -> void:
+	if not is_instance_valid(glider):
+		return
+	if ysort_root and glider.get_parent() != ysort_root:
+		glider.reparent(ysort_root, false)
+	var cottage: CozyCottage = _get_player_cottage()
+	var door_exit_pos: Vector2 = glider.home_position
+	if is_instance_valid(cottage):
+		door_exit_pos = cottage.get_door_approach_position()
+	if glider.has_method("exit_interior"):
+		glider.exit_interior(door_exit_pos)
 
 func _spawn_starter_resources() -> void:
 	var planting_system: PlantingSystem = $PlantingSystem
@@ -495,6 +647,48 @@ func _on_auto_save() -> void:
 	if GameState.current_world_id != "":
 		SaveManager.save_game(GameState.current_world_id)
 		print("Auto-saved world")
+
+
+func _setup_daytime_lighting() -> void:
+	_daytime_modulate = get_node_or_null("DaytimeModulate") as CanvasModulate
+	if _daytime_modulate == null:
+		_daytime_modulate = CanvasModulate.new()
+		_daytime_modulate.name = "DaytimeModulate"
+		add_child(_daytime_modulate)
+	_update_daytime_lighting()
+
+
+func _setup_player_occlusion_fader() -> void:
+	_occlusion_fader = get_node_or_null("PlayerOcclusionFader") as PlayerOcclusionFader
+	if _occlusion_fader == null:
+		_occlusion_fader = PlayerOcclusionFader.new()
+		_occlusion_fader.name = "PlayerOcclusionFader"
+		add_child(_occlusion_fader)
+	_occlusion_fader.setup(ysort_root, player)
+
+
+func _update_daytime_lighting() -> void:
+	if not is_instance_valid(_daytime_modulate):
+		return
+	if is_inside_cottage or not TimeManager or not TimeManager.is_time_active():
+		_daytime_modulate.color = Color.WHITE
+	else:
+		_daytime_modulate.color = TimeManager.get_daytime_tint()
+
+
+func _on_day_started(_day: int, _season: int, _dom: int, _year: int, _weekday: int) -> void:
+	_update_daytime_lighting()
+	if GameState.current_world_id != "":
+		SaveManager.save_game(GameState.current_world_id)
+		print("Daily 6:00 AM auto-save completed")
+
+
+func _on_time_changed(_hour: int, _minute: int) -> void:
+	_update_daytime_lighting()
+
+
+func _on_time_system_unlocked() -> void:
+	_update_daytime_lighting()
 
 func _save_and_quit() -> void:
 	if GameState.current_world_id != "":

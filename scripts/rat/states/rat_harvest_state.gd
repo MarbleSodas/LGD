@@ -23,7 +23,7 @@ func enter() -> void:
 		if rat.visuals:
 			rat.visuals.reset_bob()
 			rat.visuals.face_target(rat.global_position, rat.target_position)
-			rat.visuals.play_harvest()
+			rat.visuals.play_harvest(obj)
 
 func exit() -> void:
 	var rat: RatAssistant = entity as RatAssistant

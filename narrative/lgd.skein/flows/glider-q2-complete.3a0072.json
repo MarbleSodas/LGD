@@ -18,9 +18,10 @@
   "nodes": {
     "6ee873ee-d797-550b-b793-e17455524785": {
       "data": {
+        "isEnd": true,
         "lineId": "GLIDER_Q2_COMPLETE_02",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Here are a few acorns I've been saving—let's get some sturdy wood growing next."
+        "text": "Ah, but they need something to put all of their hard work into. Here, have some acorns I've been saving, we should be able to make some storage barrels with the wood from the trees."
       },
       "id": "6ee873ee-d797-550b-b793-e17455524785",
       "position": {
@@ -31,9 +32,11 @@
     },
     "de5d3b55-94d0-567e-9155-b373659c9cd6": {
       "data": {
+        "isStart": true,
         "lineId": "GLIDER_Q2_COMPLETE_01",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Aww, look how happy your little helper is! They'll harvest and carry things for you while you explore."
+        "startOrder": 0,
+        "text": "Looks like your helper mouse is a bit too cozy in the house you made it. If you interact with the mushroom house you should be able to assign it some work."
       },
       "id": "de5d3b55-94d0-567e-9155-b373659c9cd6",
       "position": {

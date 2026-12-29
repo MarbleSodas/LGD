@@ -18,6 +18,7 @@
   "nodes": {
     "34c593e0-ade1-511d-8072-c34695a9e17b": {
       "data": {
+        "isEnd": true,
         "lineId": "GLIDER_Q4_START_02",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
         "text": "Build a Processor using 40 wood, 10 stone, and 200 dandelion tufts, and come tell me when it's up and running!"
@@ -31,9 +32,11 @@
     },
     "b74ef7c6-4d8a-5c36-80b1-3baba2034533": {
       "data": {
+        "isStart": true,
         "lineId": "GLIDER_Q4_START_01",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "A Processor will let you refine materials into new ones—just check the stone deposits around the meadow for stone."
+        "startOrder": 0,
+        "text": "A Processor will let you refine materials into new ones, just check the stone deposits around the meadow for stone."
       },
       "id": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
       "position": {

@@ -10,7 +10,8 @@
 [ext_resource type="Resource" path="res://resources/quests/quest_getting_started.tres" id="7_q1"]
 [ext_resource type="Resource" path="res://resources/quests/quest_shrooms_and_helpers.tres" id="8_q2"]
 [ext_resource type="Resource" path="res://resources/quests/quest_trees_and_acorns.tres" id="9_q3"]
-[ext_resource type="Resource" path="res://resources/quests/quest_the_processor.tres" id="10_q4"]
+[ext_resource type="Resource" path="res://resources/quests/quest_mushroom_cottage.tres" id="10_q4_cottage"]
+[ext_resource type="Resource" path="res://resources/quests/quest_the_processor.tres" id="11_q5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n7quw"]
 radius = 10.0
@@ -22,14 +23,14 @@ busy_dialogue = ExtResource("3_vvo64")
 intro_dialogue = ExtResource("4_intro")
 greeting_dialogue = ExtResource("6_greeting")
 actions = Array[Resource]([ExtResource("5_action")])
-quest_chain = Array[Resource]([ExtResource("7_q1"), ExtResource("8_q2"), ExtResource("9_q3"), ExtResource("10_q4")])
+quest_chain = Array[Resource]([ExtResource("7_q1"), ExtResource("8_q2"), ExtResource("9_q3"), ExtResource("10_q4_cottage"), ExtResource("11_q5")])
 
 [node name="CollisionShape2D" parent="." index="0"]
 position = Vector2(0, -10)
 shape = SubResource("CapsuleShape2D_n7quw")
 
 [node name="Sprite2D" parent="." index="1"]
-position = Vector2(0, -14)
+position = Vector2(0, -15)
 sprite_frames = ExtResource("3_frames")
 animation = &"idle_down"
 

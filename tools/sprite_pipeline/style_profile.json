@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "profile_id": "lgd-cozy-earth-v1",
+  "description": "Derived from LGD's maintained player, character, object, plant, and world assets on 2026-07-31.",
+  "reference_assets": [
+    "assets/player/Player_Idle.png",
+    "assets/characters/Glider.png",
+    "assets/objects/buildings/MushroomHome.png",
+    "assets/objects/buildings/Barrel.png",
+    "assets/objects/buildings/processor/Processor_Full.png",
+    "assets/objects/buildings/Rat.png",
+    "assets/objects/plants/Tree.png",
+    "assets/objects/plants/Mushroom.png",
+    "assets/objects/plants/Dandelion.png"
+  ],
+  "rendering": {
+    "reference_viewport": [1024, 512],
+    "texture_filter": "nearest",
+    "alpha_values": [0, 255],
+    "dithering": false,
+    "light_direction": "upper-left",
+    "anchor": "bottom-center",
+    "concept_background": "#FF00FF"
+  },
+  "palette_file": "palettes/lgd_master.hex",
+  "prompt": {
+    "positive": "cozy earthy 32-bit pixel-art game asset, deliberate square pixel clusters, crisp silhouette, limited hand-curated palette, dark plum and warm brown selective outlines, warm peach highlights, muted sage shadows, upper-left key light, orthographic game view, isolated subject on a plain solid bright magenta background, no ground plane",
+    "negative": "photograph, photorealistic, 3d render, painterly brushwork, vector art, smooth gradient, antialiasing, subpixel detail, noisy texture, pillow shading, excessive black outline, bloom, depth of field, cast shadow on background, scenery, icon badge, circular backdrop, frame, pedestal, text, watermark, signature",
+    "roles": {
+      "character": "friendly compact proportions, readable face and hands, stable bottom-center foot contact",
+      "npc": "friendly compact non-player character, readable face, stable bottom-center ground contact",
+      "item": "single centered inventory object, bold readable silhouette, minimal internal detail",
+      "plant": "organic stepped silhouette, clear growth stage readability, stable soil contact",
+      "tall_plant": "tall organic stepped silhouette, clear growth stage readability, stable soil contact",
+      "world_object": "compact construction, readable material separation, stable ground footprint",
+      "wide_world_object": "wide low construction spanning multiple ground cells, readable material separation, stable ground footprint",
+      "ground_tile": "seamless flat ground tile, no transparency, low contrast away from focal objects",
+      "ui": "high-contrast compact interface symbol, readable at native size"
+    }
+  },
+  "roles": {
+    "character": {
+      "frame_size": [64, 64],
+      "max_colors_per_frame": 8,
+      "palette_file": "palettes/hana_player.hex",
+      "require_transparency": true
+    },
+    "npc": {
+      "frame_size": [32, 64],
+      "max_colors_per_frame": 8,
+      "require_transparency": true
+    },
+    "large_npc": {
+      "frame_size": [64, 64],
+      "max_colors_per_frame": 8,
+      "require_transparency": true
+    },
+    "small_npc": {
+      "frame_size": [32, 32],
+      "max_colors_per_frame": 8,
+      "require_transparency": true
+    },
+    "item": {
+      "frame_size": [32, 32],
+      "max_colors_per_frame": 6,
+      "require_transparency": true
+    },
+    "plant": {
+      "frame_size": [32, 32],
+      "max_colors_per_frame": 8,
+      "require_transparency": true
+    },
+    "tall_plant": {
+      "frame_size": [32, 64],
+      "max_colors_per_frame": 8,
+      "require_transparency": true
+    },
+    "world_object": {
+      "frame_size": [32, 32],
+      "max_colors_per_frame": 8,
+      "require_transparency": true
+    },
+    "wide_world_object": {
+      "frame_size": [64, 32],
+      "max_colors_per_frame": 8,
+      "require_transparency": true
+    },
+    "ground_tile": {
+      "frame_size": [32, 32],
+      "max_colors_per_frame": 4,
+      "require_transparency": false
+    },
+    "ui": {
+      "frame_size": [16, 16],
+      "max_colors_per_frame": 8,
+      "require_transparency": true
+    }
+  },
+  "animation_presets": {
+    "character_walk_keyposes": {
+      "role": "character",
+      "frame_size": [64, 64],
+      "frames": 2,
+      "fps": 4.0,
+      "loop": true,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 1
+    },
+    "character_idle": {
+      "role": "character",
+      "frame_size": [64, 64],
+      "frames": 4,
+      "fps": 5.0,
+      "loop": true,
+      "anchor_tolerance_x": 0,
+      "anchor_tolerance_y": 0
+    },
+    "character_walk": {
+      "role": "character",
+      "frame_size": [64, 64],
+      "frames": 6,
+      "fps": 8.0,
+      "loop": true,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 1
+    },
+    "character_walk_8": {
+      "role": "character",
+      "frame_size": [64, 64],
+      "frames": 8,
+      "fps": 10.0,
+      "loop": true,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 1
+    },
+    "large_npc_idle": {
+      "role": "large_npc",
+      "frame_size": [64, 64],
+      "frames": 4,
+      "fps": 5.0,
+      "loop": true,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 0
+    },
+    "large_npc_trot": {
+      "role": "large_npc",
+      "frame_size": [64, 64],
+      "frames": 6,
+      "fps": 11.0,
+      "loop": true,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 0
+    },
+    "large_npc_transition": {
+      "role": "large_npc",
+      "frame_size": [64, 64],
+      "frames": 3,
+      "fps": 8.0,
+      "loop": false,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 0
+    },
+    "small_npc_idle": {
+      "role": "small_npc",
+      "frame_size": [32, 32],
+      "frames": 4,
+      "fps": 5.0,
+      "loop": true,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 0
+    },
+    "small_npc_scamper": {
+      "role": "small_npc",
+      "frame_size": [32, 32],
+      "frames": 6,
+      "fps": 11.0,
+      "loop": true,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 0
+    },
+    "character_run": {
+      "role": "character",
+      "frame_size": [64, 64],
+      "frames": 6,
+      "fps": 10.0,
+      "loop": true,
+      "anchor_tolerance_x": 3,
+      "anchor_tolerance_y": 2
+    },
+    "growth_plant": {
+      "role": "plant",
+      "frame_size": [32, 32],
+      "frames": 3,
+      "fps": 1.0,
+      "loop": false,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 0
+    },
+    "growth_tree": {
+      "role": "tall_plant",
+      "frame_size": [32, 64],
+      "frames": 3,
+      "fps": 1.0,
+      "loop": false,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 1
+    },
+    "ui_continue": {
+      "role": "ui",
+      "frame_size": [16, 16],
+      "frames": 7,
+      "fps": 8.0,
+      "loop": true,
+      "anchor_tolerance_x": 2,
+      "anchor_tolerance_y": 2
+    }
+  }
+}

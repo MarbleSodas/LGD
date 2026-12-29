@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3 uid="uid://b8jqybkbbrm3q"]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Script" uid="uid://dbe7cvoq4aa2u" path="res://scripts/resources/dialogue_choice.gd" id="2_xy6r4"]
+[ext_resource type="Texture2D" path="res://resources/ui/bucee_portrait.tres" id="3_bucee_portrait"]
+
+[sub_resource type="Resource" id="Entry1"]
+script = ExtResource("2_entry")
+text = "Well, hey there! Looks like you got the Processor up and running cleanly—zero lint warnings, too."
+
+[sub_resource type="Resource" id="Entry2"]
+script = ExtResource("2_entry")
+text = "I figured I'd wander over, keep an eye on the timber, and leave a few notes around the meadow. Let me know whenever you need supplies!"
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "bucee_intro"
+speaker_name = "Bucee"
+portrait = ExtResource("3_bucee_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry1"), SubResource("Entry2")])

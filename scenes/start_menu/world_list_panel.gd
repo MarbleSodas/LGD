@@ -102,7 +102,12 @@ func _on_load_world(world_id: String) -> void:
 
 func _on_delete_request(world_id: String, world_name: String) -> void:
 	world_to_delete_id = world_id
-	var tpl: String = SkeinManager.get_ui_text("UI_START_DELETE_CONFIRM", "Delete '%s'?\nThis cannot be undone.") if SkeinManager else "Delete '%s'?\nThis cannot be undone."
+	var default_confirm: String = "Delete '%s'?\nThis cannot be undone."
+	var tpl: String = (
+		SkeinManager.get_ui_text("UI_START_DELETE_CONFIRM", default_confirm)
+		if SkeinManager
+		else default_confirm
+	)
 	var msg: String = tpl % world_name if tpl.contains("%s") else tpl
 	delete_confirm_dialog.show_confirm(msg)
 

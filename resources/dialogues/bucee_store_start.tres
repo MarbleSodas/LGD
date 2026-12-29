@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://resources/ui/bucee_portrait.tres" id="3_bucee_portrait"]
+
+[sub_resource type="Resource" id="Entry1"]
+script = ExtResource("2_entry")
+text = "I was thinking—we could really use a proper little shop out here so you have a steady spot to trade supplies and pick up decor."
+
+[sub_resource type="Resource" id="Entry2"]
+script = ExtResource("2_entry")
+text = "Help me put up Bucee's Store and I'll keep the shelves stocked every morning. Deterministic inventory, guaranteed!"
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "bucee_store_start"
+speaker_name = "Bucee"
+portrait = ExtResource("3_bucee_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry1"), SubResource("Entry2")])

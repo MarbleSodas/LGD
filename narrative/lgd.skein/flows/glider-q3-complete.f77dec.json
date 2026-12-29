@@ -18,9 +18,10 @@
   "nodes": {
     "2b6a2482-efda-588d-80d1-ca58db50d1d8": {
       "data": {
+        "isEnd": true,
         "lineId": "GLIDER_Q3_COMPLETE_02",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "You're ready for a Processor now—I've unlocked its blueprint and a recipe to turn wood into acorns!"
+        "text": "With steady Wood and Shrooms coming in, we're ready to build a real Mushroom Cottage! Talk to me whenever you're ready, Sweetie."
       },
       "id": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
       "position": {
@@ -31,9 +32,11 @@
     },
     "3a603a97-3336-5b1e-bfad-acfeae9977a2": {
       "data": {
+        "isStart": true,
         "lineId": "GLIDER_Q3_COMPLETE_01",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Wonderful! Everything feels so much more organized with a Storage Barrel."
+        "startOrder": 0,
+        "text": "See how cute the helper mice are? They should help speed up collecting resources and keeps your hands free to build other things!"
       },
       "id": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
       "position": {

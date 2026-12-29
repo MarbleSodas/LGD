@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://c8clockhud001"]
+
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/components/clock_hud.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.521569, 0.368627, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.380392, 0.266667, 0.203922, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
+[node name="ClockHUD" type="Control" unique_id=1928375301]
+visible = false
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -204.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 180.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1928375302]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 120.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ClockPanel" type="PanelContainer" parent="VBoxContainer" unique_id=1928375303]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ClockPanel" unique_id=1928375304]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="ContentVBox" type="VBoxContainer" parent="VBoxContainer/ClockPanel/MarginContainer" unique_id=1928375305]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="HeaderPanel" type="PanelContainer" parent="VBoxContainer/ClockPanel/MarginContainer/ContentVBox" unique_id=1928375306]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="DateLabel" type="Label" parent="VBoxContainer/ClockPanel/MarginContainer/ContentVBox/HeaderPanel" unique_id=1928375307]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.984314, 0.941176, 1)
+theme_override_font_sizes/font_size = 11
+text = "Mon · Summer 15"
+horizontal_alignment = 1
+
+[node name="TimeRow" type="HBoxContainer" parent="VBoxContainer/ClockPanel/MarginContainer/ContentVBox" unique_id=1928375308]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TimeLabel" type="Label" parent="VBoxContainer/ClockPanel/MarginContainer/ContentVBox/TimeRow" unique_id=1928375309]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.290196, 0.215686, 0.180392, 1)
+theme_override_font_sizes/font_size = 15
+text = "6:00 AM"
+horizontal_alignment = 1
+
+[node name="YearDayLabel" type="Label" parent="VBoxContainer/ClockPanel/MarginContainer/ContentVBox/TimeRow" unique_id=1928375310]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.521569, 0.368627, 0.27451, 1)
+theme_override_font_sizes/font_size = 10
+text = "Year 1 · Day 1"
+horizontal_alignment = 1
+
+[node name="EventBadgeLabel" type="Label" parent="VBoxContainer/ClockPanel/MarginContainer/ContentVBox" unique_id=1928375312]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.658824, 0.34902, 0.141176, 1)
+theme_override_font_sizes/font_size = 10
+text = "★ Glider's Birthday"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EventToastPanel" type="PanelContainer" parent="VBoxContainer" unique_id=1928375313]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/EventToastPanel" unique_id=1928375314]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="ToastVBox" type="VBoxContainer" parent="VBoxContainer/EventToastPanel/MarginContainer" unique_id=1928375315]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="ToastTitleLabel" type="Label" parent="VBoxContainer/EventToastPanel/MarginContainer/ToastVBox" unique_id=1928375316]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.521569, 0.368627, 0.27451, 1)
+theme_override_font_sizes/font_size = 11
+text = "★ Event"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ToastDescLabel" type="Label" parent="VBoxContainer/EventToastPanel/MarginContainer/ToastVBox" unique_id=1928375317]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.38, 0.29, 0.24, 1)
+theme_override_font_sizes/font_size = 10
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3

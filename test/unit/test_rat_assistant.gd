@@ -145,6 +145,52 @@ func test_rat_visuals_walk_harvest_and_deposit_animations() -> void:
 	assert_false(visuals.harvest_particles.emitting)
 
 
+func test_rat_harvest_particles_use_source_sprite_pixel_colors() -> void:
+	var visuals: RatVisuals = _rat.visuals
+	# Build a 2-frame sprite where frame 0 is red and frame 1 is cyan.
+	var img := Image.create(4, 2, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var red := Color(0.9, 0.2, 0.2, 1.0)
+	var cyan := Color(0.2, 0.85, 0.9, 1.0)
+	img.set_pixel(0, 0, red)
+	img.set_pixel(1, 0, red)
+	img.set_pixel(2, 0, cyan)
+	img.set_pixel(3, 0, cyan)
+	var sprite := Sprite2D.new()
+	sprite.texture = ImageTexture.create_from_image(img)
+	sprite.hframes = 2
+	sprite.frame = 1
+	add_child_autofree(sprite)
+
+	visuals.play_harvest(sprite)
+	assert_true(visuals.harvest_particles.emitting)
+	assert_eq(visuals.harvest_particles.color, Color.WHITE)
+	var ramp: Gradient = visuals.harvest_particles.color_initial_ramp
+	assert_not_null(ramp)
+	assert_eq(ramp.interpolation_mode, Gradient.GRADIENT_INTERPOLATE_CONSTANT)
+	assert_gt(ramp.colors.size(), 0)
+	for col in ramp.colors:
+		assert_almost_eq(col.r, cyan.r, 0.02, "Harvest particle color should come from active frame")
+		assert_almost_eq(col.g, cyan.g, 0.02)
+		assert_almost_eq(col.b, cyan.b, 0.02)
+
+	# Composite Node2D source (like ProcessorBuilding) samples child Sprite2D pixels.
+	var composite := Node2D.new()
+	var child_img := Image.create(2, 2, false, Image.FORMAT_RGBA8)
+	var purple := Color(0.6, 0.3, 0.85, 1.0)
+	child_img.fill(purple)
+	var child_sprite := Sprite2D.new()
+	child_sprite.texture = ImageTexture.create_from_image(child_img)
+	composite.add_child(child_sprite)
+	add_child_autofree(composite)
+
+	var composite_colors: PackedColorArray = RatVisuals.extract_source_colors(composite)
+	assert_gt(composite_colors.size(), 0)
+	assert_almost_eq(composite_colors[0].r, purple.r, 0.02)
+	assert_almost_eq(composite_colors[0].g, purple.g, 0.02)
+	assert_almost_eq(composite_colors[0].b, purple.b, 0.02)
+
+
 # ------------------------------------------------------------------------------
 # RatAssistant state flow
 # ------------------------------------------------------------------------------

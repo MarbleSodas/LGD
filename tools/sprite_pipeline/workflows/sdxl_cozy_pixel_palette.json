@@ -1,0 +1,301 @@
+{
+  "last_node_id": 17,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 4,
+      "type": "CheckpointLoaderSimple",
+      "pos": [40, 80],
+      "size": [360, 98],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "slot_index": 0, "links": [1]},
+        {"name": "CLIP", "type": "CLIP", "slot_index": 1, "links": [2, 3]},
+        {"name": "VAE", "type": "VAE", "slot_index": 2, "links": [4]}
+      ],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "CheckpointLoaderSimple"},
+      "widgets_values": ["sd_xl_base_1.0.safetensors"]
+    },
+    {
+      "id": 5,
+      "type": "EmptyLatentImage",
+      "pos": [40, 230],
+      "size": [320, 106],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "LATENT", "type": "LATENT", "slot_index": 0, "links": [13]}
+      ],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "EmptyLatentImage"},
+      "widgets_values": [1024, 1024, 1]
+    },
+    {
+      "id": 12,
+      "type": "PrimitiveStringMultiline",
+      "pos": [40, 380],
+      "size": [360, 150],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {"name": "value", "type": "STRING", "widget": {"name": "value"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "STRING", "type": "STRING", "slot_index": 0, "links": [6]}
+      ],
+      "title": "Subject",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "PrimitiveStringMultiline"},
+      "widgets_values": ["close-up of a single acorn with a broad cap, centered, filling the frame, isolated on solid light gray background"]
+    },
+    {
+      "id": 13,
+      "type": "PrimitiveStringMultiline",
+      "pos": [40, 560],
+      "size": [360, 260],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {"name": "value", "type": "STRING", "widget": {"name": "value"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "STRING", "type": "STRING", "slot_index": 0, "links": [7]}
+      ],
+      "title": "Cozy style recipe",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "PrimitiveStringMultiline"},
+      "widgets_values": ["cozy woodland pixel art, chunky pixels, limited palette, crisp stepped silhouette, selective dark cocoa and walnut outlines, sage and moss shadows, warm cream and caramel midtones, dusty coral and honey-gold accents, upper-left key light, no scenery, no ground plane, no text"]
+    },
+    {
+      "id": 16,
+      "type": "PrimitiveStringMultiline",
+      "pos": [40, 850],
+      "size": [360, 110],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {"name": "value", "type": "STRING", "widget": {"name": "value"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "STRING", "type": "STRING", "slot_index": 0, "links": [9]}
+      ],
+      "title": "Palette: core + accents",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "PrimitiveStringMultiline"},
+      "widgets_values": ["limited palette, core: #CCD5AE #E9EDC9 #FEFAE0 #FAEDCD #D4A373, accents: #2F2522 #556B53 #7F5539 #B08968 #F4978E #E7B45B #9A8C98 #FFF8E7"]
+    },
+    {
+      "id": 14,
+      "type": "StringConcatenate",
+      "pos": [440, 380],
+      "size": [360, 150],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {"name": "string_a", "type": "STRING", "widget": {"name": "string_a"}, "link": 6},
+        {"name": "string_b", "type": "STRING", "widget": {"name": "string_b"}, "link": 7},
+        {"name": "delimiter", "type": "STRING", "widget": {"name": "delimiter"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "STRING", "type": "STRING", "slot_index": 0, "links": [8]}
+      ],
+      "title": "Join subject + style",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "StringConcatenate"},
+      "widgets_values": ["", "", ", "]
+    },
+    {
+      "id": 17,
+      "type": "StringConcatenate",
+      "pos": [840, 500],
+      "size": [360, 150],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {"name": "string_a", "type": "STRING", "widget": {"name": "string_a"}, "link": 8},
+        {"name": "string_b", "type": "STRING", "widget": {"name": "string_b"}, "link": 9},
+        {"name": "delimiter", "type": "STRING", "widget": {"name": "delimiter"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "STRING", "type": "STRING", "slot_index": 0, "links": [10]}
+      ],
+      "title": "Add palette",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "StringConcatenate"},
+      "widgets_values": ["", "", ", "]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [1240, 80],
+      "size": [460, 300],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 2},
+        {"name": "text", "type": "STRING", "widget": {"name": "text"}, "link": 10}
+      ],
+      "outputs": [
+        {"name": "CONDITIONING", "type": "CONDITIONING", "slot_index": 0, "links": [11]}
+      ],
+      "title": "Positive: subject + style + palette",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "CLIPTextEncode"},
+      "widgets_values": [""],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [1240, 420],
+      "size": [460, 260],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 3}
+      ],
+      "outputs": [
+        {"name": "CONDITIONING", "type": "CONDITIONING", "slot_index": 0, "links": [12]}
+      ],
+      "title": "Negative: anti-aliasing / non-pixel drift",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "CLIPTextEncode"},
+      "widgets_values": ["photograph, photorealistic, 3d render, painterly brushwork, vector art, smooth gradient, antialiasing, subpixel detail, noisy texture, dithering, pillow shading, excessive black outline, bloom, glow, depth of field, cast shadow on background, scenery, collection, set, many objects, icon badge, circular backdrop, frame, pedestal, text, watermark, signature, oversized head, oversized hat, costume clutter, neon, oversaturated, anime shading, soft airbrush"],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 3,
+      "type": "KSampler",
+      "pos": [1740, 80],
+      "size": [320, 270],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 11},
+        {"name": "negative", "type": "CONDITIONING", "link": 12},
+        {"name": "latent_image", "type": "LATENT", "link": 13}
+      ],
+      "outputs": [
+        {"name": "LATENT", "type": "LATENT", "slot_index": 0, "links": [14]}
+      ],
+      "title": "Draft sampler",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "KSampler"},
+      "widgets_values": [7312037, "randomize", 28, 6.0, "dpmpp_2m", "karras", 1.0]
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [2100, 80],
+      "size": [220, 58],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 14},
+        {"name": "vae", "type": "VAE", "link": 4}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [15]}
+      ],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "VAEDecode"},
+      "widgets_values": []
+    },
+    {
+      "id": 10,
+      "type": "ImageScale",
+      "pos": [2100, 180],
+      "size": [300, 130],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 15}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [16]}
+      ],
+      "title": "Reduce to readable pixel preview",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "ImageScale"},
+      "widgets_values": ["nearest-exact", 256, 256, "disabled"]
+    },
+    {
+      "id": 11,
+      "type": "ImageQuantize",
+      "pos": [2100, 350],
+      "size": [300, 110],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 16}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [17]}
+      ],
+      "title": "Quantize without dithering",
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "ImageQuantize"},
+      "widgets_values": [16, "none"]
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [2450, 80],
+      "size": [420, 400],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 17}
+      ],
+      "outputs": [],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.3.73", "Node name for S&R": "SaveImage"},
+      "widgets_values": ["LGD/cozy_pixel_draft"]
+    },
+    {
+      "id": 15,
+      "type": "MarkdownNote",
+      "pos": [440, 760],
+      "size": [460, 300],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Cozy woodland palette notes",
+      "properties": {},
+      "widgets_values": ["## Core palette\n`#CCD5AE` sage  \n`#E9EDC9` pale sage  \n`#FEFAE0` cream  \n`#FAEDCD` warm cream  \n`#D4A373` caramel\n\n## Accents\n`#2F2522` cocoa outline  \n`#556B53` deep moss  \n`#7F5539` walnut  \n`#B08968` warm wood  \n`#F4978E` dusty coral  \n`#E7B45B` honey gold  \n`#9A8C98` lavender gray  \n`#FFF8E7` warm white\n\nThis workflow drafts at 1024 and saves a 256px, 16-color preview. For an exact game-grid sprite, run `postprocess_sprite.py` with `--profile style_profile_little_witch.json --role <role>`. That step snaps the result to this palette and the role's native color budget."],
+      "color": "#222",
+      "bgcolor": "#000"
+    }
+  ],
+  "links": [
+    [1, 4, 0, 3, 0, "MODEL"],
+    [2, 4, 1, 6, 0, "CLIP"],
+    [3, 4, 1, 7, 0, "CLIP"],
+    [4, 4, 2, 8, 1, "VAE"],
+    [6, 12, 0, 14, 0, "STRING"],
+    [7, 13, 0, 14, 1, "STRING"],
+    [8, 14, 0, 17, 0, "STRING"],
+    [9, 16, 0, 17, 1, "STRING"],
+    [10, 17, 0, 6, 1, "STRING"],
+    [11, 6, 0, 3, 1, "CONDITIONING"],
+    [12, 7, 0, 3, 2, "CONDITIONING"],
+    [13, 5, 0, 3, 3, "LATENT"],
+    [14, 3, 0, 8, 0, "LATENT"],
+    [15, 8, 0, 10, 0, "IMAGE"],
+    [16, 10, 0, 11, 0, "IMAGE"],
+    [17, 11, 0, 9, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

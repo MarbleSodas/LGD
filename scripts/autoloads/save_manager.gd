@@ -148,6 +148,8 @@ func save_game(world_id: String) -> bool:
 		"dialogue": DialogueManager.to_save_data(),
 		"registries": Registries.to_save_data(),
 		"quests": QuestManager.to_save_data(),
+		"time": TimeManager.to_save_data() if TimeManager else {},
+		"herbarium": HerbariumManager.to_save_data() if HerbariumManager else {},
 		"player": {},
 		"ui_state": {}
 	}
@@ -226,6 +228,14 @@ func reset_game_state() -> void:
 	# 6. Reset Quests
 	QuestManager.reset()
 
+	# 7. Reset Time & Calendar
+	if TimeManager:
+		TimeManager.reset()
+
+	# 8. Reset Herbarium
+	if HerbariumManager:
+		HerbariumManager.reset()
+
 func _apply_save_data(data: Dictionary) -> void:
 	# Reset everything first to ensure clean state
 	reset_game_state()
@@ -284,6 +294,22 @@ func _apply_save_data(data: Dictionary) -> void:
 	# Apply Quests
 	if data.has("quests"):
 		QuestManager.from_save_data(data["quests"])
+
+	# Apply Time & Calendar (after story flags and quests are restored)
+	if TimeManager:
+		var time_data: Variant = data.get("time", {})
+		if time_data is Dictionary and not time_data.is_empty():
+			TimeManager.from_save_data(time_data)
+		else:
+			TimeManager.reconcile_unlock_state()
+
+	# Apply Herbarium (after story flags, inventory, and quests are restored)
+	if HerbariumManager:
+		var herbarium_data: Variant = data.get("herbarium", {})
+		if herbarium_data is Dictionary and not herbarium_data.is_empty():
+			HerbariumManager.from_save_data(herbarium_data)
+		elif HerbariumManager.is_unlocked():
+			HerbariumManager.retroactive_sync(true)
 
 	# Quest progression can unlock recipes; reconcile after quests are restored.
 	Registries.reconcile_progression()

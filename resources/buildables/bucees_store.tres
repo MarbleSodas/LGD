@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BuildableItem" format=3]
+
+[ext_resource type="Script" uid="uid://et1spe8kco4n" path="res://scripts/resources/buildable_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/BuceesStore.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/entities/buildables/buildings/bucees_store.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_script")
+id = "bucees_store"
+buildable_type = 1
+display_name = "Bucee's Store"
+icon = ExtResource("2_icon")
+scene = ExtResource("3_scene")
+preview_texture = ExtResource("2_icon")
+preview_offset = Vector2(0, -32)
+ignore_system_offset = true
+footprint_size = Vector2i(4, 2)
+build_costs = {
+"dandelion_tuft": 1000,
+"shroom": 200,
+"stone": 40,
+"wood": 100
+}
+max_count = 1

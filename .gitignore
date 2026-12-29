@@ -2,6 +2,13 @@
 .godot/
 /android/
 
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Generated art review previews
+art_review/
+
 # OS / editor junk
 .DS_Store
 .obsidian/

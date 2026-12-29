@@ -9,7 +9,7 @@ size = Vector2(18, 10)
 
 [node name="Tree" type="Sprite2D" unique_id=302791048]
 texture = ExtResource("1_vplca")
-offset = Vector2(0, -48)
+offset = Vector2(0, -46)
 hframes = 3
 script = ExtResource("2_script")
 growth_stages = Array[Dictionary]([{
@@ -30,6 +30,6 @@ regrows = true
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1421014102]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=433013154]
-position = Vector2(0, -7)
+position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_tree")
 disabled = true

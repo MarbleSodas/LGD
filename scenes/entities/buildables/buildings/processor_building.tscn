@@ -123,6 +123,7 @@ next/Processing_Animation = &"Processing_Animation"
 blend_times = [&"Processing_Animation", &"Processing_Animation", 5.0]
 
 [node name="Layers" type="Node2D" parent="." unique_id=1564246827]
+position = Vector2(0, -14)
 
 [node name="BaseLayer" type="Sprite2D" parent="Layers" unique_id=2133640812]
 texture = ExtResource("2_o5tk0")

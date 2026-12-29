@@ -1,7 +1,21 @@
 {
   "entities": {
+    "00d8ca13-c693-5b8d-81e3-ea8476abfddc": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "00d8ca13-c693-5b8d-81e3-ea8476abfddc",
+      "name": "Christmas Day",
+      "order": 142,
+      "technicalName": "Event_christmas_day",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Cozy hearthlight and wish snow fill the sanctuary.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Christmas Day",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "christmas_day"
+      }
+    },
     "01fbcddb-03ff-5b15-9292-aa796bdfe42e": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "01fbcddb-03ff-5b15-9292-aa796bdfe42e",
       "name": "UI_HINT_DISMANTLE",
       "order": 40,
@@ -13,8 +27,21 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Controls hint label for dismantle key"
       }
     },
+    "02238da7-325b-55e9-9d84-53104c2f9a57": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "02238da7-325b-55e9-9d84-53104c2f9a57",
+      "name": "UI_HERBARIUM_UNDISCOVERED_TITLE",
+      "order": 192,
+      "technicalName": "UI_HERBARIUM_UNDISCOVERED_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_UNDISCOVERED_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "??? (Undiscovered)",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium undiscovered entry title"
+      }
+    },
     "039488f3-319c-5a3e-9102-f03f4a3e005e": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "039488f3-319c-5a3e-9102-f03f4a3e005e",
       "name": "UI_START_SELECT_WORLD",
       "order": 78,
@@ -27,7 +54,7 @@
       }
     },
     "07488ed0-27b4-526a-84f8-f0ba19e94ba7": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "07488ed0-27b4-526a-84f8-f0ba19e94ba7",
       "name": "UI_CONTAINER_TITLE",
       "order": 34,
@@ -39,8 +66,73 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Storage container panel header"
       }
     },
+    "077d3a08-8e57-505b-89bd-8dffcd75c04b": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "077d3a08-8e57-505b-89bd-8dffcd75c04b",
+      "name": "UI_HERBARIUM_TOAST_UPDATED",
+      "order": 189,
+      "technicalName": "UI_HERBARIUM_TOAST_UPDATED",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TOAST_UPDATED",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Herbarium Updated: %s",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium entry discovered toast"
+      }
+    },
+    "077df485-55a7-52fd-9ca5-c41947ea7b17": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "077df485-55a7-52fd-9ca5-c41947ea7b17",
+      "name": "UI_CALENDAR_UPCOMING_EMPTY",
+      "order": 162,
+      "technicalName": "UI_CALENDAR_UPCOMING_EMPTY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_UPCOMING_EMPTY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "  • No upcoming events scheduled.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel no upcoming events notice"
+      }
+    },
+    "08e6b04a-8fd1-596a-9f54-cbe351646f0e": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "08e6b04a-8fd1-596a-9f54-cbe351646f0e",
+      "name": "UI_HERBARIUM_PRESSED_COUNT",
+      "order": 178,
+      "technicalName": "UI_HERBARIUM_PRESSED_COUNT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_PRESSED_COUNT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Pressed: %d / %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium tab progress format"
+      }
+    },
+    "0b1a58c9-f75f-5187-8b34-719fd580f144": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "0b1a58c9-f75f-5187-8b34-719fd580f144",
+      "name": "UI_CALENDAR_NO_EVENTS",
+      "order": 158,
+      "technicalName": "UI_CALENDAR_NO_EVENTS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_NO_EVENTS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "%s %d, Year %d (%s) — Day %d: No events scheduled.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel empty selected day notice"
+      }
+    },
+    "0c25ad52-f4d9-535f-a8f8-890c05320e9e": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "0c25ad52-f4d9-535f-a8f8-890c05320e9e",
+      "name": "UI_HERBARIUM_HEADER_SCHEDULE",
+      "order": 173,
+      "technicalName": "UI_HERBARIUM_HEADER_SCHEDULE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_HEADER_SCHEDULE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Schedule & Keepsake:",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium People detail section header"
+      }
+    },
     "0d3b8a62-73c4-5027-bf36-89dfbc9070a7": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "0d3b8a62-73c4-5027-bf36-89dfbc9070a7",
       "name": "UI_TASKBOARD_EMPTY",
       "order": 83,
@@ -52,21 +144,40 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Cottage taskboard empty state"
       }
     },
-    "1112c15b-1971-5f7f-a15b-30a5a4e61f95": {
-      "folderId": null,
-      "id": "1112c15b-1971-5f7f-a15b-30a5a4e61f95",
-      "name": "UI_COMMON_DEPOSIT",
-      "order": 30,
-      "technicalName": "UI_COMMON_DEPOSIT",
+    "0d55ffef-c1fd-5b67-8bc7-a607696c4cbc": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "0d55ffef-c1fd-5b67-8bc7-a607696c4cbc",
+      "name": "Metal Parts",
+      "order": 107,
+      "technicalName": "Journal_mat_metal_parts",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Metal Parts",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_metal_parts",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Sturdy brackets and gears smelted from Scrap Ore and Wood. Essential for the Willow Wrench and the Dandeloon.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Processor / Fabricator: 2 Scrap Ore + 1 Wood (10s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Crafted • Processor / Fabricator",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Refine Scrap Ore from Mossy Granite in the 150–400 tile ring.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "1069cc59-cf8d-5fc8-be4b-6d6ec14c753b": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "1069cc59-cf8d-5fc8-be4b-6d6ec14c753b",
+      "name": "UI_NPC_TALK_ACTION",
+      "order": 193,
+      "technicalName": "UI_NPC_TALK_ACTION",
       "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
       "values": {
-        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_COMMON_DEPOSIT",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Deposit",
-        "ff292839-5fb1-59ea-8c51-267993068623": "Quest requirement row Deposit button"
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_NPC_TALK_ACTION",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Talk",
+        "ff292839-5fb1-59ea-8c51-267993068623": "NPC action menu Talk button"
       }
     },
     "12896153-1f76-52a7-b3ed-6882e6edf5f6": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "12896153-1f76-52a7-b3ed-6882e6edf5f6",
       "name": "UI_CALENDAR_TITLE",
       "order": 27,
@@ -78,8 +189,22 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Cottage calendar panel header"
       }
     },
+    "14424505-4df1-5091-81fb-a22e120ffb90": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "14424505-4df1-5091-81fb-a22e120ffb90",
+      "name": "Elias's Arrival",
+      "order": 149,
+      "technicalName": "Event_elias_arrival",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Your little brother Elias arrives today! Elias's Playground opens.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "milestone",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Elias's Arrival",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "elias_arrival"
+      }
+    },
     "14b477ba-8350-50ba-9a3f-ad88d7e4b559": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "14b477ba-8350-50ba-9a3f-ad88d7e4b559",
       "name": "UI_NPC_QUEST_ACTION",
       "order": 46,
@@ -92,7 +217,7 @@
       }
     },
     "14b63b0a-bf05-5cda-a819-c6f625654934": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "14b63b0a-bf05-5cda-a819-c6f625654934",
       "name": "UI_START_PLAY",
       "order": 76,
@@ -105,7 +230,7 @@
       }
     },
     "167ec06e-3080-58f3-9442-2f7938ee883e": {
-      "folderId": null,
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
       "id": "167ec06e-3080-58f3-9442-2f7938ee883e",
       "name": "Wood",
       "order": 12,
@@ -118,7 +243,7 @@
       }
     },
     "16c95624-ff70-5ed2-b6f9-fc579582c587": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "16c95624-ff70-5ed2-b6f9-fc579582c587",
       "name": "UI_START_QUIT",
       "order": 77,
@@ -131,7 +256,7 @@
       }
     },
     "17bcd5b8-6fd0-5702-9786-4eb66c6427f3": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "17bcd5b8-6fd0-5702-9786-4eb66c6427f3",
       "name": "UI_START_NEW_WORLD",
       "order": 75,
@@ -143,8 +268,21 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "World list New World button"
       }
     },
+    "1807c974-ba0a-5e91-a73f-9f20bbc8b359": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "1807c974-ba0a-5e91-a73f-9f20bbc8b359",
+      "name": "UI_QUEST_NO_SELECTION",
+      "order": 199,
+      "technicalName": "UI_QUEST_NO_SELECTION",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_NO_SELECTION",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "No quest selected.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel empty selection status"
+      }
+    },
     "18adec4b-30fc-584a-a7a8-6aaf7635c1d8": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "18adec4b-30fc-584a-a7a8-6aaf7635c1d8",
       "name": "UI_SETTINGS_AUDIO",
       "order": 58,
@@ -157,7 +295,7 @@
       }
     },
     "195ae9de-5812-549a-81fb-a6b4fa4ee5ff": {
-      "folderId": null,
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
       "id": "195ae9de-5812-549a-81fb-a6b4fa4ee5ff",
       "name": "Dandelion Tuft",
       "order": 9,
@@ -169,8 +307,35 @@
         "bc8f7254-b028-5642-9d01-e7291db25108": "Dandelion Tuft"
       }
     },
+    "1ba15b6e-61e9-515b-98e2-4f99d0590f1a": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "1ba15b6e-61e9-515b-98e2-4f99d0590f1a",
+      "name": "Bucee's Birthday",
+      "order": 138,
+      "technicalName": "Event_bucee_birthday",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Dad's birthday! Bucee keeps holiday hours today.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "birthday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Bucee's Birthday",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "bucee_birthday"
+      }
+    },
+    "1c455748-4dd3-5abc-aac7-f2bb9ea15e84": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "1c455748-4dd3-5abc-aac7-f2bb9ea15e84",
+      "name": "UI_CALENDAR_SEASON_YEAR",
+      "order": 159,
+      "technicalName": "UI_CALENDAR_SEASON_YEAR",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_SEASON_YEAR",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "%s · Year %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel season and year header format"
+      }
+    },
     "1dcac7fd-41b4-524e-a710-6583561c836b": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "1dcac7fd-41b4-524e-a710-6583561c836b",
       "name": "UI_COMMON_COMPLETE",
       "order": 29,
@@ -183,7 +348,7 @@
       }
     },
     "1f783ee4-78a6-590f-afa0-4d38217c4172": {
-      "folderId": null,
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
       "id": "1f783ee4-78a6-590f-afa0-4d38217c4172",
       "name": "Shroom",
       "order": 10,
@@ -195,8 +360,27 @@
         "bc8f7254-b028-5642-9d01-e7291db25108": "Shroom"
       }
     },
+    "1f861a81-8a65-5667-a834-c9456ae5fb55": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "1f861a81-8a65-5667-a834-c9456ae5fb55",
+      "name": "Wish Fertilizer",
+      "order": 108,
+      "technicalName": "Journal_mat_wish_fertilizer",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Wish Fertilizer",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_wish_fertilizer",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A shimmering fungal compost that triples Dandelion Seedbed yield for a full day. Mouse Helpers can apply it automatically once upgraded.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Processor: 50 Dandelion Tufts + 2 Shrooms → 3 Wish Fertilizer (10s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Crafted • Processor (Tier I)",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Crafted in a Processor from 50 Dandelion Tufts + 2 Shrooms.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "2174c3a4-425e-508b-934f-2748b1512bfc": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "2174c3a4-425e-508b-934f-2748b1512bfc",
       "name": "UI_PROCESSOR_RECIPES",
       "order": 52,
@@ -208,8 +392,255 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Processor recipes section header"
       }
     },
+    "23aba5f1-1b31-50d2-b5da-82b1596c120e": {
+      "folderId": "050f07b1-0330-5be0-8f9d-14748d5df51d",
+      "id": "23aba5f1-1b31-50d2-b5da-82b1596c120e",
+      "name": "Bucee",
+      "order": 123,
+      "technicalName": "Journal_npc_bucee",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Bucee",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_bucee",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise developer-style notes tucked across the island. Switches to commuting by bike and metro on Day 30.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "people",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Weekdays 5–10 PM (6–10 PM Day 30+); Weekends/Holidays 7 AM–9 PM. Keepsake: Refactor Patch (+15% Processor speed).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Beaver Shopkeeper • Birthday: March 17 (3/17)",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Arrives in the meadow after you complete Q5: The Processor.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "23ce38bb-c234-53e5-bb3d-46c2ae24e203": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "23ce38bb-c234-53e5-bb3d-46c2ae24e203",
+      "name": "UI_HERBARIUM_SEARCH",
+      "order": 87,
+      "technicalName": "UI_HERBARIUM_SEARCH",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SEARCH",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Search entries...",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium search bar placeholder"
+      }
+    },
+    "2457f83a-fd19-528b-afab-58b62a972f75": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "2457f83a-fd19-528b-afab-58b62a972f75",
+      "name": "UI_QUEST_COMPLETED",
+      "order": 195,
+      "technicalName": "UI_QUEST_COMPLETED",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_COMPLETED",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Quest completed.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel already completed notice"
+      }
+    },
+    "2468cf7c-96a9-5598-9a50-062fa2f0f8a1": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "2468cf7c-96a9-5598-9a50-062fa2f0f8a1",
+      "name": "Dandeloon",
+      "order": 121,
+      "technicalName": "Journal_struct_dandeloon",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandeloon",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_dandeloon",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "The ultimate golden wish monument rising above the meadow—built from a billion wishes and every craft learned along the way.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "1,000 Wood, 40 Stone, 1,000,000,000 Dandelion Tufts, 4 Shrooms, 20 Metal Parts.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Monument • Endgame Wish",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Blueprint revealed after mastering the Mycelial Web.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "263d0cb6-ba03-5dad-87f4-6cc6e5a34839": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "263d0cb6-ba03-5dad-87f4-6cc6e5a34839",
+      "name": "Thanksgiving Day",
+      "order": 147,
+      "technicalName": "Event_thanksgiving_day",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "A cozy day of gratitude across the island.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Thanksgiving Day",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "thanksgiving_day"
+      }
+    },
+    "26af5477-9bf6-546e-994b-106fad175e07": {
+      "folderId": "050f07b1-0330-5be0-8f9d-14748d5df51d",
+      "id": "26af5477-9bf6-546e-994b-106fad175e07",
+      "name": "Elias",
+      "order": 125,
+      "technicalName": "Journal_npc_elias",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Elias",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_elias",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "The meadow's first human visitor—Vera's newborn younger brother, arriving on the first Hallow's Eve. Grows over time in Elias's Playground with Protection Battler and Companion Chess.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "people",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Elias's Playground (All Day). Keepsake: Paper Crown (Bonus Sibling EXP).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Little Brother • Arrives: First Hallow's Eve",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Arrives at the first Hallow's Eve event after Glider & Bucee's 2-day absence.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "27a6506c-ec91-5d34-9559-e6d1673e1524": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "27a6506c-ec91-5d34-9559-e6d1673e1524",
+      "name": "UI_BUCEE_STORE_TITLE",
+      "order": 155,
+      "technicalName": "UI_BUCEE_STORE_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_BUCEE_STORE_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Bucee's Store",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Bucee's Store menu header"
+      }
+    },
+    "297f8967-fe5c-5bd7-8aaa-2f2ae5dd31db": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "297f8967-fe5c-5bd7-8aaa-2f2ae5dd31db",
+      "name": "UI_HERBARIUM_HEADER_LINKS",
+      "order": 171,
+      "technicalName": "UI_HERBARIUM_HEADER_LINKS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_HEADER_LINKS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Related Entries:",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium related entries section header"
+      }
+    },
+    "29ae275a-7037-5e69-bba1-8cb5e484c5e7": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "29ae275a-7037-5e69-bba1-8cb5e484c5e7",
+      "name": "UI_QUEST_ACTIVATE_FIRST",
+      "order": 194,
+      "technicalName": "UI_QUEST_ACTIVATE_FIRST",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_ACTIVATE_FIRST",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Activate this quest before turning it in.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel unlocked-only notice"
+      }
+    },
+    "2c135edf-f019-5807-92fd-fa1540178b93": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "2c135edf-f019-5807-92fd-fa1540178b93",
+      "name": "4. Two Wheels in the Driveway",
+      "order": 130,
+      "technicalName": "Journal_mem_04",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "4. Two Wheels in the Driveway",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_04",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Dad jogging beside Vera's wobbly bicycle, promising he'll trade his car for two wheels too once the weather turns crisp.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +4 Inventory Slots & Metal Parts recipe.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Mid-Game Ring • Reward: +4 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Bucee's Store and experience Bucee's Day 30 Car Sale.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+4 Inventory Slots"
+      }
+    },
+    "2c27a9bd-5124-541a-af50-c8982106c97d": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "2c27a9bd-5124-541a-af50-c8982106c97d",
+      "name": "Mushroom Mouse Hut",
+      "order": 113,
+      "technicalName": "Journal_struct_mushroom_mouse_hut",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Mushroom Mouse Hut",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_mushroom_mouse_hut",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A cozy red-capped miniature home that invites a Mouse Helper to live and work in your meadow.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 50 Shrooms.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Helper Housing",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build a Mushroom Mouse Hut using 50 Shrooms.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "2d8e502a-3854-5898-968a-816c1b53f6f3": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "2d8e502a-3854-5898-968a-816c1b53f6f3",
+      "name": "A Quiet Day",
+      "order": 148,
+      "technicalName": "Event_parents_absence",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Glider and Bucee are away today preparing for something special.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "story",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "A Quiet Day",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "parents_absence"
+      }
+    },
+    "2e77f536-0f0e-5a8a-86ad-22a6c0caf611": {
+      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
+      "id": "2e77f536-0f0e-5a8a-86ad-22a6c0caf611",
+      "name": "Dandelion",
+      "order": 96,
+      "technicalName": "Journal_flora_dandelion",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_dandelion",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A sunny meadow flower whose soft tufts carry wishes on the breeze. Wild Dandelions always give their full yield—no wind can steal them away.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Inner Base Sanctuary (0–150 tile ring); regrows naturally after harvest.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Flora • Wild Wish Crop",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Plant or harvest a Dandelion in the Sanctuary Meadow.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "2ed5a7c2-d5ad-5484-912b-b84028baae34": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "2ed5a7c2-d5ad-5484-912b-b84028baae34",
+      "name": "UI_HERBARIUM_SELECT_TITLE",
+      "order": 186,
+      "technicalName": "UI_HERBARIUM_SELECT_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SELECT_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Select an Entry",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium empty detail title"
+      }
+    },
+    "2f3a522f-d717-5c9b-b429-171cea333117": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "2f3a522f-d717-5c9b-b429-171cea333117",
+      "name": "UI_HERBARIUM_TAB_FLORA",
+      "order": 88,
+      "technicalName": "UI_HERBARIUM_TAB_FLORA",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_FLORA",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Flora",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Flora & Fauna tab"
+      }
+    },
+    "30c804cc-ce4d-5c5b-8fb9-65f7b13e1901": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "30c804cc-ce4d-5c5b-8fb9-65f7b13e1901",
+      "name": "Resurrection Day",
+      "order": 144,
+      "technicalName": "Event_resurrection_day",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "A peaceful spring Sunday; Glider leaves a celebratory note.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Resurrection Day",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "resurrection_day"
+      }
+    },
     "324a7144-0bd5-5731-becc-876390542eac": {
-      "folderId": null,
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "324a7144-0bd5-5731-becc-876390542eac",
       "name": "Dandelion",
       "order": 15,
@@ -221,8 +652,21 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "37f5579f-b81f-516f-8300-57436c7eb938": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "37f5579f-b81f-516f-8300-57436c7eb938",
+      "name": "UI_HERBARIUM_CLAIM_CLAIMED",
+      "order": 167,
+      "technicalName": "UI_HERBARIUM_CLAIM_CLAIMED",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_CLAIM_CLAIMED",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Claimed (%s)",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium claimed memory button format"
+      }
+    },
     "3b51782d-6871-5cfd-8676-db474b982264": {
-      "folderId": null,
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
       "id": "3b51782d-6871-5cfd-8676-db474b982264",
       "name": "Hana",
       "order": 2,
@@ -234,7 +678,7 @@
       }
     },
     "3cb293c2-7d25-581e-8f62-9021b0402897": {
-      "folderId": null,
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "3cb293c2-7d25-581e-8f62-9021b0402897",
       "name": "Mushroom",
       "order": 17,
@@ -246,8 +690,34 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "3ef4602b-ab0d-5f98-8587-b9ec97ffa414": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "3ef4602b-ab0d-5f98-8587-b9ec97ffa414",
+      "name": "UI_QUEST_COMPLETE_FAILED",
+      "order": 196,
+      "technicalName": "UI_QUEST_COMPLETE_FAILED",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_COMPLETE_FAILED",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Could not complete the quest.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel generic failure notice"
+      }
+    },
+    "407c09b3-bd0f-557f-beed-8f0551f0e38c": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "407c09b3-bd0f-557f-beed-8f0551f0e38c",
+      "name": "UI_HERBARIUM_TOAST_UNLOCKED",
+      "order": 188,
+      "technicalName": "UI_HERBARIUM_TOAST_UNLOCKED",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TOAST_UNLOCKED",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Herbarium Unlocked! Press [%s] to open.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium unlock notification toast"
+      }
+    },
     "4119e88e-2cc8-53f1-8a5b-6e82e12f8917": {
-      "folderId": null,
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "4119e88e-2cc8-53f1-8a5b-6e82e12f8917",
       "name": "Mushroom House",
       "order": 16,
@@ -259,8 +729,27 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "42925776-7c41-5d11-af6b-3a0a383ec785": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "42925776-7c41-5d11-af6b-3a0a383ec785",
+      "name": "Fabricator",
+      "order": 117,
+      "technicalName": "Journal_struct_fabricator",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Fabricator",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_fabricator",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "An advanced crafting bench for brewing Dandelion Infusion Tea, forging the Willow Wrench, and assembling late-game parts.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 100 Wood, 20 Stone, 600 Dandelion Tufts, 20 Acorns.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Advanced Crafting",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Unlocked in Phase 3 after Bucee's Store is running.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "42dc578e-2142-55d4-8db1-b58af041061b": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "42dc578e-2142-55d4-8db1-b58af041061b",
       "name": "UI_START_CREATE",
       "order": 71,
@@ -273,7 +762,7 @@
       }
     },
     "44778728-34b3-58a8-b004-b738b28c37be": {
-      "folderId": null,
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
       "id": "44778728-34b3-58a8-b004-b738b28c37be",
       "name": "??? (Hana)",
       "order": 3,
@@ -284,8 +773,21 @@
         "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/player_portrait.tres"
       }
     },
+    "44ef5417-9937-5774-b401-8d7626a75e4c": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "44ef5417-9937-5774-b401-8d7626a75e4c",
+      "name": "UI_BUCEE_STORE_SOLD_OUT",
+      "order": 154,
+      "technicalName": "UI_BUCEE_STORE_SOLD_OUT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_BUCEE_STORE_SOLD_OUT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Sold Out",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Bucee's Store sold-out button label"
+      }
+    },
     "4788301f-b192-5062-85bb-214fba0342a3": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4788301f-b192-5062-85bb-214fba0342a3",
       "name": "UI_SETTINGS_VSYNC",
       "order": 68,
@@ -297,8 +799,21 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings V-Sync label"
       }
     },
+    "4af0971d-8835-50f2-9c4f-c286fbd1f425": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "4af0971d-8835-50f2-9c4f-c286fbd1f425",
+      "name": "UI_HERBARIUM_SELECT_DESC",
+      "order": 185,
+      "technicalName": "UI_HERBARIUM_SELECT_DESC",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SELECT_DESC",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Turn to any pressed page on the left to read its notes.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium empty detail prompt"
+      }
+    },
     "4cb57150-eaac-50c0-9d50-98f440d66220": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4cb57150-eaac-50c0-9d50-98f440d66220",
       "name": "UI_PAUSE_TITLE",
       "order": 51,
@@ -311,7 +826,7 @@
       }
     },
     "4cf44816-15bd-5f47-a945-3463994a1823": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4cf44816-15bd-5f47-a945-3463994a1823",
       "name": "UI_PAUSE_RETURN_MENU",
       "order": 49,
@@ -323,8 +838,21 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu Return to Menu button"
       }
     },
+    "4dc96f82-27ed-54aa-9107-b83e1f59f272": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "4dc96f82-27ed-54aa-9107-b83e1f59f272",
+      "name": "UI_CALENDAR_TODAY",
+      "order": 160,
+      "technicalName": "UI_CALENDAR_TODAY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_TODAY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Today!",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel event timing: today"
+      }
+    },
     "4e2441f4-68fe-54e6-b04a-99a10080eab7": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4e2441f4-68fe-54e6-b04a-99a10080eab7",
       "name": "UI_SETTINGS_RESET",
       "order": 65,
@@ -337,7 +865,7 @@
       }
     },
     "4e91e742-d058-515a-bb00-1536b06e8242": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4e91e742-d058-515a-bb00-1536b06e8242",
       "name": "UI_BUILD_TITLE",
       "order": 23,
@@ -350,7 +878,7 @@
       }
     },
     "4ec1b077-6dcf-593e-be61-4de484dc93cd": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4ec1b077-6dcf-593e-be61-4de484dc93cd",
       "name": "UI_RAT_CONTROLS_HELP",
       "order": 55,
@@ -363,7 +891,7 @@
       }
     },
     "4fbd70cb-2e6b-51f3-bc32-e4fab540b916": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4fbd70cb-2e6b-51f3-bc32-e4fab540b916",
       "name": "UI_GLIDER_SCHED_MORNING",
       "order": 38,
@@ -376,7 +904,7 @@
       }
     },
     "50ea32f2-0bf3-55bf-8551-7b510f229880": {
-      "folderId": null,
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "50ea32f2-0bf3-55bf-8551-7b510f229880",
       "name": "Cozy Cottage",
       "order": 14,
@@ -388,8 +916,27 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "50f78402-7b83-5df4-a418-d9181f52feec": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "50f78402-7b83-5df4-a418-d9181f52feec",
+      "name": "8. Little Fingers",
+      "order": 134,
+      "technicalName": "Journal_mem_08",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "8. Little Fingers",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_08",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: A tiny, impossibly warm hand curling tightly around Vera's thumb on a crisp Hallow's Eve morning.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & +10% Sibling EXP.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Elias's Playground • Reward: +2 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Welcome Elias at the first Hallow's Eve event.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+      }
+    },
     "53a51661-d1ac-5bb4-bc80-0d88084fd8be": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "53a51661-d1ac-5bb4-bc80-0d88084fd8be",
       "name": "UI_TASKBOARD_TITLE",
       "order": 84,
@@ -401,8 +948,22 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Cottage taskboard panel header"
       }
     },
+    "54b5805b-9ebb-57a6-9ee5-d8106436e437": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "54b5805b-9ebb-57a6-9ee5-d8106436e437",
+      "name": "Midsummer Day",
+      "order": 140,
+      "technicalName": "Event_midsummer_day",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Golden sunbeams and fireflies across the meadow.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Midsummer Day",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "midsummer_day"
+      }
+    },
     "570b2474-cff5-594d-bd81-b849fada0d0d": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "570b2474-cff5-594d-bd81-b849fada0d0d",
       "name": "UI_SETTINGS_REBIND_HINT",
       "order": 64,
@@ -414,8 +975,27 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings key rebinding instruction"
       }
     },
+    "581be18e-1f6a-5d5e-aec0-be62bc51eb1b": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "581be18e-1f6a-5d5e-aec0-be62bc51eb1b",
+      "name": "Dandelion Fiber",
+      "order": 106,
+      "technicalName": "Journal_mat_dandelion_fiber",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion Fiber",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_dandelion_fiber",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Silky, resilient thread spun from Dandelion Tufts. Used to weave Water Pumps, Fungal Aqueducts, and cozy Mouse Helper gear.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Processor: 10 Dandelion Tufts (5s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Crafted • Processor (10 Tufts → 1)",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Crafted in a Processor from 10 Dandelion Tufts.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "5b0b00ad-c3f9-589c-95d2-4b6d7d3df843": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "5b0b00ad-c3f9-589c-95d2-4b6d7d3df843",
       "name": "UI_SETTINGS_CONTROLS",
       "order": 59,
@@ -427,8 +1007,52 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings Controls tab"
       }
     },
+    "5c66019b-2609-5175-9816-def128f48c85": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "5c66019b-2609-5175-9816-def128f48c85",
+      "name": "UI_HERBARIUM_HEADER_REWARD",
+      "order": 172,
+      "technicalName": "UI_HERBARIUM_HEADER_REWARD",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_HEADER_REWARD",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Chapter Reward:",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Memories detail section header"
+      }
+    },
+    "5e18c680-15b5-5a8a-b428-07e5d2b22775": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "5e18c680-15b5-5a8a-b428-07e5d2b22775",
+      "name": "3. Click-Clack Keyboard",
+      "order": 129,
+      "technicalName": "Journal_mem_03",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "3. Click-Clack Keyboard",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_03",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Soft, rhythmic typing from a laptop beside the chair—Dad working late in a quiet room so he doesn't have to leave.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Dandelion Fiber recipe.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Workshop Basics • Reward: +2 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Processor, Stone, and welcome Bucee to the meadow.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+      }
+    },
+    "60d07fd5-4277-5724-a62f-abbffc0466b5": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+      "name": "Bucee",
+      "order": 93,
+      "technicalName": "Bucee",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Bucee",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/bucee_portrait.tres"
+      }
+    },
     "62bfcbf0-e1e9-594b-8060-af09f9c78164": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "62bfcbf0-e1e9-594b-8060-af09f9c78164",
       "name": "UI_RAT_TITLE",
       "order": 57,
@@ -441,7 +1065,7 @@
       }
     },
     "63f57b3b-d66b-5692-8d00-edd8ece3fc14": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "63f57b3b-d66b-5692-8d00-edd8ece3fc14",
       "name": "UI_START_TITLE",
       "order": 81,
@@ -453,8 +1077,59 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Start menu main title"
       }
     },
+    "66d6b42c-ebef-5774-bcba-a8767be5f9f4": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "66d6b42c-ebef-5774-bcba-a8767be5f9f4",
+      "name": "UI_RAT_OUTPUTS",
+      "order": 201,
+      "technicalName": "UI_RAT_OUTPUTS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_RAT_OUTPUTS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Outputs: %d / %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager assigned outputs counter"
+      }
+    },
+    "66fca8b2-fa4e-59f8-a381-7311d2d749f9": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "66fca8b2-fa4e-59f8-a381-7311d2d749f9",
+      "name": "2. Warm Tea & Bandages",
+      "order": 128,
+      "technicalName": "Journal_mem_02",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "2. Warm Tea & Bandages",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_02",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: The clean scent of lavender soap, a smoothed quilt tucked around Vera's shoulders, and Glider humming softly while measuring out warm tea.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Mouse Helper Auto-Fertilize.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Cozy Remedies • Reward: +2 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Glider, Mouse Helper, Mushroom Mouse Hut, and Barrel.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+      }
+    },
+    "69c4ff6f-47a7-5ce1-b83b-628498e5df6d": {
+      "folderId": "050f07b1-0330-5be0-8f9d-14748d5df51d",
+      "id": "69c4ff6f-47a7-5ce1-b83b-628498e5df6d",
+      "name": "Kevin",
+      "order": 124,
+      "technicalName": "Journal_npc_kevin",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Kevin",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_kevin",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "The resident inventor working six steps beneath the Mushroom Cottage. Crafts global Mouse Helper upgrades, Spore-Pouch Logistics, and player augments.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "people",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Cottage Basement Workshop.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Basement Tinkerer • Cottage Basement",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Descend six steps through the interior door in the Mushroom Cottage.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "6d970356-9b92-525f-b3c3-29ebe28e61de": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "6d970356-9b92-525f-b3c3-29ebe28e61de",
       "name": "UI_HINT_MOVE",
       "order": 43,
@@ -466,8 +1141,21 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Start menu controls hint: movement"
       }
     },
+    "6dacd79f-1d17-54ee-bb31-5bfe118ddf5d": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "6dacd79f-1d17-54ee-bb31-5bfe118ddf5d",
+      "name": "UI_HERBARIUM_TAB_PEOPLE",
+      "order": 91,
+      "technicalName": "UI_HERBARIUM_TAB_PEOPLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_PEOPLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "People",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium People & Schedules tab"
+      }
+    },
     "6e44a9a9-cdef-5e2c-8e8a-8e71770dd34e": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "6e44a9a9-cdef-5e2c-8e8a-8e71770dd34e",
       "name": "UI_SETTINGS_TEXT_SPEED",
       "order": 66,
@@ -480,7 +1168,7 @@
       }
     },
     "6eaac522-6072-52bb-9c81-2d6fb265cf1a": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "6eaac522-6072-52bb-9c81-2d6fb265cf1a",
       "name": "UI_HINT_INVENTORY",
       "order": 42,
@@ -493,7 +1181,7 @@
       }
     },
     "6f4e3598-8213-5b83-8fad-7d0dfcb4fedf": {
-      "folderId": null,
+      "folderId": "34ccdd52-f200-5e46-8eae-36de1131b9cb",
       "id": "6f4e3598-8213-5b83-8fad-7d0dfcb4fedf",
       "name": "Tip: build_menu_hotbar_assign",
       "order": 21,
@@ -505,8 +1193,27 @@
         "d3ddee2e-71ee-5992-a6e5-5476ad457bbd": "Hint"
       }
     },
+    "70e0c772-64ee-5c3a-a07d-0aa992d84701": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "70e0c772-64ee-5c3a-a07d-0aa992d84701",
+      "name": "Wood",
+      "order": 103,
+      "technicalName": "Journal_mat_wood",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Wood",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_wood",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Clean-grained meadow timber cut from mature trees. Forms the backbone of Barrels, cottages, and workshops.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Mature Trees (3 Wood per tree); can be transmuted into Acorns in a Processor.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Timber",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Chop a mature Meadow Oak Tree.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "74285039-5f39-54e9-b750-ad5656ee93c2": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "74285039-5f39-54e9-b750-ad5656ee93c2",
       "name": "UI_SETTINGS_WINDOW_MODE",
       "order": 69,
@@ -518,8 +1225,21 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings Window Mode label"
       }
     },
+    "74691663-1a7c-56e8-b2f0-6cf154aaade8": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "74691663-1a7c-56e8-b2f0-6cf154aaade8",
+      "name": "The Mushroom Cottage",
+      "order": 85,
+      "technicalName": "Quest_quest_mushroom_cottage",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Gather 30 Wood and 20 Shrooms to build your Mushroom Cottage, then talk to Glider for a special gift.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "The Mushroom Cottage",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_mushroom_cottage"
+      }
+    },
     "74c08aef-a1b5-553c-a49d-c177b0ee253c": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "74c08aef-a1b5-553c-a49d-c177b0ee253c",
       "name": "UI_SETTINGS_TITLE",
       "order": 67,
@@ -531,8 +1251,80 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings panel header"
       }
     },
+    "766c86a9-4ec0-5e98-b44a-8532ba84ad73": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "766c86a9-4ec0-5e98-b44a-8532ba84ad73",
+      "name": "UI_HERBARIUM_CHAPTER_HEADER",
+      "order": 166,
+      "technicalName": "UI_HERBARIUM_CHAPTER_HEADER",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_CHAPTER_HEADER",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "%s — Field Notes",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium right-page chapter header format"
+      }
+    },
+    "776226e8-038d-51c5-8b25-b169b1037590": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "776226e8-038d-51c5-8b25-b169b1037590",
+      "name": "UI_CALENDAR_IN_DAYS",
+      "order": 157,
+      "technicalName": "UI_CALENDAR_IN_DAYS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_IN_DAYS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "in %d days",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel event timing: N days away"
+      }
+    },
+    "79b256f2-e775-5de8-a8d3-259eb81ab65a": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "79b256f2-e775-5de8-a8d3-259eb81ab65a",
+      "name": "Glider's Birthday",
+      "order": 137,
+      "technicalName": "Event_glider_birthday",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Celebrate Mom's birthday with a warm visit at the cottage.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "birthday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Glider's Birthday",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "glider_birthday"
+      }
+    },
+    "79dae11d-d47d-57b6-b99b-b5c4b3d16754": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "79dae11d-d47d-57b6-b99b-b5c4b3d16754",
+      "name": "UI_QUEST_UNAVAILABLE",
+      "order": 200,
+      "technicalName": "UI_QUEST_UNAVAILABLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_UNAVAILABLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Quest unavailable.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel locked/unavailable notice"
+      }
+    },
+    "7c9dd6c8-293f-5c55-abb2-e3968706881a": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "7c9dd6c8-293f-5c55-abb2-e3968706881a",
+      "name": "7. A Tiny Moon in a Snowglobe",
+      "order": 133,
+      "technicalName": "Journal_mem_07",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "Memory Echo: A tiny inked baby footprint taped right beside the old ultrasound photo—the crescent moon finally came home.",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "7. A Tiny Moon in a Snowglobe",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_07",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: A fuzzy black-and-white ultrasound photo taped beside the bed—like a tiny crescent moon tucked inside a snowglobe.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Wish Lantern decor.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Shoreline Echoes • Reward: +2 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Echo Petals and place Wish Lanterns along the eastern shore.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+      }
+    },
     "7d1591fc-ef63-5605-a1ac-560bd8fd88ff": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "7d1591fc-ef63-5605-a1ac-560bd8fd88ff",
       "name": "UI_NPC_ACTION_PROMPT",
       "order": 45,
@@ -544,8 +1336,21 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "NPC action menu default prompt"
       }
     },
+    "7d9e8a03-79ed-509c-9e90-6e8e2b16e616": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "7d9e8a03-79ed-509c-9e90-6e8e2b16e616",
+      "name": "UI_HERBARIUM_SEARCH_RESULTS",
+      "order": 184,
+      "technicalName": "UI_HERBARIUM_SEARCH_RESULTS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SEARCH_RESULTS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Search Results: %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium search result count format"
+      }
+    },
     "7dff0487-cdfa-5582-9f01-6896687a61a7": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "7dff0487-cdfa-5582-9f01-6896687a61a7",
       "name": "UI_SETTINGS_DISPLAY",
       "order": 60,
@@ -557,8 +1362,21 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings Display tab"
       }
     },
+    "7e47dd91-fd4e-551c-a382-9106cb4549b4": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "7e47dd91-fd4e-551c-a382-9106cb4549b4",
+      "name": "UI_HERBARIUM_NO_MATCHES",
+      "order": 176,
+      "technicalName": "UI_HERBARIUM_NO_MATCHES",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_NO_MATCHES",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "No matching entries yet.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium empty search results text"
+      }
+    },
     "8025b73d-a7e4-5f05-85e6-35ac1f93436b": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "8025b73d-a7e4-5f05-85e6-35ac1f93436b",
       "name": "UI_HINT_BUILD",
       "order": 39,
@@ -570,8 +1388,48 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Controls hint label for build menu key"
       }
     },
+    "80694680-c965-5035-ac15-0a4021cc9349": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "80694680-c965-5035-ac15-0a4021cc9349",
+      "name": "UI_QUEST_MISSING_ITEMS",
+      "order": 198,
+      "technicalName": "UI_QUEST_MISSING_ITEMS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_MISSING_ITEMS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Still missing required items.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel missing items warning"
+      }
+    },
+    "809c2ca9-b298-5bb5-b208-85cf201fa7b8": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "809c2ca9-b298-5bb5-b208-85cf201fa7b8",
+      "name": "UI_HERBARIUM_UNDISCOVERED_HINT",
+      "order": 190,
+      "technicalName": "UI_HERBARIUM_UNDISCOVERED_HINT",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_UNDISCOVERED_HINT",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Keep exploring the meadow to discover this entry.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium fallback undiscovered hint"
+      }
+    },
+    "81fcd54c-54b4-5d4f-8fe8-b33d45effbf5": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "81fcd54c-54b4-5d4f-8fe8-b33d45effbf5",
+      "name": "Harvest Opening",
+      "order": 146,
+      "technicalName": "Event_harvest_opening",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "The autumn acorn harvest begins!",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Harvest Opening",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "harvest_opening"
+      }
+    },
     "82889033-5fe4-5810-9103-4a7c7b7fd8fb": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "82889033-5fe4-5810-9103-4a7c7b7fd8fb",
       "name": "UI_PAUSE_SETTINGS",
       "order": 50,
@@ -583,8 +1441,47 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu Settings button"
       }
     },
+    "832a32d7-fae2-5aa8-ace9-a784f1388368": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "832a32d7-fae2-5aa8-ace9-a784f1388368",
+      "name": "UI_CALENDAR_BEFORE_ARRIVAL",
+      "order": 156,
+      "technicalName": "UI_CALENDAR_BEFORE_ARRIVAL",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_BEFORE_ARRIVAL",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "%s %d, Year %d (%s): Before your arrival.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel pre-arrival day notice"
+      }
+    },
+    "84a949bd-de9a-52e1-846f-63ce3f62ef7c": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "84a949bd-de9a-52e1-846f-63ce3f62ef7c",
+      "name": "UI_BUCEE_STORE_BALANCE",
+      "order": 152,
+      "technicalName": "UI_BUCEE_STORE_BALANCE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_BUCEE_STORE_BALANCE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Dandelion Tufts: %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Bucee's Store currency balance format"
+      }
+    },
+    "879c151f-3435-5e95-818e-0494e8f86868": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "879c151f-3435-5e95-818e-0494e8f86868",
+      "name": "UI_TASKBOARD_DONE_PREFIX",
+      "order": 205,
+      "technicalName": "UI_TASKBOARD_DONE_PREFIX",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_TASKBOARD_DONE_PREFIX",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "[Done] ",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Taskboard completed quest title prefix"
+      }
+    },
     "88908c90-733d-5247-a3ca-8c998493cee2": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "88908c90-733d-5247-a3ca-8c998493cee2",
       "name": "UI_COMMON_GOT_IT",
       "order": 31,
@@ -597,7 +1494,7 @@
       }
     },
     "893ff8a4-05f1-5116-9e3d-d81a83ac4c94": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "893ff8a4-05f1-5116-9e3d-d81a83ac4c94",
       "name": "UI_GLIDER_SCHED_EVENING",
       "order": 36,
@@ -609,8 +1506,66 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Glider evening schedule label"
       }
     },
+    "8a1ca5e4-5098-50ed-a79d-ce6954f67d18": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "8a1ca5e4-5098-50ed-a79d-ce6954f67d18",
+      "name": "UI_HERBARIUM_SCHED_ELIAS",
+      "order": 181,
+      "technicalName": "UI_HERBARIUM_SCHED_ELIAS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SCHED_ELIAS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Arrives on the first Hallow's Eve.\nLocation: Elias's Playground (All Day).",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule for Elias"
+      }
+    },
+    "8d13db37-f308-5b73-ba53-88fc01f7ddf4": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "8d13db37-f308-5b73-ba53-88fc01f7ddf4",
+      "name": "UI_CALENDAR_TOMORROW",
+      "order": 161,
+      "technicalName": "UI_CALENDAR_TOMORROW",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_TOMORROW",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Tomorrow",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel event timing: tomorrow"
+      }
+    },
+    "8e13c18e-5a84-5485-883c-7806511d5422": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "8e13c18e-5a84-5485-883c-7806511d5422",
+      "name": "Stone",
+      "order": 105,
+      "technicalName": "Journal_mat_stone",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Stone",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_stone",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Solid meadow stone quarried from outcrops and boulders. Needed for Processors, Fabricators, and sturdy foundations.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Stone Deposits, Mossy Granite (150–400 ring), and Geodes (400+ ring).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Mineral",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Mine a Stone Deposit in the meadow.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "8edbdbbc-83d2-57ba-a175-62f396ae19a7": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "8edbdbbc-83d2-57ba-a175-62f396ae19a7",
+      "name": "UI_HERBARIUM_SCHED_BUCEE_BIKE",
+      "order": 179,
+      "technicalName": "UI_HERBARIUM_SCHED_BUCEE_BIKE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SCHED_BUCEE_BIKE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Weekdays: 6:00 PM – 10:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule for Bucee after car sale"
+      }
+    },
     "8f34682e-8be6-5979-b05e-19522cb71df7": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "8f34682e-8be6-5979-b05e-19522cb71df7",
       "name": "UI_START_CANCEL",
       "order": 70,
@@ -622,8 +1577,27 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Dialog Cancel button"
       }
     },
+    "93564f57-0990-500d-8184-c39562b17a4b": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "93564f57-0990-500d-8184-c39562b17a4b",
+      "name": "Dandelion Infusion Tea",
+      "order": 109,
+      "technicalName": "Journal_mat_infusion_tea",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion Infusion Tea",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_infusion_tea",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A warm, golden mug that grants +50% movement speed and 2× manual pickup radius for a full day (lasts 2× longer in Winter).",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Fabricator: 20 Dandelion Tufts + 1 Shroom + 1 Acorn (20s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Consumable • Fabricator",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Brewed in a Fabricator from 20 Dandelion Tufts, 1 Shroom, and 1 Acorn.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "945ccfbf-abea-5f6e-be79-098c3694ac8a": {
-      "folderId": null,
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "945ccfbf-abea-5f6e-be79-098c3694ac8a",
       "name": "Stone Deposit",
       "order": 19,
@@ -635,8 +1609,124 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "947f06f5-0f40-57d4-b6f1-19306bca75e3": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "947f06f5-0f40-57d4-b6f1-19306bca75e3",
+      "name": "Processor",
+      "order": 115,
+      "technicalName": "Journal_struct_processor",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Processor",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_processor",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A humming workshop station that transmutes raw materials and refines Dandelion Tufts into Fiber, Fertilizer, and Wish Blocks.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 40 Wood, 10 Stone, 200 Dandelion Tufts.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Refining Station",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Unlocked after completing Q4: The Mushroom Cottage.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "978c2617-8f2b-522f-b5aa-376c864b41e5": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "978c2617-8f2b-522f-b5aa-376c864b41e5",
+      "name": "Remembrance Day",
+      "order": 145,
+      "technicalName": "Event_remembrance_day",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "A quiet spring day for cherished memories.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Remembrance Day",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "remembrance_day"
+      }
+    },
+    "9bf24eae-3b58-5d63-b3cd-d5017716f199": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "9bf24eae-3b58-5d63-b3cd-d5017716f199",
+      "name": "Dandelion Tuft",
+      "order": 101,
+      "technicalName": "Journal_mat_dandelion_tuft",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion Tuft",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_dandelion_tuft",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A weightless puff of golden wishes. The heart of Vera's meadow—used to build, trade, and fuel every grand contraption.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Harvested from Dandelions and Dandelion Seedbeds.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Wish Currency",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Harvest a Dandelion or accept Glider's welcome gift.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "9ed4d9e9-9ef1-595d-95f9-516e2acbdcd2": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "9ed4d9e9-9ef1-595d-95f9-516e2acbdcd2",
+      "name": "UI_TASKBOARD_ACTIVE",
+      "order": 203,
+      "technicalName": "UI_TASKBOARD_ACTIVE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_TASKBOARD_ACTIVE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Active Quests",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Taskboard active quests section header"
+      }
+    },
+    "9ef9ead7-f997-5243-88b5-2fea28f9c4ec": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "9ef9ead7-f997-5243-88b5-2fea28f9c4ec",
+      "name": "Shroom",
+      "order": 102,
+      "technicalName": "Journal_mat_shroom",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Shroom",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_shroom",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A freshly picked Shroom with a spongy cap—essential for constructing Mushroom Mouse Huts, the Mushroom Cottage, and Wish Fertilizer.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Harvested from Wild Shrooms.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Fungal Resource",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Harvest Wild Shrooms or complete Q1: Getting Started.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "a0e894a7-4765-5fc6-89f5-4264ddb884fa": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "a0e894a7-4765-5fc6-89f5-4264ddb884fa",
+      "name": "UI_HERBARIUM_FOOTER",
+      "order": 170,
+      "technicalName": "UI_HERBARIUM_FOOTER",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_FOOTER",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Entries: %d/%d  •  Memories: %d/%d  •  [%s]",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium footer progress format"
+      }
+    },
+    "a3b6378c-f5e4-5581-9d28-b420e1e86bcc": {
+      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
+      "id": "a3b6378c-f5e4-5581-9d28-b420e1e86bcc",
+      "name": "Mouse Helper",
+      "order": 99,
+      "technicalName": "Journal_flora_mouse_helper",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Mouse Helper",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_mouse_helper",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "An earnest, all-purpose helper who harvests crops, gathers timber and stone, feeds Processors, and hauls goods into Barrels before resting in a Mushroom Mouse Hut.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Lives in Mushroom Mouse Huts; upgrades apply globally to all helpers.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Fauna • Generalist Companion",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build a Mushroom Mouse Hut (50 Shrooms) to invite your first helper.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "a5baccec-302e-5070-ad57-005e12173947": {
-      "folderId": null,
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
       "id": "a5baccec-302e-5070-ad57-005e12173947",
       "name": "The Processor",
       "order": 6,
@@ -649,7 +1739,7 @@
       }
     },
     "a654d6bb-aefb-5a63-a015-03c65a0e1a8e": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "a654d6bb-aefb-5a63-a015-03c65a0e1a8e",
       "name": "UI_PAUSE_RESUME",
       "order": 48,
@@ -662,7 +1752,7 @@
       }
     },
     "a660cb75-ef37-5ea1-bcaf-88b9d66cb44e": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "a660cb75-ef37-5ea1-bcaf-88b9d66cb44e",
       "name": "UI_START_SETTINGS",
       "order": 79,
@@ -675,7 +1765,7 @@
       }
     },
     "a761b63a-b063-5116-9c73-9e5af1bdedec": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "a761b63a-b063-5116-9c73-9e5af1bdedec",
       "name": "UI_GLIDER_SCHED_AFTERNOON",
       "order": 35,
@@ -687,8 +1777,34 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Glider afternoon schedule label"
       }
     },
+    "a7b4677d-9966-50da-8335-e9780f4b2ea0": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "a7b4677d-9966-50da-8335-e9780f4b2ea0",
+      "name": "UI_RAT_SOURCES",
+      "order": 202,
+      "technicalName": "UI_RAT_SOURCES",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_RAT_SOURCES",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Sources: %d / %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager assigned sources counter"
+      }
+    },
+    "acc75659-46c3-56f2-82e9-fa90f1812f79": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "acc75659-46c3-56f2-82e9-fa90f1812f79",
+      "name": "UI_HERBARIUM_TOAST_MEMORY",
+      "order": 187,
+      "technicalName": "UI_HERBARIUM_TOAST_MEMORY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TOAST_MEMORY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "★ Memory Unlocked: %s ([%s])",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium memory unlocked toast"
+      }
+    },
     "af7b8e07-82fb-5140-84b0-dffbfd3846f9": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "af7b8e07-82fb-5140-84b0-dffbfd3846f9",
       "name": "UI_BUILD_SEARCH",
       "order": 22,
@@ -701,7 +1817,7 @@
       }
     },
     "b0ec6326-6ad8-508c-aef0-ea59d479a73f": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "b0ec6326-6ad8-508c-aef0-ea59d479a73f",
       "name": "UI_COMMON_HINT",
       "order": 32,
@@ -714,7 +1830,7 @@
       }
     },
     "b25fae77-8863-54f9-ad55-6017e3da9ee2": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "b25fae77-8863-54f9-ad55-6017e3da9ee2",
       "name": "UI_PROCESSOR_TITLE",
       "order": 53,
@@ -726,8 +1842,55 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Processor menu header"
       }
     },
+    "b37e18db-68ef-5631-93e0-95427f10998f": {
+      "folderId": "050f07b1-0330-5be0-8f9d-14748d5df51d",
+      "id": "b37e18db-68ef-5631-93e0-95427f10998f",
+      "name": "Glider",
+      "order": 122,
+      "technicalName": "Journal_npc_glider",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Glider",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_glider",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Warm, gentle, and endlessly patient. Glider greets Vera in the meadow, teaches her how to grow wishes, and gifts her this very Herbarium once the Mushroom Cottage stands.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "people",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays). Keepsake: Nurse's Thermos.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Guide & Caretaker • Birthday: June 15 (6/15)",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Speak with Glider in the Sanctuary Meadow.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "b4103533-c128-52c3-812a-58946a39a2fa": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "b4103533-c128-52c3-812a-58946a39a2fa",
+      "name": "New Year's Day",
+      "order": 143,
+      "technicalName": "Event_new_years_day",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "A fresh year of wishes begins tomorrow!",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "New Year's Day",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "new_years_day"
+      }
+    },
+    "b5dfaf31-2cfe-5812-b001-879e6b9da293": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "b5dfaf31-2cfe-5812-b001-879e6b9da293",
+      "name": "Elias's Birthday",
+      "order": 139,
+      "technicalName": "Event_elias_birthday",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Celebrate Elias's birthday at Elias's Playground!",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "birthday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Elias's Birthday",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "elias_birthday"
+      }
+    },
     "b60bc526-e984-56cf-aea7-b20af364f6c4": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "b60bc526-e984-56cf-aea7-b20af364f6c4",
       "name": "UI_START_DELETE",
       "order": 72,
@@ -740,7 +1903,7 @@
       }
     },
     "b8054adb-4358-5f31-b9a7-2f394ff81419": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "b8054adb-4358-5f31-b9a7-2f394ff81419",
       "name": "UI_SETTINGS_DONE",
       "order": 61,
@@ -752,21 +1915,53 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings Done button"
       }
     },
-    "bdd27ec5-638c-56ad-b003-f2fc3278ff98": {
-      "folderId": null,
-      "id": "bdd27ec5-638c-56ad-b003-f2fc3278ff98",
-      "name": "UI_CALENDAR_GLIDER_PREFIX",
-      "order": 24,
-      "technicalName": "UI_CALENDAR_GLIDER_PREFIX",
+    "b8a46d0b-8377-53fc-82c1-b9c224302fbf": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "b8a46d0b-8377-53fc-82c1-b9c224302fbf",
+      "name": "UI_HERBARIUM_SCHED_BUCEE_CAR",
+      "order": 180,
+      "technicalName": "UI_HERBARIUM_SCHED_BUCEE_CAR",
       "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
       "values": {
-        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_GLIDER_PREFIX",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Glider right now: ",
-        "ff292839-5fb1-59ea-8c51-267993068623": "Prefix before Glider's current schedule phase"
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SCHED_BUCEE_CAR",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Weekdays: 5:00 PM – 10:00 PM\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule for Bucee before car sale"
+      }
+    },
+    "b922cde0-de0f-5e5f-b020-0adecbd5a6e2": {
+      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
+      "id": "b922cde0-de0f-5e5f-b020-0adecbd5a6e2",
+      "name": "Echo Petals",
+      "order": 100,
+      "technicalName": "Journal_flora_echo_petals",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Echo Petals",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_echo_petals",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Luminous petals that drift on Summer Firefly Evenings and along the quiet eastern shoreline, carrying faint warmth from beyond the dream.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Summer Firefly Evenings & Eastern Shoreline.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Flora • Rare Phenomenon",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Rumored to drift on Summer evenings and near the eastern shore.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "ba91475a-b876-505a-81cc-5c86f7d2bdca": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "ba91475a-b876-505a-81cc-5c86f7d2bdca",
+      "name": "Setting Up Shop",
+      "order": 94,
+      "technicalName": "Quest_quest_bucees_store",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Build Bucee's Store so Bucee can open the meadow trader shop (100 Wood, 40 Stone, 1,000 Dandelion Tufts, 200 Shrooms).",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Setting Up Shop",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_bucees_store"
       }
     },
     "be5a43d1-23a7-5b9d-9273-a73d805574f8": {
-      "folderId": null,
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
       "id": "be5a43d1-23a7-5b9d-9273-a73d805574f8",
       "name": "Stone",
       "order": 11,
@@ -778,21 +1973,79 @@
         "bc8f7254-b028-5642-9d01-e7291db25108": "Stone"
       }
     },
-    "c6ee6a78-95d3-5385-9a3b-662874e8fa33": {
-      "folderId": null,
-      "id": "c6ee6a78-95d3-5385-9a3b-662874e8fa33",
-      "name": "UI_CALENDAR_GLIDER_SCHEDULE",
-      "order": 25,
-      "technicalName": "UI_CALENDAR_GLIDER_SCHEDULE",
+    "beed0344-0c77-5425-9b7d-bcd3b2317c9b": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "beed0344-0c77-5425-9b7d-bcd3b2317c9b",
+      "name": "Water Pump & Fungal Aqueduct",
+      "order": 119,
+      "technicalName": "Journal_struct_water_pump",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Water Pump & Fungal Aqueduct",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_water_pump",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Place a Water Pump beside any stream, pond, or river and link Fungal Aqueducts up to 30 tiles underground to keep Tier III Seedbeds continuously hydrated.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Pump: 20 Wood, 10 Stone, 5 Dandelion Fiber. Aqueduct: 2 Fiber/segment.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Hydration • Simple Binary Flow",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Unlocked as you expand toward the western stream and pond clusters.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "c0a11237-3534-5546-b017-dab81dcad52d": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "c0a11237-3534-5546-b017-dab81dcad52d",
+      "name": "UI_QUEST_INVENTORY_FULL",
+      "order": 197,
+      "technicalName": "UI_QUEST_INVENTORY_FULL",
       "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
       "values": {
-        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_GLIDER_SCHEDULE",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Glider's Schedule",
-        "ff292839-5fb1-59ea-8c51-267993068623": "Cottage calendar Glider schedule header"
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_INVENTORY_FULL",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Make room in your inventory to claim rewards.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel inventory full warning"
+      }
+    },
+    "c358a79f-5d62-54d7-b671-836635a48150": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "c358a79f-5d62-54d7-b671-836635a48150",
+      "name": "UI_HERBARIUM_SCHED_GLIDER",
+      "order": 182,
+      "technicalName": "UI_HERBARIUM_SCHED_GLIDER",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SCHED_GLIDER",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays)",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule base for Glider"
+      }
+    },
+    "c504f7c1-3469-53a7-9b4a-d6d79b9a30e7": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "c504f7c1-3469-53a7-9b4a-d6d79b9a30e7",
+      "name": "Bucee's Store",
+      "order": 95,
+      "technicalName": "Buildable_bucees_store",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Bucee's Store",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "bucees_store",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "c5d6425d-025f-5852-ba9d-0399965120f2": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "c5d6425d-025f-5852-ba9d-0399965120f2",
+      "name": "UI_HERBARIUM_CLAIM_LOCKED",
+      "order": 168,
+      "technicalName": "UI_HERBARIUM_CLAIM_LOCKED",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_CLAIM_LOCKED",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Locked (%s)",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium locked memory button format"
       }
     },
     "c7f9e493-a8a8-52ec-b2a0-e0ca418807bd": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "c7f9e493-a8a8-52ec-b2a0-e0ca418807bd",
       "name": "UI_START_ENTER_WORLD_NAME",
       "order": 74,
@@ -805,7 +2058,7 @@
       }
     },
     "cb76fd1e-6346-5078-ba62-81674bbf05bf": {
-      "folderId": null,
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "cb76fd1e-6346-5078-ba62-81674bbf05bf",
       "name": "Storage Barrel",
       "order": 13,
@@ -817,8 +2070,21 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "cd9f5ada-1edc-574b-9fcd-e8fe6c71d367": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "cd9f5ada-1edc-574b-9fcd-e8fe6c71d367",
+      "name": "UI_HERBARIUM_TAB_MATERIALS",
+      "order": 89,
+      "technicalName": "UI_HERBARIUM_TAB_MATERIALS",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_MATERIALS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Materials",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Materials & Crafts tab"
+      }
+    },
     "cddf91ac-35b1-567c-bb05-92932ee706c2": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "cddf91ac-35b1-567c-bb05-92932ee706c2",
       "name": "UI_COMMON_CLOSE",
       "order": 28,
@@ -830,8 +2096,27 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Generic panel Close button"
       }
     },
+    "d101cc48-a631-54b1-a634-5e1f7a7e858f": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "d101cc48-a631-54b1-a634-5e1f7a7e858f",
+      "name": "Barrel",
+      "order": 114,
+      "technicalName": "Journal_struct_barrel",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Barrel",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_barrel",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A sturdy oak storage barrel accessible by both Vera and her Mouse Helpers for organizing harvests and materials.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 20 Wood.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Storage Container",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build a Barrel using 20 Wood.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "d399b382-aab6-514b-a5b4-935309be4d67": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "d399b382-aab6-514b-a5b4-935309be4d67",
       "name": "UI_GLIDER_SCHED_HOME",
       "order": 37,
@@ -843,8 +2128,40 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Glider schedule label when no cottage is built"
       }
     },
+    "d489c244-159c-5568-96b1-0a8f7ba69110": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "d489c244-159c-5568-96b1-0a8f7ba69110",
+      "name": "5. Rain on the Windowpane",
+      "order": 131,
+      "technicalName": "Journal_mem_05",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "5. Rain on the Windowpane",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_05",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Gentle raindrops tapping against glass, blending into the steady, reassuring rhythm of a quiet room.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +4 Inventory Slots & Spore-Pouch Logistics.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Subsurface Flow • Reward: +4 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Dandelion Seedbed, Water Pump, and Willow Wrench.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+4 Inventory Slots"
+      }
+    },
+    "d4ab1338-3ae7-5c63-a0d5-7c5558cc822e": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "d4ab1338-3ae7-5c63-a0d5-7c5558cc822e",
+      "name": "UI_HERBARIUM_HEADER_SOURCE",
+      "order": 174,
+      "technicalName": "UI_HERBARIUM_HEADER_SOURCE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_HEADER_SOURCE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Where Found / Uses:",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Flora/Materials/Structures detail section header"
+      }
+    },
     "d51eae8d-767c-5c3e-9562-afb8fed770f8": {
-      "folderId": null,
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
       "id": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
       "name": "Glider",
       "order": 0,
@@ -855,21 +2172,27 @@
         "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/glider_portrait.tres"
       }
     },
-    "d800b7d5-677c-5e54-bf59-fbbd98e14cee": {
-      "folderId": null,
-      "id": "d800b7d5-677c-5e54-bf59-fbbd98e14cee",
-      "name": "UI_CALENDAR_SEASON",
-      "order": 26,
-      "technicalName": "UI_CALENDAR_SEASON",
-      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+    "d6e3516d-4ebf-5a18-84b7-d52fe3ccf7c7": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "d6e3516d-4ebf-5a18-84b7-d52fe3ccf7c7",
+      "name": "Acorn",
+      "order": 104,
+      "technicalName": "Journal_mat_acorn",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
       "values": {
-        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_SEASON",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Meadow Season — Day 1",
-        "ff292839-5fb1-59ea-8c51-267993068623": "Cottage calendar season banner"
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Acorn",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_acorn",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A glossy little nut that sprouts into a full Meadow Oak Tree—or brews into a nutty mug of Dandelion Infusion Tea.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Trees (2× during Autumn Acorn Harvest) and Processor recipes.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Tree Seed",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Receive Acorns from Glider or refine Wood in a Processor.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
     "d85a269a-d81f-5398-b1de-4a5ff2a3db5b": {
-      "folderId": null,
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "d85a269a-d81f-5398-b1de-4a5ff2a3db5b",
       "name": "Tree",
       "order": 20,
@@ -881,8 +2204,40 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "d8a35193-d718-5500-b62d-14538e4c7d18": {
+      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "id": "d8a35193-d718-5500-b62d-14538e4c7d18",
+      "name": "Wish Block",
+      "order": 110,
+      "technicalName": "Journal_mat_wish_block",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Wish Block",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_wish_block",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A thousand Dandelion Tufts pressed into a neat, glowing golden cube for bulk storage and grand construction.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Processor: 1,000 Dandelion Tufts → 1 Wish Block (15s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Crafted • Processor Compression",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Compress 1,000 Dandelion Tufts inside a Processor.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "db72766f-e6f2-599b-8ebe-b25052d252fe": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "db72766f-e6f2-599b-8ebe-b25052d252fe",
+      "name": "UI_BUCEE_STORE_BUY",
+      "order": 153,
+      "technicalName": "UI_BUCEE_STORE_BUY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_BUCEE_STORE_BUY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Buy (%d)",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Bucee's Store purchase button format"
+      }
+    },
     "dc3a01a8-94ff-53bf-ab2f-3fa432c52564": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "dc3a01a8-94ff-53bf-ab2f-3fa432c52564",
       "name": "UI_START_WORLD_PLACEHOLDER",
       "order": 82,
@@ -894,8 +2249,110 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "New world name input placeholder"
       }
     },
+    "dce9c92a-2609-5a88-ac60-abbc4d84cfc5": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "dce9c92a-2609-5a88-ac60-abbc4d84cfc5",
+      "name": "UI_HERBARIUM_TAB_STRUCTURES",
+      "order": 90,
+      "technicalName": "UI_HERBARIUM_TAB_STRUCTURES",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_STRUCTURES",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Structures",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Structures & Tools tab"
+      }
+    },
+    "dd690a2d-2d7f-59a3-a6ed-27a92ec61b5b": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "dd690a2d-2d7f-59a3-a6ed-27a92ec61b5b",
+      "name": "Mushroom Cottage",
+      "order": 111,
+      "technicalName": "Journal_struct_mushroom_cottage",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Mushroom Cottage",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_mushroom_cottage",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Vera and Glider's warm woodland home. Houses the wall calendar, outdoor taskboard, a cozy bed for manual saves, and the interior door leading 6 steps down to the Cottage Basement.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 30 Wood, 20 Shrooms (Max 1 per world).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Home Base (5×3)",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build the Mushroom Cottage (30 Wood, 20 Shrooms) for Glider's Q4 quest.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "ddeda7a2-5e12-5c83-9841-20d975eb52f8": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "ddeda7a2-5e12-5c83-9841-20d975eb52f8",
+      "name": "Willow Wrench",
+      "order": 120,
+      "technicalName": "Journal_struct_willow_wrench",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Willow Wrench",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_willow_wrench",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A handcrafted wrench that toggles the underground Fungal Aqueduct overlay and snaps pipe routes cleanly beneath the grass.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Fabricator: 15 Wood, 5 Dandelion Fiber, 2 Metal Parts (30s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Tool • Subsurface Overlay",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Crafted in the Fabricator once Metal Parts are available.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "de1a75c3-4954-583a-b91b-e8022db23691": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "de1a75c3-4954-583a-b91b-e8022db23691",
+      "name": "UI_HERBARIUM_PAGE_NUM",
+      "order": 177,
+      "technicalName": "UI_HERBARIUM_PAGE_NUM",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_PAGE_NUM",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "p. %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium page number format"
+      }
+    },
+    "de629430-3d5a-531e-8ae4-1e899332528c": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "de629430-3d5a-531e-8ae4-1e899332528c",
+      "name": "9. Checkmate, Big Sis",
+      "order": 135,
+      "technicalName": "Journal_mem_09",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "9. Checkmate, Big Sis",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_09",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Wooden chess pieces clacking softly on a tray table, followed by an excited whisper: \"Wait—can I take that move back?\"",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Wooden Chess Set decor.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Growing Up • Reward: +2 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Play Companion Chess with Elias once he turns 6.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+      }
+    },
+    "dee50b88-e06f-571b-abb3-f6f183d68b5e": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "dee50b88-e06f-571b-abb3-f6f183d68b5e",
+      "name": "Bucee's Store",
+      "order": 116,
+      "technicalName": "Journal_struct_bucees_store",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Bucee's Store",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_bucees_store",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Bucee's cozy neighborhood supply shop featuring 6 deterministic daily stock slots—materials, cozy decor, rare seasonal goods, and milestone items like the Bicycle.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 100 Wood, 40 Stone, 1,000 Dandelion Tufts, 200 Shrooms.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Daily Shop (6 Slots)",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build Bucee's Store after Bucee arrives in the meadow.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "df6962ff-9e1b-5a3d-9a00-99976cb9336a": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "df6962ff-9e1b-5a3d-9a00-99976cb9336a",
       "name": "UI_SETTINGS_OFF",
       "order": 62,
@@ -907,8 +2364,27 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings toggle Off label"
       }
     },
+    "e066c739-6af7-51e0-9a47-b5ec115ba6cb": {
+      "folderId": "050f07b1-0330-5be0-8f9d-14748d5df51d",
+      "id": "e066c739-6af7-51e0-9a47-b5ec115ba6cb",
+      "name": "Barnaby",
+      "order": 126,
+      "technicalName": "Journal_npc_barnaby",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Barnaby",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_barnaby",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "An unusually organized Mouse Helper wearing a tiny acorn cap who advocates for Mouse Hats, Mouse Scarves, and cozy rest breaks.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "people",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Sanctuary Meadow (5+ Mushroom Mouse Huts).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Mouse Union Representative • Acorn-Capped Mouse",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Appears once 5 or more Mushroom Mouse Huts are built.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "e0fefb7e-fa75-57c5-8066-1c8f9b0eb6d4": {
-      "folderId": null,
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
       "id": "e0fefb7e-fa75-57c5-8066-1c8f9b0eb6d4",
       "name": "Acorn",
       "order": 8,
@@ -921,7 +2397,7 @@
       }
     },
     "e348d783-c6b3-532b-98f7-8972676d2200": {
-      "folderId": null,
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "e348d783-c6b3-532b-98f7-8972676d2200",
       "name": "Processor",
       "order": 18,
@@ -933,8 +2409,40 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "e484eee8-9f31-55d7-abb7-f397c022e647": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "e484eee8-9f31-55d7-abb7-f397c022e647",
+      "name": "6. Stories Under the Covers",
+      "order": 132,
+      "technicalName": "Journal_mem_06",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "6. Stories Under the Covers",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_06",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Mom reading a worn storybook aloud, pausing to do every funny voice even when Vera's eyes stay closed.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +4 Inventory Slots & Mycelial Network Storage.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Outer Wilderness • Reward: +4 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Fabricator, Dandelion Infusion Tea, and Wish Block.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+4 Inventory Slots"
+      }
+    },
+    "e593a495-afef-5242-806c-1b8b051dea65": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "e593a495-afef-5242-806c-1b8b051dea65",
+      "name": "UI_TASKBOARD_COMPLETED",
+      "order": 204,
+      "technicalName": "UI_TASKBOARD_COMPLETED",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_TASKBOARD_COMPLETED",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Completed Quests",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Taskboard completed quests section header"
+      }
+    },
     "e5facea8-e93b-5af7-b958-b96eb853c607": {
-      "folderId": null,
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
       "id": "e5facea8-e93b-5af7-b958-b96eb853c607",
       "name": "??? (Glider)",
       "order": 1,
@@ -946,7 +2454,7 @@
       }
     },
     "e6e6ade0-a416-58cf-a30f-0a11a7afbefa": {
-      "folderId": null,
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
       "id": "e6e6ade0-a416-58cf-a30f-0a11a7afbefa",
       "name": "Trees & Acorns",
       "order": 7,
@@ -958,8 +2466,22 @@
         "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_trees_and_acorns"
       }
     },
+    "e7174b16-5119-5b15-9c4a-0480df3632e2": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "e7174b16-5119-5b15-9c4a-0480df3632e2",
+      "name": "Hallow's Eve",
+      "order": 141,
+      "technicalName": "Event_hallows_eve",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Lanterns glow warmly along the autumn paths.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Hallow's Eve",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "hallows_eve"
+      }
+    },
     "e7930ddc-6179-5048-9292-6c0664495cd8": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "e7930ddc-6179-5048-9292-6c0664495cd8",
       "name": "UI_SETTINGS_ON",
       "order": 63,
@@ -972,7 +2494,7 @@
       }
     },
     "e7cf3d8d-1b6b-5500-92ee-0e5d7707e7fe": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "e7cf3d8d-1b6b-5500-92ee-0e5d7707e7fe",
       "name": "UI_QUEST_REQS_NOT_MET",
       "order": 54,
@@ -984,8 +2506,47 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Quest submission blocked notice"
       }
     },
+    "e8bb3a0b-9ae2-55df-9bb9-d3d0e60b8935": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "e8bb3a0b-9ae2-55df-9bb9-d3d0e60b8935",
+      "name": "UI_HERBARIUM_TAB_MEMORIES",
+      "order": 92,
+      "technicalName": "UI_HERBARIUM_TAB_MEMORIES",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_MEMORIES",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Memories",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Pressed Memory Entries tab"
+      }
+    },
+    "e90e1119-5abc-5a91-8396-c67726bef7fa": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "e90e1119-5abc-5a91-8396-c67726bef7fa",
+      "name": "UI_CLOCK_YEAR_DAY",
+      "order": 165,
+      "technicalName": "UI_CLOCK_YEAR_DAY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CLOCK_YEAR_DAY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Year %d · Day %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Clock HUD year and day counter format"
+      }
+    },
+    "e99b6218-5ecb-5149-b87c-d9a45e9755fa": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "e99b6218-5ecb-5149-b87c-d9a45e9755fa",
+      "name": "UI_CALENDAR_UPCOMING_HEADER",
+      "order": 163,
+      "technicalName": "UI_CALENDAR_UPCOMING_HEADER",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_UPCOMING_HEADER",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Upcoming Events:",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel upcoming events header"
+      }
+    },
     "ea124620-c6e6-5b0b-ac18-9a701fe08685": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "ea124620-c6e6-5b0b-ac18-9a701fe08685",
       "name": "UI_COMMON_SORT",
       "order": 33,
@@ -998,7 +2559,7 @@
       }
     },
     "ec88eb02-b151-541d-acf5-0d9c8a1ead7b": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "ec88eb02-b151-541d-acf5-0d9c8a1ead7b",
       "name": "UI_START_SUBTITLE",
       "order": 80,
@@ -1011,7 +2572,7 @@
       }
     },
     "ecece5ba-d0aa-5fec-97f0-545edf255671": {
-      "folderId": null,
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
       "id": "ecece5ba-d0aa-5fec-97f0-545edf255671",
       "name": "Getting Started",
       "order": 4,
@@ -1023,8 +2584,21 @@
         "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_getting_started"
       }
     },
+    "ee6df719-fad3-5600-88ad-f5141bc68fd6": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "ee6df719-fad3-5600-88ad-f5141bc68fd6",
+      "name": "UI_HERBARIUM_SCHED_GLIDER_NOW",
+      "order": 183,
+      "technicalName": "UI_HERBARIUM_SCHED_GLIDER_NOW",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SCHED_GLIDER_NOW",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "%s\nRight now: %s",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule with current Glider phase"
+      }
+    },
     "eec26e46-02a4-53f2-825f-af5a0347d484": {
-      "folderId": null,
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
       "id": "eec26e46-02a4-53f2-825f-af5a0347d484",
       "name": "Shrooms & Helper Mouse Huts",
       "order": 5,
@@ -1037,7 +2611,7 @@
       }
     },
     "eecca220-69f0-56df-b655-9e116ce72e9e": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "eecca220-69f0-56df-b655-9e116ce72e9e",
       "name": "UI_INVENTORY_TITLE",
       "order": 44,
@@ -1049,21 +2623,53 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Inventory panel header"
       }
     },
-    "f2bdd794-f225-55c1-a369-f352dff6223a": {
-      "folderId": null,
-      "id": "f2bdd794-f225-55c1-a369-f352dff6223a",
-      "name": "UI_RAT_PRIORITY_HELP",
-      "order": 56,
-      "technicalName": "UI_RAT_PRIORITY_HELP",
+    "eff3e4cb-3040-54df-b2c8-a0ffa8794790": {
+      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
+      "id": "eff3e4cb-3040-54df-b2c8-a0ffa8794790",
+      "name": "Wild Shroom",
+      "order": 97,
+      "technicalName": "Journal_flora_shroom",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Wild Shroom",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_shroom",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Plump, warm-capped meadow fungi prized by Mouse Helpers for building cozy huts and brewing rich garden fertilizer.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Sanctuary Meadow & shaded groves; regrows cleanly after harvesting.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Flora • Cozy Fungus",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Forage or plant Shrooms in the meadow.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "f4412539-2db2-5d07-aca1-ef66420f5983": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "f4412539-2db2-5d07-aca1-ef66420f5983",
+      "name": "UI_HERBARIUM_MEMORY_PROGRESS",
+      "order": 175,
+      "technicalName": "UI_HERBARIUM_MEMORY_PROGRESS",
       "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
       "values": {
-        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_RAT_PRIORITY_HELP",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder",
-        "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager priority instructions"
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_MEMORY_PROGRESS",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Chapter Progress: %d / %d",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium memory progress label"
+      }
+    },
+    "f45bf367-a72d-54dc-9b61-a652ebcda0e0": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "f45bf367-a72d-54dc-9b61-a652ebcda0e0",
+      "name": "UI_CLOCK_MORNING_TOAST",
+      "order": 164,
+      "technicalName": "UI_CLOCK_MORNING_TOAST",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CLOCK_MORNING_TOAST",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "A bright new morning begins.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Clock HUD daily morning toast subtitle"
       }
     },
     "f460efa9-6ab6-57b5-9bec-8139fd50ef61": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "f460efa9-6ab6-57b5-9bec-8139fd50ef61",
       "name": "UI_PAUSE_QUIT",
       "order": 47,
@@ -1075,8 +2681,53 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu Quit Game button"
       }
     },
+    "f50be8b4-8e17-552e-adfd-53c345fba98c": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "f50be8b4-8e17-552e-adfd-53c345fba98c",
+      "name": "Cottage Basement",
+      "order": 112,
+      "technicalName": "Journal_struct_cottage_basement",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Cottage Basement",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_cottage_basement",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A snug underground workshop beneath the Mushroom Cottage where Kevin tinkers with player augments and global Mouse Helper upgrades.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Accessed inside the Mushroom Cottage (6 steps down).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Workshop • 6 Steps Down",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Step through the interior basement door inside the Mushroom Cottage.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "f5af25a0-c57b-5eed-8872-8c8062099edc": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "f5af25a0-c57b-5eed-8872-8c8062099edc",
+      "name": "UI_HERBARIUM_CLAIM_READY",
+      "order": 169,
+      "technicalName": "UI_HERBARIUM_CLAIM_READY",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_CLAIM_READY",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Claim %s",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium claimable memory button format"
+      }
+    },
+    "f60b5a18-a994-5889-95ca-b6cd80fffdae": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "f60b5a18-a994-5889-95ca-b6cd80fffdae",
+      "name": "UI_HERBARIUM_TITLE",
+      "order": 86,
+      "technicalName": "UI_HERBARIUM_TITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "HERBARIUM",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium journal panel header"
+      }
+    },
     "f610e211-a20f-50a3-afe9-429efc0b4e4a": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "f610e211-a20f-50a3-afe9-429efc0b4e4a",
       "name": "UI_HINT_INTERACT",
       "order": 41,
@@ -1088,8 +2739,98 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Controls hint label for interact key"
       }
     },
+    "f6261400-7721-5edf-b442-285662aa7054": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "f6261400-7721-5edf-b442-285662aa7054",
+      "name": "1. Blowing on a Wish",
+      "order": 127,
+      "technicalName": "Journal_mem_01",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "1. Blowing on a Wish",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_01",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: \"Blow gently, sweetie—don't rush it.\" A warm breeze in a sunlit park, and Mom steadying a dandelion stem in Vera's hand.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Dandelion Seedbed blueprint.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Sanctuary Meadow • Reward: +2 Inventory Slots",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Dandelion, Wild Shroom, Meadow Oak Tree, and Mushroom Cottage.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+      }
+    },
+    "f68609bb-b2a1-50c2-8049-482790701ae1": {
+      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
+      "id": "f68609bb-b2a1-50c2-8049-482790701ae1",
+      "name": "Meadow Oak Tree",
+      "order": 98,
+      "technicalName": "Journal_flora_tree",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Meadow Oak Tree",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_tree",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Sturdy shade trees that grow from Acorns (30 seconds per stage) and provide reliable Wood for Barrels, cottages, and workshops.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Grown from Acorns; mature trees yield 3 Wood.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Flora • Timber & Acorns",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Plant an Acorn or harvest Wood from a mature tree.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "f7a07224-a0df-53ac-bafe-05c1cc82e5d1": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "f7a07224-a0df-53ac-bafe-05c1cc82e5d1",
+      "name": "Bucee's Car Sale",
+      "order": 151,
+      "technicalName": "Event_bucee_car_sale",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Bucee switches to biking! A Bicycle is now stocked at Bucee's Store.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "milestone",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Bucee's Car Sale",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "bucee_car_sale"
+      }
+    },
+    "f824e852-b515-5371-9a52-5a94d81c69e1": {
+      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "id": "f824e852-b515-5371-9a52-5a94d81c69e1",
+      "name": "Dandelion Seedbed",
+      "order": 118,
+      "technicalName": "Journal_struct_dandelion_seedbed",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion Seedbed",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_dandelion_seedbed",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A neat 2×2 garden bed that doubles growth speed and upgrades through Sprout Cluster (2×), Deep-Root Network (5×), and Golden Canopy (10× / 20× hydrated).",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 15 Wood, 50 Dandelion Tufts.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Agriculture • 2×2 Upgradeable Plot",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Earned via Herbarium Chapter 1 or Bucee's 'Out Beyond the Stream' quest.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "fa58b650-6f03-5ae1-86fe-056ed7d1ec88": {
+      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "id": "fa58b650-6f03-5ae1-86fe-056ed7d1ec88",
+      "name": "10. A Field of Golden Wishes",
+      "order": 136,
+      "technicalName": "Journal_mem_10",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "10. A Field of Golden Wishes",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_10",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Bright morning sunlight streaming through warm curtains as Vera takes a deep breath—and her eyes flutter open.",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: Golden Herbarium Cover & Ending Keepsake.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Master Herbarium • Reward: Golden Cover",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Construct the Dandeloon monument.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": "Golden Herbarium Cover"
+      }
+    },
     "fd3d884c-cccb-5bfa-922e-d4862a4d6e3c": {
-      "folderId": null,
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "fd3d884c-cccb-5bfa-922e-d4862a4d6e3c",
       "name": "UI_START_DELETE_CONFIRM",
       "order": 73,
@@ -1100,9 +2841,128 @@
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Delete '%s'?\nThis cannot be undone.",
         "ff292839-5fb1-59ea-8c51-267993068623": "Delete world confirmation prompt"
       }
+    },
+    "fdceb077-d2a1-5af8-a530-d63419b601c1": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "fdceb077-d2a1-5af8-a530-d63419b601c1",
+      "name": "Bucee's Arrival",
+      "order": 150,
+      "technicalName": "Event_bucee_arrival",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Dad arrives on the island today with plans for Bucee's Store.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "milestone",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Bucee's Arrival",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "bucee_arrival"
+      }
+    },
+    "ff21c75b-bb50-584e-b776-a66e81b2c5e9": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "ff21c75b-bb50-584e-b776-a66e81b2c5e9",
+      "name": "UI_HERBARIUM_UNDISCOVERED_SUBTITLE",
+      "order": 191,
+      "technicalName": "UI_HERBARIUM_UNDISCOVERED_SUBTITLE",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_UNDISCOVERED_SUBTITLE",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Not yet pressed in this book",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium undiscovered entry subtitle"
+      }
     }
   },
-  "folders": {},
+  "folders": {
+    "050f07b1-0330-5be0-8f9d-14748d5df51d": {
+      "id": "050f07b1-0330-5be0-8f9d-14748d5df51d",
+      "name": "People & Schedules",
+      "order": 3,
+      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
+      "section": "entities"
+    },
+    "25577b61-118c-52f3-9282-c9c2f23c755e": {
+      "id": "25577b61-118c-52f3-9282-c9c2f23c755e",
+      "name": "Structures & Tools",
+      "order": 2,
+      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
+      "section": "entities"
+    },
+    "34ccdd52-f200-5e46-8eae-36de1131b9cb": {
+      "id": "34ccdd52-f200-5e46-8eae-36de1131b9cb",
+      "name": "Tips",
+      "order": 6,
+      "parentId": null,
+      "section": "entities"
+    },
+    "375b81ca-fe7c-5c6c-99e5-ce255d256851": {
+      "id": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "name": "Quests",
+      "order": 1,
+      "parentId": null,
+      "section": "entities"
+    },
+    "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83": {
+      "id": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
+      "name": "Pressed Memories",
+      "order": 4,
+      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
+      "section": "entities"
+    },
+    "7ed1bdd3-6dd9-5995-b836-05729ae83019": {
+      "id": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "name": "Buildables",
+      "order": 3,
+      "parentId": null,
+      "section": "entities"
+    },
+    "89ef3539-8345-5191-84dd-6790f92d2cbe": {
+      "id": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "name": "Items",
+      "order": 2,
+      "parentId": null,
+      "section": "entities"
+    },
+    "8b6db674-8baf-555a-8494-0033cb49e1f5": {
+      "id": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "name": "Calendar Events",
+      "order": 5,
+      "parentId": null,
+      "section": "entities"
+    },
+    "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a": {
+      "id": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "name": "Characters",
+      "order": 0,
+      "parentId": null,
+      "section": "entities"
+    },
+    "e52217da-8c26-5ae7-9c73-909a6fbb2c68": {
+      "id": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
+      "name": "Materials & Crafts",
+      "order": 1,
+      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
+      "section": "entities"
+    },
+    "edbbb37c-390f-5210-9491-b02c778fe62c": {
+      "id": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "name": "UI Strings",
+      "order": 7,
+      "parentId": null,
+      "section": "entities"
+    },
+    "f1c99691-f277-5e12-be04-2350ad3a3bb2": {
+      "id": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
+      "name": "Flora & Fauna",
+      "order": 0,
+      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
+      "section": "entities"
+    },
+    "f27297d1-5b84-5b00-91c8-1e77f621ebc4": {
+      "id": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
+      "name": "Herbarium (Journal)",
+      "order": 4,
+      "parentId": null,
+      "section": "entities"
+    }
+  },
   "format": "skein.project",
   "languages": {
     "source": "en",
@@ -1159,6 +3019,61 @@
       "startPhaseId": "98e9f10c-443b-52f5-a8aa-bb9317693dd2"
     },
     "variables": {
+      "033aee78-55f0-58e6-9ced-e0bad24a1f37": {
+        "defaultValue": false,
+        "description": "Set when Vera constructs the Mushroom Cottage (Q4).",
+        "id": "033aee78-55f0-58e6-9ced-e0bad24a1f37",
+        "mutable": true,
+        "name": "mushroom_cottage_built",
+        "namespace": "Flags",
+        "order": 7,
+        "technicalName": "mushroom_cottage_built",
+        "type": "boolean"
+      },
+      "10258d6f-f888-526e-b641-d3647ddb7179": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to the first Dandelion Seedbed.",
+        "id": "10258d6f-f888-526e-b641-d3647ddb7179",
+        "mutable": true,
+        "name": "seen_glider_first_seedbed",
+        "namespace": "Flags",
+        "order": 24,
+        "technicalName": "seen_glider_first_seedbed",
+        "type": "boolean"
+      },
+      "13940286-9832-5418-be09-9eb10aef97d5": {
+        "defaultValue": false,
+        "description": "One-time Tier 3 topic: Vera asked if Elias likes the meadow.",
+        "id": "13940286-9832-5418-be09-9eb10aef97d5",
+        "mutable": true,
+        "name": "asked_glider_elias_meadow",
+        "namespace": "Flags",
+        "order": 33,
+        "technicalName": "asked_glider_elias_meadow",
+        "type": "boolean"
+      },
+      "13e144b8-c41a-539c-b376-fecce12c2ebc": {
+        "defaultValue": false,
+        "description": "Set when Vera discovers Kevin in the Cottage Basement.",
+        "id": "13e144b8-c41a-539c-b376-fecce12c2ebc",
+        "mutable": true,
+        "name": "kevin_met",
+        "namespace": "Flags",
+        "order": 10,
+        "technicalName": "kevin_met",
+        "type": "boolean"
+      },
+      "15e44fb2-a16f-5a9d-9bc0-3abca6b18008": {
+        "defaultValue": false,
+        "description": "One-time Tier 3 topic: Vera asked why it is called a Herbarium.",
+        "id": "15e44fb2-a16f-5a9d-9bc0-3abca6b18008",
+        "mutable": true,
+        "name": "asked_glider_herbarium_name",
+        "namespace": "Flags",
+        "order": 30,
+        "technicalName": "asked_glider_herbarium_name",
+        "type": "boolean"
+      },
       "180a9b43-404f-5cf9-b4bf-728639752a65": {
         "defaultValue": false,
         "description": "",
@@ -1168,6 +3083,17 @@
         "namespace": "Flags",
         "order": 3,
         "technicalName": "helpers_unlocked",
+        "type": "boolean"
+      },
+      "1e29176f-9406-575c-bd97-e74c5e853d97": {
+        "defaultValue": false,
+        "description": "Set in the days leading up to Glider & Bucee's 2-day absence before the first Hallow's Eve.",
+        "id": "1e29176f-9406-575c-bd97-e74c5e853d97",
+        "mutable": true,
+        "name": "pre_absence_window",
+        "namespace": "Flags",
+        "order": 14,
+        "technicalName": "pre_absence_window",
         "type": "boolean"
       },
       "1f1ff62a-9913-5e7d-8c05-b38c04795cf6": {
@@ -1181,6 +3107,72 @@
         "technicalName": "herbarium_unlocked",
         "type": "boolean"
       },
+      "200b0ad8-223b-57a3-8277-a69085ddfbe1": {
+        "defaultValue": false,
+        "description": "Set after the player experiences their first Sunday when Glider is away.",
+        "id": "200b0ad8-223b-57a3-8277-a69085ddfbe1",
+        "mutable": true,
+        "name": "first_sunday_missed",
+        "namespace": "Flags",
+        "order": 29,
+        "technicalName": "first_sunday_missed",
+        "type": "boolean"
+      },
+      "2517d13f-5d48-5d41-9775-c6c9fcc3945a": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to Bucee's Day 30 car sale.",
+        "id": "2517d13f-5d48-5d41-9775-c6c9fcc3945a",
+        "mutable": true,
+        "name": "seen_glider_car_sale",
+        "namespace": "Flags",
+        "order": 21,
+        "technicalName": "seen_glider_car_sale",
+        "type": "boolean"
+      },
+      "2532ddc8-1a45-571a-843c-5c9d13a30d15": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to the Wish Lanterns on the eastern shore.",
+        "id": "2532ddc8-1a45-571a-843c-5c9d13a30d15",
+        "mutable": true,
+        "name": "seen_glider_shore_lanterns",
+        "namespace": "Flags",
+        "order": 26,
+        "technicalName": "seen_glider_shore_lanterns",
+        "type": "boolean"
+      },
+      "2e625398-4735-5100-be58-6b5a0bd2b2e0": {
+        "defaultValue": false,
+        "description": "Set on Day 30 when Bucee sells his car and shifts to 6-10 PM.",
+        "id": "2e625398-4735-5100-be58-6b5a0bd2b2e0",
+        "mutable": true,
+        "name": "bucee_car_sold",
+        "namespace": "Flags",
+        "order": 9,
+        "technicalName": "bucee_car_sold",
+        "type": "boolean"
+      },
+      "33c72629-6f38-5d09-be60-57a44e0bf7b6": {
+        "defaultValue": false,
+        "description": "Set when Bucee's Store is constructed.",
+        "id": "33c72629-6f38-5d09-be60-57a44e0bf7b6",
+        "mutable": true,
+        "name": "bucees_store_built",
+        "namespace": "Flags",
+        "order": 8,
+        "technicalName": "bucees_store_built",
+        "type": "boolean"
+      },
+      "3d0c5c76-7916-522e-8606-b31d671e948f": {
+        "defaultValue": false,
+        "description": "Set when Vera places 3 Wish Lanterns on the eastern shore.",
+        "id": "3d0c5c76-7916-522e-8606-b31d671e948f",
+        "mutable": true,
+        "name": "shore_lanterns_placed",
+        "namespace": "Flags",
+        "order": 13,
+        "technicalName": "shore_lanterns_placed",
+        "type": "boolean"
+      },
       "422c9867-104d-591a-b0aa-af60ba6f270a": {
         "defaultValue": false,
         "description": "",
@@ -1190,6 +3182,28 @@
         "namespace": "Flags",
         "order": 0,
         "technicalName": "bucee_arrived",
+        "type": "boolean"
+      },
+      "428505ed-6564-50a0-8751-26a13a23a461": {
+        "defaultValue": false,
+        "description": "One-time Tier 3 topic: Vera asked where Glider goes on Sundays.",
+        "id": "428505ed-6564-50a0-8751-26a13a23a461",
+        "mutable": true,
+        "name": "asked_glider_sundays",
+        "namespace": "Flags",
+        "order": 32,
+        "technicalName": "asked_glider_sundays",
+        "type": "boolean"
+      },
+      "4d365055-5611-5a2f-af63-78216f280744": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to Elias arriving at the first Hallow's Eve.",
+        "id": "4d365055-5611-5a2f-af63-78216f280744",
+        "mutable": true,
+        "name": "seen_glider_elias_arrived",
+        "namespace": "Flags",
+        "order": 17,
+        "technicalName": "seen_glider_elias_arrived",
         "type": "boolean"
       },
       "51363efd-c640-5946-b231-4adcdfd95b25": {
@@ -1203,6 +3217,105 @@
         "technicalName": "glider_intro_gift_given",
         "type": "boolean"
       },
+      "5881a014-bb12-5b17-be90-86486a238c00": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to Bucee arriving.",
+        "id": "5881a014-bb12-5b17-be90-86486a238c00",
+        "mutable": true,
+        "name": "seen_glider_bucee_arrived",
+        "namespace": "Flags",
+        "order": 19,
+        "technicalName": "seen_glider_bucee_arrived",
+        "type": "boolean"
+      },
+      "62c5bcf7-288b-57e7-ade5-559b31733762": {
+        "defaultValue": false,
+        "description": "Set when the Dandeloon monument is completed.",
+        "id": "62c5bcf7-288b-57e7-ade5-559b31733762",
+        "mutable": true,
+        "name": "dandeloon_built",
+        "namespace": "Flags",
+        "order": 16,
+        "technicalName": "dandeloon_built",
+        "type": "boolean"
+      },
+      "6415c782-f7e1-5bc1-a646-687e64d53054": {
+        "defaultValue": false,
+        "description": "Set at the first Hallow's Eve event when Elias arrives and Elias's Playground unlocks.",
+        "id": "6415c782-f7e1-5bc1-a646-687e64d53054",
+        "mutable": true,
+        "name": "elias_arrived",
+        "namespace": "Flags",
+        "order": 15,
+        "technicalName": "elias_arrived",
+        "type": "boolean"
+      },
+      "6bac7f5d-c0dd-5033-a01f-4cbab3c3524d": {
+        "defaultValue": false,
+        "description": "One-time Tier 3 topic: Vera asked why Bucee looks like a beaver.",
+        "id": "6bac7f5d-c0dd-5033-a01f-4cbab3c3524d",
+        "mutable": true,
+        "name": "asked_glider_bucee_beaver",
+        "namespace": "Flags",
+        "order": 31,
+        "technicalName": "asked_glider_bucee_beaver",
+        "type": "boolean"
+      },
+      "7b00e475-7306-5565-8abf-51ae720dbb6e": {
+        "defaultValue": false,
+        "description": "Set when Barnaby starts The Mouse Union arc (5+ Mushroom Mouse Huts).",
+        "id": "7b00e475-7306-5565-8abf-51ae720dbb6e",
+        "mutable": true,
+        "name": "mouse_union_started",
+        "namespace": "Flags",
+        "order": 12,
+        "technicalName": "mouse_union_started",
+        "type": "boolean"
+      },
+      "9c3204f5-5936-576a-8fdf-b3a0d8f79ce9": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to the first Mouse Helper.",
+        "id": "9c3204f5-5936-576a-8fdf-b3a0d8f79ce9",
+        "mutable": true,
+        "name": "seen_glider_first_helper",
+        "namespace": "Flags",
+        "order": 22,
+        "technicalName": "seen_glider_first_helper",
+        "type": "boolean"
+      },
+      "aadb7b7a-80b6-578e-a101-1d5d6bf4a91d": {
+        "defaultValue": false,
+        "description": "Set when Vera places her first Dandelion Seedbed.",
+        "id": "aadb7b7a-80b6-578e-a101-1d5d6bf4a91d",
+        "mutable": true,
+        "name": "first_seedbed_built",
+        "namespace": "Flags",
+        "order": 11,
+        "technicalName": "first_seedbed_built",
+        "type": "boolean"
+      },
+      "bd5f17e7-9517-51a5-afec-b6973cf6c9e9": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to Bucee's Store being built.",
+        "id": "bd5f17e7-9517-51a5-afec-b6973cf6c9e9",
+        "mutable": true,
+        "name": "seen_glider_bucees_store",
+        "namespace": "Flags",
+        "order": 20,
+        "technicalName": "seen_glider_bucees_store",
+        "type": "boolean"
+      },
+      "be1f3ceb-0bfe-5920-a96c-b57ba86a6965": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to completing the Dandeloon.",
+        "id": "be1f3ceb-0bfe-5920-a96c-b57ba86a6965",
+        "mutable": true,
+        "name": "seen_glider_dandeloon",
+        "namespace": "Flags",
+        "order": 27,
+        "technicalName": "seen_glider_dandeloon",
+        "type": "boolean"
+      },
       "c1edddd8-ef86-5f12-a8eb-cc6220e769a0": {
         "defaultValue": "",
         "description": "",
@@ -1213,6 +3326,17 @@
         "order": 5,
         "technicalName": "StartQuest",
         "type": "text"
+      },
+      "c96f4791-78db-5863-804c-46519c575266": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to Barnaby and The Mouse Union.",
+        "id": "c96f4791-78db-5863-804c-46519c575266",
+        "mutable": true,
+        "name": "seen_glider_mouse_union",
+        "namespace": "Flags",
+        "order": 25,
+        "technicalName": "seen_glider_mouse_union",
+        "type": "boolean"
       },
       "ca4f09b5-df4c-5419-a7e6-3a2b556f9b2e": {
         "defaultValue": "",
@@ -1225,6 +3349,28 @@
         "technicalName": "CompleteQuest",
         "type": "text"
       },
+      "d22e24c3-57cb-58c0-aa3e-6416c9ad769b": {
+        "defaultValue": false,
+        "description": "Set when Elias reaches Age 6 and Companion Chess unlocks.",
+        "id": "d22e24c3-57cb-58c0-aa3e-6416c9ad769b",
+        "mutable": true,
+        "name": "elias_chess_unlocked",
+        "namespace": "Flags",
+        "order": 28,
+        "technicalName": "elias_chess_unlocked",
+        "type": "boolean"
+      },
+      "e328e5b1-709e-5c7c-9c12-1c0fc31e7c72": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider foreshadowed the 2-day absence before Hallow's Eve.",
+        "id": "e328e5b1-709e-5c7c-9c12-1c0fc31e7c72",
+        "mutable": true,
+        "name": "seen_glider_pre_absence",
+        "namespace": "Flags",
+        "order": 18,
+        "technicalName": "seen_glider_pre_absence",
+        "type": "boolean"
+      },
       "e5788f83-1d06-574b-ae28-00f97910d0e2": {
         "defaultValue": false,
         "description": "",
@@ -1234,6 +3380,17 @@
         "namespace": "Flags",
         "order": 1,
         "technicalName": "dads_notes_unlocked",
+        "type": "boolean"
+      },
+      "ef1d22e4-98b2-55c0-aa98-2535ab5f4e30": {
+        "defaultValue": false,
+        "description": "One-time flag: Glider reacted to Vera meeting Kevin in the Cottage Basement.",
+        "id": "ef1d22e4-98b2-55c0-aa98-2535ab5f4e30",
+        "mutable": true,
+        "name": "seen_glider_kevin_met",
+        "namespace": "Flags",
+        "order": 23,
+        "technicalName": "seen_glider_kevin_met",
         "type": "boolean"
       }
     }
@@ -1375,6 +3532,62 @@
       },
       "technicalName": "Buildable"
     },
+    "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf": {
+      "color": "#f59e0b",
+      "description": "",
+      "folderId": null,
+      "icon": "calendar",
+      "id": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "name": "Calendar Event",
+      "order": 7,
+      "properties": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": {
+          "defaultValue": "",
+          "description": "",
+          "id": "33b30c67-0c34-5753-a8b2-24acc6095dd8",
+          "mutable": false,
+          "name": "Description",
+          "order": 3,
+          "technicalName": "description",
+          "translatable": true,
+          "type": "longText"
+        },
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": {
+          "defaultValue": "",
+          "description": "",
+          "id": "3c83b7aa-2207-54fc-ba26-02d7b32c3576",
+          "mutable": false,
+          "name": "Category",
+          "order": 1,
+          "technicalName": "category",
+          "translatable": false,
+          "type": "text"
+        },
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": {
+          "defaultValue": "",
+          "description": "",
+          "id": "ed6b1f4a-8a04-5600-9de4-080f10f431f9",
+          "mutable": false,
+          "name": "Title",
+          "order": 2,
+          "technicalName": "title",
+          "translatable": true,
+          "type": "text"
+        },
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": {
+          "defaultValue": "",
+          "description": "",
+          "id": "f3b42666-e128-5dac-b90d-4f5efa532d9b",
+          "mutable": false,
+          "name": "Event ID",
+          "order": 0,
+          "technicalName": "event_id",
+          "translatable": false,
+          "type": "text"
+        }
+      },
+      "technicalName": "CalendarEvent"
+    },
     "7afad206-fe53-5829-9cdd-61f2a0aceacb": {
       "color": "#818cf8",
       "description": "",
@@ -1453,6 +3666,117 @@
         }
       },
       "technicalName": "UIString"
+    },
+    "960bba2d-6eb0-54c0-b77a-4990b48ec221": {
+      "color": "#10b981",
+      "description": "",
+      "folderId": null,
+      "icon": "book",
+      "id": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "name": "Journal Entry",
+      "order": 6,
+      "properties": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": {
+          "defaultValue": "",
+          "description": "",
+          "id": "13aaf042-afef-53eb-b35a-c1bebbb8a63a",
+          "mutable": false,
+          "name": "Post-Elias Description",
+          "order": 5,
+          "technicalName": "post_elias_description",
+          "translatable": true,
+          "type": "longText"
+        },
+        "2ac293c6-121c-5876-b30f-f79766b74e34": {
+          "defaultValue": "",
+          "description": "",
+          "id": "2ac293c6-121c-5876-b30f-f79766b74e34",
+          "mutable": false,
+          "name": "Title",
+          "order": 2,
+          "technicalName": "title",
+          "translatable": true,
+          "type": "text"
+        },
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": {
+          "defaultValue": "",
+          "description": "",
+          "id": "47859a9d-9d6d-5a59-8dce-10e174aedbc1",
+          "mutable": false,
+          "name": "Entry ID",
+          "order": 0,
+          "technicalName": "entry_id",
+          "translatable": false,
+          "type": "text"
+        },
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": {
+          "defaultValue": "",
+          "description": "",
+          "id": "81395a6b-d0b0-5aff-9f8f-2777eb17afd6",
+          "mutable": false,
+          "name": "Description",
+          "order": 4,
+          "technicalName": "description",
+          "translatable": true,
+          "type": "longText"
+        },
+        "b575edbe-15e8-5530-8879-32111cd30e88": {
+          "defaultValue": "",
+          "description": "",
+          "id": "b575edbe-15e8-5530-8879-32111cd30e88",
+          "mutable": false,
+          "name": "Tab",
+          "order": 1,
+          "technicalName": "tab",
+          "translatable": false,
+          "type": "text"
+        },
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": {
+          "defaultValue": "",
+          "description": "",
+          "id": "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2",
+          "mutable": false,
+          "name": "Source / Reward",
+          "order": 7,
+          "technicalName": "source",
+          "translatable": true,
+          "type": "longText"
+        },
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": {
+          "defaultValue": "",
+          "description": "",
+          "id": "c7f10830-1054-5596-aae5-69cd8c40ec61",
+          "mutable": false,
+          "name": "Subtitle",
+          "order": 3,
+          "technicalName": "subtitle",
+          "translatable": true,
+          "type": "text"
+        },
+        "f951e620-f4bf-5af1-8dea-83f988194f00": {
+          "defaultValue": "",
+          "description": "",
+          "id": "f951e620-f4bf-5af1-8dea-83f988194f00",
+          "mutable": false,
+          "name": "Discovery Hint",
+          "order": 6,
+          "technicalName": "hint",
+          "translatable": true,
+          "type": "longText"
+        },
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": {
+          "defaultValue": "",
+          "description": "",
+          "id": "ff0f2713-785e-5d16-8aff-8903041c83d4",
+          "mutable": false,
+          "name": "Reward Button Label",
+          "order": 8,
+          "technicalName": "reward_label",
+          "translatable": true,
+          "type": "text"
+        }
+      },
+      "technicalName": "JournalEntry"
     },
     "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c": {
       "color": "#818cf8",

@@ -1,16 +1,18 @@
 class_name CozyCottage
 extends Node2D
 
-## Vera's unique woodland mushroom cottage (5x3 footprint, max 1 per world).
+## Vera's unique woodland mushroom cottage (5x2 footprint, max 1 per world).
 ## Features an interactable front door to enter the house and an outdoor
 ## taskboard for reviewing active and completed quests.
 
 signal enter_house_requested(cottage: CozyCottage)
 signal taskboard_opened(cottage: CozyCottage)
 
-const FOOTPRINT_SIZE: Vector2i = Vector2i(5, 3)
-const DOOR_LOCAL_OFFSET: Vector2 = Vector2(-17.0, 20.0)
-const TASKBOARD_LOCAL_OFFSET: Vector2 = Vector2(59.0, 16.0)
+const FOOTPRINT_SIZE: Vector2i = Vector2i(5, 2)
+const DOOR_LOCAL_OFFSET: Vector2 = Vector2(-17.0, -26.0)
+const DOOR_APPROACH_LOCAL_OFFSET: Vector2 = Vector2(-17.0, 22.0)
+const TASKBOARD_LOCAL_OFFSET: Vector2 = Vector2(59.0, -30.0)
+const DEFAULT_SOLID_BOUNDS_LOCAL: Rect2 = Rect2(-76.0, -58.0, 152.0, 56.0)
 const GROUP_PLANTING_SYSTEM: String = "planting_system"
 const GROUP_PLAYER_HOME: String = "player_home"
 const GROUP_TASKBOARD_PANEL: String = "taskboard_panel"
@@ -50,6 +52,18 @@ func get_occupied_tiles() -> Array[Vector2i]:
 
 func get_door_position() -> Vector2:
 	return global_position + DOOR_LOCAL_OFFSET
+
+
+func get_door_approach_position() -> Vector2:
+	return global_position + DOOR_APPROACH_LOCAL_OFFSET
+
+
+func get_solid_bounds_global() -> Rect2:
+	var col: CollisionShape2D = get_node_or_null("StaticBody2D/CollisionShape2D") as CollisionShape2D
+	if col and col.shape is RectangleShape2D:
+		var rect_shape: RectangleShape2D = col.shape as RectangleShape2D
+		return Rect2(col.global_position - rect_shape.size * 0.5, rect_shape.size)
+	return Rect2(global_position + DEFAULT_SOLID_BOUNDS_LOCAL.position, DEFAULT_SOLID_BOUNDS_LOCAL.size)
 
 
 func get_taskboard_position() -> Vector2:

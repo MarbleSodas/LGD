@@ -11,5 +11,5 @@ display_name = "Stone Deposit"
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")
 preview_texture = ExtResource("2_icon")
-placement_offset = Vector2(0, 8)
+placement_offset = Vector2(0, 14)
 footprint_size = Vector2i(3, 1)

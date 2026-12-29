@@ -50,13 +50,12 @@ harvest_particles = NodePath("HarvestParticles")
 [node name="BodySprite" type="AnimatedSprite2D" parent="Visuals" unique_id=402617965]
 sprite_frames = ExtResource("2_frames")
 animation = &"idle_down"
-offset = Vector2(0, -14)
+offset = Vector2(0, -15)
 
 [node name="HarvestParticles" type="CPUParticles2D" parent="Visuals"]
-z_index = 2
-position = Vector2(0, -8)
+position = Vector2(0, -9)
 emitting = false
-amount = 6
+amount = 8
 lifetime = 0.45
 randomness = 0.35
 emission_shape = 1
@@ -66,14 +65,13 @@ spread = 65.0
 gravity = Vector2(0, 60)
 initial_velocity_min = 14.0
 initial_velocity_max = 28.0
-scale_amount_min = 2.0
-scale_amount_max = 3.0
-color = Color(1, 0.905882, 0.670588, 1)
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(1, 1, 1, 1)
 
 [node name="CarryBadge" type="Node2D" parent="Visuals"]
 visible = false
-z_index = 2
-position = Vector2(0, -27)
+position = Vector2(0, -28)
 
 [node name="BadgeFrame" type="Panel" parent="Visuals/CarryBadge"]
 offset_left = -9.0
@@ -84,11 +82,9 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_carry_badge")
 
 [node name="HeldItemSprite" type="Sprite2D" parent="Visuals/CarryBadge" unique_id=836582126]
-z_index = 1
 scale = Vector2(0.45, 0.45)
 
 [node name="CountLabel" type="Label" parent="Visuals/CarryBadge" unique_id=1462527348]
-z_index = 2
 offset_left = -2.0
 offset_top = -1.0
 offset_right = 12.0

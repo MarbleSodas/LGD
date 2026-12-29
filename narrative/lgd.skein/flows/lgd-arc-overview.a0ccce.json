@@ -1,73 +1,39 @@
 {
   "edges": {
-    "05ca566a-fdcc-5c61-8d7a-5061f28916fe": {
-      "id": "05ca566a-fdcc-5c61-8d7a-5061f28916fe",
+    "0504c2fd-0699-588a-9c74-9a0c07d20a01": {
+      "id": "0504c2fd-0699-588a-9c74-9a0c07d20a01",
       "order": 0,
-      "source": "c4e15739-9923-57b2-9d25-498b1dad5fdb",
+      "source": "4a67f001-c5de-58e6-b0f4-d007e4e1e55d",
       "sourceHandle": null,
-      "target": "108cba20-9841-541e-80e8-f67d50691a3c",
-      "targetHandle": null
-    },
-    "0a5ef783-d7ec-5a0e-8a43-a8e39377e82d": {
-      "id": "0a5ef783-d7ec-5a0e-8a43-a8e39377e82d",
-      "order": 0,
-      "source": "108cba20-9841-541e-80e8-f67d50691a3c",
-      "sourceHandle": null,
-      "target": "7e647d62-78fd-5265-a441-8ca7c2dd9fcb",
-      "targetHandle": null
-    },
-    "0e3ff3f9-c5fe-5830-8481-5939f92317b6": {
-      "choiceLineId": "ARC_0e3ff3_M",
-      "choiceText": "Check in with Glider (Wait)",
-      "id": "0e3ff3f9-c5fe-5830-8481-5939f92317b6",
-      "order": 0,
-      "source": "38b78a3e-a158-5441-a0de-7d66fcbd0745",
-      "sourceHandle": null,
-      "target": "4b81abaf-4bd7-5e9a-be73-6e00a03ff49e",
-      "targetHandle": null
-    },
-    "0f42af35-882c-5da4-a6c4-d0b6bf8862d4": {
-      "id": "0f42af35-882c-5da4-a6c4-d0b6bf8862d4",
-      "order": 0,
-      "source": "67a9c890-72a9-5efe-9174-8d34cdc60a60",
-      "sourceHandle": null,
-      "target": "e8ce53f6-9197-5d04-a881-a444bd3dade8",
-      "targetHandle": null
-    },
-    "142ff6e9-6947-5938-96fe-77377151e0ed": {
-      "id": "142ff6e9-6947-5938-96fe-77377151e0ed",
-      "order": 0,
-      "source": "7e647d62-78fd-5265-a441-8ca7c2dd9fcb",
-      "sourceHandle": null,
-      "target": "1caa4c1d-a835-5eb2-8c6a-9e19a822c9b0",
+      "target": "11f70d80-997e-5b3e-bc73-9580a8037445",
       "targetHandle": null
     },
     "38ad653b-47a9-560f-a8cd-41d575746602": {
       "choiceLineId": "ARC_38ad65_M",
       "choiceText": "Complete Shrooms & Helpers",
       "id": "38ad653b-47a9-560f-a8cd-41d575746602",
-      "order": 1,
+      "order": 0,
       "source": "31e19c8d-2f21-5e82-9575-c58c24b1dcbb",
       "sourceHandle": null,
       "target": "3dd06403-eb31-5407-8386-92edee95743d",
       "targetHandle": null
     },
-    "3ea0f3c0-9c10-57f5-bdf7-170319f3767b": {
-      "id": "3ea0f3c0-9c10-57f5-bdf7-170319f3767b",
+    "3d081475-9da8-539f-a9df-05f92bca8f24": {
+      "choiceLineId": "ARC_3d0814_M",
+      "choiceText": "Build Mushroom Cottage",
+      "id": "3d081475-9da8-539f-a9df-05f92bca8f24",
       "order": 0,
-      "source": "3b9bdf9e-097a-5537-aa00-385f8579ea15",
+      "source": "3c468291-ccd0-53c0-b9ca-72ab26c1c672",
       "sourceHandle": null,
-      "target": "705e8b7f-203f-59f6-8604-33efe2e110cf",
+      "target": "fb98d5e4-cf81-5529-b6a9-db166fbd7566",
       "targetHandle": null
     },
-    "3f356d91-20aa-5456-846f-5e0301917d81": {
-      "choiceLineId": "ARC_3f356d_M",
-      "choiceText": "Check in with Glider (Wait)",
-      "id": "3f356d91-20aa-5456-846f-5e0301917d81",
+    "3d959498-687a-5efd-a6d9-b5361fed5607": {
+      "id": "3d959498-687a-5efd-a6d9-b5361fed5607",
       "order": 0,
-      "source": "705e8b7f-203f-59f6-8604-33efe2e110cf",
+      "source": "11f70d80-997e-5b3e-bc73-9580a8037445",
       "sourceHandle": null,
-      "target": "80c4aacb-b2cd-58f5-a668-60ddad565cc0",
+      "target": "e8ce53f6-9197-5d04-a881-a444bd3dade8",
       "targetHandle": null
     },
     "43e9b916-19f8-55a2-aed5-c6d268244611": {
@@ -78,6 +44,14 @@
       "target": "38b78a3e-a158-5441-a0de-7d66fcbd0745",
       "targetHandle": null
     },
+    "46a46452-fcf5-5a74-9a3f-4528a3acb838": {
+      "id": "46a46452-fcf5-5a74-9a3f-4528a3acb838",
+      "order": 0,
+      "source": "b5a1de06-5187-5dca-b6b2-8bdd63ece708",
+      "sourceHandle": null,
+      "target": "d1093456-4631-5ec5-bdca-01c1cfc71b33",
+      "targetHandle": null
+    },
     "475da1ef-1528-5520-8979-bb02da5c8d07": {
       "id": "475da1ef-1528-5520-8979-bb02da5c8d07",
       "order": 0,
@@ -86,50 +60,14 @@
       "target": "e758b677-ac1e-5523-86e8-1ef46de60981",
       "targetHandle": null
     },
-    "500ed82a-1b01-5cb1-97e8-39d9d3e90968": {
-      "id": "500ed82a-1b01-5cb1-97e8-39d9d3e90968",
-      "order": 0,
-      "source": "80c4aacb-b2cd-58f5-a668-60ddad565cc0",
-      "sourceHandle": null,
-      "target": "a2b1de7b-437f-5c61-910c-b35092c4f65b",
-      "targetHandle": null
-    },
-    "50a4cb8e-af41-51c6-9d29-1b366eb6d390": {
-      "choiceLineId": "ARC_50a4cb_M",
-      "choiceText": "Check in with Glider (Wait)",
-      "id": "50a4cb8e-af41-51c6-9d29-1b366eb6d390",
-      "order": 0,
-      "source": "e758b677-ac1e-5523-86e8-1ef46de60981",
-      "sourceHandle": null,
-      "target": "c4e15739-9923-57b2-9d25-498b1dad5fdb",
-      "targetHandle": null
-    },
     "51780e0d-6ae1-5dea-9f14-689842197597": {
       "choiceLineId": "ARC_51780e_M",
       "choiceText": "Complete Trees & Acorns",
       "id": "51780e0d-6ae1-5dea-9f14-689842197597",
-      "order": 1,
+      "order": 0,
       "source": "38b78a3e-a158-5441-a0de-7d66fcbd0745",
       "sourceHandle": null,
       "target": "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58",
-      "targetHandle": null
-    },
-    "52490a02-dfdb-513d-9cd4-ad0839b71552": {
-      "id": "52490a02-dfdb-513d-9cd4-ad0839b71552",
-      "order": 0,
-      "source": "a2b1de7b-437f-5c61-910c-b35092c4f65b",
-      "sourceHandle": null,
-      "target": "67a9c890-72a9-5efe-9174-8d34cdc60a60",
-      "targetHandle": null
-    },
-    "59e21c3a-3174-5cc0-9bc1-f2efea02677b": {
-      "choiceLineId": "ARC_59e21c_M",
-      "choiceText": "Check in with Glider (Wait)",
-      "id": "59e21c3a-3174-5cc0-9bc1-f2efea02677b",
-      "order": 0,
-      "source": "31e19c8d-2f21-5e82-9575-c58c24b1dcbb",
-      "sourceHandle": null,
-      "target": "c5316cf7-a09d-5e8a-b520-95b4b3b27997",
       "targetHandle": null
     },
     "5a03dbe4-878f-5ec3-9e91-e99c11a8a47f": {
@@ -150,6 +88,14 @@
       "target": "269dc1db-02ec-5d94-9575-0b54822c429b",
       "targetHandle": null
     },
+    "7eeefa43-71c0-548c-9c3a-ad328eafcc9a": {
+      "id": "7eeefa43-71c0-548c-9c3a-ad328eafcc9a",
+      "order": 0,
+      "source": "fb98d5e4-cf81-5529-b6a9-db166fbd7566",
+      "sourceHandle": null,
+      "target": "ae2f4f50-cece-5354-9f2b-719c0fc6c9d5",
+      "targetHandle": null
+    },
     "877a417f-55bf-5e4b-b500-cc9e06b6c901": {
       "id": "877a417f-55bf-5e4b-b500-cc9e06b6c901",
       "order": 0,
@@ -158,17 +104,17 @@
       "target": "4f2818cd-e60b-579e-87c2-5610b1419238",
       "targetHandle": null
     },
-    "8a4f6c8d-a437-55dd-b62b-8b2e7ccbc3e9": {
-      "id": "8a4f6c8d-a437-55dd-b62b-8b2e7ccbc3e9",
+    "8d976020-cf41-5ace-a407-670fa6fb89e3": {
+      "id": "8d976020-cf41-5ace-a407-670fa6fb89e3",
       "order": 0,
-      "source": "c5316cf7-a09d-5e8a-b520-95b4b3b27997",
+      "source": "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58",
       "sourceHandle": null,
-      "target": "3dd06403-eb31-5407-8386-92edee95743d",
+      "target": "b15814f1-eda0-5001-a3e7-9c8f1f9d78e6",
       "targetHandle": null
     },
     "8efcaa00-8be1-5bb1-a376-b672a7111d47": {
       "choiceLineId": "ARC_8efcaa_M",
-      "choiceText": "No Active Quests (Busy)",
+      "choiceText": "Event-Reactive Busy Talk",
       "id": "8efcaa00-8be1-5bb1-a376-b672a7111d47",
       "order": 1,
       "source": "e8ce53f6-9197-5d04-a881-a444bd3dade8",
@@ -176,22 +122,14 @@
       "target": "78ffb6b0-a41d-558c-8e87-c42d7b0bb12c",
       "targetHandle": null
     },
-    "8f12ed7e-e0ea-5957-be25-a42cd12b2478": {
-      "id": "8f12ed7e-e0ea-5957-be25-a42cd12b2478",
-      "order": 0,
-      "source": "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58",
-      "sourceHandle": null,
-      "target": "3b9bdf9e-097a-5537-aa00-385f8579ea15",
-      "targetHandle": null
-    },
-    "a4504d7a-d914-568d-905a-70d600fa11f1": {
-      "choiceLineId": "ARC_a4504d_M",
+    "99045d6c-20e8-5ab7-917a-26084331b923": {
+      "choiceLineId": "ARC_99045d_M",
       "choiceText": "Complete The Processor",
-      "id": "a4504d7a-d914-568d-905a-70d600fa11f1",
-      "order": 1,
-      "source": "705e8b7f-203f-59f6-8604-33efe2e110cf",
+      "id": "99045d6c-20e8-5ab7-917a-26084331b923",
+      "order": 0,
+      "source": "d1093456-4631-5ec5-bdca-01c1cfc71b33",
       "sourceHandle": null,
-      "target": "a2b1de7b-437f-5c61-910c-b35092c4f65b",
+      "target": "4a67f001-c5de-58e6-b0f4-d007e4e1e55d",
       "targetHandle": null
     },
     "b3a0af74-cbbb-5bb2-8300-1766e7d6e2b8": {
@@ -202,6 +140,22 @@
       "target": "721c1839-a55a-5b90-8593-96df4a739a1c",
       "targetHandle": null
     },
+    "bde90519-102f-5b77-9149-a26544023f4c": {
+      "id": "bde90519-102f-5b77-9149-a26544023f4c",
+      "order": 0,
+      "source": "ae2f4f50-cece-5354-9f2b-719c0fc6c9d5",
+      "sourceHandle": null,
+      "target": "b5a1de06-5187-5dca-b6b2-8bdd63ece708",
+      "targetHandle": null
+    },
+    "c4a14b28-74f9-589d-ac41-538f2f67061b": {
+      "id": "c4a14b28-74f9-589d-ac41-538f2f67061b",
+      "order": 0,
+      "source": "b15814f1-eda0-5001-a3e7-9c8f1f9d78e6",
+      "sourceHandle": null,
+      "target": "3c468291-ccd0-53c0-b9ca-72ab26c1c672",
+      "targetHandle": null
+    },
     "c7f82ab5-68c8-59b8-9da5-ac0b4ccd7612": {
       "id": "c7f82ab5-68c8-59b8-9da5-ac0b4ccd7612",
       "order": 0,
@@ -210,12 +164,12 @@
       "target": "8f3e1f4b-7a78-5e79-ace1-ee0e1c1c191d",
       "targetHandle": null
     },
-    "e11f6fc5-9d8a-55ed-8e38-b28cb15316d4": {
-      "id": "e11f6fc5-9d8a-55ed-8e38-b28cb15316d4",
+    "ccba5d09-c8c8-517f-a6d3-63e7ea790d5d": {
+      "id": "ccba5d09-c8c8-517f-a6d3-63e7ea790d5d",
       "order": 0,
-      "source": "4b81abaf-4bd7-5e9a-be73-6e00a03ff49e",
+      "source": "108cba20-9841-541e-80e8-f67d50691a3c",
       "sourceHandle": null,
-      "target": "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58",
+      "target": "1caa4c1d-a835-5eb2-8c6a-9e19a822c9b0",
       "targetHandle": null
     },
     "f3921240-eb09-5844-98fc-053d40140a23": {
@@ -238,7 +192,7 @@
       "choiceLineId": "ARC_fb6be1_M",
       "choiceText": "Turn in 10 Dandelion Tufts",
       "id": "fb6be16b-a7e5-5a38-b5c8-762cbf55a61d",
-      "order": 1,
+      "order": 0,
       "source": "e758b677-ac1e-5523-86e8-1ef46de60981",
       "sourceHandle": null,
       "target": "108cba20-9841-541e-80e8-f67d50691a3c",
@@ -259,17 +213,6 @@
       },
       "width": 400
     },
-    "2f5d6337-ccd3-5d0c-9c10-3547fc1e1820": {
-      "color": "#ec4899",
-      "height": 820,
-      "id": "2f5d6337-ccd3-5d0c-9c10-3547fc1e1820",
-      "label": "Q4: The Processor",
-      "position": {
-        "x": 1760,
-        "y": 20
-      },
-      "width": 400
-    },
     "4edea360-4971-5a63-aefd-0cb26b127274": {
       "color": "#f59e0b",
       "height": 820,
@@ -277,6 +220,28 @@
       "label": "Q2: Shrooms & Helper Mouse Huts",
       "position": {
         "x": 880,
+        "y": 20
+      },
+      "width": 400
+    },
+    "6c5d9cb4-f18a-57f4-b74d-3077dd6635d2": {
+      "color": "#ec4899",
+      "height": 820,
+      "id": "6c5d9cb4-f18a-57f4-b74d-3077dd6635d2",
+      "label": "Q5: The Processor (Bucee Arrives)",
+      "position": {
+        "x": 2200,
+        "y": 20
+      },
+      "width": 400
+    },
+    "74d1d437-6535-5ddb-9ab6-832992624a68": {
+      "color": "#14b8a6",
+      "height": 820,
+      "id": "74d1d437-6535-5ddb-9ab6-832992624a68",
+      "label": "Q4: The Mushroom Cottage & Herbarium",
+      "position": {
+        "x": 1760,
         "y": 20
       },
       "width": 400
@@ -307,12 +272,12 @@
       "color": "#0ea5e9",
       "height": 520,
       "id": "f792e79e-fb31-5731-bd68-eb48ca022313",
-      "label": "Post-Arc & Repeat Interactions",
+      "label": "Post-Arc & Busy Event Reactions",
       "position": {
-        "x": 2200,
+        "x": 2640,
         "y": 20
       },
-      "width": 400
+      "width": 420
     }
   },
   "id": "a0ccce04-9809-5a25-9d48-9d7b70896085",
@@ -330,11 +295,20 @@
       },
       "type": "call"
     },
+    "11f70d80-997e-5b3e-bc73-9580a8037445": {
+      "data": {
+        "script": "Flags.bucee_arrived = true\nFlags.dads_notes_unlocked = true"
+      },
+      "id": "11f70d80-997e-5b3e-bc73-9580a8037445",
+      "position": {
+        "x": 2240,
+        "y": 710
+      },
+      "type": "instruction"
+    },
     "1caa4c1d-a835-5eb2-8c6a-9e19a822c9b0": {
       "data": {
-        "flowId": "f8269bc0-7103-5f56-bcda-54d12dd8f658",
-        "isStart": true,
-        "startOrder": 2
+        "flowId": "f8269bc0-7103-5f56-bcda-54d12dd8f658"
       },
       "id": "1caa4c1d-a835-5eb2-8c6a-9e19a822c9b0",
       "position": {
@@ -358,11 +332,12 @@
     },
     "269dc1db-02ec-5d94-9575-0b54822c429b": {
       "data": {
-        "flowId": "5c204c3d-a10e-573d-bbe4-712510334846"
+        "flowId": "5c204c3d-a10e-573d-bbe4-712510334846",
+        "isEnd": true
       },
       "id": "269dc1db-02ec-5d94-9575-0b54822c429b",
       "position": {
-        "x": 2240,
+        "x": 2680,
         "y": 260
       },
       "type": "call"
@@ -391,16 +366,17 @@
       },
       "type": "hub"
     },
-    "3b9bdf9e-097a-5537-aa00-385f8579ea15": {
+    "3c468291-ccd0-53c0-b9ca-72ab26c1c672": {
       "data": {
-        "flowId": "3418135a-9259-5d18-84ad-4810659df86b"
+        "label": "Q4_COTTAGE Active",
+        "lineId": "ARC_3c4682"
       },
-      "id": "3b9bdf9e-097a-5537-aa00-385f8579ea15",
+      "id": "3c468291-ccd0-53c0-b9ca-72ab26c1c672",
       "position": {
         "x": 1800,
-        "y": 80
+        "y": 250
       },
-      "type": "call"
+      "type": "hub"
     },
     "3dd06403-eb31-5407-8386-92edee95743d": {
       "data": {
@@ -413,20 +389,19 @@
       },
       "type": "call"
     },
-    "4b81abaf-4bd7-5e9a-be73-6e00a03ff49e": {
+    "4a67f001-c5de-58e6-b0f4-d007e4e1e55d": {
       "data": {
-        "flowId": "a66367ca-3838-5a2f-8ff2-c22a51a31ee3"
+        "flowId": "0db5748f-bf8f-5a06-9804-a1831df36bd8"
       },
-      "id": "4b81abaf-4bd7-5e9a-be73-6e00a03ff49e",
+      "id": "4a67f001-c5de-58e6-b0f4-d007e4e1e55d",
       "position": {
-        "x": 1520,
-        "y": 410
+        "x": 2240,
+        "y": 560
       },
       "type": "call"
     },
     "4f2818cd-e60b-579e-87c2-5610b1419238": {
       "data": {
-        "isEnd": true,
         "script": "Flags.glider_intro_gift_given = true"
       },
       "id": "4f2818cd-e60b-579e-87c2-5610b1419238",
@@ -436,21 +411,9 @@
       },
       "type": "instruction"
     },
-    "67a9c890-72a9-5efe-9174-8d34cdc60a60": {
-      "data": {
-        "script": "Flags.bucee_arrived = true\nFlags.dads_notes_unlocked = true"
-      },
-      "id": "67a9c890-72a9-5efe-9174-8d34cdc60a60",
-      "position": {
-        "x": 1800,
-        "y": 710
-      },
-      "type": "instruction"
-    },
     "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58": {
       "data": {
-        "flowId": "f77deca4-38f0-5e59-9270-001eff73505f",
-        "isEnd": true
+        "flowId": "f77deca4-38f0-5e59-9270-001eff73505f"
       },
       "id": "6ea0d3e5-ed85-5b26-a9f2-57a4a40f3a58",
       "position": {
@@ -459,23 +422,9 @@
       },
       "type": "call"
     },
-    "705e8b7f-203f-59f6-8604-33efe2e110cf": {
-      "data": {
-        "label": "Q4 Active",
-        "lineId": "ARC_705e8b"
-      },
-      "id": "705e8b7f-203f-59f6-8604-33efe2e110cf",
-      "position": {
-        "x": 1800,
-        "y": 250
-      },
-      "type": "hub"
-    },
     "721c1839-a55a-5b90-8593-96df4a739a1c": {
       "data": {
-        "flowId": "f348c9d3-9f92-5176-8297-4feafbac8cfe",
-        "isStart": true,
-        "startOrder": 1
+        "flowId": "f348c9d3-9f92-5176-8297-4feafbac8cfe"
       },
       "id": "721c1839-a55a-5b90-8593-96df4a739a1c",
       "position": {
@@ -486,35 +435,13 @@
     },
     "78ffb6b0-a41d-558c-8e87-c42d7b0bb12c": {
       "data": {
-        "flowId": "4b4aa69b-a7e0-5a88-aa25-99c46b2ed772"
+        "flowId": "4b4aa69b-a7e0-5a88-aa25-99c46b2ed772",
+        "isEnd": true
       },
       "id": "78ffb6b0-a41d-558c-8e87-c42d7b0bb12c",
       "position": {
-        "x": 2420,
+        "x": 2860,
         "y": 260
-      },
-      "type": "call"
-    },
-    "7e647d62-78fd-5265-a441-8ca7c2dd9fcb": {
-      "data": {
-        "isEnd": true,
-        "script": "Flags.herbarium_unlocked = true"
-      },
-      "id": "7e647d62-78fd-5265-a441-8ca7c2dd9fcb",
-      "position": {
-        "x": 480,
-        "y": 710
-      },
-      "type": "instruction"
-    },
-    "80c4aacb-b2cd-58f5-a668-60ddad565cc0": {
-      "data": {
-        "flowId": "32e7b63f-f70a-566a-a869-1f39b29072d0"
-      },
-      "id": "80c4aacb-b2cd-58f5-a668-60ddad565cc0",
-      "position": {
-        "x": 1960,
-        "y": 410
       },
       "type": "call"
     },
@@ -529,22 +456,42 @@
       },
       "type": "call"
     },
-    "a2b1de7b-437f-5c61-910c-b35092c4f65b": {
+    "ae2f4f50-cece-5354-9f2b-719c0fc6c9d5": {
       "data": {
-        "flowId": "0db5748f-bf8f-5a06-9804-a1831df36bd8"
+        "script": "Flags.mushroom_cottage_built = true\nFlags.herbarium_unlocked = true"
       },
-      "id": "a2b1de7b-437f-5c61-910c-b35092c4f65b",
+      "id": "ae2f4f50-cece-5354-9f2b-719c0fc6c9d5",
       "position": {
         "x": 1800,
-        "y": 560
+        "y": 710
+      },
+      "type": "instruction"
+    },
+    "b15814f1-eda0-5001-a3e7-9c8f1f9d78e6": {
+      "data": {
+        "flowId": "6c3acb80-c3e5-585a-b1d2-9187dc8d28ed"
+      },
+      "id": "b15814f1-eda0-5001-a3e7-9c8f1f9d78e6",
+      "position": {
+        "x": 1800,
+        "y": 80
+      },
+      "type": "call"
+    },
+    "b5a1de06-5187-5dca-b6b2-8bdd63ece708": {
+      "data": {
+        "flowId": "3418135a-9259-5d18-84ad-4810659df86b"
+      },
+      "id": "b5a1de06-5187-5dca-b6b2-8bdd63ece708",
+      "position": {
+        "x": 2240,
+        "y": 80
       },
       "type": "call"
     },
     "c00eaa9b-89a6-509d-947f-cf37efd73985": {
       "data": {
-        "flowId": "8ac45e95-250d-54c4-a495-04c839ebc03c",
-        "isStart": true,
-        "startOrder": 3
+        "flowId": "8ac45e95-250d-54c4-a495-04c839ebc03c"
       },
       "id": "c00eaa9b-89a6-509d-947f-cf37efd73985",
       "position": {
@@ -553,31 +500,20 @@
       },
       "type": "call"
     },
-    "c4e15739-9923-57b2-9d25-498b1dad5fdb": {
+    "d1093456-4631-5ec5-bdca-01c1cfc71b33": {
       "data": {
-        "flowId": "9a57436a-9912-5c98-8039-8ae2a4d50095"
+        "label": "Q5_PROCESSOR Active",
+        "lineId": "ARC_d10934"
       },
-      "id": "c4e15739-9923-57b2-9d25-498b1dad5fdb",
+      "id": "d1093456-4631-5ec5-bdca-01c1cfc71b33",
       "position": {
-        "x": 640,
-        "y": 410
+        "x": 2240,
+        "y": 250
       },
-      "type": "call"
-    },
-    "c5316cf7-a09d-5e8a-b520-95b4b3b27997": {
-      "data": {
-        "flowId": "ae25baf4-11c9-5d5a-9d02-7d9ab02c2245"
-      },
-      "id": "c5316cf7-a09d-5e8a-b520-95b4b3b27997",
-      "position": {
-        "x": 1080,
-        "y": 410
-      },
-      "type": "call"
+      "type": "hub"
     },
     "e4d11b74-5b48-5786-a8d0-c8d57ef20730": {
       "data": {
-        "isEnd": true,
         "script": "Flags.helpers_unlocked = true"
       },
       "id": "e4d11b74-5b48-5786-a8d0-c8d57ef20730",
@@ -606,10 +542,21 @@
       },
       "id": "e8ce53f6-9197-5d04-a881-a444bd3dade8",
       "position": {
-        "x": 2240,
+        "x": 2680,
         "y": 80
       },
       "type": "hub"
+    },
+    "fb98d5e4-cf81-5529-b6a9-db166fbd7566": {
+      "data": {
+        "flowId": "65b13a59-09ab-5bb8-b932-06a0d373f601"
+      },
+      "id": "fb98d5e4-cf81-5529-b6a9-db166fbd7566",
+      "position": {
+        "x": 1800,
+        "y": 560
+      },
+      "type": "call"
     }
   },
   "order": 0

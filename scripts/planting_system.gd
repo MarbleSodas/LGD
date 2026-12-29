@@ -52,10 +52,14 @@ func _ready() -> void:
 	_scan_existing_objects()
 	if QuestManager and QuestManager.has_method("register_planting_system"):
 		QuestManager.register_planting_system(self)
+	if HerbariumManager and HerbariumManager.has_method("register_planting_system"):
+		HerbariumManager.register_planting_system(self)
 
 func _exit_tree() -> void:
 	if QuestManager and QuestManager.has_method("unregister_planting_system"):
 		QuestManager.unregister_planting_system(self)
+	if HerbariumManager and HerbariumManager.has_method("unregister_planting_system"):
+		HerbariumManager.unregister_planting_system(self)
 
 func _resolve_dependencies() -> void:
 	# Fallback search if not assigned in Editor

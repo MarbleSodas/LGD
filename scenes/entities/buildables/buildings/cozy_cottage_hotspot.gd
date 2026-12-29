@@ -2,8 +2,10 @@ class_name CozyCottageHotspot
 extends Area2D
 
 ## Interactable hotspot on the Cozy Cottage (either the front door or the outdoor taskboard).
-## Picked up directly by InteractionManager._get_entity_under_mouse() so each part
-## of the cottage has its own hover prompt, range check, and action.
+## Discovered by player proximity in InteractionManager (similar to CottageInterior)
+## so each hotspot shows its own prompt without drawing a tile highlight.
+
+const GROUP_PROXIMITY_HOTSPOTS: String = "proximity_interact_hotspots"
 
 @export_enum("door", "taskboard") var hotspot_type: String = "door"
 @export var prompt_text: String = "[E] Enter House"
@@ -12,6 +14,7 @@ extends Area2D
 
 
 func _ready() -> void:
+	add_to_group(GROUP_PROXIMITY_HOTSPOTS)
 	_refresh_prompt_text()
 	if interact_prompt and interact_prompt.has_method("hide_prompt"):
 		interact_prompt.hide_prompt()

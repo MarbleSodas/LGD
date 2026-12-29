@@ -9,8 +9,11 @@
   "nodes": {
     "fffdd005-b308-546d-a190-267a31f2ffff": {
       "data": {
+        "isEnd": true,
+        "isStart": true,
         "lineId": "GLIDER_GREETING_01",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 0,
         "text": "Hello again, Sweetie! How can I help?"
       },
       "id": "fffdd005-b308-546d-a190-267a31f2ffff",

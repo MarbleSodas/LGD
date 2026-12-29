@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3 uid="uid://c4a8pg348xtyu"]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://dbe7cvoq4aa2u" path="res://scripts/resources/dialogue_choice.gd" id="2_85kdw"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://resources/ui/bucee_portrait.tres" id="3_bucee_portrait"]
+
+[sub_resource type="Resource" id="Entry1"]
+script = ExtResource("2_entry")
+text = "Hey, kiddo! Everything's running smoothly around the meadow. Holler if you need a hand."
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "bucee_greeting"
+speaker_name = "Bucee"
+portrait = ExtResource("3_bucee_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry1")])

@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "lgd.art_contract.v1",
+  "title": "LGD Art & Style Contract v0.3",
+  "type": "object",
+  "required": ["schema", "contract_version", "palette_file", "asset_classes"],
+  "properties": {
+    "schema": { "const": "lgd.art_contract.v1" },
+    "contract_version": { "type": "string", "minLength": 1 },
+    "guide_file": { "type": "string" },
+    "palette_file": {
+      "type": "string",
+      "description": "Path to master_palette.json, resolved relative to this contract file unless --palette overrides it."
+    },
+    "master": {
+      "type": "object",
+      "required": ["palette_version", "ramps", "steps_per_ramp", "unique_colors"],
+      "properties": {
+        "palette_version": { "type": ["integer", "string"] },
+        "locked": { "type": "boolean" },
+        "locked_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "outline": { "$ref": "#/definitions/hexColor" },
+        "ramps": { "const": 15 },
+        "steps_per_ramp": { "const": 5 },
+        "colors": { "const": 75 },
+        "unique_colors": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "resample": {
+      "enum": ["box", "nearest", "bilinear", "bicubic", "lanczos"]
+    },
+    "alpha": {
+      "type": "object",
+      "properties": {
+        "threshold": { "type": "integer", "minimum": 0, "maximum": 255 }
+      },
+      "additionalProperties": false
+    },
+    "outline": { "$ref": "#/definitions/outline" },
+    "night_bands": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/hexColor" },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "generated": {
+      "type": "object",
+      "properties": {
+        "preview_suffix": { "type": "string" },
+        "nightbands_suffix": { "type": "string" },
+        "require_provenance": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "asset_classes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/assetClass" }
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "outline": {
+      "oneOf": [
+        { "type": "boolean" },
+        {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "color": {
+              "type": "string",
+              "description": "#RRGGBB or ramp_name:<zero-based step>; locked ink outline is ink:3 = #2E2019.",
+              "pattern": "^(#[0-9A-Fa-f]{6}|[A-Za-z0-9_]+:[0-9]+)$"
+            },
+            "connectivity": { "const": 4 },
+            "thickness": { "const": 1 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "assetClass": {
+      "type": "object",
+      "required": ["frame_size", "allowed_ramps"],
+      "properties": {
+        "frame_size": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "allowed_ramps": {
+          "type": "array",
+          "description": "Lowercase ramp names from master_palette.json; scoped subset, not all 15 ramps.",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "resample": {
+          "enum": ["box", "nearest", "bilinear", "bicubic", "lanczos"]
+        },
+        "alpha": {
+          "type": "object",
+          "properties": {
+            "threshold": { "type": "integer", "minimum": 0, "maximum": 255 }
+          },
+          "additionalProperties": false
+        },
+        "outline": { "$ref": "#/definitions/outline" },
+        "baseline": {
+          "type": "object",
+          "required": ["outline_y"],
+          "properties": {
+            "feet_y": { "type": "integer", "minimum": 0 },
+            "outline_y": { "type": "integer", "minimum": 0 },
+            "tolerance_px": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "icon_padding": { "type": "integer", "minimum": 0 },
+        "sheet": {
+          "type": "object",
+          "required": ["cols", "rows"],
+          "properties": {
+            "cols": { "type": "integer", "minimum": 1 },
+            "rows": { "type": "integer", "minimum": 1 },
+            "left_row": { "type": "integer", "minimum": 0 },
+            "right_row": { "type": "integer", "minimum": 0 },
+            "mirror_check": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -98,6 +98,7 @@ func test_check_can_place_rejects_water_occupied_and_player() -> void:
 func test_check_can_place_multi_tile_checks_all_footprint_tiles() -> void:
 	_fixture.place_player_at_tile(Vector2i(0, 0))
 	Registries.set_active(Registries.get_buildable("cozy_cottage"))
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 100)
 	Inventory.add_item(Registries.get_item("shroom"), 20)
 	Inventory.add_item(Registries.get_item("wood"), 30)
 	assert_true(_placement._check_can_place(Vector2i(10, 10), _tiles.map_to_local(Vector2i(10, 10))))
@@ -167,10 +168,11 @@ func test_delete_multi_tile_removes_whole_object_once() -> void:
 	_deletion._delete_single(Vector2i(4, 5))
 	await get_tree().process_frame
 	for x in range(4, 9):
-		for y in range(5, 8):
+		for y in range(5, 7):
 			assert_false(_system.is_tile_occupied(Vector2i(x, y)))
 	assert_eq(Inventory.count_item("wood"), 30)
 	assert_eq(Inventory.count_item("shroom"), 20)
+	assert_eq(Inventory.count_item("dandelion_tuft"), 100)
 
 
 func test_deletion_activation_toggles_grid_and_overlay() -> void:

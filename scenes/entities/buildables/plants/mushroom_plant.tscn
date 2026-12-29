@@ -5,7 +5,7 @@
 
 [node name="MushroomPlant" type="Sprite2D" unique_id=2110746222]
 texture = ExtResource("1_texture")
-offset = Vector2(0, -12)
+offset = Vector2(0, -15)
 hframes = 3
 script = ExtResource("2_script")
 growth_stages = Array[Dictionary]([{

@@ -62,7 +62,8 @@ func test_plant_item_at_spawns_registers_and_preserves_tile() -> void:
 	assert_eq(_system.get_building_at_tile(Vector2i(5, 5)), obj)
 	assert_true(_system.is_tile_occupied(Vector2i(5, 5)))
 	assert_eq(obj.get_meta("buildable_id"), "dandelion")
-	var expected: Vector2 = _tiles.map_to_local(Vector2i(5, 5))
+	var dandelion_item: BuildableItem = Registries.get_buildable("dandelion")
+	var expected: Vector2 = _tiles.map_to_local(Vector2i(5, 5)) + dandelion_item.placement_offset
 	assert_eq(obj.global_position, expected)
 	assert_eq(_tiles.get_cell_source_id(Vector2i(5, 5)), 0)
 	assert_eq(_tiles.get_cell_atlas_coords(Vector2i(5, 5)), Vector2i.ZERO)
@@ -94,7 +95,7 @@ func test_multi_tile_building_occupies_and_enforces_max_count() -> void:
 	_fixture.place_player_at_tile(Vector2i(0, 0))
 	var expected_tiles: Array[Vector2i] = []
 	for x in range(4, 9):
-		for y in range(5, 8):
+		for y in range(5, 7):
 			expected_tiles.append(Vector2i(x, y))
 	for coords in expected_tiles:
 		_tiles.set_cell(coords, 0, Vector2i.ZERO)
@@ -125,13 +126,22 @@ func test_multi_tile_rejects_player_on_corner_offset() -> void:
 
 func test_placement_offsets_respect_system_offset_flag() -> void:
 	_system.placement_manager.plant_offset = Vector2(4, 8)
+	var dandelion_item: BuildableItem = Registries.get_buildable("dandelion")
 	assert_true(_system.plant_item_at(Vector2i(8, 8), "dandelion"))
 	var dandelion: Node2D = _system.get_object_at(Vector2i(8, 8))
-	assert_eq(dandelion.global_position, _tiles.map_to_local(Vector2i(8, 8)) + Vector2(4, 8))
+	assert_eq(
+		dandelion.global_position,
+		_tiles.map_to_local(Vector2i(8, 8)) + dandelion_item.placement_offset + Vector2(4, 8)
+	)
 	_fixture.place_player_at_tile(Vector2i(0, 0))
+	var cottage_item: BuildableItem = Registries.get_buildable("cozy_cottage")
 	assert_true(_system.plant_item_at(Vector2i(12, 12), "cozy_cottage"))
 	var cottage: Node2D = _system.get_object_at(Vector2i(12, 12))
-	assert_eq(cottage.global_position, _tiles.map_to_local(Vector2i(12, 12)), "ignore_system_offset skips plant_offset")
+	assert_eq(
+		cottage.global_position,
+		_tiles.map_to_local(Vector2i(12, 12)) + cottage_item.placement_offset,
+		"ignore_system_offset skips plant_offset"
+	)
 
 
 func test_remove_object_clears_all_footprint_tiles_and_frees() -> void:
@@ -140,7 +150,7 @@ func test_remove_object_clears_all_footprint_tiles_and_frees() -> void:
 	var obj: Node2D = _system.get_object_at(Vector2i(4, 5))
 	assert_true(_system.remove_object(Vector2i(4, 5)))
 	for x in range(4, 9):
-		for y in range(5, 8):
+		for y in range(5, 7):
 			assert_false(_system.is_tile_occupied(Vector2i(x, y)))
 	assert_false(_system.remove_object(Vector2i(4, 5)))
 	await get_tree().process_frame
@@ -253,7 +263,7 @@ func test_multi_tile_building_flattens_and_restores_entire_footprint() -> void:
 	var original_decals: Dictionary = {}
 	var idx: int = 0
 	for x in range(4, 9):
-		for y in range(5, 8):
+		for y in range(5, 7):
 			var coords := Vector2i(x, y)
 			var variant_col: int = idx % 4
 			_tiles.set_cell(coords, 0, Vector2i(variant_col, 0))

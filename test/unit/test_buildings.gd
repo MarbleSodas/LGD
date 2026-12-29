@@ -5,6 +5,7 @@ extends GutTest
 
 const WorldFixture = preload("res://test/helpers/world_fixture.gd")
 const PROCESSOR_SCENE := preload("res://scenes/entities/buildables/buildings/processor_building.tscn")
+const UI_SCENE := preload("res://ui/ui.tscn")
 
 var _fixture
 var _system: PlantingSystem
@@ -95,17 +96,18 @@ func test_cozy_cottage_footprint() -> void:
 	var cottage := CozyCottage.new()
 	add_child_autofree(cottage)
 	assert_eq(cottage.get_center_tile(), Vector2i.ZERO)
-	assert_eq(cottage.get_occupied_tiles().size(), 15)
+	assert_eq(cottage.get_occupied_tiles().size(), 10)
 	cottage.set_placement_data(Vector2i(6, 6), true)
 	assert_eq(cottage.get_center_tile(), Vector2i(6, 6))
 	var tiles: Array[Vector2i] = cottage.get_occupied_tiles()
-	assert_eq(tiles.size(), 15)
+	assert_eq(tiles.size(), 10)
 	for x in range(4, 9):
-		for y in range(5, 8):
+		for y in range(5, 7):
 			assert_has(tiles, Vector2i(x, y))
 
 
 func test_cozy_cottage_door_and_taskboard_hotspots() -> void:
+	_fixture.place_player_at_tile(Vector2i(10, 10))
 	var cottage_scene: PackedScene = load("res://scenes/entities/buildables/buildings/cozy_cottage.tscn")
 	var cottage: CozyCottage = cottage_scene.instantiate() as CozyCottage
 	_system.ysort_root.add_child(cottage)
@@ -157,6 +159,42 @@ func test_cozy_cottage_door_and_taskboard_hotspots() -> void:
 	taskboard_panel.queue_free()
 
 
+func test_cozy_cottage_hotspots_use_proximity_not_tile_hover() -> void:
+	_fixture.place_player_at_tile(Vector2i(0, 0))
+	assert_true(_system.plant_item_at(Vector2i(10, 10), "cozy_cottage"))
+	var cottage: CozyCottage = _system.get_object_at(Vector2i(10, 10)) as CozyCottage
+	assert_not_null(cottage)
+	await get_tree().process_frame
+
+	var interaction: InteractionManager = _system.interaction_manager
+	# Far away: neither hotspot is active.
+	interaction._update_hover()
+	assert_null(interaction.hovered_object)
+	assert_false(cottage.door_area.interact_prompt.visible)
+	assert_false(cottage.taskboard_area.interact_prompt.visible)
+
+	# Stand in front of the door: door prompt activates by proximity alone.
+	_fixture.player.global_position = cottage.door_area.global_position + Vector2(0.0, 32.0)
+	interaction._update_hover()
+	assert_eq(interaction.hovered_object, cottage.door_area)
+	assert_true(cottage.door_area.interact_prompt.visible)
+	assert_false(cottage.taskboard_area.interact_prompt.visible)
+
+	# Move in front of the taskboard: switches prompt to taskboard.
+	_fixture.player.global_position = cottage.taskboard_area.global_position + Vector2(0.0, 32.0)
+	interaction._update_hover()
+	assert_eq(interaction.hovered_object, cottage.taskboard_area)
+	assert_false(cottage.door_area.interact_prompt.visible)
+	assert_true(cottage.taskboard_area.interact_prompt.visible)
+
+	# Move away again: clears proximity prompt.
+	_fixture.place_player_at_tile(Vector2i(0, 0))
+	interaction._update_hover()
+	assert_null(interaction.hovered_object)
+	assert_false(cottage.door_area.interact_prompt.visible)
+	assert_false(cottage.taskboard_area.interact_prompt.visible)
+
+
 func test_cottage_interior_bed_save_calendar_and_exit() -> void:
 	var interior_scene: PackedScene = load("res://scenes/world/cottage_interior.tscn")
 	var interior: CottageInterior = interior_scene.instantiate() as CottageInterior
@@ -172,11 +210,11 @@ func test_cottage_interior_bed_save_calendar_and_exit() -> void:
 
 	watch_signals(interior)
 
-	# Calendar opens and displays Glider's schedule.
+	# Calendar opens and displays the current season.
 	interior.open_calendar()
 	assert_true(calendar_panel.is_open)
 	assert_true(calendar_panel.visible)
-	assert_true(calendar_panel.schedule_label.text.contains("Glider"))
+	assert_true(calendar_panel.season_label.text.contains(TimeManager.get_season_name(TimeManager.current_season)))
 	assert_signal_emitted(interior, "calendar_opened")
 	calendar_panel.close()
 	assert_false(calendar_panel.is_open)
@@ -194,6 +232,11 @@ func test_cottage_interior_bed_save_calendar_and_exit() -> void:
 	assert_true(interior.save_at_bed())
 	assert_signal_emitted_with_parameters(interior, "bed_saved", [true])
 	assert_true(FileAccess.file_exists(SaveManager.SAVE_DIR + test_world_id + "/" + SaveManager.SAVE_FILE))
+
+	# Basement hatch emits basement_requested.
+	assert_not_null(interior.basement_area)
+	interior.request_basement()
+	assert_signal_emitted(interior, "basement_requested")
 
 	# Exit emits exit_requested.
 	interior.request_exit()
@@ -477,12 +520,72 @@ func test_processor_interact_and_close_via_menu() -> void:
 	processor.on_ui_closed()
 	assert_null(_system.interaction_manager.current_interacting_building)
 	menu.queue_free()
-
-
-func test_processor_interact_without_menu_warns() -> void:
-	var processor: ProcessorBuilding = await _spawn_processor()
+	await get_tree().process_frame
 	processor.interact()
 	assert_false(processor.is_interacting)
+
+
+func test_building_menus_close_also_closes_inventory() -> void:
+	var processor: ProcessorBuilding = await _spawn_processor()
+	var ui_root: Node = UI_SCENE.instantiate()
+	add_child_autofree(ui_root)
+	await get_tree().process_frame
+
+	var processor_menu: Control = ui_root.get_node("ProcessorMenu")
+	var inventory_panel: Control = ui_root.get_node("InventoryPanel")
+
+	# Opening processor menu opens inventory panel.
+	processor_menu.open(processor.input_inventory, processor.output_inventory, processor)
+	assert_true(processor_menu.is_open)
+	assert_true(inventory_panel.is_open)
+
+	# Closing processor menu via close() also closes inventory panel.
+	processor_menu.close()
+	assert_false(processor_menu.is_open)
+	assert_false(inventory_panel.is_open)
+
+	# Re-open and close via toggle_inventory input; inventory should close and not toggle back open.
+	processor_menu.open(processor.input_inventory, processor.output_inventory, processor)
+	assert_true(processor_menu.is_open)
+	assert_true(inventory_panel.is_open)
+
+	var toggle_event := InputEventAction.new()
+	toggle_event.action = "toggle_inventory"
+	toggle_event.pressed = true
+	get_viewport().push_input(toggle_event)
+	await get_tree().process_frame
+
+	assert_false(processor_menu.is_open)
+	assert_false(inventory_panel.is_open)
+
+	var storage := StorageBuilding.new()
+	storage.storage_slots = 4
+	_system.ysort_root.add_child(storage)
+	var container_panel: Control = ui_root.get_node("ContainerPanel")
+
+	# Opening container panel opens inventory panel.
+	container_panel.open(storage.get_container(), "Storage Barrel", storage)
+	assert_true(container_panel.is_open)
+	assert_true(inventory_panel.is_open)
+
+	# Closing container panel via close() also closes inventory panel.
+	container_panel.close()
+	assert_false(container_panel.is_open)
+	assert_false(inventory_panel.is_open)
+
+	# Re-open and close via toggle_inventory input; inventory should close and not toggle back open.
+	container_panel.open(storage.get_container(), "Storage Barrel", storage)
+	assert_true(container_panel.is_open)
+	assert_true(inventory_panel.is_open)
+
+	var toggle_event2 := InputEventAction.new()
+	toggle_event2.action = "toggle_inventory"
+	toggle_event2.pressed = true
+	get_viewport().push_input(toggle_event2)
+	await get_tree().process_frame
+
+	assert_false(container_panel.is_open)
+	assert_false(inventory_panel.is_open)
 
 
 func test_processor_save_load_roundtrip_and_return_items() -> void:
@@ -688,3 +791,11 @@ func test_mushroom_house_save_load_roundtrip() -> void:
 	assert_true(restored.has_meta("no_refund"))
 	restored.load_save_data(data)
 	assert_false(restored.has_meta("no_refund"))
+
+
+func test_mushroom_house_output_badge_uses_ui_font() -> void:
+	assert_not_null(MushroomHouse.PRIORITY_BADGE_FONT)
+	assert_eq(
+		MushroomHouse.PRIORITY_BADGE_FONT.resource_path,
+		"res://assets/sproutlands/fonts/friendlyscribbles.ttf"
+	)

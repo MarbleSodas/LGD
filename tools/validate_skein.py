@@ -121,6 +121,36 @@ def main() -> int:
                     if m.group(1) not in exp_tips:
                         errors.append(f"Tip '{m.group(1)}' ({tp.name}) missing from lgd.game.json entities")
 
+        # Verify every Herbarium journal entry has a matching JournalEntry entity
+        exp_journals = {
+            e["values"].get("entry_id")
+            for e in exp.get("entities", {}).values()
+            if e.get("template") == "JournalEntry"
+        }
+        herb_path = REPO_ROOT / "scripts" / "autoloads" / "herbarium_manager.gd"
+        if herb_path.exists():
+            herb_txt = herb_path.read_text(encoding="utf-8", errors="ignore")
+            for m in re.finditer(r'_register\(\{.*?"id"\s*:\s*"([^"]+)"', herb_txt, re.S):
+                if m.group(1) not in exp_journals:
+                    errors.append(f"JournalEntry '{m.group(1)}' (herbarium_manager.gd) missing from lgd.game.json entities")
+
+        # Verify every canonical TimeManager calendar event has a matching CalendarEvent entity
+        exp_events = {
+            e["values"].get("event_id")
+            for e in exp.get("entities", {}).values()
+            if e.get("template") == "CalendarEvent"
+        }
+        time_path = REPO_ROOT / "scripts" / "autoloads" / "time_manager.gd"
+        if time_path.exists():
+            time_txt = time_path.read_text(encoding="utf-8", errors="ignore")
+            fn_idx = time_txt.find("func _get_all_event_definitions()")
+            if fn_idx >= 0:
+                next_fn = time_txt.find("\nfunc ", fn_idx + 1)
+                sec = time_txt[fn_idx:next_fn] if next_fn > 0 else time_txt[fn_idx:]
+                for m in re.finditer(r'\{[^{}]*?"id"\s*:\s*"([^"]+)"[^{}]*?"title"\s*:\s*"([^"]+)"[^{}]*?\}', sec, re.S):
+                    if m.group(1) not in exp_events:
+                        errors.append(f"CalendarEvent '{m.group(1)}' (time_manager.gd) missing from lgd.game.json entities")
+
         # Verify every exported UIString key is actively referenced in at least one .gd script
         gd_corpus = "\n".join(
             p.read_text(encoding="utf-8", errors="ignore")

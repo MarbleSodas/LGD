@@ -27,7 +27,6 @@ extends Resource
 @export var unlock_conditions: Array[QuestCondition] = []
 @export_enum("AND", "OR") var condition_operator: String = "AND"
 @export var start_dialogue_id: String = ""
-@export var wait_dialogue_id: String = ""
 @export var reward_dialogue_id: String = ""
 
 ## Buildable IDs unlocked when this quest is completed.

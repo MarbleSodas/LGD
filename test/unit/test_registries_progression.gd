@@ -4,6 +4,7 @@ extends GutTest
 ## recipe fallback/reconciliation, reset behavior, and lookup helpers.
 
 const Q3_QUEST := "quest_trees_and_acorns"
+const Q4_COTTAGE_QUEST := "quest_mushroom_cottage"
 const WOOD_TO_ACORN := "res://resources/recipes/wood_to_acorn.tres"
 const WorldFixture = preload("res://test/helpers/world_fixture.gd")
 
@@ -25,15 +26,15 @@ func after_each() -> void:
 	await get_tree().process_frame
 
 
-func _complete_q3_quest() -> void:
+func _complete_q4_cottage_quest() -> void:
 	var fixture = WorldFixture.new()
 	fixture.setup(32)
 	add_child_autofree(fixture)
 	await get_tree().process_frame
-	assert_true(fixture.planting_system.plant_item_at(Vector2i(5, 5), "barrel"))
-	QuestManager.unlock_quest(Q3_QUEST)
-	QuestManager.activate_quest(Q3_QUEST)
-	assert_true(QuestManager.complete_quest(Q3_QUEST))
+	assert_true(fixture.planting_system.plant_item_at(Vector2i(10, 10), "cozy_cottage"))
+	QuestManager.unlock_quest(Q4_COTTAGE_QUEST)
+	QuestManager.activate_quest(Q4_COTTAGE_QUEST)
+	assert_true(QuestManager.complete_quest(Q4_COTTAGE_QUEST))
 
 
 func test_set_and_clear_active_buildable_emits() -> void:
@@ -94,10 +95,10 @@ func test_get_buildable_id_from_cost_matches_single_cost_unlocked() -> void:
 	assert_eq(Registries.get_buildable_id_from_cost("wood"), "barrel")
 
 
-func test_recipe_and_processor_unlocked_by_q3_completion_signal() -> void:
+func test_recipe_and_processor_unlocked_by_q4_cottage_completion_signal() -> void:
 	assert_false(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
 	assert_false(Registries.is_unlocked("processor"))
-	await _complete_q3_quest()
+	await _complete_q4_cottage_quest()
 	assert_true(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
 	assert_true(Registries.is_unlocked("processor"))
 	# Verify recipe also passes ProcessorMenu filter logic (L7).
@@ -108,7 +109,7 @@ func test_recipe_and_processor_unlocked_by_q3_completion_signal() -> void:
 
 
 func test_reconcile_progression_restores_unlocks_from_completed_quests() -> void:
-	QuestManager.from_save_data({"states": {Q3_QUEST: QuestManager.QuestState.COMPLETED}, "deposits": {}})
+	QuestManager.from_save_data({"states": {Q4_COTTAGE_QUEST: QuestManager.QuestState.COMPLETED}, "deposits": {}})
 	assert_false(Registries.is_recipe_unlocked(WOOD_TO_ACORN))
 	assert_false(Registries.is_unlocked("processor"))
 	Registries.reconcile_progression()

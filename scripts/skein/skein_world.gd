@@ -26,7 +26,7 @@ static func js_round(value: float) -> int:
 	return floori(value + 0.5)
 
 
-static func imul32(a: int, b: int) -> int:
+static func _imul32(a: int, b: int) -> int:
 	var ua: int = a & 0xFFFFFFFF
 	var ub: int = b & 0xFFFFFFFF
 	var al: int = ua & 0xFFFF
@@ -237,8 +237,8 @@ func pass_minutes(minutes: float) -> void:
 func next_random() -> int:
 	rng = (rng + 0x6D2B79F5) & 0xFFFFFFFF
 	var t: int = rng
-	t = imul32(t ^ ((t >> 15) & 0xFFFFFFFF), t | 1)
-	t = (t ^ ((t + imul32(t ^ ((t >> 7) & 0xFFFFFFFF), t | 61)) & 0xFFFFFFFF)) & 0xFFFFFFFF
+	t = _imul32(t ^ ((t >> 15) & 0xFFFFFFFF), t | 1)
+	t = (t ^ ((t + _imul32(t ^ ((t >> 7) & 0xFFFFFFFF), t | 61)) & 0xFFFFFFFF)) & 0xFFFFFFFF
 	return (t ^ ((t >> 14) & 0xFFFFFFFF)) & 0xFFFFFFFF
 
 
@@ -418,6 +418,10 @@ func evaluate(e: Dictionary, self_name: Variant = null) -> Variant:
 		return null
 	var a: Variant = evaluate(a_expr, self_name)
 	var b: Variant = evaluate(b_expr, self_name)
+	return _eval_binary_op(op, a, b)
+
+
+func _eval_binary_op(op: String, a: Variant, b: Variant) -> Variant:
 	match op:
 		"==":
 			return strict_eq(a, b)

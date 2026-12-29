@@ -1,0 +1,62 @@
+{
+  "checkpoint": {
+    "name": "sd_xl_base_1.0.safetensors",
+    "destination": "models/checkpoints",
+    "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/462165984030d82259a11f4367a4eed129e94a7b/sd_xl_base_1.0.safetensors",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+    "license": "openrail++",
+    "bytes": 6938078334,
+    "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+    "required": true
+  },
+  "controlnet_canny": {
+    "name": "controlnet-canny-sdxl-1.0.safetensors",
+    "destination": "models/controlnet",
+    "url": "https://huggingface.co/diffusers/controlnet-canny-sdxl-1.0/resolve/eb115a19a10d14909256db740ed109532ab1483c/diffusion_pytorch_model.safetensors",
+    "revision": "eb115a19a10d14909256db740ed109532ab1483c",
+    "license": "openrail++",
+    "bytes": 5004167864,
+    "sha256": "ea99040544a999f814fd854575a3aee069a005d026864c8d321b82576706a221",
+    "required": false
+  },
+  "controlnet_depth": {
+    "name": "controlnet-depth-sdxl-1.0.safetensors",
+    "destination": "models/controlnet",
+    "url": "https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0/resolve/17bb97973f29801224cd66f192c5ffacf82648b4/diffusion_pytorch_model.safetensors",
+    "revision": "17bb97973f29801224cd66f192c5ffacf82648b4",
+    "license": "openrail++",
+    "bytes": 5004167860,
+    "sha256": "b760b1ed26970c7c60abbcef08e7238bb9428bee510a405aff239e06a1471945",
+    "required": false
+  },
+  "wan_vace_1_3b": {
+    "name": "wan2.1_vace_1.3B_fp16.safetensors",
+    "destination": "models/diffusion_models",
+    "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/06e001fc51048fb03433a6fb25334de7836704a5/split_files/diffusion_models/wan2.1_vace_1.3B_fp16.safetensors",
+    "revision": "06e001fc51048fb03433a6fb25334de7836704a5",
+    "license": "apache-2.0",
+    "bytes": 4309519800,
+    "sha256": "640ccc0577e6a5d4bb15cd91b11b699ef914fc55f126c5a1c544e152130784f2",
+    "required": false
+  },
+  "wan_umt5_fp8": {
+    "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "destination": "models/text_encoders",
+    "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/06e001fc51048fb03433a6fb25334de7836704a5/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "revision": "06e001fc51048fb03433a6fb25334de7836704a5",
+    "license": "apache-2.0",
+    "bytes": 6735906897,
+    "sha256": "c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68",
+    "required": false
+  },
+  "wan_2_1_vae": {
+    "name": "wan_2.1_vae.safetensors",
+    "destination": "models/vae",
+    "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/06e001fc51048fb03433a6fb25334de7836704a5/split_files/vae/wan_2.1_vae.safetensors",
+    "revision": "06e001fc51048fb03433a6fb25334de7836704a5",
+    "license": "apache-2.0",
+    "bytes": 253815318,
+    "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
+    "required": false
+  }
+}

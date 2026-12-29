@@ -91,18 +91,18 @@ func refresh() -> void:
 	empty_label.visible = not has_any
 
 	if not active.is_empty():
-		_add_section_header("Active Quests")
+		_add_section_header(SkeinManager.get_ui_text("UI_TASKBOARD_ACTIVE", "Active Quests") if SkeinManager else "Active Quests")
 		for quest_id in active:
 			var quest: QuestResource = QuestManager.get_quest(quest_id)
 			if quest:
-				_add_quest_card(quest, active[quest_id].get("current_items", {}), false)
+				_add_quest_card(quest, false)
 
 	if not completed.is_empty():
-		_add_section_header("Completed Quests")
+		_add_section_header(SkeinManager.get_ui_text("UI_TASKBOARD_COMPLETED", "Completed Quests") if SkeinManager else "Completed Quests")
 		for quest_id in completed:
 			var quest: QuestResource = QuestManager.get_quest(quest_id)
 			if quest:
-				_add_quest_card(quest, {}, true)
+				_add_quest_card(quest, true)
 
 
 func _add_section_header(text: String) -> void:
@@ -113,7 +113,7 @@ func _add_section_header(text: String) -> void:
 	quest_list.add_child(label)
 
 
-func _add_quest_card(quest: QuestResource, deposited_items: Dictionary, is_completed: bool) -> void:
+func _add_quest_card(quest: QuestResource, is_completed: bool) -> void:
 	var card := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.98, 0.941, 0.843, 0.95) if not is_completed else Color(0.93, 0.91, 0.85, 0.75)
@@ -131,7 +131,8 @@ func _add_quest_card(quest: QuestResource, deposited_items: Dictionary, is_compl
 	card.add_child(vbox)
 
 	var title := Label.new()
-	title.text = ("[Done] " + quest.title) if is_completed else quest.title
+	var done_prefix: String = SkeinManager.get_ui_text("UI_TASKBOARD_DONE_PREFIX", "[Done] ") if SkeinManager else "[Done] "
+	title.text = (done_prefix + quest.title) if is_completed else quest.title
 	title.add_theme_color_override("font_color", Color(0.29, 0.215, 0.18, 1.0))
 	title.add_theme_font_size_override("font_size", 13)
 	vbox.add_child(title)
@@ -147,13 +148,12 @@ func _add_quest_card(quest: QuestResource, deposited_items: Dictionary, is_compl
 	if not is_completed and not quest.required_items.is_empty():
 		for item_id in quest.required_items:
 			var required_count: int = int(quest.required_items[item_id])
-			var deposited: int = int(deposited_items.get(item_id, 0))
-			var in_bag: int = Inventory.count_item(item_id) if Inventory else 0
+			var cur: int = mini(QuestManager.get_item_progress(str(item_id)), required_count)
 			var item_res: InventoryItem = Registries.get_item(item_id) if Registries else null
 			var item_name: String = item_res.display_name if item_res else item_id
 
 			var req_label := Label.new()
-			req_label.text = "  - %s: %d / %d (in bag: %d)" % [item_name, deposited, required_count, in_bag]
+			req_label.text = "  - %s: %d / %d" % [item_name, cur, required_count]
 			req_label.add_theme_color_override("font_color", Color(0.35, 0.27, 0.22, 1.0))
 			req_label.add_theme_font_size_override("font_size", 11)
 			vbox.add_child(req_label)

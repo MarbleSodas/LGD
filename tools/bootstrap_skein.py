@@ -644,23 +644,20 @@ def build_project_and_export() -> tuple[dict[str, Any], dict[str, dict[str, Any]
 
     # Quest Arcs Q1-Q4 laid out in clean columns
     quest_arcs = [
-        ("q1", "Q1: Getting Started", "#10b981", 440, "glider_q1_start", "glider_q1_wait", "glider_q1_complete", ["herbarium_unlocked"], "Turn in 10 Dandelion Tufts"),
-        ("q2", "Q2: Shrooms & Helper Mouse Huts", "#f59e0b", 880, "glider_q2_start", "glider_q2_wait", "glider_q2_complete", ["helpers_unlocked"], "Complete Shrooms & Helpers"),
-        ("q3", "Q3: Trees & Acorns", "#84cc16", 1320, "glider_q3_start", "glider_q3_wait", "glider_q3_complete", [], "Complete Trees & Acorns"),
-        ("q4", "Q4: The Processor", "#ec4899", 1760, "glider_q4_start", "glider_q4_wait", "glider_q4_complete", ["bucee_arrived", "dads_notes_unlocked"], "Complete The Processor"),
+        ("q1", "Q1: Getting Started", "#10b981", 440, "glider_q1_start", "glider_q1_complete", ["herbarium_unlocked"], "Turn in 10 Dandelion Tufts"),
+        ("q2", "Q2: Shrooms & Helper Mouse Huts", "#f59e0b", 880, "glider_q2_start", "glider_q2_complete", ["helpers_unlocked"], "Complete Shrooms & Helpers"),
+        ("q3", "Q3: Trees & Acorns", "#84cc16", 1320, "glider_q3_start", "glider_q3_complete", [], "Complete Trees & Acorns"),
+        ("q4", "Q4: The Processor", "#ec4899", 1760, "glider_q4_start", "glider_q4_complete", ["bucee_arrived", "dads_notes_unlocked"], "Complete The Processor"),
     ]
     prev_tail = n_gift
-    for qkey, qlabel, qcolor, qx, f_start, f_wait, f_comp, qflags, turn_in_txt in quest_arcs:
+    for qkey, qlabel, qcolor, qx, f_start, f_comp, qflags, turn_in_txt in quest_arcs:
         ov_frame(qkey, qlabel, qcolor, qx, 20, 400, 820)
         n_s = ov_call(f"{qkey}_start", f_start, qx + 40, 80)
         n_h = ov_hub(f"{qkey}_hub", f"{qkey.upper()} Active", qx + 40, 250)
-        n_w = ov_call(f"{qkey}_wait", f_wait, qx + 200, 410)
         n_c = ov_call(f"{qkey}_complete", f_comp, qx + 40, 560)
         ov_edge(prev_tail, n_s)
         ov_edge(n_s, n_h)
-        ov_edge(n_h, n_w, order=0, choice_text="Check in with Glider (Wait)")
-        ov_edge(n_h, n_c, order=1, choice_text=turn_in_txt)
-        ov_edge(n_w, n_c)
+        ov_edge(n_h, n_c, order=0, choice_text=turn_in_txt)
         if qflags:
             n_f = ov_instr(f"{qkey}_flags", qflags, qx + 40, 710)
             ov_edge(n_c, n_f)

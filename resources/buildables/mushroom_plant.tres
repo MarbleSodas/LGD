@@ -17,7 +17,7 @@ scene = ExtResource("2_scene")
 preview_texture = ExtResource("1_icon")
 preview_frame = 2
 preview_hframes = 3
-placement_offset = Vector2(0, 12)
+placement_offset = Vector2(0, 15)
 build_costs = {
 "shroom": 1
 }

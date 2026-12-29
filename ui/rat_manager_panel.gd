@@ -5,8 +5,9 @@ extends Control
 ## Allows selecting source tiles and output storage directly.
 
 const SLIDE_DURATION: float = 0.2
-const OPEN_OFFSET_Y: float = 20.0
-const CLOSED_OFFSET_Y: float = -200.0
+const PANEL_HEIGHT: float = 92.0
+const OPEN_OFFSET_Y: float = 8.0
+const CLOSED_OFFSET_Y: float = -104.0
 
 var current_house: MushroomHouse = null
 var is_dragging: bool = false
@@ -14,27 +15,24 @@ var drag_action: int = 0 # 0: None, 1: Add, -1: Remove
 var _tween: Tween
 
 @onready var panel: NinePatchRect = $Panel
-@onready var sources_label: Label = $Panel/MarginContainer/VBoxContainer/SourcesLabel
-@onready var output_label: Label = $Panel/MarginContainer/VBoxContainer/OutputLabel
-@onready var priority_label: Label = $Panel/MarginContainer/VBoxContainer/PriorityLabel
+@onready var sources_label: Label = $Panel/MarginContainer/VBoxContainer/StatsRow/SourcesLabel
+@onready var output_label: Label = $Panel/MarginContainer/VBoxContainer/StatsRow/OutputLabel
 @onready var hint_label: Label = $Panel/MarginContainer/VBoxContainer/HintLabel
-@onready var btn_close: Button = $Panel/MarginContainer/VBoxContainer/CloseButton
+@onready var btn_close: Button = $Panel/MarginContainer/VBoxContainer/HeaderRow/CloseButton
 
 func _ready() -> void:
 	visible = false
 	add_to_group("rat_manager_panel")
 	# Initialize off-screen
-	var height = panel.size.y
 	panel.offset_top = CLOSED_OFFSET_Y
-	panel.offset_bottom = CLOSED_OFFSET_Y + height
+	panel.offset_bottom = CLOSED_OFFSET_Y + PANEL_HEIGHT
 
 	btn_close.pressed.connect(close)
 
 	if SkeinManager:
-		var title_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/HeaderPanel/TitleLabel")
+		var title_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/HeaderRow/HeaderPanel/TitleLabel")
 		if title_lbl:
 			SkeinManager.bind_text(title_lbl, "UI_RAT_TITLE")
-		SkeinManager.bind_text(priority_label, "UI_RAT_PRIORITY_HELP")
 		SkeinManager.bind_text(hint_label, "UI_RAT_CONTROLS_HELP")
 		SkeinManager.bind_text(btn_close, "UI_COMMON_CLOSE")
 
@@ -48,7 +46,6 @@ func _process(_delta: float) -> void:
 	if current_house.tile_map:
 		var coords = current_house.tile_map.local_to_map(mouse_pos)
 		current_house.update_hover(coords)
-		_update_priority_label()
 
 func open(house: MushroomHouse) -> void:
 	# Close build menu if open
@@ -85,9 +82,8 @@ func open(house: MushroomHouse) -> void:
 	_tween.set_ease(Tween.EASE_OUT)
 	_tween.set_trans(Tween.TRANS_CUBIC)
 
-	var height = panel.size.y
 	_tween.tween_property(panel, "offset_top", OPEN_OFFSET_Y, SLIDE_DURATION)
-	_tween.parallel().tween_property(panel, "offset_bottom", OPEN_OFFSET_Y + height, SLIDE_DURATION)
+	_tween.parallel().tween_property(panel, "offset_bottom", OPEN_OFFSET_Y + PANEL_HEIGHT, SLIDE_DURATION)
 
 func close() -> void:
 	# Check visibility to avoid double-closing
@@ -105,37 +101,22 @@ func close() -> void:
 	_tween.set_ease(Tween.EASE_IN)
 	_tween.set_trans(Tween.TRANS_CUBIC)
 
-	var height = panel.size.y
 	_tween.tween_property(panel, "offset_top", CLOSED_OFFSET_Y, SLIDE_DURATION)
-	_tween.parallel().tween_property(panel, "offset_bottom", CLOSED_OFFSET_Y + height, SLIDE_DURATION)
+	_tween.parallel().tween_property(panel, "offset_bottom", CLOSED_OFFSET_Y + PANEL_HEIGHT, SLIDE_DURATION)
 	_tween.tween_callback(func(): visible = false)
 
 func _update_ui() -> void:
 	if not current_house: return
 
-	sources_label.text = "Sources: %d / %d" % [current_house.get_source_count(), current_house.MAX_SOURCES]
-	output_label.text = "Outputs: %d / %d" % [current_house.get_output_count(), current_house.MAX_OUTPUTS]
+	var src_tpl: String = SkeinManager.get_ui_text("UI_RAT_SOURCES", "Sources: %d / %d") if SkeinManager else "Sources: %d / %d"
+	var out_tpl: String = SkeinManager.get_ui_text("UI_RAT_OUTPUTS", "Outputs: %d / %d") if SkeinManager else "Outputs: %d / %d"
+	sources_label.text = src_tpl % [current_house.get_source_count(), current_house.MAX_SOURCES]
+	output_label.text = out_tpl % [current_house.get_output_count(), current_house.MAX_OUTPUTS]
 	var controls_tpl: String = SkeinManager.get_ui_text(
 		"UI_RAT_CONTROLS_HELP",
 		"L-Click: Manage | R-Click: Output\nCtrl+Drag: Bulk | Range: %d tiles"
 	) if SkeinManager else "L-Click: Manage | R-Click: Output\nCtrl+Drag: Bulk | Range: %d tiles"
 	hint_label.text = controls_tpl % current_house.OPERATING_RANGE_TILES if controls_tpl.contains("%d") else controls_tpl
-	_update_priority_label()
-
-func _update_priority_label() -> void:
-	if not current_house: return
-
-	var priority: int = 0
-	if current_house.hover_coords != Vector2i.MAX:
-		priority = current_house.get_output_priority(current_house.hover_coords)
-
-	if priority > 0:
-		priority_label.text = "Output #%d (badge # = deposit priority)\nR-Click: unassign | Re-add to change priority" % priority
-	else:
-		priority_label.text = SkeinManager.get_ui_text(
-			"UI_RAT_PRIORITY_HELP",
-			"Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder"
-		) if SkeinManager else "Badge # = deposit priority (1 first)\nUnassign & re-add an output to reorder"
 
 func _input(event: InputEvent) -> void:
 	if not visible or not current_house: return

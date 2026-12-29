@@ -8,7 +8,7 @@ extends CanvasLayer
 @onready var rat_manager_panel: RatManagerPanel = $RatManagerPanel
 @onready var taskboard_panel: Control = get_node_or_null("TaskboardPanel") as Control
 @onready var calendar_panel: Control = get_node_or_null("CalendarPanel") as Control
-@onready var quest_tracker: Control = get_node_or_null("QuestTracker") as Control
+@onready var herbarium_panel: Control = get_node_or_null("HerbariumPanel") as Control
 @onready var pause_menu: Control = $PauseMenu
 @onready var dimming_layer: ColorRect = $DimmingLayer
 
@@ -41,6 +41,10 @@ func close_topmost() -> bool:
 		quest_panel.call("close")
 		return true
 
+	if _is_open(herbarium_panel):
+		herbarium_panel.call("close")
+		return true
+
 	if _is_open(calendar_panel):
 		calendar_panel.call("close")
 		return true
@@ -66,8 +70,6 @@ func close_topmost() -> bool:
 
 func set_modal_presentation(active: bool, transition_duration: float = 0.1) -> void:
 	_set_player_movement_enabled(not active)
-	if quest_tracker and quest_tracker.has_method("set_modal_hidden"):
-		quest_tracker.call("set_modal_hidden", active)
 
 	if not dimming_layer:
 		return

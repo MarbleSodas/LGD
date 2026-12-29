@@ -18,9 +18,10 @@
   "nodes": {
     "3cae5bd6-7445-5bf8-a144-7c2837093654": {
       "data": {
+        "isEnd": true,
         "lineId": "GLIDER_Q4_COMPLETE_02",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Keep an eye out—with things humming along like this, I have a feeling someone else familiar might drop by soon."
+        "text": "Keep an eye out, with things humming along like this, I have a feeling someone else familiar might drop by soon."
       },
       "id": "3cae5bd6-7445-5bf8-a144-7c2837093654",
       "position": {
@@ -31,9 +32,11 @@
     },
     "cebc7686-d35d-5f91-84f1-c9503bf64301": {
       "data": {
+        "isStart": true,
         "lineId": "GLIDER_Q4_COMPLETE_01",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "You built a Processor! I'm so proud of how far you've brought this meadow, Sweetie."
+        "startOrder": 0,
+        "text": "You built a Processor! I'm so proud of how far you've come, Sweetie."
       },
       "id": "cebc7686-d35d-5f91-84f1-c9503bf64301",
       "position": {

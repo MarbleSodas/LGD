@@ -1,7 +1,7 @@
 extends GutTest
 
 ## Unit tests for QuestCondition evaluation, QuestResource condition operators,
-## and QuestManager deposit/complete flow.
+## and QuestManager inventory-based completion flow.
 
 func before_each() -> void:
 	Inventory.reset()
@@ -49,7 +49,6 @@ func test_quest_completed_condition() -> void:
 	QuestManager.unlock_quest("quest_getting_started")
 	QuestManager.activate_quest("quest_getting_started")
 	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
-	QuestManager.deposit_from_inventory("quest_getting_started", "dandelion_tuft", 10)
 	assert_true(QuestManager.complete_quest("quest_getting_started"))
 	assert_true(condition.is_met())
 
@@ -84,21 +83,21 @@ func test_quest_manager_loads_getting_started() -> void:
 	assert_eq(int(quest.required_items.get("dandelion_tuft", 0)), 10)
 
 
-func test_deposit_from_inventory_moves_items_transactionally() -> void:
+func test_complete_quest_consumes_required_items_from_inventory() -> void:
 	var quest_id := "quest_getting_started"
 	QuestManager.unlock_quest(quest_id)
 	QuestManager.activate_quest(quest_id)
 	Inventory.add_item(Registries.get_item("dandelion_tuft"), 15)
-	var deposited := QuestManager.deposit_from_inventory(quest_id, "dandelion_tuft", 10)
-	assert_eq(deposited, 10)
-	assert_eq(Inventory.count_item("dandelion_tuft"), 5)
 	assert_true(QuestManager.can_complete_quest(quest_id))
 	assert_true(QuestManager.complete_quest(quest_id))
 	assert_true(QuestManager.is_quest_completed(quest_id))
+	# Only the required 10 tufts are removed on turn-in; 5 remain.
+	assert_eq(Inventory.count_item("dandelion_tuft"), 5)
 	# Reward is 3 shrooms.
 	assert_eq(Inventory.count_item("shroom"), 3)
-	# Depositing after completion is rejected.
-	assert_eq(QuestManager.deposit_from_inventory(quest_id, "dandelion_tuft", 1), 0)
+	# Completing again is rejected and does not consume more items.
+	assert_false(QuestManager.complete_quest(quest_id))
+	assert_eq(Inventory.count_item("dandelion_tuft"), 5)
 
 
 func test_quest_save_roundtrip() -> void:

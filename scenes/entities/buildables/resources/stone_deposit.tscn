@@ -8,11 +8,11 @@ size = Vector2(62, 20)
 
 [node name="StoneDeposit" type="Sprite2D" unique_id=530249744]
 texture = ExtResource("1_texture")
-offset = Vector2(0, -9)
+offset = Vector2(0, -15)
 script = ExtResource("2_script")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=385587288]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1487859177]
-position = Vector2(0, -3)
+position = Vector2(0, -9)
 shape = SubResource("RectangleShape2D_stone")

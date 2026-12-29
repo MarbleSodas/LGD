@@ -68,7 +68,7 @@ func assign_task(type: TaskType, target: Vector2i, force: bool = false) -> void:
 
 	# Start moving
 	if state_machine.current_state:
-		state_machine._on_transition_requested(state_machine.current_state, "move")
+		state_machine.transition_to("move")
 
 ## Check if the rat is available for a new task
 func is_available() -> bool:
@@ -90,12 +90,12 @@ func rest() -> void:
 	if is_resting():
 		return
 	current_task = TaskType.NONE
-	state_machine._on_transition_requested(state_machine.current_state, "rest")
+	state_machine.transition_to("rest")
 
 ## Force the rat to return home (cancel current task)
 func return_home() -> void:
 	if state_machine.current_state:
-		state_machine._on_transition_requested(state_machine.current_state, "returnhome")
+		state_machine.transition_to("returnhome")
 
 # ------------------------------------------------------------------------------
 # Save/Load
@@ -146,4 +146,4 @@ func load_save_data(data: Dictionary) -> void:
 					if not home_building.is_tile_in_operating_range(target_coords):
 						current_task = TaskType.NONE
 						state_name = "idle"
-			state_machine._on_transition_requested(state_machine.current_state, state_name)
+			state_machine.transition_to(state_name)

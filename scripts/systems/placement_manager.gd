@@ -267,19 +267,9 @@ func get_footprint_offsets(item: BuildableItem) -> Array[Vector2i]:
 	return _get_footprint_offsets(item)
 
 func _get_footprint_offsets(item: BuildableItem) -> Array[Vector2i]:
-	var offsets: Array[Vector2i] = []
-	if not item: return [Vector2i.ZERO]
-
-	var size = item.footprint_size
-	# Standard centering logic: center tile is at (floor(w/2), floor(h/2)) inside the footprint
-	var half_x = size.x / 2
-	var half_y = size.y / 2
-
-	for x in range(-half_x, -half_x + size.x):
-		for y in range(-half_y, -half_y + size.y):
-			offsets.append(Vector2i(x, y))
-
-	return offsets
+	if not item:
+		return [Vector2i.ZERO]
+	return item.get_footprint_offsets()
 
 func _check_can_place(tile_coords: Vector2i, _world_pos: Vector2) -> bool:
 	var item: BuildableItem = Registries.active_buildable
@@ -425,6 +415,9 @@ func _spawn_object(tile_coords: Vector2i, world_pos: Vector2) -> void:
 # ------------------------------------------------------------------------------
 
 func _set_bulk_start() -> void:
+	var item: BuildableItem = Registries.active_buildable
+	if item and item.footprint_size != Vector2i.ONE:
+		return
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	bulk_start_tile = tile_map.local_to_map(mouse_pos)
 	bulk_start_set = true

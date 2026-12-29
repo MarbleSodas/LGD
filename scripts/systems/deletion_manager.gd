@@ -120,7 +120,6 @@ func _delete_single(coords: Vector2i) -> void:
 	var obj_pos: Vector2 = obj.global_position
 
 	if planting_system.remove_object(coords):
-		obj.set_meta("_refund_handled", true)
 		_grant_refund_items(refunds, obj_pos)
 		_clear_plant_highlight()
 
@@ -150,6 +149,7 @@ func _merge_item_counts(target: Dictionary, source: Dictionary) -> void:
 
 func _grant_refund_items(refunds: Dictionary, world_pos: Vector2) -> void:
 	var y_offset: int = 0
+	var scene: Node = get_tree().current_scene if get_tree() else null
 
 	for material_id in refunds:
 		var amount: int = int(refunds[material_id])
@@ -158,27 +158,14 @@ func _grant_refund_items(refunds: Dictionary, world_pos: Vector2) -> void:
 		var item: InventoryItem = Registries.get_item(material_id)
 		if item:
 			Inventory.add_item(item, amount)
-
-			if get_tree() and get_tree().current_scene:
-				var popup = floating_text_scene.instantiate()
-				get_tree().current_scene.add_child(popup)
-				popup.global_position = world_pos + Vector2(0, -20 + y_offset)
-				popup.set_content("+" + str(amount), item.icon)
+			if scene:
+				FloatingText.spawn(scene, world_pos + Vector2(0, -20 + y_offset), "+" + str(amount), item.icon)
 				y_offset -= 20
 
 func _spawn_status_text(world_pos: Vector2, message: String) -> void:
 	if not get_tree() or not get_tree().current_scene:
 		return
-	var popup = floating_text_scene.instantiate()
-	get_tree().current_scene.add_child(popup)
-	popup.global_position = world_pos + Vector2(0, -24)
-	popup.set_content(message, null)
-
-func _refund_object(obj: Node2D) -> void:
-	if not is_instance_valid(obj):
-		return
-	var refunds: Dictionary = _collect_refund_items(obj)
-	_grant_refund_items(refunds, obj.global_position)
+	FloatingText.spawn(get_tree().current_scene, world_pos + Vector2(0, -24), message)
 
 # --- Bulk Logic ---
 
@@ -238,7 +225,6 @@ func _execute_bulk_delete_rect(rect: Rect2i, fallback_pos: Vector2 = Vector2.ZER
 		if not is_instance_valid(obj):
 			continue
 		if planting_system.remove_object(entry["coords"]):
-			obj.set_meta("_refund_handled", true)
 			_grant_refund_items(entry["refunds"], entry["pos"])
 
 	_cancel_bulk_delete()

@@ -1,10 +1,27 @@
+class_name FloatingText
 extends HBoxContainer
+
+const SCENE: PackedScene = preload("res://ui/components/floating_text.tscn")
 
 @export var float_speed: float = 30.0
 @export var fade_duration: float = 1.0
 
 @onready var icon_rect: TextureRect = $Icon
 @onready var label: Label = $Label
+
+
+static func spawn(
+	parent: Node, world_pos: Vector2, text_content: String, icon_texture: Texture2D = null
+) -> FloatingText:
+	if not is_instance_valid(parent):
+		return null
+	var popup: FloatingText = SCENE.instantiate() as FloatingText
+	if popup == null:
+		return null
+	parent.add_child(popup)
+	popup.global_position = world_pos
+	popup.set_content(text_content, icon_texture)
+	return popup
 
 func _ready() -> void:
 	# Ensure mouse input doesn't block interactions

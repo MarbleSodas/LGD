@@ -27,82 +27,92 @@ func _init_slots() -> void:
 func add_item(item: InventoryItem, count: int = 1) -> int:
 	if item == null or count <= 0:
 		return -1
-	
-	var remaining: int = count
-	
-	# 1. Stack with existing
-	if item.max_stack > 1:
-		for i in range(slot_count):
-			if _slots[i] != null and _slots[i].item.id == item.id:
-				var space: int = item.max_stack - _slots[i].count
-				if space > 0:
-					var to_add: int = min(remaining, space)
-					_slots[i].count += to_add
-					remaining -= to_add
-					slot_changed.emit(i, _slots[i].item, _slots[i].count)
-					
-					if remaining <= 0:
-						item_added.emit(item, i, count)
-						return i
-	
-	# 2. Find empty slots
-	while remaining > 0:
-		var empty_slot: int = get_first_empty_slot()
-		if empty_slot == -1:
-			if remaining < count:
-				item_added.emit(item, -1, count - remaining)
-			return -1
-		
-		var to_add: int = min(remaining, item.max_stack)
-		_slots[empty_slot] = { "item": item, "count": to_add }
-		remaining -= to_add
-		slot_changed.emit(empty_slot, item, to_add)
-		
-		if remaining <= 0:
-			item_added.emit(item, empty_slot, count)
-			return empty_slot
-	
+	var result: Dictionary = _insert_item(item, count)
+	if int(result["remaining"]) <= 0:
+		return int(result["last_slot"])
 	return -1
 
 func add_item_quantity(item: InventoryItem, count: int) -> int:
 	if item == null or count <= 0:
 		return 0
-	
+	var result: Dictionary = _insert_item(item, count)
+	return int(result["added"])
+
+func _insert_item(item: InventoryItem, count: int) -> Dictionary:
 	var remaining: int = count
 	var total_added: int = 0
-	
-	# 1. Stack with existing
+	var last_slot: int = -1
+
 	if item.max_stack > 1:
 		for i in range(slot_count):
 			if _slots[i] != null and _slots[i].item.id == item.id:
 				var space: int = item.max_stack - _slots[i].count
 				if space > 0:
-					var to_add: int = min(remaining, space)
+					var to_add: int = mini(remaining, space)
 					_slots[i].count += to_add
 					remaining -= to_add
 					total_added += to_add
+					last_slot = i
 					slot_changed.emit(i, _slots[i].item, _slots[i].count)
-					
 					if remaining <= 0:
-						item_added.emit(item, i, count)
-						return total_added
-	
-	# 2. Empty slots
+						item_added.emit(item, i, total_added)
+						return {"added": total_added, "remaining": 0, "last_slot": i}
+
 	while remaining > 0:
 		var empty_slot: int = get_first_empty_slot()
 		if empty_slot == -1:
 			break
-		
-		var to_add: int = min(remaining, item.max_stack)
+		var to_add: int = mini(remaining, item.max_stack)
 		_slots[empty_slot] = { "item": item, "count": to_add }
 		remaining -= to_add
 		total_added += to_add
+		last_slot = empty_slot
 		slot_changed.emit(empty_slot, item, to_add)
-	
+
 	if total_added > 0:
-		item_added.emit(item, -1, total_added)
-		
-	return total_added
+		var emit_slot: int = last_slot if remaining <= 0 else -1
+		item_added.emit(item, emit_slot, total_added)
+
+	return {"added": total_added, "remaining": remaining, "last_slot": last_slot}
+
+func harvest_items(max_amount: int = 10) -> Dictionary:
+	if is_empty() or max_amount <= 0:
+		return {}
+
+	var harvested_items: Array[Dictionary] = []
+	var remaining: int = max_amount
+
+	for i in range(slot_count):
+		if remaining <= 0:
+			break
+		var slot: Variant = get_slot(i)
+		if slot == null or slot.item == null:
+			continue
+		var take_amount: int = mini(int(slot.count), remaining)
+		var item_id: String = slot.item.id
+		remove_item(i, take_amount)
+		harvested_items.append({"item_id": item_id, "amount": take_amount})
+		remaining -= take_amount
+
+	if harvested_items.is_empty():
+		return {}
+
+	var result: Dictionary = {
+		"item_id": harvested_items[0]["item_id"],
+		"amount": harvested_items[0]["amount"],
+	}
+	if harvested_items.size() > 1:
+		result["extra_items"] = harvested_items.slice(1)
+	return result
+
+func to_item_counts() -> Dictionary:
+	var counts: Dictionary = {}
+	for i in range(slot_count):
+		var slot: Variant = get_slot(i)
+		if slot != null and slot.item != null and int(slot.count) > 0:
+			var item_id: String = slot.item.id
+			counts[item_id] = int(counts.get(item_id, 0)) + int(slot.count)
+	return counts
 
 func remove_item(slot: int, count: int = 1) -> Dictionary:
 	if slot < 0 or slot >= slot_count or _slots[slot] == null:

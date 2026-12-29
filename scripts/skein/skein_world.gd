@@ -461,13 +461,13 @@ func fill(text: String, vars: Variant = null) -> String:
 	if not text.contains("{") and not text.contains("}"):
 		return text
 	var vars_dict: Dictionary = vars if vars is Dictionary else {}
-	var out: String = ""
+	var parts: PackedStringArray = PackedStringArray()
 	var i: int = 0
 	var length: int = text.length()
 	while i < length:
 		var c: String = text[i]
 		if (c == "{" or c == "}") and i + 1 < length and text[i + 1] == c:
-			out += c
+			parts.append(c)
 			i += 2
 			continue
 		if c == "{":
@@ -477,14 +477,14 @@ func fill(text: String, vars: Variant = null) -> String:
 				var source: String = text.substr(i + 1, close_idx - i - 1).strip_edges()
 				var expr: Variant = vars_dict.get(source, null)
 				if expr is Dictionary:
-					out += format_value(expr, evaluate(expr))
+					parts.append(format_value(expr, evaluate(expr)))
 				else:
-					out += text.substr(i, close_idx - i + 1)
+					parts.append(text.substr(i, close_idx - i + 1))
 				i = close_idx + 1
 				continue
-		out += c
+		parts.append(c)
 		i += 1
-	return out
+	return "".join(parts)
 
 
 func format_value(e: Dictionary, v: Variant) -> String:

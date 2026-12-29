@@ -50,7 +50,7 @@ func test_adding_item_unlocks_buildables() -> void:
 	var wood: InventoryItem = Registries.get_item("wood")
 	Inventory.add_item(wood, 1)
 	assert_true(Registries.is_unlocked("barrel"))
-	assert_true(Registries.is_unlocked("cozy_cottage"))
+	assert_false(Registries.is_unlocked("cozy_cottage"), "Cozy Cottage is quest-gated by Q3, not raw wood")
 
 
 const WOOD_TO_ACORN := "res://resources/recipes/wood_to_acorn.tres"

@@ -47,3 +47,18 @@ enum BuildableType { PLANT, BUILDING }
 ## Maximum number of instances allowed in the world (0 = unlimited)
 @export var max_count: int = 0
 
+
+## Standard footprint centering: center tile is at (floor(w/2), floor(h/2)).
+static func compute_footprint_offsets(size: Vector2i) -> Array[Vector2i]:
+	var offsets: Array[Vector2i] = []
+	var half_x: int = size.x / 2
+	var half_y: int = size.y / 2
+	for x in range(-half_x, -half_x + size.x):
+		for y in range(-half_y, -half_y + size.y):
+			offsets.append(Vector2i(x, y))
+	return offsets
+
+
+func get_footprint_offsets() -> Array[Vector2i]:
+	return compute_footprint_offsets(footprint_size)
+

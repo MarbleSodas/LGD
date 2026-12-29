@@ -207,6 +207,13 @@ func bind_text(node: Object, key: String, fallback: String = "", property: Strin
 	if effective_fallback.is_empty() and property in node:
 		effective_fallback = str(node.get(property))
 	node.set(property, get_ui_text(key, effective_fallback))
+	var node_id: int = node.get_instance_id()
+	for entry: Dictionary in _ui_bindings:
+		var existing: Object = (entry["ref"] as WeakRef).get_ref()
+		if existing != null and existing.get_instance_id() == node_id and String(entry["property"]) == property:
+			entry["key"] = key
+			entry["fallback"] = effective_fallback
+			return
 	_ui_bindings.append({
 		"ref": weakref(node),
 		"key": key,
@@ -266,92 +273,51 @@ func get_calendar_event_values(event_id: String) -> Dictionary:
 # Reversible Resource Text Overlays (.tres)
 # ------------------------------------------------------------------------------
 
+func _apply_resource_overlay(
+	res: Resource, kind: String, res_id: String, fields: PackedStringArray, ent: Dictionary
+) -> void:
+	var iid: int = res.get_instance_id()
+	if not _overlaid_resources.has(iid):
+		var orig_snapshot: Dictionary = {}
+		for field_name: String in fields:
+			orig_snapshot[field_name] = String(res.get(field_name))
+		_overlaid_resources[iid] = {
+			"ref": weakref(res),
+			"kind": kind,
+			"id": res_id,
+			"orig": orig_snapshot,
+		}
+	var orig: Dictionary = _overlaid_resources[iid]["orig"]
+	for field_name: String in fields:
+		res.set(field_name, String(orig[field_name]))
+	if not is_loaded() or ent.is_empty():
+		return
+	var vals: Dictionary = ent.get("values", {}) if ent.get("values", null) is Dictionary else {}
+	for field_name: String in fields:
+		var val: String = String(vals.get(field_name, ""))
+		if not val.is_empty():
+			res.set(field_name, val)
+
+
 func apply_item_overlay(item: InventoryItem) -> void:
 	if item == null or item.id.is_empty():
 		return
-	var iid: int = item.get_instance_id()
-	if not _overlaid_resources.has(iid):
-		_overlaid_resources[iid] = {
-			"ref": weakref(item),
-			"kind": "item",
-			"id": item.id,
-			"orig": {
-				"display_name": item.display_name,
-				"description": item.description,
-			},
-		}
-	var orig: Dictionary = _overlaid_resources[iid]["orig"]
-	item.display_name = String(orig["display_name"])
-	item.description = String(orig["description"])
-	if not is_loaded():
-		return
-	var ent: Dictionary = database.get_item_entity(item.id)
-	if ent.is_empty():
-		return
-	var vals: Dictionary = ent.get("values", {}) if ent.get("values", null) is Dictionary else {}
-	var dn: String = String(vals.get("display_name", ""))
-	var desc: String = String(vals.get("description", ""))
-	if not dn.is_empty():
-		item.display_name = dn
-	if not desc.is_empty():
-		item.description = desc
+	var ent: Dictionary = database.get_item_entity(item.id) if is_loaded() else {}
+	_apply_resource_overlay(item, "item", item.id, PackedStringArray(["display_name", "description"]), ent)
 
 
 func apply_buildable_overlay(item: BuildableItem) -> void:
 	if item == null or item.id.is_empty():
 		return
-	var iid: int = item.get_instance_id()
-	if not _overlaid_resources.has(iid):
-		_overlaid_resources[iid] = {
-			"ref": weakref(item),
-			"kind": "buildable",
-			"id": item.id,
-			"orig": {
-				"display_name": item.display_name,
-			},
-		}
-	var orig: Dictionary = _overlaid_resources[iid]["orig"]
-	item.display_name = String(orig["display_name"])
-	if not is_loaded():
-		return
-	var ent: Dictionary = database.get_buildable_entity(item.id)
-	if ent.is_empty():
-		return
-	var vals: Dictionary = ent.get("values", {}) if ent.get("values", null) is Dictionary else {}
-	var dn: String = String(vals.get("display_name", ""))
-	if not dn.is_empty():
-		item.display_name = dn
+	var ent: Dictionary = database.get_buildable_entity(item.id) if is_loaded() else {}
+	_apply_resource_overlay(item, "buildable", item.id, PackedStringArray(["display_name"]), ent)
 
 
 func apply_quest_overlay(quest: QuestResource) -> void:
 	if quest == null or quest.id.is_empty():
 		return
-	var iid: int = quest.get_instance_id()
-	if not _overlaid_resources.has(iid):
-		_overlaid_resources[iid] = {
-			"ref": weakref(quest),
-			"kind": "quest",
-			"id": quest.id,
-			"orig": {
-				"title": quest.title,
-				"description": quest.description,
-			},
-		}
-	var orig: Dictionary = _overlaid_resources[iid]["orig"]
-	quest.title = String(orig["title"])
-	quest.description = String(orig["description"])
-	if not is_loaded():
-		return
-	var ent: Dictionary = database.get_quest_entity(quest.id)
-	if ent.is_empty():
-		return
-	var vals: Dictionary = ent.get("values", {}) if ent.get("values", null) is Dictionary else {}
-	var title: String = String(vals.get("title", ""))
-	var desc: String = String(vals.get("description", ""))
-	if not title.is_empty():
-		quest.title = title
-	if not desc.is_empty():
-		quest.description = desc
+	var ent: Dictionary = database.get_quest_entity(quest.id) if is_loaded() else {}
+	_apply_resource_overlay(quest, "quest", quest.id, PackedStringArray(["title", "description"]), ent)
 
 
 func reapply_all_overlays() -> void:

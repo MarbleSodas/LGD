@@ -36,27 +36,6 @@ var _held_source_slot: int = -1
 
 func _ready() -> void:
 	_init_slots()
-	# Add starting items deferred to ensure Registries is loaded
-	call_deferred("_add_starting_items")
-
-func _add_starting_items() -> void:
-	# Only add starting items if inventory is completely empty
-	# This prevents duplicates if _ready is called multiple times or after load
-	if not is_empty(): return
-	
-	# Only add starting items if specifically requested or for debugging
-	# For the main game loop, we want the player to start empty-handed
-	# and receive their first item from Glider
-	
-	# if Registries:
-	# 	var tuft: InventoryItem = Registries.get_item("dandelion_tuft")
-	# 	if tuft:
-	# 		add_item(tuft, 5)
-
-	# if Registries:
-	# 	var tuft: InventoryItem = Registries.get_item("dandelion_tuft")
-	# 	if tuft:
-	# 		add_item(tuft, 5)
 
 ## Reset inventory to default state
 func reset() -> void:

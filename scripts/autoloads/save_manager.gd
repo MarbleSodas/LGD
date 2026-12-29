@@ -252,11 +252,13 @@ func _apply_save_data(data: Dictionary) -> void:
 	var tree: SceneTree = get_tree()
 	if tree.current_scene:
 		# Apply Player Position
-		if data.has("player") and data["player"].has("position"):
-			var player: Node2D = tree.current_scene.find_child("Hana", true, false)
-			if player:
-				var pos_data: Dictionary = data["player"]["position"]
-				player.global_position = Vector2(pos_data["x"], pos_data["y"])
+		var player_data: Variant = data.get("player")
+		if player_data is Dictionary:
+			var pos_data: Variant = player_data.get("position")
+			if pos_data is Dictionary and pos_data.has("x") and pos_data.has("y"):
+				var player: Node2D = tree.current_scene.find_child("Hana", true, false)
+				if player:
+					player.global_position = Vector2(float(pos_data["x"]), float(pos_data["y"]))
 				
 		# Apply Planting System
 		if data.has("planting"):
@@ -315,10 +317,11 @@ func _apply_save_data(data: Dictionary) -> void:
 	Registries.reconcile_progression()
 
 	# Apply UI state
-	if data.has("ui_state") and data["ui_state"].has("build_menu_collapsed"):
+	var ui_state: Variant = data.get("ui_state")
+	if ui_state is Dictionary and ui_state.has("build_menu_collapsed") and tree.current_scene:
 		var build_menu: Control = tree.current_scene.find_child("BuildMenu", true, false)
 		if build_menu and build_menu.has_method("set_category_states"):
-			build_menu.set_category_states(data["ui_state"]["build_menu_collapsed"])
+			build_menu.set_category_states(ui_state["build_menu_collapsed"])
 
 # ------------------------------------------------------------------------------
 # Helpers
@@ -332,13 +335,21 @@ func _load_world_metadata(world_id: String) -> Dictionary:
 	return {}
 
 func _save_json(path: String, data: Variant) -> bool:
-	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	var tmp_path: String = path + ".tmp"
+	var file: FileAccess = FileAccess.open(tmp_path, FileAccess.WRITE)
 	if not file:
-		push_error("Failed to open file for writing: %s" % path)
+		push_error("Failed to open temp file for writing: %s" % tmp_path)
 		return false
-	
+
 	file.store_string(JSON.stringify(data, "  "))
 	file.close()
+
+	var abs_tmp: String = ProjectSettings.globalize_path(tmp_path)
+	var abs_target: String = ProjectSettings.globalize_path(path)
+	var err: Error = DirAccess.rename_absolute(abs_tmp, abs_target)
+	if err != OK:
+		push_error("Failed to rename temp save file %s to %s (err=%d)" % [tmp_path, path, err])
+		return false
 	return true
 
 func _load_json(path: String) -> Variant:

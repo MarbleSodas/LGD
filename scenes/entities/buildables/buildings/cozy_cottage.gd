@@ -42,11 +42,8 @@ func get_center_tile() -> Vector2i:
 
 func get_occupied_tiles() -> Array[Vector2i]:
 	var tiles: Array[Vector2i] = []
-	var half_x: int = FOOTPRINT_SIZE.x / 2
-	var half_y: int = FOOTPRINT_SIZE.y / 2
-	for x in range(-half_x, -half_x + FOOTPRINT_SIZE.x):
-		for y in range(-half_y, -half_y + FOOTPRINT_SIZE.y):
-			tiles.append(_center_tile + Vector2i(x, y))
+	for offset: Vector2i in BuildableItem.compute_footprint_offsets(FOOTPRINT_SIZE):
+		tiles.append(_center_tile + offset)
 	return tiles
 
 
@@ -133,12 +130,4 @@ func _get_taskboard_panel() -> Control:
 func _spawn_feedback(message: String, local_offset: Vector2) -> void:
 	if not is_inside_tree() or get_parent() == null:
 		return
-	var popup: Control = FLOATING_TEXT_SCENE.instantiate() as Control
-	if not popup:
-		return
-	get_parent().add_child(popup)
-	popup.global_position = global_position + local_offset
-	if popup.has_method("set_content"):
-		popup.set_content(message, null)
-	elif popup.has_method("set_text_content"):
-		popup.set_text_content(message)
+	FloatingText.spawn(get_parent(), global_position + local_offset, message)

@@ -29,17 +29,20 @@ func _physics_process(delta: float) -> void:
 	if current_state:
 		current_state.physics_update(delta)
 
-func _on_transition_requested(from: State, to_state_name: String) -> void:
-	if from != current_state:
-		return
-	
+func transition_to(to_state_name: String) -> bool:
 	var new_state = states.get(to_state_name.to_lower())
 	if not new_state:
 		push_warning("State Machine: State not found - " + to_state_name)
-		return
-		
+		return false
+
 	if current_state:
 		current_state.exit()
-	
+
 	current_state = new_state
 	new_state.enter()
+	return true
+
+func _on_transition_requested(from: State, to_state_name: String) -> void:
+	if from != current_state:
+		return
+	transition_to(to_state_name)

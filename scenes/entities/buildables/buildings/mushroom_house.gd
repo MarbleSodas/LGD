@@ -54,11 +54,7 @@ func _ready() -> void:
 	_visuals_overlay.name = "VisualsOverlay"
 	_visuals_overlay.z_index = 100 # Ensure it draws above YSorted objects
 	add_child(_visuals_overlay)
-	# Inject a script to handle the draw callback
-	var script = GDScript.new()
-	script.source_code = "extends Node2D\nfunc _draw(): get_parent()._draw_overlay()"
-	script.reload()
-	_visuals_overlay.set_script(script)
+	_visuals_overlay.draw.connect(_draw_overlay)
 
 	# Find dependencies
 	var root: Node = get_tree().current_scene

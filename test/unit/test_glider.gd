@@ -453,3 +453,37 @@ func test_glider_cancel_door_transit_restores_state_machine() -> void:
 	_glider.cancel_door_transit()
 	assert_eq(_glider.door_transit, _glider.DoorTransit.NONE)
 	assert_true(_glider.state_machine.is_physics_processing())
+
+
+func test_glider_unavailable_on_sundays_and_fall_29_absence_day() -> void:
+	TimeManager.unlock_time_system()
+
+	# Day 1 = Monday (available).
+	TimeManager.set_day(1)
+	assert_true(_glider.is_available_now())
+	assert_true(_glider.visible)
+	assert_true(_glider.is_in_group("interactable"))
+
+	# Day 7 = Sunday (unavailable).
+	TimeManager.set_day(7)
+	assert_false(_glider.is_available_now())
+	assert_false(_glider.visible)
+	assert_false(_glider.is_in_group("interactable"))
+	assert_string_contains(_glider.get_schedule_label(), "Sunday")
+
+	# Day 8 = Monday (returns).
+	TimeManager.set_day(8)
+	assert_true(_glider.is_available_now())
+	assert_true(_glider.visible)
+	assert_true(_glider.is_in_group("interactable"))
+
+	# Day 46 = Fall 29 (Parents' 1-day absence: unavailable).
+	TimeManager.set_day(46)
+	assert_false(_glider.is_available_now())
+	assert_false(_glider.visible)
+	assert_false(_glider.is_in_group("interactable"))
+
+	# Day 47 = Fall 30 (Friday: returns).
+	TimeManager.set_day(47)
+	assert_true(_glider.is_available_now())
+	assert_true(_glider.visible)

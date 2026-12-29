@@ -50,21 +50,16 @@ func _on_settings_pressed() -> void:
 
 func quit_to_menu() -> void:
 	resume() # Unpause first
-	# Save game before quitting (optional but good practice, usually handled by world)
 	var world = get_tree().current_scene
-	if world.has_method("_save_and_quit"):
-		# We don't want to quit the app, just save.
-		# world.gd has _save_and_quit which quits tree.
-		# world.gd has _return_to_menu which saves and changes scene.
-		world._return_to_menu()
+	if world and world.has_method("save_and_return_to_menu"):
+		world.save_and_return_to_menu()
 	else:
-		# Fallback
 		get_tree().change_scene_to_file("res://scenes/start_menu/start_menu.tscn")
 
 func quit_game() -> void:
 	resume() # Unpause first
 	var world = get_tree().current_scene
-	if world.has_method("_save_and_quit"):
-		world._save_and_quit()
+	if world and world.has_method("save_and_quit"):
+		world.save_and_quit()
 	else:
 		get_tree().quit()

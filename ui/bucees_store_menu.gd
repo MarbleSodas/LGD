@@ -28,12 +28,6 @@ func _ready() -> void:
 		Inventory.inventory_changed.connect(_on_inventory_changed)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		close()
-
-
 func open(store: BuceesStore) -> void:
 	if current_store and is_instance_valid(current_store) and current_store.stock_updated.is_connected(_refresh):
 		current_store.stock_updated.disconnect(_refresh)

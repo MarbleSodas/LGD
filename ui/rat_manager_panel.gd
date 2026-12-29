@@ -149,7 +149,7 @@ func _input(event: InputEvent) -> void:
 			_handle_left_click(current_house.get_global_mouse_position())
 		get_viewport().set_input_as_handled()
 
-	elif event.is_action_pressed("ui_cancel") or event.is_action_pressed("toggle_inventory") or event.is_action_pressed("harvest"):
+	elif event.is_action_pressed("toggle_inventory") or event.is_action_pressed("harvest"):
 		close()
 		get_viewport().set_input_as_handled()
 

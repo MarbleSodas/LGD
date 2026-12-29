@@ -1,5 +1,5 @@
 class_name ProcessorBuilding
-extends DirectionalBuilding
+extends BuildingBase
 
 ## Processor Building with Input/Output inventory and Recipe logic.
 ##
@@ -15,7 +15,6 @@ signal selected_recipe_changed(recipe: ProcessorRecipe)
 # --- State ---
 enum State { IDLE, PROCESSING, WAITING_OUTPUT }
 var current_state: int = State.IDLE
-var is_interacting: bool = false
 # Prevents slot_changed signals emitted by our own completion mutations from
 # re-entering _check_recipe/_try_complete_processing.
 var _is_updating_inventory: bool = false
@@ -69,40 +68,16 @@ func _process(_delta: float) -> void:
 		if not animation_player.is_playing() or animation_player.current_animation != "Processing_Animation":
 			play_process_animation()
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_PREDELETE:
-		_return_items_to_player()
-
 # --- Public API ---
 
-func interact() -> void:
-	is_interacting = true
-	var menu = get_tree().get_first_node_in_group("processor_menu")
-	if menu:
-		menu.open(input_inventory, output_inventory, self)
-	else:
-		is_interacting = false
-		push_warning("ProcessorBuilding: Processor menu was not found.")
+func get_menu_node() -> Control:
+	return get_tree().get_first_node_in_group("processor_menu") as Control
 
-func close_interaction() -> void:
-	var menu = get_tree().get_first_node_in_group("processor_menu")
-	if menu and menu.is_open and menu.current_building == self:
-		menu.close()
-	else:
-		is_interacting = false
+func _open_menu(menu: Control) -> void:
+	menu.open(input_inventory, output_inventory, self)
 
-func on_ui_closed() -> void:
-	is_interacting = false
-	var planting_system: Node = get_tree().get_first_node_in_group("planting_system")
-	if not planting_system:
-		var current_scene: Node = get_tree().current_scene
-		if current_scene:
-			planting_system = current_scene.get_node_or_null("PlantingSystem")
-
-	if planting_system and planting_system.interaction_manager:
-		planting_system.interaction_manager.on_building_closed(self)
-	else:
-		push_warning("ProcessorBuilding: PlantingSystem unavailable; interaction cleanup skipped.")
+func get_harvest_inventory() -> ContainerInventory:
+	return output_inventory
 
 func get_processing_progress() -> float:
 	if current_state == State.IDLE:
@@ -236,27 +211,10 @@ func get_refund_items() -> Dictionary:
 	for inv in [input_inventory, output_inventory]:
 		if inv == null:
 			continue
-		for i in range(inv.slot_count):
-			var slot: Variant = inv.get_slot(i)
-			if slot != null and slot.item != null and int(slot.count) > 0:
-				var item_id: String = slot.item.id
-				refunds[item_id] = int(refunds.get(item_id, 0)) + int(slot.count)
+		var counts: Dictionary = inv.to_item_counts()
+		for item_id: String in counts:
+			refunds[item_id] = int(refunds.get(item_id, 0)) + int(counts[item_id])
 	return refunds
-
-func _return_items_to_player() -> void:
-	if has_meta("_refund_handled"):
-		return
-	if not Inventory: return
-
-	# Return input inventory contents
-	var input_slot = input_inventory.get_slot(0)
-	if input_slot != null and input_slot.item != null:
-		Inventory.add_item(input_slot.item, input_slot.count)
-
-	# Return output inventory contents
-	var output_slot = output_inventory.get_slot(0)
-	if output_slot != null and output_slot.item != null:
-		Inventory.add_item(output_slot.item, output_slot.count)
 
 # --- Signals ---
 
@@ -386,49 +344,3 @@ func get_preferred_inventory(action_type: String) -> ContainerInventory:
 ## Compatibility for Rat "Deposit" Logic (Target: Input)
 func get_container() -> ContainerInventory:
 	return input_inventory
-
-## Compatibility for Rat "Harvest" Logic (Target: Output)
-func is_harvest_ready() -> bool:
-	if not output_inventory: return false
-	return not output_inventory.is_empty()
-
-func harvest(max_amount: int = 10) -> Dictionary:
-	if not output_inventory or output_inventory.is_empty():
-		return {}
-
-	var harvested_items: Array = []
-	var remaining = max_amount
-
-	for i in range(output_inventory.slot_count):
-		if remaining <= 0: break
-
-		var slot = output_inventory.get_slot(i)
-		if slot == null: continue
-
-		var available = slot.count
-		var take_amount = mini(available, remaining)
-		var item_id = slot.item.id # Assuming item has id property
-
-		# We assume the item object itself is needed for return,
-		# but the harvest signature returns a Dict with IDs.
-		# RatHarvestState._complete_harvest reconstructs the item from ID via ItemDatabase usually?
-		# Let's check RatHarvestState logic.
-		# Assuming standard harvest protocol.
-
-		output_inventory.remove_item(i, take_amount)
-
-		harvested_items.append({"item_id": item_id, "amount": take_amount})
-		remaining -= take_amount
-
-	if harvested_items.is_empty():
-		return {}
-
-	var result = {
-		"item_id": harvested_items[0]["item_id"],
-		"amount": harvested_items[0]["amount"]
-	}
-
-	if harvested_items.size() > 1:
-		result["extra_items"] = harvested_items.slice(1)
-
-	return result

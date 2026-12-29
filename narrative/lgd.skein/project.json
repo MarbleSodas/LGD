@@ -403,10 +403,10 @@
         "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
         "2ac293c6-121c-5876-b30f-f79766b74e34": "Bucee",
         "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_bucee",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise developer-style notes tucked across the island. Switches to commuting by bike and metro on Day 30.",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise developer-style notes tucked across the island. Later switches to commuting by bike and metro.",
         "b575edbe-15e8-5530-8879-32111cd30e88": "people",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Weekdays 5–10 PM (6–10 PM Day 30+); Weekends/Holidays 7 AM–9 PM. Keepsake: Refactor Patch (+15% Processor speed).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Beaver Shopkeeper • Birthday: March 17 (3/17)",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Weekdays: 2:00 PM – 6:00 PM (3:00 PM – 6:00 PM after Car Sale); Weekends / Holidays / Spring 17: 7:00 AM – 5:00 PM. Keepsake: Refactor Patch (+15% Processor speed).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Beaver Shopkeeper • Birthday: Spring 17",
         "f951e620-f4bf-5af1-8dea-83f988194f00": "Arrives in the meadow after you complete Q5: The Processor.",
         "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
@@ -485,7 +485,7 @@
         "b575edbe-15e8-5530-8879-32111cd30e88": "people",
         "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Elias's Playground (All Day). Keepsake: Paper Crown (Bonus Sibling EXP).",
         "c7f10830-1054-5596-aae5-69cd8c40ec61": "Little Brother • Arrives: First Hallow's Eve",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Arrives at the first Hallow's Eve event after Glider & Bucee's 2-day absence.",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Arrives at the first Hallow's Eve event after Glider & Bucee's 1-day absence.",
         "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
@@ -543,7 +543,7 @@
         "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
         "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +4 Inventory Slots & Metal Parts recipe.",
         "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Mid-Game Ring • Reward: +4 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Bucee's Store and experience Bucee's Day 30 Car Sale.",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Bucee's Store and experience Bucee's Car Sale.",
         "ff0f2713-785e-5d16-8aff-8903041c83d4": "+4 Inventory Slots"
       }
     },
@@ -1112,13 +1112,13 @@
     "69c4ff6f-47a7-5ce1-b83b-628498e5df6d": {
       "folderId": "050f07b1-0330-5be0-8f9d-14748d5df51d",
       "id": "69c4ff6f-47a7-5ce1-b83b-628498e5df6d",
-      "name": "Kevin",
+      "name": "The Tinkerer",
       "order": 124,
       "technicalName": "Journal_npc_kevin",
       "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
       "values": {
         "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Kevin",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "The Tinkerer",
         "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_kevin",
         "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "The resident inventor working six steps beneath the Mushroom Cottage. Crafts global Mouse Helper upgrades, Spore-Pouch Logistics, and player augments.",
         "b575edbe-15e8-5530-8879-32111cd30e88": "people",
@@ -1560,7 +1560,7 @@
       "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
       "values": {
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SCHED_BUCEE_BIKE",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Weekdays: 6:00 PM – 10:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Weekdays: 3:00 PM – 6:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (Spring 17): 7:00 AM – 5:00 PM",
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule for Bucee after car sale"
       }
     },
@@ -1855,8 +1855,8 @@
         "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_glider",
         "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Warm, gentle, and endlessly patient. Glider greets Vera in the meadow, teaches her how to grow wishes, and gifts her this very Herbarium once the Mushroom Cottage stands.",
         "b575edbe-15e8-5530-8879-32111cd30e88": "people",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays). Keepsake: Nurse's Thermos.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Guide & Caretaker • Birthday: June 15 (6/15)",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Mon–Sat: 6:00 AM – 6:00 PM (Unavailable Sundays). Keepsake: Nurse's Thermos.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Guide & Caretaker • Birthday: Summer 15",
         "f951e620-f4bf-5af1-8dea-83f988194f00": "Speak with Glider in the Sanctuary Meadow.",
         "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
@@ -1924,7 +1924,7 @@
       "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
       "values": {
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SCHED_BUCEE_CAR",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Weekdays: 5:00 PM – 10:00 PM\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Weekdays: 2:00 PM – 6:00 PM\nWeekends / Holidays / Birthday (Spring 17): 7:00 AM – 5:00 PM",
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule for Bucee before car sale"
       }
     },
@@ -2014,7 +2014,7 @@
       "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
       "values": {
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SCHED_GLIDER",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays)",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Mon–Sat: 6:00 AM – 6:00 PM (Unavailable Sundays)",
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule base for Glider"
       }
     },
@@ -2275,9 +2275,9 @@
         "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_mushroom_cottage",
         "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Vera and Glider's warm woodland home. Houses the wall calendar, outdoor taskboard, a cozy bed for manual saves, and the interior door leading 6 steps down to the Cottage Basement.",
         "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 30 Wood, 20 Shrooms (Max 1 per world).",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 30 Wood, 20 Shrooms, 100 Dandelion Tufts (Max 1 per world).",
         "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Home Base (5×3)",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build the Mushroom Cottage (30 Wood, 20 Shrooms) for Glider's Q4 quest.",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build the Mushroom Cottage (30 Wood, 20 Shrooms, 100 Dandelion Tufts) for Glider's Q4 quest.",
         "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
@@ -2692,7 +2692,7 @@
         "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
         "2ac293c6-121c-5876-b30f-f79766b74e34": "Cottage Basement",
         "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_cottage_basement",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A snug underground workshop beneath the Mushroom Cottage where Kevin tinkers with player augments and global Mouse Helper upgrades.",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A snug underground workshop beneath the Mushroom Cottage where the Tinkerer works on player augments and global Mouse Helper upgrades.",
         "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
         "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Accessed inside the Mushroom Cottage (6 steps down).",
         "c7f10830-1054-5596-aae5-69cd8c40ec61": "Workshop • 6 Steps Down",
@@ -3087,7 +3087,7 @@
       },
       "1e29176f-9406-575c-bd97-e74c5e853d97": {
         "defaultValue": false,
-        "description": "Set in the days leading up to Glider & Bucee's 2-day absence before the first Hallow's Eve.",
+        "description": "Set in the days leading up to Glider & Bucee's 1-day absence before the first Hallow's Eve.",
         "id": "1e29176f-9406-575c-bd97-e74c5e853d97",
         "mutable": true,
         "name": "pre_absence_window",
@@ -3120,7 +3120,7 @@
       },
       "2517d13f-5d48-5d41-9775-c6c9fcc3945a": {
         "defaultValue": false,
-        "description": "One-time flag: Glider reacted to Bucee's Day 30 car sale.",
+        "description": "One-time flag: Glider reacted to Bucee's car sale.",
         "id": "2517d13f-5d48-5d41-9775-c6c9fcc3945a",
         "mutable": true,
         "name": "seen_glider_car_sale",
@@ -3142,7 +3142,7 @@
       },
       "2e625398-4735-5100-be58-6b5a0bd2b2e0": {
         "defaultValue": false,
-        "description": "Set on Day 30 when Bucee sells his car and shifts to 6-10 PM.",
+        "description": "Set on Bucee's Car Sale day when Bucee sells his car and shifts to 3-6 PM.",
         "id": "2e625398-4735-5100-be58-6b5a0bd2b2e0",
         "mutable": true,
         "name": "bucee_car_sold",
@@ -3362,7 +3362,7 @@
       },
       "e328e5b1-709e-5c7c-9c12-1c0fc31e7c72": {
         "defaultValue": false,
-        "description": "One-time flag: Glider foreshadowed the 2-day absence before Hallow's Eve.",
+        "description": "One-time flag: Glider foreshadowed the 1-day absence before Hallow's Eve.",
         "id": "e328e5b1-709e-5c7c-9c12-1c0fc31e7c72",
         "mutable": true,
         "name": "seen_glider_pre_absence",

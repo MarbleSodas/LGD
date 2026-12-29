@@ -129,12 +129,6 @@ func _ready() -> void:
 	_setup_daytime_lighting()
 	_setup_player_occlusion_fader()
 
-func _process(_delta: float) -> void:
-	if Engine.is_editor_hint():
-		return
-	if not is_inside_cottage:
-		_clamp_player_to_land()
-
 func _setup_world_environment() -> void:
 	_create_backdrop("WaterBackdrop", WATER_TILE_TEXTURE, WorldBounds.WORLD_RECT_PIXELS, -100)
 	var grass_backdrop: Sprite2D = _create_backdrop("GrassBackdrop", GRASS_TILE_TEXTURE, WorldBounds.LAND_RECT_PIXELS, -99)
@@ -636,7 +630,7 @@ func _on_intro_line_started(index: int, overlay: Control) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_save_and_quit()
+		save_and_quit()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -690,12 +684,12 @@ func _on_time_changed(_hour: int, _minute: int) -> void:
 func _on_time_system_unlocked() -> void:
 	_update_daytime_lighting()
 
-func _save_and_quit() -> void:
+func save_and_quit() -> void:
 	if GameState.current_world_id != "":
 		SaveManager.save_game(GameState.current_world_id)
 	get_tree().quit()
 
-func _return_to_menu() -> void:
+func save_and_return_to_menu() -> void:
 	if GameState.current_world_id != "":
 		SaveManager.save_game(GameState.current_world_id)
 

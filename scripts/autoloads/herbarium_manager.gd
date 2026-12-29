@@ -25,6 +25,17 @@ const TAB_ORDER: Array[String] = [
 ]
 
 const UNLOCK_FLAG: String = "herbarium_unlocked"
+const FLAG_DISCOVERY_MAP: Dictionary = {
+	"glider_intro_gift_given": ["npc_glider", "mat_dandelion_tuft", "flora_dandelion"],
+	"helpers_unlocked": ["flora_mouse_helper", "struct_mushroom_mouse_hut"],
+	"mushroom_cottage_built": ["struct_mushroom_cottage"],
+	"bucee_arrived": ["npc_bucee"],
+	"bucees_store_built": ["struct_bucees_store"],
+	"kevin_met": ["npc_kevin", "struct_cottage_basement"],
+	"elias_arrived": ["npc_elias"],
+	"mouse_union_started": ["npc_barnaby"],
+	"dandeloon_built": ["struct_dandeloon"],
+}
 
 ## Master catalog: entry_id -> Dictionary
 var _entries: Dictionary = {}
@@ -38,8 +49,8 @@ var _discovered: Dictionary = {}
 var _claimed_memories: Dictionary = {}
 ## Memories whose unlock notification has already fired (prevents repeat toasts)
 var _notified_memories: Dictionary = {}
-## Collected Dad's Notes & Tide Bottles IDs (for future expansion)
-var _collected_notes: Array[String] = []
+## Cached icon textures loaded from entry icon_path
+var _icon_cache: Dictionary = {}
 
 var _planting_system: PlantingSystem = null
 var _was_unlocked: bool = false
@@ -196,6 +207,10 @@ func get_overall_progress() -> Dictionary:
 
 
 func get_entry_title(entry: Dictionary) -> String:
+	if String(entry.get("id", "")) == "npc_kevin":
+		if GameState and GameState.get_flag("tinkerer_name_revealed"):
+			return "Kevin"
+		return "The Tinkerer"
 	var item_id: String = String(entry.get("item_id", ""))
 	if not item_id.is_empty() and Registries:
 		var item: InventoryItem = Registries.get_item(item_id)
@@ -228,8 +243,13 @@ func get_entry_icon(entry: Dictionary) -> Texture2D:
 		if b and b.icon:
 			return b.icon
 	var icon_path: String = String(entry.get("icon_path", ""))
-	if not icon_path.is_empty() and ResourceLoader.exists(icon_path):
-		return load(icon_path) as Texture2D
+	if not icon_path.is_empty():
+		if _icon_cache.has(icon_path):
+			return _icon_cache[icon_path] as Texture2D
+		if ResourceLoader.exists(icon_path):
+			var tex: Texture2D = load(icon_path) as Texture2D
+			_icon_cache[icon_path] = tex
+			return tex
 	return null
 
 
@@ -237,8 +257,8 @@ func get_live_schedule_text(entry_id: String) -> String:
 	if entry_id == "npc_glider":
 		var base: String = SkeinManager.get_ui_text(
 			"UI_HERBARIUM_SCHED_GLIDER",
-			"Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays)"
-		) if SkeinManager else "Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays)"
+			"Mon–Sat: 6:00 AM – 6:00 PM (Unavailable Sundays)"
+		) if SkeinManager else "Mon–Sat: 6:00 AM – 6:00 PM (Unavailable Sundays)"
 		var tree: SceneTree = get_tree()
 		if tree:
 			var glider: Node = tree.get_first_node_in_group("glider")
@@ -253,12 +273,12 @@ func get_live_schedule_text(entry_id: String) -> String:
 		if GameState and GameState.get_flag("bucee_car_sold"):
 			return SkeinManager.get_ui_text(
 				"UI_HERBARIUM_SCHED_BUCEE_BIKE",
-				"Weekdays: 6:00 PM – 10:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM"
-			) if SkeinManager else "Weekdays: 6:00 PM – 10:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM"
+				"Weekdays: 3:00 PM – 6:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (Spring 17): 7:00 AM – 5:00 PM"
+			) if SkeinManager else "Weekdays: 3:00 PM – 6:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (Spring 17): 7:00 AM – 5:00 PM"
 		return SkeinManager.get_ui_text(
 			"UI_HERBARIUM_SCHED_BUCEE_CAR",
-			"Weekdays: 5:00 PM – 10:00 PM\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM"
-		) if SkeinManager else "Weekdays: 5:00 PM – 10:00 PM\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM"
+			"Weekdays: 2:00 PM – 6:00 PM\nWeekends / Holidays / Birthday (Spring 17): 7:00 AM – 5:00 PM"
+		) if SkeinManager else "Weekdays: 2:00 PM – 6:00 PM\nWeekends / Holidays / Birthday (Spring 17): 7:00 AM – 5:00 PM"
 	if entry_id == "npc_elias":
 		return SkeinManager.get_ui_text(
 			"UI_HERBARIUM_SCHED_ELIAS",
@@ -353,28 +373,10 @@ func retroactive_sync(silent: bool = true) -> void:
 	if DialogueManager and DialogueManager.has_shown("glider_reveal"):
 		discover_entry("npc_glider", silent)
 	if GameState:
-		if GameState.get_flag("glider_intro_gift_given"):
-			discover_entry("npc_glider", silent)
-			discover_entry("mat_dandelion_tuft", silent)
-			discover_entry("flora_dandelion", silent)
-		if GameState.get_flag("helpers_unlocked"):
-			discover_entry("flora_mouse_helper", silent)
-			discover_entry("struct_mushroom_mouse_hut", silent)
-		if GameState.get_flag("mushroom_cottage_built"):
-			discover_entry("struct_mushroom_cottage", silent)
-		if GameState.get_flag("bucee_arrived"):
-			discover_entry("npc_bucee", silent)
-		if GameState.get_flag("bucees_store_built"):
-			discover_entry("struct_bucees_store", silent)
-		if GameState.get_flag("kevin_met"):
-			discover_entry("npc_kevin", silent)
-			discover_entry("struct_cottage_basement", silent)
-		if GameState.get_flag("elias_arrived"):
-			discover_entry("npc_elias", silent)
-		if GameState.get_flag("mouse_union_started"):
-			discover_entry("npc_barnaby", silent)
-		if GameState.get_flag("dandeloon_built"):
-			discover_entry("struct_dandeloon", silent)
+		for flag_name: String in FLAG_DISCOVERY_MAP:
+			if GameState.get_flag(flag_name):
+				for entry_id: String in FLAG_DISCOVERY_MAP[flag_name]:
+					discover_entry(entry_id, silent)
 	_check_memory_unlocks(silent)
 
 
@@ -494,29 +496,9 @@ func _on_flag_changed(flag_name: String, value: bool) -> void:
 		return
 
 	var silent: bool = not is_unlocked()
-	match flag_name:
-		"glider_intro_gift_given":
-			discover_entry("npc_glider", silent)
-		"helpers_unlocked":
-			discover_entry("flora_mouse_helper", silent)
-			discover_entry("struct_mushroom_mouse_hut", silent)
-		"mushroom_cottage_built":
-			discover_entry("struct_mushroom_cottage", silent)
-		"bucee_arrived":
-			discover_entry("npc_bucee", silent)
-		"bucees_store_built":
-			discover_entry("struct_bucees_store", silent)
-		"kevin_met":
-			discover_entry("npc_kevin", silent)
-			discover_entry("struct_cottage_basement", silent)
-		"elias_arrived":
-			discover_entry("npc_elias", silent)
-		"mouse_union_started":
-			discover_entry("npc_barnaby", silent)
-		"dandeloon_built":
-			discover_entry("struct_dandeloon", silent)
-		_:
-			pass
+	if FLAG_DISCOVERY_MAP.has(flag_name):
+		for entry_id: String in FLAG_DISCOVERY_MAP[flag_name]:
+			discover_entry(entry_id, silent)
 	_check_memory_unlocks(silent)
 	state_changed.emit()
 
@@ -583,7 +565,6 @@ func reset() -> void:
 	_discovered.clear()
 	_claimed_memories.clear()
 	_notified_memories.clear()
-	_collected_notes.clear()
 	_was_unlocked = false
 	state_changed.emit()
 
@@ -593,7 +574,6 @@ func to_save_data() -> Dictionary:
 		"discovered": _discovered.duplicate(true),
 		"claimed_memories": _claimed_memories.keys(),
 		"notified_memories": _notified_memories.keys(),
-		"collected_notes": _collected_notes.duplicate(),
 	}
 
 
@@ -601,7 +581,6 @@ func from_save_data(data: Dictionary) -> void:
 	_discovered.clear()
 	_claimed_memories.clear()
 	_notified_memories.clear()
-	_collected_notes.clear()
 
 	var disc: Variant = data.get("discovered", {})
 	if disc is Dictionary:
@@ -627,11 +606,6 @@ func from_save_data(data: Dictionary) -> void:
 			var mid: String = String(mid_v)
 			if _entries.has(mid):
 				_notified_memories[mid] = true
-
-	var notes: Variant = data.get("collected_notes", [])
-	if notes is Array:
-		for note_v in notes:
-			_collected_notes.append(String(note_v))
 
 	_was_unlocked = is_unlocked()
 	if _was_unlocked:

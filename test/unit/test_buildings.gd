@@ -609,12 +609,15 @@ func test_processor_save_load_roundtrip_and_return_items() -> void:
 	assert_eq(restored.current_state, ProcessorBuilding.State.PROCESSING)
 	assert_eq(restored.input_inventory.count_item(recipe.input_item.id), recipe.input_count)
 	assert_eq(restored.output_inventory.count_item("stone"), 2)
-	# Freeing returns input and output items to the player.
+	# Refunds are reported via get_refund_items(); freeing during reload does not duplicate into Inventory.
+	var refunds: Dictionary = processor.get_refund_items()
+	assert_eq(refunds.get(recipe.input_item.id, 0), recipe.input_count)
+	assert_eq(refunds.get("stone", 0), 2)
 	Inventory.reset()
 	processor.queue_free()
 	await get_tree().process_frame
-	assert_eq(Inventory.count_item(recipe.input_item.id), recipe.input_count)
-	assert_eq(Inventory.count_item("stone"), 2)
+	assert_eq(Inventory.count_item(recipe.input_item.id), 0)
+	assert_eq(Inventory.count_item("stone"), 0)
 
 
 # ------------------------------------------------------------------------------

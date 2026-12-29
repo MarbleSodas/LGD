@@ -41,7 +41,11 @@ func interact() -> void:
 func close_interaction() -> void:
 	var menu = get_menu_node()
 	if menu and menu.has_method("close") and menu.get("is_open"):
-		menu.close()
+		var current_owner: Variant = menu.get("current_building")
+		if current_owner == null or current_owner == self:
+			menu.close()
+			return
+	is_interacting = false
 
 func on_ui_closed() -> void:
 	is_interacting = false
@@ -67,40 +71,10 @@ func is_harvest_ready() -> bool:
 	return inv and not inv.is_empty()
 
 func harvest(max_amount: int = 10) -> Dictionary:
-	var inventory = get_harvest_inventory()
-	if not inventory or inventory.is_empty():
+	var inventory: ContainerInventory = get_harvest_inventory()
+	if not inventory:
 		return {}
-
-	var harvested_items: Array[Dictionary] = []
-	var remaining: int = max_amount
-
-	for i in range(inventory.slot_count):
-		if remaining <= 0: break
-
-		var slot = inventory.get_slot(i)
-		if slot == null: continue
-
-		var available = slot.count
-		var take_amount = mini(available, remaining)
-		var item_id = slot.item.id
-
-		inventory.remove_item(i, take_amount)
-
-		harvested_items.append({"item_id": item_id, "amount": take_amount})
-		remaining -= take_amount
-
-	if harvested_items.is_empty():
-		return {}
-
-	var result = {
-		"item_id": harvested_items[0]["item_id"],
-		"amount": harvested_items[0]["amount"]
-	}
-
-	if harvested_items.size() > 1:
-		result["extra_items"] = harvested_items.slice(1)
-
-	return result
+	return inventory.harvest_items(max_amount)
 
 # ------------------------------------------------------------------------------
 # Rat AI Interface (Shared)

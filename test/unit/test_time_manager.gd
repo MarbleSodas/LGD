@@ -159,14 +159,29 @@ func test_122_day_calendar_math_matches_gdd_dates() -> void:
 
 
 func test_canonical_holidays_and_custom_events() -> void:
-	# Fall 30, Year 1 (Day 47) has both Hallow's Eve and Elias's Arrival.
+	# Before Day 46/47, parents_absence and elias_arrival are hidden from the calendar to avoid spoilers.
+	var day46_pre: Array[Dictionary] = TimeManager.get_events_for_day(46)
+	for ev in day46_pre:
+		assert_ne(ev["id"], "parents_absence")
+	var day47_pre: Array[Dictionary] = TimeManager.get_events_for_day(47)
+	var ids47_pre: Array[String] = []
+	for ev in day47_pre:
+		ids47_pre.append(str(ev["id"]))
+	assert_true(ids47_pre.has("hallows_eve"))
+	assert_false(ids47_pre.has("elias_arrival"))
+	assert_true(TimeManager.is_holiday(47))
+
+	# Once Day 47 arrives, Fall 30 Year 1 has both Hallow's Eve and Elias's Arrival.
+	TimeManager.unlock_time_system()
+	TimeManager.set_day(47)
 	var day47_events: Array[Dictionary] = TimeManager.get_events_for_day(47)
 	var ids47: Array[String] = []
 	for ev in day47_events:
 		ids47.append(str(ev["id"]))
 	assert_true(ids47.has("hallows_eve"))
 	assert_true(ids47.has("elias_arrival"))
-	assert_true(TimeManager.is_holiday(47))
+	assert_true(GameState.get_flag("elias_arrived"))
+	TimeManager.reset()
 
 	# Verify nth-weekday holidays exist exactly once in Year 1/2 seasons.
 	var found_harvest: int = 0
@@ -263,9 +278,11 @@ func test_bucee_car_sale_hidden_from_calendar_until_it_happens() -> void:
 	assert_false(day_cell_24.tooltip_text.contains("Car Sale"))
 	assert_false(panel.events_label.text.contains("Car Sale"))
 
-	# Once Day 10 arrives, Car Sale triggers and becomes visible on the calendar.
+	# Once Day 10 arrives, Car Sale triggers, sets bucee_car_sold, and becomes visible on the calendar.
+	assert_false(GameState.get_flag("bucee_car_sold"))
 	TimeManager.set_day(10)
 	assert_true(TimeManager.has_event_triggered("bucee_car_sale", 10))
+	assert_true(GameState.get_flag("bucee_car_sold"))
 	var day10_ids: Array[String] = []
 	for ev in TimeManager.get_events_for_day(10):
 		day10_ids.append(str(ev["id"]))
@@ -343,3 +360,25 @@ func test_save_and_load_roundtrip_preserves_time_state() -> void:
 		if ev["id"] == "saved_festival":
 			has_saved_event = true
 	assert_true(has_saved_event)
+
+
+func test_pre_absence_window_and_elias_arrival_flags() -> void:
+	TimeManager.unlock_time_system()
+	assert_false(GameState.get_flag("pre_absence_window"))
+	assert_false(GameState.get_flag("elias_arrived"))
+
+	# Day 43 (Fall 26, Year 1) opens the pre-absence foreshadowing window.
+	TimeManager.set_day(43)
+	assert_true(GameState.get_flag("pre_absence_window"))
+	assert_false(GameState.get_flag("elias_arrived"))
+
+	# Day 46 (Fall 29, Year 1) is the 1-day absence: pre_absence_window clears, parents_absence triggers.
+	TimeManager.set_day(46)
+	assert_false(GameState.get_flag("pre_absence_window"))
+	assert_true(TimeManager.has_event_triggered("parents_absence", 46))
+	assert_false(GameState.get_flag("elias_arrived"))
+
+	# Day 47 (Fall 30, Year 1) triggers Elias's Arrival and sets elias_arrived.
+	TimeManager.set_day(47)
+	assert_true(TimeManager.has_event_triggered("elias_arrival", 47))
+	assert_true(GameState.get_flag("elias_arrived"))

@@ -138,17 +138,42 @@ func open(dialogue: DialogueResource, animate: bool = true) -> void:
 		portrait.texture = default_portrait
 
 	# Animation slide in
+	_play_slide_in(animate)
+
+	_show_current_entry()
+
+
+func _play_slide_in(animate: bool) -> void:
 	if animate:
 		dialogue_panel.modulate.a = 0.0
 		dialogue_panel.position.y += 20
-		var tween = create_tween()
+		var tween: Tween = create_tween()
 		tween.parallel().tween_property(dialogue_panel, "modulate:a", 1.0, 0.2)
 		tween.parallel().tween_property(dialogue_panel, "position:y", dialogue_panel.position.y - 20, 0.2)
 	else:
-		# Continuation inside the same conversation: no second slide-in.
 		dialogue_panel.modulate.a = 1.0
 
-	_show_current_entry()
+
+func _start_typewriter(text_content: String) -> void:
+	dialogue_label.text = text_content
+	var parsed_len: int = dialogue_label.get_parsed_text().length()
+	dialogue_label.visible_characters = 0
+
+	if _type_tween and _type_tween.is_valid():
+		_type_tween.kill()
+
+	var chars_per_second: float = 35.0
+	if SettingsManager:
+		chars_per_second = SettingsManager.text_speed_cps
+
+	if chars_per_second <= 0.0 or parsed_len <= 0:
+		dialogue_label.visible_characters = -1
+		_on_typing_finished()
+	else:
+		_type_tween = create_tween()
+		var duration: float = parsed_len / chars_per_second
+		_type_tween.tween_property(dialogue_label, "visible_characters", parsed_len, duration)
+		_type_tween.tween_callback(_on_typing_finished)
 
 func close() -> void:
 	if not is_open: return  # Prevent double-close
@@ -214,14 +239,7 @@ func show_skein_beat(
 	content.add_theme_constant_override("margin_left", 0)
 	speaker_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
-	if animate:
-		dialogue_panel.modulate.a = 0.0
-		dialogue_panel.position.y += 20
-		var tween: Tween = create_tween()
-		tween.parallel().tween_property(dialogue_panel, "modulate:a", 1.0, 0.2)
-		tween.parallel().tween_property(dialogue_panel, "position:y", dialogue_panel.position.y - 20, 0.2)
-	else:
-		dialogue_panel.modulate.a = 1.0
+	_play_slide_in(animate)
 
 	var raw_choices: Array = beat.get("choices", [])
 	for c_v: Variant in raw_choices:
@@ -240,27 +258,8 @@ func show_skein_beat(
 	is_typing = true
 	continue_indicator.visible = false
 
-	emit_signal("line_started", beat_index)
-
-	dialogue_label.text = String(beat.get("text", ""))
-	var parsed_len: int = dialogue_label.get_parsed_text().length()
-	dialogue_label.visible_characters = 0
-
-	if _type_tween and _type_tween.is_valid():
-		_type_tween.kill()
-
-	var chars_per_second: float = 35.0
-	if SettingsManager:
-		chars_per_second = SettingsManager.text_speed_cps
-
-	if chars_per_second <= 0.0 or parsed_len <= 0:
-		dialogue_label.visible_characters = -1
-		_on_typing_finished()
-	else:
-		_type_tween = create_tween()
-		var duration: float = parsed_len / chars_per_second
-		_type_tween.tween_property(dialogue_label, "visible_characters", parsed_len, duration)
-		_type_tween.tween_callback(_on_typing_finished)
+	line_started.emit(beat_index)
+	_start_typewriter(String(beat.get("text", "")))
 
 
 func _show_skein_choices() -> void:
@@ -317,26 +316,7 @@ func _show_current_entry() -> void:
 	if entry.translation_key != "":
 		text = tr(entry.translation_key)
 
-	dialogue_label.text = text
-	var parsed_len = dialogue_label.get_parsed_text().length()
-	dialogue_label.visible_characters = 0
-
-	# Kill previous tween if any
-	if _type_tween and _type_tween.is_valid():
-		_type_tween.kill()
-
-	var chars_per_second: float = 35.0
-	if SettingsManager:
-		chars_per_second = SettingsManager.text_speed_cps
-
-	if chars_per_second <= 0.0 or parsed_len <= 0:
-		dialogue_label.visible_characters = -1
-		_on_typing_finished()
-	else:
-		_type_tween = create_tween()
-		var duration: float = parsed_len / chars_per_second
-		_type_tween.tween_property(dialogue_label, "visible_characters", parsed_len, duration)
-		_type_tween.tween_callback(_on_typing_finished)
+	_start_typewriter(text)
 
 func open_custom(name_text: String, portrait_texture: Texture2D) -> void:
 	# Kill any pending close tween to prevent it from hiding us
@@ -371,11 +351,7 @@ func open_custom(name_text: String, portrait_texture: Texture2D) -> void:
 		action_buttons_container.visible = false
 
 	# Animation slide in
-	dialogue_panel.modulate.a = 0.0
-	dialogue_panel.position.y += 20
-	var tween = create_tween()
-	tween.parallel().tween_property(dialogue_panel, "modulate:a", 1.0, 0.2)
-	tween.parallel().tween_property(dialogue_panel, "position:y", dialogue_panel.position.y - 20, 0.2)
+	_play_slide_in(true)
 
 func _skip_typing() -> void:
 	if _type_tween and _type_tween.is_valid():

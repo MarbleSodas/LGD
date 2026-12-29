@@ -236,9 +236,10 @@ func _is_in_range(target: Node2D) -> bool:
 func _interact_with(target: Node2D) -> void:
 	if is_harvesting: return
 
-	# Case 1: Building (Immediate Interaction)
+	# Case 1: Building / NPC (Immediate Interaction)
 	if target.has_method("interact"):
-		current_interacting_building = target
+		if not (target is NPCBase):
+			current_interacting_building = target
 		target.interact()
 		return
 
@@ -313,15 +314,8 @@ func _cancel_harvest() -> void:
 		current_progress_bar = null
 
 func _spawn_text(pos: Vector2, text: String, icon: Texture2D = null) -> void:
-	var popup = floating_text_scene.instantiate()
-	get_parent().get_parent().add_child(popup) # Add to World or UI
-	popup.global_position = pos + Vector2(0, -20)
-	if popup.has_method("set_content"):
-		popup.set_content(text, icon)
-	elif popup.has_method("set_text_content"):
-		popup.set_text_content(text)
-	else:
-		popup.text = text
+	var target_parent: Node = get_tree().current_scene if get_tree() and get_tree().current_scene else get_parent()
+	FloatingText.spawn(target_parent, pos + Vector2(0, -20), text, icon)
 
 # --- Interaction State Management ---
 

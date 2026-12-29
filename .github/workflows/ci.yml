@@ -77,3 +77,23 @@ jobs:
 
       - name: Run gdlint
         run: gdlint .
+
+  python-tools:
+    name: Python tools validation & tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python tool test dependencies
+        run: pip install pytest pillow numpy
+
+      - name: Validate Skein narrative parity
+        run: python3 tools/validate_skein.py
+
+      - name: Run art contract unit tests
+        run: pytest tools/art_contract/tests/

@@ -35,7 +35,7 @@ var active_buildable: BuildableItem = null :
 var _unlock_rules: Dictionary = {
 	"shroom": ["mushroom_plant", "mushroom_house"],
 	"acorn": ["tree"],
-	"wood": ["barrel", "cozy_cottage"]
+	"wood": ["barrel"]
 }
 
 # Preferred hotbar slots for auto-assignment

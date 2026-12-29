@@ -31,8 +31,11 @@ const DOOR_STUCK_COMPLETE_TIMEOUT: float = 4.0
 const DOOR_PROGRESS_DISTANCE: float = 6.0
 const COTTAGE_CLEARANCE_MARGIN: float = 24.0
 
+@onready var _collision_shape: CollisionShape2D = get_node_or_null("CollisionShape2D") as CollisionShape2D
+
 var schedule_phase: SchedulePhase = SchedulePhase.NO_HOUSE
 var door_transit: DoorTransit = DoorTransit.NONE
+var _is_available: bool = true
 var _door_target: Vector2 = Vector2.ZERO
 var _door_waypoints: Array[Vector2] = []
 var _door_stuck_timer: float = 0.0
@@ -47,11 +50,16 @@ func _ready() -> void:
 	_initial_home_position = home_position
 	if TimeManager and not TimeManager.hour_changed.is_connected(_on_time_hour_changed):
 		TimeManager.hour_changed.connect(_on_time_hour_changed)
+	if TimeManager and not TimeManager.day_started.is_connected(_on_day_started):
+		TimeManager.day_started.connect(_on_day_started)
 	if TimeManager and not TimeManager.time_system_unlocked.is_connected(_on_time_unlocked):
 		TimeManager.time_system_unlocked.connect(_on_time_unlocked)
+	if TimeManager and not TimeManager.time_state_loaded.is_connected(_on_time_state_loaded):
+		TimeManager.time_state_loaded.connect(_on_time_state_loaded)
 	# Runs after SaveManager.load_game() has restored dialogue & story flags.
 	call_deferred("reconcile_intro_gift")
 	call_deferred("_sync_cottage_schedule")
+	call_deferred("_sync_availability_state")
 
 func _process(delta: float) -> void:
 	_sync_cottage_schedule()
@@ -66,12 +74,41 @@ func _process(delta: float) -> void:
 		advance_schedule_phase()
 
 func _on_time_hour_changed(_hour: int) -> void:
-	if schedule_phase != SchedulePhase.NO_HOUSE and not is_interacting:
+	_sync_availability_state()
+	if _is_available and schedule_phase != SchedulePhase.NO_HOUSE and not is_interacting:
+		_sync_schedule_to_time()
+
+func _on_day_started(_day: int, _season: int = 0, _dom: int = 0, _year: int = 0, _weekday: int = 0) -> void:
+	_sync_availability_state()
+	if _is_available and schedule_phase != SchedulePhase.NO_HOUSE and not is_interacting:
 		_sync_schedule_to_time()
 
 func _on_time_unlocked() -> void:
-	if schedule_phase != SchedulePhase.NO_HOUSE and not is_interacting:
+	_sync_availability_state()
+	if _is_available and schedule_phase != SchedulePhase.NO_HOUSE and not is_interacting:
 		_sync_schedule_to_time()
+
+func _on_time_state_loaded() -> void:
+	_sync_availability_state()
+	if _is_available and schedule_phase != SchedulePhase.NO_HOUSE and not is_interacting:
+		_sync_schedule_to_time()
+
+## Glider is available Mon-Sat (6:00 AM - 6:00 PM) and unavailable on Sundays and Fall 29 (Day 46).
+func is_available_now() -> bool:
+	if TimeManager == null or not TimeManager.is_time_active():
+		return true
+	if TimeManager.is_parents_absence_day():
+		return false
+	if TimeManager.is_sunday():
+		return false
+	return true
+
+func _sync_availability_state() -> void:
+	var should_be_present: bool = is_available_now()
+	_is_available = should_be_present
+	if not should_be_present:
+		cancel_door_transit()
+	set_present(should_be_present, _collision_shape, door_transit == DoorTransit.NONE)
 
 func _sync_schedule_to_time() -> void:
 	if not TimeManager or not TimeManager.is_time_active():
@@ -154,6 +191,11 @@ func is_scheduled_indoors() -> bool:
 	return schedule_phase == SchedulePhase.EVENING_INDOORS
 
 func get_schedule_label() -> String:
+	if TimeManager and TimeManager.is_time_active():
+		if TimeManager.is_parents_absence_day():
+			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_AWAY", "Away Today") if SkeinManager else "Away Today"
+		if TimeManager.is_sunday():
+			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_SUNDAY", "Unavailable (Sunday)") if SkeinManager else "Unavailable (Sunday)"
 	match schedule_phase:
 		SchedulePhase.MORNING_MEADOW:
 			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_MORNING", "Morning — Cottage Yard") if SkeinManager else "Morning — Cottage Yard"
@@ -286,7 +328,7 @@ func _clear_door_transit() -> void:
 		state_machine.set_physics_process(true)
 		state_machine.set_process(true)
 		if not is_interacting and state_machine.current_state:
-			state_machine._on_transition_requested(state_machine.current_state, "idle")
+			state_machine.transition_to("idle")
 
 
 func enter_interior(walk_rect: Rect2, spawn_pos: Vector2) -> void:
@@ -345,6 +387,8 @@ func handle_action(action_id: String) -> void:
 		super.handle_action(action_id)
 
 func interact() -> void:
+	if not is_available_now():
+		return
 	var is_first_interaction: bool = false
 	if intro_dialogue and not DialogueManager.has_shown(intro_dialogue.dialogue_id):
 		is_first_interaction = true
@@ -364,7 +408,7 @@ func interact() -> void:
 		interact_prompt.hide_prompt()
 
 	is_interacting = true
-	state_machine._on_transition_requested(state_machine.current_state, "talk")
+	state_machine.transition_to("talk")
 	interaction_started.emit()
 
 	var player: Node = get_tree().get_first_node_in_group("player")

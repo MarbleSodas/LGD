@@ -49,22 +49,41 @@ func start_dialogue(resource: DialogueResource) -> void:
 
 	# Capability-gated Skein auto-routing (D2 Option A): falls back cleanly to
 	# DialogueResource for legacy tests using FakeDialogueBox or unmigrated flows.
-	if (
-		not resource.dialogue_id.is_empty()
-		and SkeinManager
-		and SkeinManager.has_flow(resource.dialogue_id)
-		and dialogue_box.has_method("show_skein_beat")
-	):
-		if start_skein_flow(resource.dialogue_id, resource.portrait):
-			return
+	if _try_start_skein_flow_for_resource(resource, true, true):
+		return
 
 	is_dialogue_active = true
 	current_resource = resource
 	if resource.dialogue_id != "":
 		shown_dialogues[resource.dialogue_id] = true
-	emit_signal("dialogue_started")
+	dialogue_started.emit()
 	
 	dialogue_box.open(resource)
+
+
+func _try_start_skein_flow_for_resource(
+	resource: DialogueResource, animate: bool, emit_start: bool
+) -> bool:
+	if (
+		resource.dialogue_id.is_empty()
+		or not SkeinManager
+		or not SkeinManager.has_flow(resource.dialogue_id)
+		or not dialogue_box.has_method("show_skein_beat")
+	):
+		return false
+	if emit_start:
+		return start_skein_flow(resource.dialogue_id, resource.portrait)
+	var story: SkeinStory = SkeinManager.create_story(resource.dialogue_id)
+	if story == null or not story.last_error.is_empty():
+		return false
+	current_resource = null
+	_active_skein_story = story
+	_active_skein_flow_id = resource.dialogue_id
+	_skein_beat_index = 0
+	_skein_fallback_portrait = resource.portrait
+	shown_dialogues[resource.dialogue_id] = true
+	_present_skein_beat(_active_skein_story.start(), animate)
+	return true
 
 
 func start_skein_flow(flow_id_or_name: String, fallback_portrait: Texture2D = null) -> bool:
@@ -87,7 +106,7 @@ func start_skein_flow(flow_id_or_name: String, fallback_portrait: Texture2D = nu
 	_skein_fallback_portrait = fallback_portrait
 	if not flow_id_or_name.is_empty():
 		shown_dialogues[flow_id_or_name] = true
-	emit_signal("dialogue_started")
+	dialogue_started.emit()
 
 	var beat: Dictionary = _active_skein_story.start()
 	_present_skein_beat(beat, true)
@@ -155,7 +174,7 @@ func start_custom(speaker: String, portrait: Texture2D) -> void:
 	if not dialogue_box: return
 	
 	is_dialogue_active = true
-	emit_signal("dialogue_started")
+	dialogue_started.emit()
 	dialogue_box.open_custom(speaker, portrait)
 
 func close_dialogue() -> void:
@@ -168,7 +187,7 @@ func close_dialogue() -> void:
 	_skein_beat_index = 0
 	_skein_fallback_portrait = null
 	dialogue_box.close()
-	emit_signal("dialogue_finished")
+	dialogue_finished.emit()
 
 func is_active() -> bool:
 	return is_dialogue_active
@@ -191,7 +210,7 @@ func _on_choice_selected(choice: DialogueChoice) -> void:
 	if choice.set_flag != "" and GameState:
 		GameState.set_flag(choice.set_flag, true)
 	
-	emit_signal("choice_selected", choice)
+	choice_selected.emit(choice)
 	
 	if choice.next_dialogue is DialogueResource:
 		_continue_dialogue(choice.next_dialogue)
@@ -208,22 +227,8 @@ func _continue_dialogue(resource: DialogueResource) -> void:
 		push_error("DialogueManager: No dialogue box registered!")
 		return
 
-	if (
-		not resource.dialogue_id.is_empty()
-		and SkeinManager
-		and SkeinManager.has_flow(resource.dialogue_id)
-		and dialogue_box.has_method("show_skein_beat")
-	):
-		var story: SkeinStory = SkeinManager.create_story(resource.dialogue_id)
-		if story != null and story.last_error.is_empty():
-			current_resource = null
-			_active_skein_story = story
-			_active_skein_flow_id = resource.dialogue_id
-			_skein_beat_index = 0
-			_skein_fallback_portrait = resource.portrait
-			shown_dialogues[resource.dialogue_id] = true
-			_present_skein_beat(_active_skein_story.start(), false)
-			return
+	if _try_start_skein_flow_for_resource(resource, false, false):
+		return
 	
 	current_resource = resource
 	if resource.dialogue_id != "":
@@ -231,7 +236,7 @@ func _continue_dialogue(resource: DialogueResource) -> void:
 	dialogue_box.open(resource, false)
 
 func _on_line_started(index: int) -> void:
-	emit_signal("line_started", index)
+	line_started.emit(index)
 	
 	if current_resource and index >= 0 and index < current_resource.entries.size():
 		var entry = current_resource.entries[index]

@@ -36,8 +36,8 @@ func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("ui_accept"):
 		if name_input.has_focus():
-			accept_event()
+			get_viewport().set_input_as_handled()
 			_on_create_pressed()
 	elif event.is_action_pressed("ui_cancel"):
-		accept_event()
+		get_viewport().set_input_as_handled()
 		_on_cancel_pressed()

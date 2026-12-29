@@ -326,7 +326,7 @@ func test_save_and_load_data_roundtrip() -> void:
 	_rat.global_position = Vector2.ZERO
 	_rat.current_task = RatAssistant.TaskType.NONE
 	_rat.target_coords = Vector2i.ZERO
-	_rat.state_machine._on_transition_requested(_rat.state_machine.current_state, "idle")
+	_rat.state_machine.transition_to("idle")
 	_rat.load_save_data(data)
 	await get_tree().process_frame
 	assert_eq(_rat.inventory.items, {"shroom": 3})

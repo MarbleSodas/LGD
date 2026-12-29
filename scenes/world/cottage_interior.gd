@@ -224,7 +224,12 @@ func open_calendar() -> void:
 
 
 func request_basement() -> void:
-	_spawn_feedback("Basement Hatch — Kevin's Workshop", basement_area.global_position + Vector2(0.0, -36.0))
+	var workshop_name: String = (
+		"Kevin's Workshop"
+		if (GameState and GameState.get_flag("tinkerer_name_revealed"))
+		else "The Tinkerer's Workshop"
+	)
+	_spawn_feedback("Basement Hatch — %s" % workshop_name, basement_area.global_position + Vector2(0.0, -36.0))
 	basement_requested.emit()
 
 
@@ -311,12 +316,4 @@ func _play_save_pulse() -> void:
 func _spawn_feedback(message: String, world_pos: Vector2) -> void:
 	if not is_inside_tree():
 		return
-	var popup: Control = FLOATING_TEXT_SCENE.instantiate() as Control
-	if not popup:
-		return
-	add_child(popup)
-	popup.global_position = world_pos
-	if popup.has_method("set_content"):
-		popup.set_content(message, null)
-	elif popup.has_method("set_text_content"):
-		popup.set_text_content(message)
+	FloatingText.spawn(self, world_pos, message)

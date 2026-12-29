@@ -395,18 +395,9 @@ func plant_item_at(coords: Vector2i, buildable_id: String) -> bool:
 	return true
 
 func _get_footprint_offsets(item: BuildableItem) -> Array[Vector2i]:
-	var offsets: Array[Vector2i] = []
-	if not item: return [Vector2i.ZERO]
-	
-	var size = item.footprint_size
-	var half_x = size.x / 2
-	var half_y = size.y / 2
-	
-	for x in range(-half_x, -half_x + size.x):
-		for y in range(-half_y, -half_y + size.y):
-			offsets.append(Vector2i(x, y))
-			
-	return offsets
+	if not item:
+		return [Vector2i.ZERO]
+	return item.get_footprint_offsets()
 
 # --- Save / Load ---
 

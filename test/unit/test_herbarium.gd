@@ -164,3 +164,19 @@ func test_glider_busy_skein_one_time_event_and_tier3_auto_skip() -> void:
 	var beat2: Dictionary = story2.start()
 	assert_eq(String(beat2.get("kind", "")), "choice")
 	assert_gte((beat2.get("choices", []) as Array).size(), 2)
+
+
+func test_tinkerer_name_stays_hidden_until_revealed_and_schedules_match_gdd() -> void:
+	var tinkerer_entry: Dictionary = HerbariumManager.get_entry("npc_kevin")
+	assert_eq(HerbariumManager.get_entry_title(tinkerer_entry), "The Tinkerer")
+	GameState.set_flag("tinkerer_name_revealed", true)
+	assert_eq(HerbariumManager.get_entry_title(tinkerer_entry), "Kevin")
+
+	var glider_sched: String = HerbariumManager.get_live_schedule_text("npc_glider")
+	assert_string_contains(glider_sched, "6:00 AM – 6:00 PM")
+	var bucee_pre: String = HerbariumManager.get_live_schedule_text("npc_bucee")
+	assert_string_contains(bucee_pre, "2:00 PM – 6:00 PM")
+	assert_string_contains(bucee_pre, "Spring 17")
+	GameState.set_flag("bucee_car_sold", true)
+	var bucee_post: String = HerbariumManager.get_live_schedule_text("npc_bucee")
+	assert_string_contains(bucee_post, "3:00 PM – 6:00 PM")

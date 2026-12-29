@@ -825,7 +825,7 @@
         "subtitle": "Chapter: Mid-Game Ring • Reward: +4 Inventory Slots",
         "description": "Memory Echo: Dad jogging beside Vera's wobbly bicycle, promising he'll trade his car for two wheels too once the weather turns crisp.",
         "post_elias_description": "",
-        "hint": "Discover Bucee's Store and experience Bucee's Day 30 Car Sale.",
+        "hint": "Discover Bucee's Store and experience Bucee's Car Sale.",
         "source": "Chapter Reward: +4 Inventory Slots & Metal Parts recipe.",
         "reward_label": "+4 Inventory Slots"
       }
@@ -950,11 +950,11 @@
         "entry_id": "npc_bucee",
         "tab": "people",
         "title": "Bucee",
-        "subtitle": "Beaver Shopkeeper • Birthday: March 17 (3/17)",
-        "description": "A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise developer-style notes tucked across the island. Switches to commuting by bike and metro on Day 30.",
+        "subtitle": "Beaver Shopkeeper • Birthday: Spring 17",
+        "description": "A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise developer-style notes tucked across the island. Later switches to commuting by bike and metro.",
         "post_elias_description": "",
         "hint": "Arrives in the meadow after you complete Q5: The Processor.",
-        "source": "Weekdays 5–10 PM (6–10 PM Day 30+); Weekends/Holidays 7 AM–9 PM. Keepsake: Refactor Patch (+15% Processor speed).",
+        "source": "Weekdays: 2:00 PM – 6:00 PM (3:00 PM – 6:00 PM after Car Sale); Weekends / Holidays / Spring 17: 7:00 AM – 5:00 PM. Keepsake: Refactor Patch (+15% Processor speed).",
         "reward_label": ""
       }
     },
@@ -969,7 +969,7 @@
         "subtitle": "Little Brother • Arrives: First Hallow's Eve",
         "description": "The meadow's first human visitor—Vera's newborn younger brother, arriving on the first Hallow's Eve. Grows over time in Elias's Playground with Protection Battler and Companion Chess.",
         "post_elias_description": "",
-        "hint": "Arrives at the first Hallow's Eve event after Glider & Bucee's 2-day absence.",
+        "hint": "Arrives at the first Hallow's Eve event after Glider & Bucee's 1-day absence.",
         "source": "Elias's Playground (All Day). Keepsake: Paper Crown (Bonus Sibling EXP).",
         "reward_label": ""
       }
@@ -982,22 +982,22 @@
         "entry_id": "npc_glider",
         "tab": "people",
         "title": "Glider",
-        "subtitle": "Guide & Caretaker • Birthday: June 15 (6/15)",
+        "subtitle": "Guide & Caretaker • Birthday: Summer 15",
         "description": "Warm, gentle, and endlessly patient. Glider greets Vera in the meadow, teaches her how to grow wishes, and gifts her this very Herbarium once the Mushroom Cottage stands.",
         "post_elias_description": "",
         "hint": "Speak with Glider in the Sanctuary Meadow.",
-        "source": "Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays). Keepsake: Nurse's Thermos.",
+        "source": "Mon–Sat: 6:00 AM – 6:00 PM (Unavailable Sundays). Keepsake: Nurse's Thermos.",
         "reward_label": ""
       }
     },
     "Journal_npc_kevin": {
       "id": "69c4ff6f-47a7-5ce1-b83b-628498e5df6d",
-      "name": "Kevin",
+      "name": "The Tinkerer",
       "template": "JournalEntry",
       "values": {
         "entry_id": "npc_kevin",
         "tab": "people",
-        "title": "Kevin",
+        "title": "The Tinkerer",
         "subtitle": "Basement Tinkerer • Cottage Basement",
         "description": "The resident inventor working six steps beneath the Mushroom Cottage. Crafts global Mouse Helper upgrades, Spore-Pouch Logistics, and player augments.",
         "post_elias_description": "",
@@ -1047,7 +1047,7 @@
         "tab": "structures",
         "title": "Cottage Basement",
         "subtitle": "Workshop • 6 Steps Down",
-        "description": "A snug underground workshop beneath the Mushroom Cottage where Kevin tinkers with player augments and global Mouse Helper upgrades.",
+        "description": "A snug underground workshop beneath the Mushroom Cottage where the Tinkerer works on player augments and global Mouse Helper upgrades.",
         "post_elias_description": "",
         "hint": "Step through the interior basement door inside the Mushroom Cottage.",
         "source": "Accessed inside the Mushroom Cottage (6 steps down).",
@@ -1113,8 +1113,8 @@
         "subtitle": "Structure • Home Base (5×3)",
         "description": "Vera and Glider's warm woodland home. Houses the wall calendar, outdoor taskboard, a cozy bed for manual saves, and the interior door leading 6 steps down to the Cottage Basement.",
         "post_elias_description": "",
-        "hint": "Build the Mushroom Cottage (30 Wood, 20 Shrooms) for Glider's Q4 quest.",
-        "source": "Build Cost: 30 Wood, 20 Shrooms (Max 1 per world).",
+        "hint": "Build the Mushroom Cottage (30 Wood, 20 Shrooms, 100 Dandelion Tufts) for Glider's Q4 quest.",
+        "source": "Build Cost: 30 Wood, 20 Shrooms, 100 Dandelion Tufts (Max 1 per world).",
         "reward_label": ""
       }
     },
@@ -1658,7 +1658,7 @@
       "template": "UIString",
       "values": {
         "key": "UI_HERBARIUM_SCHED_BUCEE_BIKE",
-        "text": "Weekdays: 6:00 PM – 10:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM",
+        "text": "Weekdays: 3:00 PM – 6:00 PM (Bike & Metro)\nWeekends / Holidays / Birthday (Spring 17): 7:00 AM – 5:00 PM",
         "context": "Herbarium live schedule for Bucee after car sale"
       }
     },
@@ -1668,7 +1668,7 @@
       "template": "UIString",
       "values": {
         "key": "UI_HERBARIUM_SCHED_BUCEE_CAR",
-        "text": "Weekdays: 5:00 PM – 10:00 PM\nWeekends / Holidays / Birthday (3/17): 7:00 AM – 9:00 PM",
+        "text": "Weekdays: 2:00 PM – 6:00 PM\nWeekends / Holidays / Birthday (Spring 17): 7:00 AM – 5:00 PM",
         "context": "Herbarium live schedule for Bucee before car sale"
       }
     },
@@ -1688,7 +1688,7 @@
       "template": "UIString",
       "values": {
         "key": "UI_HERBARIUM_SCHED_GLIDER",
-        "text": "Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays)",
+        "text": "Mon–Sat: 6:00 AM – 6:00 PM (Unavailable Sundays)",
         "context": "Herbarium live schedule base for Glider"
       }
     },
@@ -3463,7 +3463,7 @@
           "id": "a73ada8c-88f9-539d-90c9-4ca7c1a0f1fe",
           "type": "dialogue",
           "speaker": "Glider",
-          "text": "So you found Kevin down those six steps! He's been tinkering in the Cottage Basement longer than I can remember. If anyone can figure out how to help your Mouse Helpers carry more, it's him.",
+          "text": "So you found the Tinkerer down those six steps! He's been tinkering in the Cottage Basement longer than I can remember. If anyone can figure out how to help your Mouse Helpers carry more, it's him.",
           "line": "GLIDER_BUSY_KEVIN",
           "next": [],
           "end": true
@@ -3924,7 +3924,7 @@
           "id": "c16ea407-a420-56af-aa95-306c05249a87",
           "type": "dialogue",
           "speaker": "Bucee",
-          "text": "Hey, kiddo! Everything's running smoothly around the meadow. Holler if you need a hand.",
+          "text": "Hey, kiddo! Everything seems to be running smoothly around the meadow. Holler if you need a hand.",
           "line": "BUCEE_GREETING_01",
           "next": [],
           "start": true,
@@ -4269,6 +4269,15 @@
         "8ba9f406-f63b-5f3b-adf0-116c7de32cc1"
       ],
       "nodes": {
+        "7f91e302-8e97-5317-8f7e-440a8e2b83a1": {
+          "id": "7f91e302-8e97-5317-8f7e-440a8e2b83a1",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Help me put up Bucee's Store and I'll keep the shelves stocked every morning. Deterministic inventory, guaranteed!",
+          "line": "BUCEE_STORE_START_02",
+          "next": [],
+          "end": true
+        },
         "8ba9f406-f63b-5f3b-adf0-116c7de32cc1": {
           "id": "8ba9f406-f63b-5f3b-adf0-116c7de32cc1",
           "type": "dialogue",
@@ -4279,15 +4288,6 @@
             "7f91e302-8e97-5317-8f7e-440a8e2b83a1"
           ],
           "start": true
-        },
-        "7f91e302-8e97-5317-8f7e-440a8e2b83a1": {
-          "id": "7f91e302-8e97-5317-8f7e-440a8e2b83a1",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Help me put up Bucee's Store and I'll keep the shelves stocked every morning. Deterministic inventory, guaranteed!",
-          "line": "BUCEE_STORE_START_02",
-          "next": [],
-          "end": true
         }
       }
     },

@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var taskboard_panel: Control = get_node_or_null("TaskboardPanel") as Control
 @onready var calendar_panel: Control = get_node_or_null("CalendarPanel") as Control
 @onready var herbarium_panel: Control = get_node_or_null("HerbariumPanel") as Control
+@onready var bucees_store_menu: Control = get_node_or_null("BuceesStoreMenu") as Control
 @onready var pause_menu: Control = $PauseMenu
 @onready var dimming_layer: ColorRect = $DimmingLayer
 
@@ -59,6 +60,10 @@ func close_topmost() -> bool:
 
 	if _is_open(processor_menu):
 		processor_menu.call("close")
+		return true
+
+	if _is_open(bucees_store_menu):
+		bucees_store_menu.call("close")
 		return true
 
 	if rat_manager_panel and rat_manager_panel.visible:

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c8herbariumpnl"]
+[gd_scene format=3 uid="uid://yr4xsux6dxxp"]
 
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://ui/components/herbarium_panel.gd" id="2_script"]

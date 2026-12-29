@@ -210,8 +210,8 @@ static func get_entries() -> Array[Dictionary]:
 				"Vera and Glider's warm woodland home. Houses the wall calendar, outdoor taskboard, "
 				+ "a cozy bed for manual saves, and the interior door leading 6 steps down to the Cottage Basement."
 			),
-			"hint": "Build the Mushroom Cottage (30 Wood, 20 Shrooms) for Glider's Q4 quest.",
-			"source": "Build Cost: 30 Wood, 20 Shrooms (Max 1 per world).",
+			"hint": "Build the Mushroom Cottage (30 Wood, 20 Shrooms, 100 Dandelion Tufts) for Glider's Q4 quest.",
+			"source": "Build Cost: 30 Wood, 20 Shrooms, 100 Dandelion Tufts (Max 1 per world).",
 			"links": ["mat_wood", "mat_shroom", "npc_glider", "struct_cottage_basement"],
 		},
 		{
@@ -219,7 +219,7 @@ static func get_entries() -> Array[Dictionary]:
 			"tab": TAB_STRUCTURES,
 			"title": "Cottage Basement",
 			"subtitle": "Workshop • 6 Steps Down",
-			"description": "A snug underground workshop beneath the Mushroom Cottage where Kevin tinkers with player augments and global Mouse Helper upgrades.",
+			"description": "A snug underground workshop beneath the Mushroom Cottage where the Tinkerer works on player augments and global Mouse Helper upgrades.",
 			"hint": "Step through the interior basement door inside the Mushroom Cottage.",
 			"source": "Accessed inside the Mushroom Cottage (6 steps down).",
 			"links": ["struct_mushroom_cottage", "npc_kevin"],
@@ -332,33 +332,37 @@ static func get_entries() -> Array[Dictionary]:
 			"id": "npc_glider",
 			"tab": TAB_PEOPLE,
 			"title": "Glider",
-			"subtitle": "Guide & Caretaker • Birthday: June 15 (6/15)",
+			"subtitle": "Guide & Caretaker • Birthday: Summer 15",
 			"icon_path": "res://resources/ui/glider_portrait.tres",
 			"description": (
 				"Warm, gentle, and endlessly patient. Glider greets Vera in the meadow, teaches her "
 				+ "how to grow wishes, and gifts her this very Herbarium once the Mushroom Cottage stands."
 			),
 			"hint": "Speak with Glider in the Sanctuary Meadow.",
-			"source": "Mon–Sat: 7:00 AM – 10:00 PM (Unavailable Sundays). Keepsake: Nurse's Thermos.",
+			"source": "Mon–Sat: 6:00 AM – 6:00 PM (Unavailable Sundays). Keepsake: Nurse's Thermos.",
 			"links": ["struct_mushroom_cottage", "mem_01", "mem_02"],
 		},
 		{
 			"id": "npc_bucee",
 			"tab": TAB_PEOPLE,
 			"title": "Bucee",
-			"subtitle": "Beaver Shopkeeper • Birthday: March 17 (3/17)",
+			"subtitle": "Beaver Shopkeeper • Birthday: Spring 17",
 			"description": (
 				"A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise "
-				+ "developer-style notes tucked across the island. Switches to commuting by bike and metro on Day 30."
+				+ "developer-style notes tucked across the island. Later switches to commuting by bike and metro."
 			),
 			"hint": "Arrives in the meadow after you complete Q5: The Processor.",
-			"source": "Weekdays 5–10 PM (6–10 PM Day 30+); Weekends/Holidays 7 AM–9 PM. Keepsake: Refactor Patch (+15% Processor speed).",
+			"source": (
+				"Weekdays: 2:00 PM – 6:00 PM (3:00 PM – 6:00 PM after Car Sale); "
+				+ "Weekends / Holidays / Spring 17: 7:00 AM – 5:00 PM. "
+				+ "Keepsake: Refactor Patch (+15% Processor speed)."
+			),
 			"links": ["struct_bucees_store", "struct_processor", "mem_03", "mem_04"],
 		},
 		{
 			"id": "npc_kevin",
 			"tab": TAB_PEOPLE,
-			"title": "Kevin",
+			"title": "The Tinkerer",
 			"subtitle": "Basement Tinkerer • Cottage Basement",
 			"description": (
 				"The resident inventor working six steps beneath the Mushroom Cottage. Crafts global "
@@ -377,7 +381,7 @@ static func get_entries() -> Array[Dictionary]:
 				"The meadow's first human visitor—Vera's newborn younger brother, arriving on the "
 				+ "first Hallow's Eve. Grows over time in Elias's Playground with Protection Battler and Companion Chess."
 			),
-			"hint": "Arrives at the first Hallow's Eve event after Glider & Bucee's 2-day absence.",
+			"hint": "Arrives at the first Hallow's Eve event after Glider & Bucee's 1-day absence.",
 			"source": "Elias's Playground (All Day). Keepsake: Paper Crown (Bonus Sibling EXP).",
 			"links": ["mem_08", "mem_09"],
 		},
@@ -447,7 +451,7 @@ static func get_entries() -> Array[Dictionary]:
 			"title": "4. Two Wheels in the Driveway",
 			"subtitle": "Chapter: Mid-Game Ring • Reward: +4 Inventory Slots",
 			"description": "Memory Echo: Dad jogging beside Vera's wobbly bicycle, promising he'll trade his car for two wheels too once the weather turns crisp.",
-			"hint": "Discover Bucee's Store and experience Bucee's Day 30 Car Sale.",
+			"hint": "Discover Bucee's Store and experience Bucee's Car Sale.",
 			"source": "Chapter Reward: +4 Inventory Slots & Metal Parts recipe.",
 			"required_entries": ["struct_bucees_store"],
 			"required_flags": ["bucee_car_sold"],

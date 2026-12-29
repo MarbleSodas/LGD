@@ -61,6 +61,7 @@ const START_DAY_OF_MONTH: int = 15
 const START_WEEKDAY: int = Weekday.MONDAY
 
 ## Canonical Year 1 milestone day numbers (1-indexed).
+const PRE_ABSENCE_WINDOW_START_DAY: int = 43 # Fall 26, Year 1 (days leading up to Fall 29)
 const PARENTS_ABSENCE_DAY: int = 46 # Fall 29, Year 1
 const ELIAS_ARRIVAL_DAY: int = 47 # Fall 30, Year 1
 
@@ -87,6 +88,10 @@ var _custom_events: Dictionary = {}
 ## Tracks triggered event keys ("event_id@day_number") so events fire once per occurrence.
 var _triggered_events: Dictionary = {}
 
+var _cached_event_defs: Array[Dictionary] = []
+var _event_cache_key: Array = []
+var _event_cache_version: int = 0
+
 var _last_emitted_hour: int = START_HOUR
 var _last_emitted_minute: int = 0
 
@@ -96,11 +101,19 @@ func _ready() -> void:
 		QuestManager.quest_completed.connect(_on_quest_completed)
 	if GameState and not GameState.flag_changed.is_connected(_on_flag_changed):
 		GameState.flag_changed.connect(_on_flag_changed)
+	if SkeinManager and SkeinManager.has_signal("reloaded") and not SkeinManager.reloaded.is_connected(_invalidate_event_cache):
+		SkeinManager.reloaded.connect(_invalidate_event_cache)
 	reconcile_unlock_state()
 
 
+func _invalidate_event_cache() -> void:
+	_event_cache_version += 1
+	_cached_event_defs.clear()
+	_event_cache_key.clear()
+
+
 func _process(delta: float) -> void:
-	if not should_advance_time():
+	if not _should_advance_time():
 		return
 	advance_real_seconds(delta * time_scale)
 
@@ -111,7 +124,7 @@ func is_time_active() -> bool:
 
 
 ## Returns true when time should tick forward during gameplay frames.
-func should_advance_time() -> bool:
+func _should_advance_time() -> bool:
 	if not is_unlocked or is_time_paused or time_scale <= 0.0:
 		return false
 	if DialogueManager and DialogueManager.is_active():
@@ -138,6 +151,7 @@ func unlock_time_system() -> void:
 
 	time_system_unlocked.emit()
 	_trigger_events_for_current_day()
+	_reconcile_milestone_flags()
 
 
 ## Checks QuestManager / GameState to ensure saves with a completed main arc unlock time.
@@ -214,6 +228,7 @@ func set_day(day_number: int, emit_signals: bool = true) -> void:
 		hour_changed.emit(START_HOUR)
 		if is_unlocked:
 			_trigger_events_for_current_day()
+			_reconcile_milestone_flags()
 
 
 func get_hour() -> int:
@@ -225,7 +240,7 @@ func get_minute() -> int:
 
 
 ## Returns 0.0 at 6:00 AM and 1.0 at 6:00 PM.
-func get_day_progress() -> float:
+func _get_day_progress() -> float:
 	return clampf((minutes_of_day - START_MINUTE_OF_DAY) / MINUTES_PER_DAY, 0.0, 1.0)
 
 
@@ -277,7 +292,7 @@ func get_short_date(day_number: int = -1) -> String:
 func get_daytime_tint() -> Color:
 	if not is_unlocked:
 		return Color.WHITE
-	var progress: float = get_day_progress()
+	var progress: float = _get_day_progress()
 	var morning_tint := Color(1.0, 0.97, 0.92, 1.0)
 	var midday_tint := Color(1.0, 1.0, 1.0, 1.0)
 	var golden_tint := Color(1.0, 0.93, 0.84, 1.0)
@@ -321,7 +336,7 @@ func get_date_for_day(day_number: int) -> Dictionary:
 	}
 
 
-func is_weekend(day_number: int = -1) -> bool:
+func _is_weekend(day_number: int = -1) -> bool:
 	var info: Dictionary = get_date_for_day(current_day if day_number < 1 else day_number)
 	var wd: int = int(info["weekday"])
 	return wd == Weekday.SATURDAY or wd == Weekday.SUNDAY
@@ -333,6 +348,25 @@ func is_holiday(day_number: int = -1) -> bool:
 		if str(ev.get("category", "")) == "holiday":
 			return true
 	return false
+
+
+func is_sunday(day_number: int = -1) -> bool:
+	var info: Dictionary = get_date_for_day(current_day if day_number < 1 else day_number)
+	return int(info["weekday"]) == Weekday.SUNDAY
+
+
+func is_parents_absence_day(day_number: int = -1) -> bool:
+	var target_day: int = current_day if day_number < 1 else day_number
+	return target_day == PARENTS_ABSENCE_DAY
+
+
+func _is_bucee_birthday(day_number: int = -1) -> bool:
+	var info: Dictionary = get_date_for_day(current_day if day_number < 1 else day_number)
+	return int(info["season"]) == Season.SPRING and int(info["day_of_month"]) == 17
+
+
+func is_bucee_holiday_hours(day_number: int = -1) -> bool:
+	return _is_weekend(day_number) or is_holiday(day_number) or _is_bucee_birthday(day_number)
 
 
 # ------------------------------------------------------------------------------
@@ -350,10 +384,12 @@ func register_event(event: Dictionary) -> void:
 		push_warning("TimeManager: Cannot register event with empty id.")
 		return
 	_custom_events[event_id] = event.duplicate(true)
+	_invalidate_event_cache()
 
 
 func unregister_event(event_id: String) -> void:
 	_custom_events.erase(event_id)
+	_invalidate_event_cache()
 
 
 func has_event_triggered(event_id: String, day_number: int = -1) -> bool:
@@ -410,6 +446,11 @@ func get_upcoming_events(count: int = 5, max_lookahead_days: int = DAYS_PER_YEAR
 
 
 func _get_all_event_definitions() -> Array[Dictionary]:
+	var skein_loaded: bool = SkeinManager != null and SkeinManager.is_loaded()
+	var key: Array = [bucee_arrival_day, bucee_car_sale_day, _custom_events.size(), skein_loaded, _event_cache_version]
+	if _event_cache_key == key and not _cached_event_defs.is_empty():
+		return _cached_event_defs
+
 	var defs: Array[Dictionary] = [
 		# NPC Birthdays
 		{
@@ -536,6 +577,7 @@ func _get_all_event_definitions() -> Array[Dictionary]:
 			"category": "story",
 			"rule": "day",
 			"day_number": PARENTS_ABSENCE_DAY,
+			"hidden_until_day": true,
 		},
 		{
 			"id": "elias_arrival",
@@ -544,6 +586,7 @@ func _get_all_event_definitions() -> Array[Dictionary]:
 			"category": "milestone",
 			"rule": "day",
 			"day_number": ELIAS_ARRIVAL_DAY,
+			"hidden_until_day": true,
 		},
 	]
 
@@ -586,7 +629,9 @@ func _get_all_event_definitions() -> Array[Dictionary]:
 				if not ov_desc.is_empty():
 					ev["description"] = ov_desc
 
-	return defs
+	_cached_event_defs = defs
+	_event_cache_key = key
+	return _cached_event_defs
 
 
 func _does_event_match_date(event_def: Dictionary, info: Dictionary) -> bool:
@@ -644,6 +689,7 @@ func _rollover_to_next_day() -> void:
 	time_changed.emit(START_HOUR, 0)
 	hour_changed.emit(START_HOUR)
 	_trigger_events_for_current_day()
+	_reconcile_milestone_flags()
 
 
 func _emit_time_signals_if_changed() -> void:
@@ -680,6 +726,12 @@ func _apply_event_side_effects(event_id: String) -> void:
 				GameState.set_flag("bucee_arrived", true)
 			if not GameState.get_flag("dads_notes_unlocked"):
 				GameState.set_flag("dads_notes_unlocked", true)
+		"bucee_car_sale":
+			if not GameState.get_flag("bucee_car_sold"):
+				GameState.set_flag("bucee_car_sold", true)
+		"elias_arrival":
+			if not GameState.get_flag("elias_arrived"):
+				GameState.set_flag("elias_arrived", true)
 
 
 func _reconcile_milestone_flags() -> void:
@@ -687,6 +739,12 @@ func _reconcile_milestone_flags() -> void:
 		return
 	if bucee_arrival_day > 0 and current_day >= bucee_arrival_day:
 		_apply_event_side_effects("bucee_arrival")
+	if bucee_car_sale_day > 0 and current_day >= bucee_car_sale_day:
+		_apply_event_side_effects("bucee_car_sale")
+	if current_day >= ELIAS_ARRIVAL_DAY:
+		_apply_event_side_effects("elias_arrival")
+	var in_pre_absence: bool = current_day >= PRE_ABSENCE_WINDOW_START_DAY and current_day < PARENTS_ABSENCE_DAY
+	GameState.set_flag("pre_absence_window", in_pre_absence)
 
 
 func _event_key(event_id: String, day_number: int) -> String:

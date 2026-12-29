@@ -38,6 +38,8 @@ var _is_showing_actions: bool = false
 var _is_switching_dialogue: bool = false
 var _show_menu_after_dialogue: bool = false
 var _quest_panel: Control = null
+var _obstacle_shape: CircleShape2D = null
+var _obstacle_query: PhysicsShapeQueryParameters2D = null
 
 func _ready() -> void:
 	home_position = global_position
@@ -104,7 +106,7 @@ func interact() -> void:
 		interact_prompt.hide_prompt()
 
 	is_interacting = true
-	state_machine._on_transition_requested(state_machine.current_state, "talk")
+	state_machine.transition_to("talk")
 	interaction_started.emit()
 
 	var player = get_tree().get_first_node_in_group("player")
@@ -358,16 +360,10 @@ func _on_quest_submitted(quest_id: String) -> void:
 	_resume_interaction_for_dialogue()
 
 	if completed_quest and completed_quest.reward_dialogue_id != "":
-		var d_path: String = "res://resources/dialogues/" + completed_quest.reward_dialogue_id + ".tres"
-		if ResourceLoader.exists(d_path):
-			var res: DialogueResource = load(d_path) as DialogueResource
-			if res:
-				_start_dialogue(res)
-			else:
-				push_error("NPCBase: Reward dialogue is not a DialogueResource: " + d_path)
-				_end_interaction()
+		var res: DialogueResource = _load_dialogue_by_id(completed_quest.reward_dialogue_id)
+		if res:
+			_start_dialogue(res)
 		else:
-			push_error("NPCBase: Missing reward dialogue: " + d_path)
 			_end_interaction()
 	else:
 		_end_interaction()
@@ -395,7 +391,7 @@ func _resume_interaction_for_dialogue() -> void:
 	if interact_prompt:
 		interact_prompt.hide_prompt()
 	if state_machine and state_machine.current_state:
-		state_machine._on_transition_requested(state_machine.current_state, "talk")
+		state_machine.transition_to("talk")
 
 func _end_interaction() -> void:
 	is_interacting = false
@@ -403,7 +399,7 @@ func _end_interaction() -> void:
 	if DialogueManager.dialogue_finished.is_connected(_on_dialogue_finished):
 		DialogueManager.dialogue_finished.disconnect(_on_dialogue_finished)
 	interaction_ended.emit()
-	state_machine._on_transition_requested(state_machine.current_state, "idle")
+	state_machine.transition_to("idle")
 
 	if is_hovered and interact_prompt:
 		interact_prompt.show_prompt()
@@ -429,14 +425,41 @@ func _is_placed_object_walkthrough(obj: Node) -> bool:
 			return false
 	return true
 
-func _is_tile_blocked_by_placed_object(pos: Vector2, allow_walkthrough_placed: bool) -> bool:
+func set_present(
+	present: bool, collision_shape: CollisionShape2D = null, enable_state_machine: bool = true
+) -> void:
+	visible = present
+	set_process(present)
+	set_physics_process(present)
+	if collision_shape:
+		collision_shape.disabled = not present
+	if present:
+		if not is_in_group("interactable"):
+			add_to_group("interactable")
+		if state_machine and enable_state_machine:
+			state_machine.set_process(true)
+			state_machine.set_physics_process(true)
+		update_animation(Vector2.ZERO)
+	else:
+		if interact_prompt:
+			interact_prompt.hide_prompt()
+		if is_in_group("interactable"):
+			remove_from_group("interactable")
+		if state_machine:
+			state_machine.set_process(false)
+			state_machine.set_physics_process(false)
+
+
+func _is_tile_blocked_by_placed_object(
+	pos: Vector2, allow_walkthrough_placed: bool, planting_system: Node = null
+) -> bool:
 	if is_indoors or not is_inside_tree():
 		return false
-	var planting_system: Node = get_tree().get_first_node_in_group("planting_system")
-	if not planting_system or not planting_system.tile_map:
+	var ps: Node = planting_system if planting_system != null else get_tree().get_first_node_in_group("planting_system")
+	if not ps or not ps.tile_map:
 		return false
-	var tile_coords: Vector2i = planting_system.tile_map.local_to_map(pos)
-	var obj: Node2D = planting_system.get_object_at(tile_coords)
+	var tile_coords: Vector2i = ps.tile_map.local_to_map(pos)
+	var obj: Node2D = ps.get_object_at(tile_coords)
 	if obj == null:
 		return false
 	if allow_walkthrough_placed and _is_placed_object_walkthrough(obj):
@@ -458,16 +481,18 @@ func is_position_walkable(pos: Vector2, allow_walkthrough_placed: bool = false) 
 	if not space_state:
 		return true
 
-	var shape := CircleShape2D.new()
-	shape.radius = OBSTACLE_CLEARANCE_RADIUS
-	var query := PhysicsShapeQueryParameters2D.new()
-	query.shape = shape
-	query.transform = Transform2D(0.0, pos)
-	query.collision_mask = OBSTACLE_COLLISION_MASK
-	query.collide_with_bodies = true
-	query.collide_with_areas = false
-	query.exclude = [get_rid()]
-	return space_state.intersect_shape(query, 1).is_empty()
+	if _obstacle_shape == null:
+		_obstacle_shape = CircleShape2D.new()
+		_obstacle_shape.radius = OBSTACLE_CLEARANCE_RADIUS
+	if _obstacle_query == null:
+		_obstacle_query = PhysicsShapeQueryParameters2D.new()
+		_obstacle_query.shape = _obstacle_shape
+		_obstacle_query.collision_mask = OBSTACLE_COLLISION_MASK
+		_obstacle_query.collide_with_bodies = true
+		_obstacle_query.collide_with_areas = false
+	_obstacle_query.transform = Transform2D(0.0, pos)
+	_obstacle_query.exclude = [get_rid()]
+	return space_state.intersect_shape(_obstacle_query, 1).is_empty()
 
 ## Returns true if a straight segment from `from_pos` to `to_pos` hits no solid obstacle
 ## and (unless `allow_walkthrough_placed` is true) crosses no player-placed objects.
@@ -493,7 +518,7 @@ func has_clear_path(from_pos: Vector2, to_pos: Vector2, allow_walkthrough_placed
 				var sample_tile: Vector2i = planting_system.tile_map.local_to_map(sample)
 				if sample_tile == start_tile:
 					continue
-				if _is_tile_blocked_by_placed_object(sample, allow_walkthrough_placed):
+				if _is_tile_blocked_by_placed_object(sample, allow_walkthrough_placed, planting_system):
 					return false
 
 	return true

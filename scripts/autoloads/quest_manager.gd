@@ -105,6 +105,11 @@ func activate_quest(quest_id: String) -> void:
 	var state = get_quest_state(quest_id)
 	if state == QuestState.ACTIVE:
 		return
+	if state == QuestState.LOCKED:
+		var quest: QuestResource = _all_quests.get(quest_id)
+		if quest and quest.are_conditions_met():
+			unlock_quest(quest_id)
+			state = get_quest_state(quest_id)
 	if state != QuestState.UNLOCKED:
 		push_warning("QuestManager: Cannot activate quest %s from state %d." % [quest_id, state])
 		return

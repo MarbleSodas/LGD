@@ -1,0 +1,63 @@
+namespace review_checklist
+
+@derive(std.Json)
+pub struct ReviewItem {
+    pub id: str
+    pub kind: str
+    pub category: str
+    pub title: str
+    pub source_path: str
+    pub preview_text: str = ""
+    pub preview_image: str = ""
+    pub content_hash: str
+    pub reviewed: bool = false
+    pub status: str = "new"
+    pub notes: str = ""
+}
+
+@derive(std.Json)
+pub struct ReviewState {
+    pub version: u64 = 1
+    pub items: Vec<ReviewItem> = []
+}
+
+@derive(Copy, std.Json)
+pub struct SyncSummary {
+    pub total: u64 = 0
+    pub unreviewed: u64 = 0
+    pub reviewed: u64 = 0
+    pub added: u64 = 0
+    pub updated: u64 = 0
+    pub removed: u64 = 0
+}
+
+@derive(std.Json)
+pub struct UpdateRequest {
+    pub id: str
+    pub reviewed: bool
+    pub notes: str = ""
+}
+
+@derive(std.Json)
+pub struct ApiStateResponse {
+    pub state: ReviewState
+    pub summary: SyncSummary
+}
+
+pub fn summarize_state(state: ReviewState, added: u64, updated: u64, removed: u64) -> SyncSummary {
+    let total = state.items.len()
+    let reviewed: u64 = 0
+    for item in state.items {
+        if item.reviewed {
+            reviewed += 1
+        }
+    }
+    SyncSummary {
+        total: total,
+        unreviewed: total - reviewed,
+        reviewed: reviewed,
+        added: added,
+        updated: updated,
+        removed: removed,
+    }
+}

@@ -50,7 +50,6 @@ MASTER_FRAMES: list[dict[str, Any]] = [
         "sections": [
             "intro_awakening",
             "glider_reveal",
-            "glider_greeting",
             "glider_q1_start",
             "glider_q1_complete",
             "glider_q2_start",
@@ -61,6 +60,7 @@ MASTER_FRAMES: list[dict[str, Any]] = [
             "glider_cottage_complete",
             "glider_q4_start",
             "glider_q4_complete",
+            "glider_greeting",
             "glider_busy",
         ],
     },

@@ -34,7 +34,7 @@
       "technicalName": "Event_christmas_day",
       "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
       "values": {
-        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Cozy hearthlight and wish snow fill the sanctuary.",
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Cozy hearthlight and hot chocolate, yum.",
         "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
         "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Christmas Day",
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "christmas_day"
@@ -437,7 +437,7 @@
       "technicalName": "Event_bucee_birthday",
       "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
       "values": {
-        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Dad's birthday! Bucee keeps holiday hours today.",
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Bucee's birthday! Bucee keeps holiday hours today.",
         "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "birthday",
         "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Bucee's Birthday",
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "bucee_birthday"
@@ -1634,7 +1634,7 @@
       "technicalName": "Event_glider_birthday",
       "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
       "values": {
-        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Celebrate Mom's birthday with a warm visit at the cottage.",
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Celebrate Glider's birthday with a warm visit at the cottage.",
         "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "birthday",
         "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Glider's Birthday",
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "glider_birthday"
@@ -2875,7 +2875,7 @@
       "technicalName": "Event_hallows_eve",
       "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
       "values": {
-        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Lanterns glow warmly along the autumn paths.",
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Lanterns glow warmly like wisps in the autumn breeze.",
         "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
         "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Hallow's Eve",
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "hallows_eve"
@@ -3214,7 +3214,7 @@
       "technicalName": "Event_bucee_arrival",
       "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
       "values": {
-        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Dad arrives on the island today with plans for Bucee's Store.",
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "Bucee arrives on the island today with plans for Bucee's Store.",
         "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "milestone",
         "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Bucee's Arrival",
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "bucee_arrival"

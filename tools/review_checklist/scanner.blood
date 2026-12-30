@@ -1,0 +1,534 @@
+namespace review_checklist
+
+pub fn normalize_slashes(p: str) -> str {
+    p.replace("\\", "/")
+}
+
+pub fn hash_bytes_hex(bytes: [u8]) -> str {
+    let digest = std.hash.blake3(bytes)
+    std.enc.hex_32(digest)
+}
+
+pub fn hash_str_hex(s: str) -> str {
+    let bytes = std.bytes.of_str(s)
+    hash_bytes_hex(bytes.view_of())
+}
+
+pub fn is_image_path(path: str) -> bool {
+    let lower = std.text.ascii_lower_str(path)
+    lower.ends_with(".png")
+        || lower.ends_with(".gif")
+        || lower.ends_with(".svg")
+        || lower.ends_with(".webp")
+        || lower.ends_with(".jpg")
+        || lower.ends_with(".jpeg")
+}
+
+fn title_case_segment(seg: str) -> str {
+    let replaced = seg.replace("_", " ").replace("-", " ")
+    let parts = replaced.split(" ")
+    let out: Vec<str> = []
+    for p in parts {
+        if !p.is_empty() {
+            let b = p.byte(0)
+            if b >= 97 && b <= 122 {
+                let head_bytes = std.bytes.Bytes.new()
+                head_bytes.push_byte(b - 32)
+                let head = head_bytes.to_str() catch { std.Malformed { .. } => p[0..1].clone() }
+                let tail = p[1..p.len()]
+                out.push("$head$tail")
+            } else {
+                out.push(p.clone())
+            }
+        }
+    }
+    std.text.join(out, " ")
+}
+
+fn art_category_for(rel_path: str) -> str {
+    if rel_path.starts_with("assets/") {
+        let rest = rel_path[7..rel_path.len()].clone()
+        let parts = rest.split("/")
+        if parts.len() > 1 {
+            let sub = title_case_segment(parts[0])
+            return "Artwork: $sub"
+        }
+    }
+    "Artwork: Other"
+}
+
+fn file_stem(rel_path: str) -> str {
+    let parts = rel_path.split("/")
+    let name = if parts.is_empty() { rel_path.clone() } else { parts[parts.len() - 1].clone() }
+    let dot_pos = name.find(".") catch { NotFound => name.len() }
+    if dot_pos == 0 {
+        return name
+    }
+    name[0..dot_pos].clone()
+}
+
+fn make_relative(root_norm: str, full_path: str) -> str {
+    let norm = normalize_slashes(full_path)
+    if norm.starts_with(root_norm) {
+        let rest = norm[root_norm.len()..norm.len()].clone()
+        if rest.starts_with("/") {
+            return rest[1..rest.len()].clone()
+        }
+        return rest
+    }
+    norm
+}
+
+fn is_ref_delimiter(b: u8) -> bool {
+    b == 34 || b == 39 || b == 41 || b == 32 || b == 9 || b == 10 || b == 13 || b == 44
+}
+
+pub fn extract_asset_image_refs(content: str, mut refs: Set<str>) {
+    let marker = "res://assets/"
+    let pos: u64 = 0
+    while pos < content.len() {
+        let found = content.find_from(marker, pos) catch { NotFound => break }
+        let start = found + 6
+        let end = start
+        while end < content.len() && !is_ref_delimiter(content.byte(end)) {
+            end += 1
+        }
+        if end > start {
+            let rel = content[start..end].clone()
+            if is_image_path(rel) {
+                refs.insert(rel)
+            }
+        }
+        pos = end
+    }
+}
+
+fn is_game_ref_source(path: str) -> bool {
+    path.ends_with(".tscn")
+        || path.ends_with(".tres")
+        || path.ends_with(".gd")
+        || path.ends_with(".theme")
+        || path.ends_with(".json")
+}
+
+fn collect_player_facing_art_refs(root_norm: str) -> Set<str> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let refs: Set<str> = Set.new()
+    let folders: Vec<str> = ["scenes", "resources", "scripts", "themes", "ui"]
+    for folder in folders {
+        let dir_path = "$root_norm/$folder"
+        if !std.sys.Fs.exists(dir_path)? {
+            continue
+        }
+        let entries = std.fs_ops.walk_dir(dir_path)?
+        for entry in entries {
+            if entry.is_dir || !is_game_ref_source(entry.path) {
+                continue
+            }
+            let content = std.sys.Fs.read_text(entry.path) catch {
+                std.Malformed { .. } => continue,
+                _ => ?,
+            }
+            extract_asset_image_refs(content, mut refs)
+        }
+    }
+    let proj = "$root_norm/project.godot"
+    if std.sys.Fs.exists(proj)? {
+        let content = std.sys.Fs.read_text(proj) catch {
+            std.Malformed { .. } => return refs,
+            _ => ?,
+        }
+        extract_asset_image_refs(content, mut refs)
+    }
+    refs
+}
+
+fn scan_player_facing_artwork(root_norm: str, mut out: Vec<ReviewItem>) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let refs = collect_player_facing_art_refs(root_norm)?
+    for rel in refs.items_view() {
+        let full_path = "$root_norm/$rel"
+        if !std.sys.Fs.exists(full_path)? {
+            continue
+        }
+        let data = std.sys.Fs.read(full_path)?
+        let digest = hash_bytes_hex(data.view_of())
+        let size_kb = (data.len() + 1023) / 1024
+        let category = art_category_for(rel)
+        let title = title_case_segment(file_stem(rel))
+        out.push(ReviewItem {
+            id: "art:$rel",
+            kind: "artwork",
+            category: category,
+            title: title,
+            source_path: rel.clone(),
+            preview_text: "${size_kb} KB",
+            preview_image: rel.clone(),
+            content_hash: digest,
+            reviewed: false,
+            status: "new",
+            notes: "",
+        })
+    }
+}
+
+/// Unescapes a quoted Godot `.tres` string literal (inside `"..."`).
+pub fn parse_tres_quoted(raw: str) -> Option<str> {
+    let trimmed = raw.trim()
+    if trimmed.len() < 2 || trimmed.byte(0) != 34 {
+        return .None
+    }
+    let buf = std.bytes.Bytes.new()
+    let i: u64 = 1
+    let len = trimmed.len()
+    while i < len {
+        let b = trimmed.byte(i)
+        if b == 92 && i + 1 < len {
+            let next = trimmed.byte(i + 1)
+            match next {
+                110 => buf.push_byte(10),
+                114 => buf.push_byte(13),
+                116 => buf.push_byte(9),
+                34 => buf.push_byte(34),
+                92 => buf.push_byte(92),
+                _ => buf.push_byte(next),
+            }
+            i += 2
+        } else if b == 34 {
+            let decoded = buf.to_str() catch { std.Malformed { .. } => return .None }
+            return .Some(decoded)
+        } else {
+            buf.push_byte(b)
+            i += 1
+        }
+    }
+    .None
+}
+
+fn extract_tres_field(line: str, key: str) -> Option<str> {
+    let prefix = "$key = "
+    if line.starts_with(prefix) {
+        let rest = line[prefix.len()..line.len()]
+        return parse_tres_quoted(rest)
+    }
+    .None
+}
+
+fn extract_ext_texture_path(content: str) -> str {
+    for line in content.lines() {
+        let t = line.trim()
+        if t.starts_with("[ext_resource") && t.contains("type=\"Texture2D\"") {
+            let marker = "path=\"res://"
+            let pos = t.find(marker) catch { NotFound => continue }
+            let after = t[(pos + marker.len())..t.len()].clone()
+            let end_q = after.find("\"") catch { NotFound => continue }
+            let res_path = after[0..end_q].clone()
+            if is_image_path(res_path) {
+                return res_path
+            }
+        }
+    }
+    ""
+}
+
+fn scan_dialogues(root_norm: str, mut out: Vec<ReviewItem>) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let dir_path = "$root_norm/resources/dialogues"
+    if !std.sys.Fs.exists(dir_path)? {
+        return
+    }
+    let entries = std.fs_ops.walk_dir(dir_path)?
+    for entry in entries {
+        if entry.is_dir || !entry.path.ends_with(".tres") {
+            continue
+        }
+        let rel = make_relative(root_norm, entry.path)
+        let content = std.sys.Fs.read_text(entry.path) catch {
+            std.Malformed { .. } => continue,
+            _ => ?,
+        }
+        let dialogue_id = file_stem(rel)
+        let speaker = ""
+        let lines: Vec<str> = []
+        let portrait = extract_ext_texture_path(content)
+
+        for raw_line in content.lines() {
+            let line = raw_line.trim()
+            if extract_tres_field(line, "dialogue_id") is .Some(v) {
+                dialogue_id = v
+            } else if extract_tres_field(line, "speaker_name") is .Some(v) {
+                speaker = v
+            } else if extract_tres_field(line, "text") is .Some(v) {
+                if !v.is_empty() {
+                    lines.push(v)
+                }
+            } else if extract_tres_field(line, "choice_text") is .Some(v) {
+                if !v.is_empty() {
+                    lines.push("[Choice] $v")
+                }
+            } else if extract_tres_field(line, "label") is .Some(v) {
+                if !v.is_empty() {
+                    lines.push("[Choice] $v")
+                }
+            }
+        }
+
+        let preview = if speaker.is_empty() {
+            std.text.join(lines, "\n\n")
+        } else {
+            let body = std.text.join(lines, "\n\n")
+            "Speaker: $speaker\n\n$body"
+        }
+        let title = if speaker.is_empty() {
+            title_case_segment(dialogue_id)
+        } else {
+            "$speaker — ${title_case_segment(dialogue_id)}"
+        }
+        let digest = hash_str_hex("$dialogue_id\n$speaker\n$preview")
+        out.push(ReviewItem {
+            id: "dialogue:$dialogue_id",
+            kind: "text",
+            category: "Dialogue",
+            title: title,
+            source_path: rel,
+            preview_text: preview,
+            preview_image: portrait,
+            content_hash: digest,
+            reviewed: false,
+            status: "new",
+            notes: "",
+        })
+    }
+}
+
+fn scan_quests(root_norm: str, mut out: Vec<ReviewItem>) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let dir_path = "$root_norm/resources/quests"
+    if !std.sys.Fs.exists(dir_path)? {
+        return
+    }
+    let entries = std.fs_ops.walk_dir(dir_path)?
+    for entry in entries {
+        if entry.is_dir || !entry.path.ends_with(".tres") {
+            continue
+        }
+        let rel = make_relative(root_norm, entry.path)
+        let content = std.sys.Fs.read_text(entry.path) catch {
+            std.Malformed { .. } => continue,
+            _ => ?,
+        }
+        let qid = file_stem(rel)
+        let title = title_case_segment(qid)
+        let desc = ""
+        let npc = ""
+        for raw_line in content.lines() {
+            let line = raw_line.trim()
+            if extract_tres_field(line, "id") is .Some(v) {
+                qid = v
+            } else if extract_tres_field(line, "title") is .Some(v) {
+                title = v
+            } else if extract_tres_field(line, "description") is .Some(v) {
+                desc = v
+            } else if extract_tres_field(line, "npc_id") is .Some(v) {
+                npc = v
+            }
+        }
+        let preview = if npc.is_empty() {
+            desc.clone()
+        } else {
+            "NPC: ${title_case_segment(npc)}\n\n$desc"
+        }
+        let digest = hash_str_hex("$qid\n$title\n$preview")
+        out.push(ReviewItem {
+            id: "quest:$qid",
+            kind: "text",
+            category: "Quest",
+            title: title,
+            source_path: rel,
+            preview_text: preview,
+            preview_image: "",
+            content_hash: digest,
+            reviewed: false,
+            status: "new",
+            notes: "",
+        })
+    }
+}
+
+struct ResourceScanSpec {
+    subdir: str
+    id_prefix: str
+    category: str
+}
+
+fn scan_named_resources(
+    root_norm: str,
+    spec: ResourceScanSpec,
+    mut out: Vec<ReviewItem>,
+) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let dir_path = "$root_norm/${spec.subdir}"
+    if !std.sys.Fs.exists(dir_path)? {
+        return
+    }
+    let entries = std.fs_ops.walk_dir(dir_path)?
+    for entry in entries {
+        if entry.is_dir || !entry.path.ends_with(".tres") {
+            continue
+        }
+        let rel = make_relative(root_norm, entry.path)
+        let content = std.sys.Fs.read_text(entry.path) catch {
+            std.Malformed { .. } => continue,
+            _ => ?,
+        }
+        let rid = file_stem(rel)
+        let display_name = title_case_segment(rid)
+        let desc = ""
+        let item_cat = ""
+        let icon = extract_ext_texture_path(content)
+
+        for raw_line in content.lines() {
+            let line = raw_line.trim()
+            if extract_tres_field(line, "id") is .Some(v) {
+                rid = v
+            } else if extract_tres_field(line, "display_name") is .Some(v) {
+                display_name = v
+            } else if extract_tres_field(line, "description") is .Some(v) {
+                desc = v
+            } else if extract_tres_field(line, "category") is .Some(v) {
+                item_cat = v
+            }
+        }
+        let preview = if item_cat.is_empty() {
+            if desc.is_empty() {
+                "Display Name: $display_name"
+            } else {
+                desc.clone()
+            }
+        } else if desc.is_empty() {
+            "Category: $item_cat"
+        } else {
+            "Category: $item_cat\n\n$desc"
+        }
+        let digest = hash_str_hex("$rid\n$display_name\n$preview")
+        out.push(ReviewItem {
+            id: "${spec.id_prefix}:$rid",
+            kind: "text",
+            category: spec.category.clone(),
+            title: display_name,
+            source_path: rel,
+            preview_text: preview,
+            preview_image: icon,
+            content_hash: digest,
+            reviewed: false,
+            status: "new",
+            notes: "",
+        })
+    }
+}
+
+fn json_str_field(v: std.json.Value, key: str) -> str {
+    let field = v.get(key) catch { NotFound => return "" }
+    match field {
+        .Str(s) => s,
+        _ => "",
+    }
+}
+
+fn scan_skein_export(root_norm: str, mut out: Vec<ReviewItem>) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let rel = "resources/narrative/lgd.game.json"
+    let full = "$root_norm/$rel"
+    if !std.sys.Fs.exists(full)? {
+        return
+    }
+    let text = std.sys.Fs.read_text(full) catch {
+        std.Malformed { .. } => return,
+        _ => ?,
+    }
+    let doc = std.json.Value.parse(text) catch {
+        std.json.Bad { .. } => return
+    }
+    let entities = doc.get("entities") catch { NotFound => return }
+    match entities {
+        .Object { keys, values } => {
+            let i: u64 = 0
+            while i < keys.len() {
+                let ent_key = keys[i].clone()
+                let ent = values[i].clone()
+                let tmpl = json_str_field(ent, "template")
+                if tmpl == "JournalEntry" || tmpl == "CalendarEvent" || tmpl == "Tip" || tmpl == "UIString" {
+                    let vals = ent.get("values") catch { NotFound => { i += 1; continue } }
+                    let ent_name = json_str_field(ent, "name")
+                    let category = match tmpl {
+                        "JournalEntry" => "Journal",
+                        "CalendarEvent" => "Calendar",
+                        "Tip" => "Tip",
+                        _ => "UI String",
+                    }
+                    let title = if ent_name.is_empty() { ent_key.clone() } else { ent_name }
+                    let preview_parts: Vec<str> = []
+                    match vals {
+                        .Object { keys: vkeys, values: vvals } => {
+                            let j: u64 = 0
+                            while j < vkeys.len() {
+                                let vk = vkeys[j].clone()
+                                match vvals[j].clone() {
+                                    .Str(vs) => {
+                                        if !vs.is_empty() {
+                                            if vk == "title" {
+                                                title = vs.clone()
+                                            }
+                                            preview_parts.push("${title_case_segment(vk)}: $vs")
+                                        }
+                                    },
+                                    _ => {},
+                                }
+                                j += 1
+                            }
+                        },
+                        _ => {},
+                    }
+                    let preview = std.text.join(preview_parts, "\n")
+                    let digest = hash_str_hex("$tmpl\n$ent_key\n$preview")
+                    out.push(ReviewItem {
+                        id: "skein:$tmpl:$ent_key",
+                        kind: "text",
+                        category: category,
+                        title: title,
+                        source_path: rel.clone(),
+                        preview_text: preview,
+                        preview_image: "",
+                        content_hash: digest,
+                        reviewed: false,
+                        status: "new",
+                        notes: "",
+                    })
+                }
+                i += 1
+            }
+        },
+        _ => {},
+    }
+}
+
+pub fn scan_workspace(repo_root: str) -> Vec<ReviewItem> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let root_norm = normalize_slashes(repo_root)
+    if root_norm.ends_with("/") && root_norm.len() > 1 {
+        root_norm = root_norm[0..(root_norm.len() - 1)].clone()
+    }
+    let items: Vec<ReviewItem> = []
+    scan_player_facing_artwork(root_norm, mut items)?
+    scan_dialogues(root_norm, mut items)?
+    scan_quests(root_norm, mut items)?
+    scan_named_resources(root_norm, ResourceScanSpec { subdir: "resources/items", id_prefix: "item", category: "Item" }, mut items)?
+    scan_named_resources(root_norm, ResourceScanSpec { subdir: "resources/buildables", id_prefix: "buildable", category: "Buildable" }, mut items)?
+    scan_skein_export(root_norm, mut items)?
+
+    items.sort_by { a, b =>
+        let c1 = a.kind.cmp(b.kind)
+        if c1 != .Equal {
+            return c1
+        }
+        let c2 = a.category.cmp(b.category)
+        if c2 != .Equal {
+            return c2
+        }
+        a.id.cmp(b.id)
+    }
+    items
+}

@@ -1,0 +1,5 @@
+Package {
+    name: "review_checklist"
+    version: "0.1.0"
+    entry: "review_checklist.main"
+}

@@ -1,0 +1,13 @@
+namespace review_checklist
+
+pub fn load_ui_html(root_norm: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let p = "$root_norm/tools/review_checklist/ui/index.html"
+    if std.sys.Fs.exists(p)? {
+        let html = std.sys.Fs.read_text(p) catch {
+            std.Malformed { .. } => "<h1>Error reading ui/index.html</h1>",
+            _ => ?,
+        }
+        return html
+    }
+    "<h1>LGD Review Checklist</h1><p>Missing tools/review_checklist/ui/index.html</p>"
+}

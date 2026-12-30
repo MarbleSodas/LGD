@@ -2856,7 +2856,6 @@
       "start": [
         "bdcd77c5-a15f-55ac-891b-b73c8a693511",
         "706d5d6a-00cb-557a-89d0-44cf9684b079",
-        "fffdd005-b308-546d-a190-267a31f2ffff",
         "9d809202-69c8-5919-878b-10712c532f18",
         "8e7b6969-97e8-568e-b68b-a6aa8b050fbf",
         "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
@@ -2867,6 +2866,7 @@
         "e90dd4ed-c163-53b1-93f5-0757d64aaa20",
         "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
         "cebc7686-d35d-5f91-84f1-c9503bf64301",
+        "fffdd005-b308-546d-a190-267a31f2ffff",
         "76547c98-286d-57ac-acf4-419e8a497c7b",
         "4361aed1-fcc2-5bae-a6b3-310d8168ada1",
         "c16ea407-a420-56af-aa95-306c05249a87",
@@ -2915,38 +2915,498 @@
         "00479274-b21b-508b-9095-3e83a52bf9bd"
       ],
       "nodes": {
-        "00479274-b21b-508b-9095-3e83a52bf9bd": {
-          "id": "00479274-b21b-508b-9095-3e83a52bf9bd",
+        "326921fd-cd60-59cc-b173-bfdd4017af02": {
+          "id": "326921fd-cd60-59cc-b173-bfdd4017af02",
           "type": "dialogue",
-          "speaker": "Glider",
-          "text": "The Dandeloon is ready, sweetheart. We stayed beside you for every quiet season we could.",
-          "line": "DANDELOON_ENDING_01",
+          "speaker": "HanaUnknown",
+          "text": "Where... am I?",
+          "line": "INTRO_AWAKENING_02",
           "next": [
-            "1a36fea0-5bba-5add-83b8-289392bf5656"
+            "b37d0507-41e4-54fd-a33f-73eb43ebfc33"
+          ]
+        },
+        "b37d0507-41e4-54fd-a33f-73eb43ebfc33": {
+          "id": "b37d0507-41e4-54fd-a33f-73eb43ebfc33",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "I was just taking a nap, where... is this?",
+          "line": "INTRO_AWAKENING_03",
+          "next": [
+            "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c"
+          ]
+        },
+        "bdcd77c5-a15f-55ac-891b-b73c8a693511": {
+          "id": "bdcd77c5-a15f-55ac-891b-b73c8a693511",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "...",
+          "line": "INTRO_AWAKENING_01",
+          "next": [
+            "326921fd-cd60-59cc-b173-bfdd4017af02"
           ],
           "start": true,
-          "tag": "section:dandeloon_ending"
+          "tag": "section:intro_awakening"
         },
-        "03a7413a-5de0-5e44-a458-752127a4401b": {
-          "id": "03a7413a-5de0-5e44-a458-752127a4401b",
+        "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c": {
+          "id": "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c",
           "type": "dialogue",
-          "speaker": "Kevin",
-          "text": "My name is Kevin. Getting to know my granddaughter down here has been the sweetest second chance.",
-          "line": "TINKERER_KEVIN_REVEAL_03",
+          "speaker": "HanaUnknown",
+          "text": "...",
+          "line": "INTRO_AWAKENING_04",
+          "next": [
+            "e254de3b-5a08-54a2-8c7f-0fbadea0949d"
+          ]
+        },
+        "e254de3b-5a08-54a2-8c7f-0fbadea0949d": {
+          "id": "e254de3b-5a08-54a2-8c7f-0fbadea0949d",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "Dad always tells me to stay calm and gather some information first. Maybe I can get some information from the Squirrel?",
+          "line": "INTRO_AWAKENING_05",
           "next": [],
           "end": true
         },
-        "03c1a7a9-ac8a-50cd-97b8-b9c563ba437c": {
-          "id": "03c1a7a9-ac8a-50cd-97b8-b9c563ba437c",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "Mind the stairs, little sprout.",
-          "line": "COTTAGE_BASEMENT_NOTE_01",
+        "2d9a97b9-050c-5d5a-8071-8cc139f06ddb": {
+          "id": "2d9a97b9-050c-5d5a-8071-8cc139f06ddb",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Command.StartQuest"
+                },
+                "op": "=",
+                "value": {
+                  "lit": "quest_getting_started"
+                }
+              }
+            ],
+            "source": "Command.StartQuest = \"quest_getting_started\""
+          },
           "next": [
-            "18ca7098-3e12-50ce-ba26-cc79c9925a76"
+            "9d809202-69c8-5919-878b-10712c532f18"
+          ]
+        },
+        "38486e2b-32fc-5611-ba1e-b818dd0ced2f": {
+          "id": "38486e2b-32fc-5611-ba1e-b818dd0ced2f",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "I’ll help you get things started around here. Let me know if you have any questions! Here are some dandelion tufts to get you started.",
+          "line": "GLIDER_REVEAL_08",
+          "next": [
+            "2d9a97b9-050c-5d5a-8071-8cc139f06ddb"
+          ],
+          "end": true
+        },
+        "62d9258d-2c96-5d16-831c-6b1574a7d699": {
+          "id": "62d9258d-2c96-5d16-831c-6b1574a7d699",
+          "type": "dialogue",
+          "speaker": "GliderUnknown",
+          "text": "Oh, sorry about that Sweetie, what’s your name?",
+          "line": "GLIDER_REVEAL_05",
+          "next": [
+            "f98b43f8-6608-538b-8de6-c35ad5227e57"
+          ]
+        },
+        "706d5d6a-00cb-557a-89d0-44cf9684b079": {
+          "id": "706d5d6a-00cb-557a-89d0-44cf9684b079",
+          "type": "dialogue",
+          "speaker": "GliderUnknown",
+          "text": "Hey Sweetie!",
+          "line": "GLIDER_REVEAL_01",
+          "next": [
+            "d500949e-595b-5cd8-87a4-bbc2256f9953"
           ],
           "start": true,
-          "tag": "section:cottage_basement_note"
+          "tag": "section:glider_reveal"
+        },
+        "7a552432-b6e4-57f7-bb90-1e02184a42bb": {
+          "id": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
+          "type": "dialogue",
+          "speaker": "GliderUnknown",
+          "text": "…",
+          "line": "GLIDER_REVEAL_03",
+          "next": [
+            "9005b662-0570-5e88-9a75-d597f6f1d0b9"
+          ]
+        },
+        "9005b662-0570-5e88-9a75-d597f6f1d0b9": {
+          "id": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "Hello?",
+          "line": "GLIDER_REVEAL_04",
+          "next": [
+            "62d9258d-2c96-5d16-831c-6b1574a7d699"
+          ]
+        },
+        "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b": {
+          "id": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
+          "type": "dialogue",
+          "speaker": "GliderUnknown",
+          "text": "Awww, that’s alright Sweetie, my name’s… Glider! Yes, Glider is my name.",
+          "line": "GLIDER_REVEAL_07",
+          "next": [
+            "38486e2b-32fc-5611-ba1e-b818dd0ced2f"
+          ]
+        },
+        "d500949e-595b-5cd8-87a4-bbc2256f9953": {
+          "id": "d500949e-595b-5cd8-87a4-bbc2256f9953",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "Oh! Um, Hi?",
+          "line": "GLIDER_REVEAL_02",
+          "next": [
+            "7a552432-b6e4-57f7-bb90-1e02184a42bb"
+          ]
+        },
+        "f98b43f8-6608-538b-8de6-c35ad5227e57": {
+          "id": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+          "type": "dialogue",
+          "speaker": "HanaUnknown",
+          "text": "I…don’t remember…",
+          "line": "GLIDER_REVEAL_06",
+          "next": [
+            "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b"
+          ]
+        },
+        "38e323be-0273-5a47-9bdd-98569846290c": {
+          "id": "38e323be-0273-5a47-9bdd-98569846290c",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Bring me 10 dandelion tufts when you have them, Sweetie. I have something for you once you're done.",
+          "line": "GLIDER_Q1_START_02",
+          "next": [],
+          "end": true
+        },
+        "9d809202-69c8-5919-878b-10712c532f18": {
+          "id": "9d809202-69c8-5919-878b-10712c532f18",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Try planting those dandelion tufts in the meadow! Once they bloom, you can harvest them over and over again.",
+          "line": "GLIDER_Q1_START_01",
+          "next": [
+            "38e323be-0273-5a47-9bdd-98569846290c"
+          ],
+          "start": true,
+          "tag": "section:glider_q1_start"
+        },
+        "6adee26c-feea-52c7-afb1-c6795436ad84": {
+          "id": "6adee26c-feea-52c7-afb1-c6795436ad84",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Here, have some shrooms to get you started on something even cozier.",
+          "line": "GLIDER_Q1_COMPLETE_02",
+          "next": [
+            "952ddc80-6991-5260-ae5e-0c63d68d6ce3"
+          ],
+          "end": true
+        },
+        "8e7b6969-97e8-568e-b68b-a6aa8b050fbf": {
+          "id": "8e7b6969-97e8-568e-b68b-a6aa8b050fbf",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Look at you go! You're a natural!",
+          "line": "GLIDER_Q1_COMPLETE_01",
+          "next": [
+            "6adee26c-feea-52c7-afb1-c6795436ad84"
+          ],
+          "start": true,
+          "tag": "section:glider_q1_complete"
+        },
+        "952ddc80-6991-5260-ae5e-0c63d68d6ce3": {
+          "id": "952ddc80-6991-5260-ae5e-0c63d68d6ce3",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Command.StartQuest"
+                },
+                "op": "=",
+                "value": {
+                  "lit": "quest_shrooms_and_helpers"
+                }
+              }
+            ],
+            "source": "Command.StartQuest = \"quest_shrooms_and_helpers\""
+          },
+          "next": [
+            "2dbeb5a9-bb14-54e3-b653-3c98cccfb663"
+          ]
+        },
+        "11d8eaf5-0923-5284-961a-47bf936304a3": {
+          "id": "11d8eaf5-0923-5284-961a-47bf936304a3",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "So, let's get to work on making a home for them, 50 shrooms should do to build a Mushroom House. I'm sure they'll love it!",
+          "line": "GLIDER_Q2_START_02",
+          "next": [],
+          "end": true
+        },
+        "2dbeb5a9-bb14-54e3-b653-3c98cccfb663": {
+          "id": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "I heard there were some rats around here who are willing to lend a helping hand as long as you can give them a home.",
+          "line": "GLIDER_Q2_START_01",
+          "next": [
+            "11d8eaf5-0923-5284-961a-47bf936304a3"
+          ],
+          "start": true,
+          "tag": "section:glider_q2_start"
+        },
+        "22792054-e611-524b-a860-8ec97c90f0e0": {
+          "id": "22792054-e611-524b-a860-8ec97c90f0e0",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Command.StartQuest"
+                },
+                "op": "=",
+                "value": {
+                  "lit": "quest_trees_and_acorns"
+                }
+              }
+            ],
+            "source": "Command.StartQuest = \"quest_trees_and_acorns\""
+          },
+          "next": [
+            "3a50ef29-ff76-50f7-b9b2-8b179ac94e02"
+          ]
+        },
+        "6ee873ee-d797-550b-b793-e17455524785": {
+          "id": "6ee873ee-d797-550b-b793-e17455524785",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Ah, but they need something to put all of their hard work into. Here, have some acorns I've been saving, we should be able to make something to store supplies in.",
+          "line": "GLIDER_Q2_COMPLETE_02",
+          "next": [
+            "22792054-e611-524b-a860-8ec97c90f0e0"
+          ],
+          "end": true
+        },
+        "de5d3b55-94d0-567e-9155-b373659c9cd6": {
+          "id": "de5d3b55-94d0-567e-9155-b373659c9cd6",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Looks like your helper mouse is a bit too cozy in the house you made it. If you interact with the mushroom house you should be able to assign it some work.",
+          "line": "GLIDER_Q2_COMPLETE_01",
+          "next": [
+            "6ee873ee-d797-550b-b793-e17455524785"
+          ],
+          "start": true,
+          "tag": "section:glider_q2_complete"
+        },
+        "3a50ef29-ff76-50f7-b9b2-8b179ac94e02": {
+          "id": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Plant those acorns in the meadow. Trees take a little longer to grow, but each mature tree gives 3 wood!",
+          "line": "GLIDER_Q3_START_01",
+          "next": [
+            "b7e2a8ef-8243-598e-af76-dee15693187a"
+          ],
+          "start": true,
+          "tag": "section:glider_q3_start"
+        },
+        "b7e2a8ef-8243-598e-af76-dee15693187a": {
+          "id": "b7e2a8ef-8243-598e-af76-dee15693187a",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Once you gather 20 wood, build a Storage Barrel so you and your helper rats have a tidy place to keep supplies. You can assign them by interacting with the mushroom house.",
+          "line": "GLIDER_Q3_START_02",
+          "next": [],
+          "end": true
+        },
+        "2b6a2482-efda-588d-80d1-ca58db50d1d8": {
+          "id": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "With steady resources coming in, we should start thinking about building a home for ourselves!",
+          "line": "GLIDER_Q3_COMPLETE_02",
+          "next": [
+            "ff4379ba-c981-5240-9db1-f2f8c6e2c01b"
+          ],
+          "end": true
+        },
+        "3a603a97-3336-5b1e-bfad-acfeae9977a2": {
+          "id": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "See how cute the helper mice are? They should help speed up collecting resources and keep your hands free to build other things!",
+          "line": "GLIDER_Q3_COMPLETE_01",
+          "next": [
+            "2b6a2482-efda-588d-80d1-ca58db50d1d8"
+          ],
+          "start": true,
+          "tag": "section:glider_q3_complete"
+        },
+        "ff4379ba-c981-5240-9db1-f2f8c6e2c01b": {
+          "id": "ff4379ba-c981-5240-9db1-f2f8c6e2c01b",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Command.StartQuest"
+                },
+                "op": "=",
+                "value": {
+                  "lit": "quest_mushroom_cottage"
+                }
+              }
+            ],
+            "source": "Command.StartQuest = \"quest_mushroom_cottage\""
+          },
+          "next": [
+            "2c5395aa-81c1-540b-accc-ec90a2851987"
+          ]
+        },
+        "2c5395aa-81c1-540b-accc-ec90a2851987": {
+          "id": "2c5395aa-81c1-540b-accc-ec90a2851987",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Now that the mice have a nice little house, we should get to work on building our own cozy home Sweetie!",
+          "line": "GLIDER_COTTAGE_START_01",
+          "next": [
+            "5813ec34-9b3d-55b7-95d5-6a1448a8a677"
+          ],
+          "start": true,
+          "tag": "section:glider_cottage_start"
+        },
+        "5813ec34-9b3d-55b7-95d5-6a1448a8a677": {
+          "id": "5813ec34-9b3d-55b7-95d5-6a1448a8a677",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Alrighty, to get started on our cozy cottage, 20 shrooms, 30 wood, and 100 Dandelion Tufts should do.",
+          "line": "GLIDER_COTTAGE_START_02",
+          "next": [],
+          "end": true
+        },
+        "4596658d-55e6-5cca-8e69-859f683b1b4a": {
+          "id": "4596658d-55e6-5cca-8e69-859f683b1b4a",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Whenever you discover a new plant, material, or structure, it'll press a little page in here for you. Press [J] anytime to flip through it!",
+          "line": "GLIDER_COTTAGE_COMPLETE_03",
+          "next": [
+            "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128"
+          ]
+        },
+        "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128": {
+          "id": "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Next up, I think we're ready to build a Processor!",
+          "line": "GLIDER_COTTAGE_COMPLETE_04",
+          "next": [
+            "d1d77837-7710-54bd-9ee0-733d1440b612"
+          ],
+          "end": true
+        },
+        "d1d77837-7710-54bd-9ee0-733d1440b612": {
+          "id": "d1d77837-7710-54bd-9ee0-733d1440b612",
+          "type": "instruction",
+          "instruction": {
+            "do": [
+              {
+                "set": {
+                  "get": "var",
+                  "var": "Command.StartQuest"
+                },
+                "op": "=",
+                "value": {
+                  "lit": "quest_the_processor"
+                }
+              }
+            ],
+            "source": "Command.StartQuest = \"quest_the_processor\""
+          },
+          "next": [
+            "b74ef7c6-4d8a-5c36-80b1-3baba2034533"
+          ]
+        },
+        "e90dd4ed-c163-53b1-93f5-0757d64aaa20": {
+          "id": "e90dd4ed-c163-53b1-93f5-0757d64aaa20",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Look at this place, Sweetie—a real Mushroom Cottage of our own! It already feels like home.",
+          "line": "GLIDER_COTTAGE_COMPLETE_01",
+          "next": [
+            "fc465b40-0f9c-575c-803e-3af7eaaab771"
+          ],
+          "start": true,
+          "tag": "section:glider_cottage_complete"
+        },
+        "fc465b40-0f9c-575c-803e-3af7eaaab771": {
+          "id": "fc465b40-0f9c-575c-803e-3af7eaaab771",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "I tucked something away for when we had a proper table to spread it out on. Here—it's a Herbarium.",
+          "line": "GLIDER_COTTAGE_COMPLETE_02",
+          "next": [
+            "4596658d-55e6-5cca-8e69-859f683b1b4a"
+          ]
+        },
+        "34c593e0-ade1-511d-8072-c34695a9e17b": {
+          "id": "34c593e0-ade1-511d-8072-c34695a9e17b",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Build a Processor using 40 wood, 10 stone, and 200 dandelion tufts, and come tell me when it's up and running!",
+          "line": "GLIDER_Q4_START_02",
+          "next": [],
+          "end": true
+        },
+        "b74ef7c6-4d8a-5c36-80b1-3baba2034533": {
+          "id": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "A Processor will let you refine materials into new ones, just check the stone deposits around the meadow for stone.",
+          "line": "GLIDER_Q4_START_01",
+          "next": [
+            "34c593e0-ade1-511d-8072-c34695a9e17b"
+          ],
+          "start": true,
+          "tag": "section:glider_q4_start"
+        },
+        "3cae5bd6-7445-5bf8-a144-7c2837093654": {
+          "id": "3cae5bd6-7445-5bf8-a144-7c2837093654",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Keep an eye out, with things humming along like this, I have a feeling someone else familiar might drop by soon.",
+          "line": "GLIDER_Q4_COMPLETE_02",
+          "next": [],
+          "end": true
+        },
+        "cebc7686-d35d-5f91-84f1-c9503bf64301": {
+          "id": "cebc7686-d35d-5f91-84f1-c9503bf64301",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "You built a Processor! I'm so proud of how far you've come, Sweetie.",
+          "line": "GLIDER_Q4_COMPLETE_01",
+          "next": [
+            "3cae5bd6-7445-5bf8-a144-7c2837093654"
+          ],
+          "start": true,
+          "tag": "section:glider_q4_complete"
+        },
+        "fffdd005-b308-546d-a190-267a31f2ffff": {
+          "id": "fffdd005-b308-546d-a190-267a31f2ffff",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Hello again, Sweetie! How can I help?",
+          "line": "GLIDER_GREETING_01",
+          "next": [],
+          "start": true,
+          "end": true,
+          "tag": "section:glider_greeting"
         },
         "05466d8a-9f22-5efb-b1bd-4e3b9043ba3f": {
           "id": "05466d8a-9f22-5efb-b1bd-4e3b9043ba3f",
@@ -2970,18 +3430,6 @@
             "a73ada8c-88f9-539d-90c9-4ca7c1a0f1fe"
           ]
         },
-        "0668c862-41d4-568a-8089-2c8aa6a79c14": {
-          "id": "0668c862-41d4-568a-8089-2c8aa6a79c14",
-          "type": "dialogue",
-          "speaker": "Barnaby",
-          "text": "Splendid craftsmanship! The Mouse Union approves unanimously.",
-          "line": "BARNABY_COMPLETE_01",
-          "next": [
-            "fe23ecbd-22c7-5c46-9654-2c86103ca92d"
-          ],
-          "start": true,
-          "tag": "section:barnaby_complete"
-        },
         "088c0139-d584-595b-a0e1-bd9d27698e5f": {
           "id": "088c0139-d584-595b-a0e1-bd9d27698e5f",
           "type": "condition",
@@ -3004,15 +3452,6 @@
           "onTrue": "2b1640cc-b877-5a8c-8a16-946d4177d4c7",
           "onFalse": "629514c2-bbf4-5449-a8fd-56c62db0be2b"
         },
-        "0921e95c-271e-5a6e-b550-50ca24e46072": {
-          "id": "0921e95c-271e-5a6e-b550-50ca24e46072",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Wish Crates and Spore-Pouch Logistics are officially unlocked.",
-          "line": "PLUMBING_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
         "0cf9ce68-1925-5efd-a321-fb7ef7dff328": {
           "id": "0cf9ce68-1925-5efd-a321-fb7ef7dff328",
           "type": "instruction",
@@ -3033,100 +3472,6 @@
           },
           "next": [
             "8ca15e0d-82cf-5bfa-a908-b52ff73e4e43"
-          ]
-        },
-        "104a4798-6a16-57a4-9500-b185c22c6009": {
-          "id": "104a4798-6a16-57a4-9500-b185c22c6009",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "You can build BOB Units at the Fabricator to clear busy plots automatically.",
-          "line": "TINKERER_BOB_UNLOCKED_02",
-          "next": [],
-          "end": true
-        },
-        "114168c6-8fb2-5fec-af6a-01a4c4de2053": {
-          "id": "114168c6-8fb2-5fec-af6a-01a4c4de2053",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Hey, you spotted one of those tidy notes tucked around the meadow!",
-          "line": "DADS_NOTE_FOUND_01",
-          "next": [
-            "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3"
-          ],
-          "start": true,
-          "tag": "section:dads_note_found"
-        },
-        "11d8eaf5-0923-5284-961a-47bf936304a3": {
-          "id": "11d8eaf5-0923-5284-961a-47bf936304a3",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "So, let's get to work on making a home for them, 50 shrooms should do to build a Mushroom House. I'm sure they'll love it!",
-          "line": "GLIDER_Q2_START_02",
-          "next": [],
-          "end": true
-        },
-        "1230da1e-4880-59fb-88a7-1c70a584ffd1": {
-          "id": "1230da1e-4880-59fb-88a7-1c70a584ffd1",
-          "type": "dialogue",
-          "speaker": "Elias",
-          "text": "I brought the Wooden Chess Set! White goes first, right?",
-          "line": "ELIAS_CHESS_INTRO_01",
-          "next": [
-            "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb"
-          ],
-          "start": true,
-          "tag": "section:elias_chess_intro"
-        },
-        "1292e598-c56c-53ab-9110-782647a883bd": {
-          "id": "1292e598-c56c-53ab-9110-782647a883bd",
-          "type": "dialogue",
-          "speaker": "Echo",
-          "text": "A glowing bottle rests along the shore, warm as morning sunlight.",
-          "line": "TIDE_BOTTLE_FOUND_01",
-          "next": [
-            "53a7f43b-db4c-5eaf-b023-c60c7dca26a7"
-          ],
-          "start": true,
-          "tag": "section:tide_bottle_found"
-        },
-        "154b9c58-74b7-53cf-ad68-069ce765bf15": {
-          "id": "154b9c58-74b7-53cf-ad68-069ce765bf15",
-          "type": "dialogue",
-          "speaker": "Note",
-          "text": "\"P.S. Look out over the eastern meadow tomorrow morning. —Glider & Bucee\"",
-          "line": "PARENTS_ABSENCE_NOTE_02",
-          "next": [],
-          "end": true
-        },
-        "18ca7098-3e12-50ce-ba26-cc79c9925a76": {
-          "id": "18ca7098-3e12-50ce-ba26-cc79c9925a76",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "Still tidying up down here—come down to the basement in a couple of days.",
-          "line": "COTTAGE_BASEMENT_NOTE_02",
-          "next": [],
-          "end": true
-        },
-        "19451046-82bd-5bb3-a28a-8c824ac9326f": {
-          "id": "19451046-82bd-5bb3-a28a-8c824ac9326f",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Spring 17—cake day! Bucee's Store is open bright and early.",
-          "line": "BUCEE_BIRTHDAY_01",
-          "next": [
-            "4eaea5c5-cec0-5ed7-a02e-1c358418ce14"
-          ],
-          "start": true,
-          "tag": "section:bucee_birthday"
-        },
-        "1a36fea0-5bba-5add-83b8-289392bf5656": {
-          "id": "1a36fea0-5bba-5add-83b8-289392bf5656",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "It's okay to let go now, Vera. We love you so much—we'll find our peace holding onto every memory.",
-          "line": "DANDELOON_ENDING_02",
-          "next": [
-            "ca99d50a-1c3b-5b79-8ac3-472662fc6339"
           ]
         },
         "1a7ca03b-11f8-586d-9a23-730a06a7f117": {
@@ -3173,36 +3518,6 @@
           "onTrue": "411ac46a-0e6a-5cf2-ae01-ddc2aab1c839",
           "onFalse": "33641cb3-8b63-516e-89d0-85000165e19e"
         },
-        "1b8a5043-3ee9-55ad-b153-a69490f82008": {
-          "id": "1b8a5043-3ee9-55ad-b153-a69490f82008",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "It's always a quiet joy getting to tinker alongside you.",
-          "line": "TINKERER_GREETING_02",
-          "next": [],
-          "end": true
-        },
-        "1bb9530d-4e42-5593-9310-04728b26162a": {
-          "id": "1bb9530d-4e42-5593-9310-04728b26162a",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "This is Elias—your little brother. Elias's Playground is right over there.",
-          "line": "ELIAS_ARRIVAL_CUTSCENE_03",
-          "next": [],
-          "end": true
-        },
-        "1fedc610-aa9f-5e09-851b-4eb3c55f3d4f": {
-          "id": "1fedc610-aa9f-5e09-851b-4eb3c55f3d4f",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Big news, Vera! I finally sold my car and picked up a Bicycle.",
-          "line": "BUCEE_CAR_SALE_EVENT_01",
-          "next": [
-            "534441b6-bbfe-5087-b812-c0ad0d901a8b"
-          ],
-          "start": true,
-          "tag": "section:bucee_car_sale_event"
-        },
         "20ee2193-cb4b-5f3f-842f-575e8eda9ba1": {
           "id": "20ee2193-cb4b-5f3f-842f-575e8eda9ba1",
           "type": "dialogue",
@@ -3211,18 +3526,6 @@
           "line": "GLIDER_AMBIENT_BUCEE_BIKE",
           "next": [],
           "end": true
-        },
-        "20fcc74d-7795-5492-b48e-246469ee87e9": {
-          "id": "20fcc74d-7795-5492-b48e-246469ee87e9",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "The Hot Air Balloon plans are finished, Vera. Every stitch is light enough for the breeze.",
-          "line": "TINKERER_KEVIN_REVEAL_01",
-          "next": [
-            "5aa86d75-d403-5a97-b93c-81319be2c91c"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_kevin_reveal"
         },
         "253b8da1-eef3-501a-a25c-0ea9a2f3e546": {
           "id": "253b8da1-eef3-501a-a25c-0ea9a2f3e546",
@@ -3268,24 +3571,6 @@
             "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2"
           ]
         },
-        "263819e2-8169-52fd-ac19-4994632631d6": {
-          "id": "263819e2-8169-52fd-ac19-4994632631d6",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Place three Wish Lanterns there and gather five Echo Petals.",
-          "line": "LANTERNS_START_02",
-          "next": [],
-          "end": true
-        },
-        "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a": {
-          "id": "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "It feels like leaving a porch light on for someone we love.",
-          "line": "LANTERNS_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
         "2b1640cc-b877-5a8c-8a16-946d4177d4c7": {
           "id": "2b1640cc-b877-5a8c-8a16-946d4177d4c7",
           "type": "instruction",
@@ -3307,15 +3592,6 @@
           "next": [
             "53295be0-118f-581c-bc9b-609f94ab9150"
           ]
-        },
-        "2b6a2482-efda-588d-80d1-ca58db50d1d8": {
-          "id": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "With steady resources coming in, we should start thinking about building a home for ourselves!",
-          "line": "GLIDER_Q3_COMPLETE_02",
-          "next": [],
-          "end": true
         },
         "2bd298e5-018a-55f2-8af4-e93a618330ef": {
           "id": "2bd298e5-018a-55f2-8af4-e93a618330ef",
@@ -3339,41 +3615,6 @@
             "4bc04f44-103b-5e87-ba09-361c79a70568"
           ]
         },
-        "2c5395aa-81c1-540b-accc-ec90a2851987": {
-          "id": "2c5395aa-81c1-540b-accc-ec90a2851987",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Now that the mice have a nice little house, we should get to work on building our own cozy home Sweetie!",
-          "line": "GLIDER_COTTAGE_START_01",
-          "next": [
-            "5813ec34-9b3d-55b7-95d5-6a1448a8a677"
-          ],
-          "start": true,
-          "tag": "section:glider_cottage_start"
-        },
-        "2dbeb5a9-bb14-54e3-b653-3c98cccfb663": {
-          "id": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "I heard there were some rats around here who are willing to lend a helping hand as long as you can give them a home.",
-          "line": "GLIDER_Q2_START_01",
-          "next": [
-            "11d8eaf5-0923-5284-961a-47bf936304a3"
-          ],
-          "start": true,
-          "tag": "section:glider_q2_start"
-        },
-        "2f6aac1b-5cc9-5987-b12d-19e320e600e3": {
-          "id": "2f6aac1b-5cc9-5987-b12d-19e320e600e3",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Now that's a solid build—square corners, clean lines, zero wobbly boards. Bucee's Store is officially open for business!",
-          "line": "BUCEE_STORE_COMPLETE_01",
-          "next": [],
-          "start": true,
-          "end": true,
-          "tag": "section:bucee_store_complete"
-        },
         "322f5127-faa6-5c07-9368-5c42c43deec1": {
           "id": "322f5127-faa6-5c07-9368-5c42c43deec1",
           "type": "dialogue",
@@ -3382,26 +3623,6 @@
           "line": "GLIDER_BUSY_01",
           "next": [],
           "end": true
-        },
-        "326921fd-cd60-59cc-b173-bfdd4017af02": {
-          "id": "326921fd-cd60-59cc-b173-bfdd4017af02",
-          "type": "dialogue",
-          "speaker": "HanaUnknown",
-          "text": "Where... am I?",
-          "line": "INTRO_AWAKENING_02",
-          "next": [
-            "b37d0507-41e4-54fd-a33f-73eb43ebfc33"
-          ]
-        },
-        "32be05ce-1781-5fba-8573-d21dba0681c2": {
-          "id": "32be05ce-1781-5fba-8573-d21dba0681c2",
-          "type": "dialogue",
-          "speaker": "Elias",
-          "text": "*A soft sleepy coo floats up from a warm blue blanket.*",
-          "line": "ELIAS_ARRIVAL_CUTSCENE_02",
-          "next": [
-            "1bb9530d-4e42-5593-9310-04728b26162a"
-          ]
         },
         "32e0b933-1f2a-5cf5-b9fc-6ff66f5ca2f2": {
           "id": "32e0b933-1f2a-5cf5-b9fc-6ff66f5ca2f2",
@@ -3434,15 +3655,6 @@
           "onTrue": "253b8da1-eef3-501a-a25c-0ea9a2f3e546",
           "onFalse": "6a3e0011-1ccf-517a-98bb-85ce4d795a7b"
         },
-        "34c593e0-ade1-511d-8072-c34695a9e17b": {
-          "id": "34c593e0-ade1-511d-8072-c34695a9e17b",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Build a Processor using 40 wood, 10 stone, and 200 dandelion tufts, and come tell me when it's up and running!",
-          "line": "GLIDER_Q4_START_02",
-          "next": [],
-          "end": true
-        },
         "380069f7-9571-55c8-9193-7a4945c44416": {
           "id": "380069f7-9571-55c8-9193-7a4945c44416",
           "type": "dialogue",
@@ -3452,57 +3664,6 @@
           "next": [],
           "end": true
         },
-        "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb": {
-          "id": "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb",
-          "type": "dialogue",
-          "speaker": "Elias",
-          "text": "Don't go easy on me... okay, maybe just a little if I ask for a take-back!",
-          "line": "ELIAS_CHESS_INTRO_02",
-          "next": [],
-          "end": true
-        },
-        "38486e2b-32fc-5611-ba1e-b818dd0ced2f": {
-          "id": "38486e2b-32fc-5611-ba1e-b818dd0ced2f",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "I’ll help you get things started around here. Let me know if you have any questions! Here are some dandelion tufts to get you started.",
-          "line": "GLIDER_REVEAL_08",
-          "next": [],
-          "end": true
-        },
-        "38e323be-0273-5a47-9bdd-98569846290c": {
-          "id": "38e323be-0273-5a47-9bdd-98569846290c",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Bring me 10 dandelion tufts when you have them, Sweetie. I have something for you once you're done.",
-          "line": "GLIDER_Q1_START_02",
-          "next": [],
-          "end": true
-        },
-        "3a50ef29-ff76-50f7-b9b2-8b179ac94e02": {
-          "id": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Plant those acorns in the meadow. Trees take a little longer to grow, but each mature tree gives 3 wood!",
-          "line": "GLIDER_Q3_START_01",
-          "next": [
-            "b7e2a8ef-8243-598e-af76-dee15693187a"
-          ],
-          "start": true,
-          "tag": "section:glider_q3_start"
-        },
-        "3a603a97-3336-5b1e-bfad-acfeae9977a2": {
-          "id": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "See how cute the helper mice are? They should help speed up collecting resources and keep your hands free to build other things!",
-          "line": "GLIDER_Q3_COMPLETE_01",
-          "next": [
-            "2b6a2482-efda-588d-80d1-ca58db50d1d8"
-          ],
-          "start": true,
-          "tag": "section:glider_q3_complete"
-        },
         "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2": {
           "id": "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2",
           "type": "dialogue",
@@ -3511,70 +3672,6 @@
           "line": "GLIDER_TOPIC_HERBARIUM",
           "next": [],
           "end": true
-        },
-        "3b8ea6df-017f-57e8-9909-4bcd05ede483": {
-          "id": "3b8ea6df-017f-57e8-9909-4bcd05ede483",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "How lovely and neat they look. Even the Mouse Helpers are smiling.",
-          "line": "ROOTS_DEEPER_COMPLETE_01",
-          "next": [
-            "59bc3d37-cd48-5d46-92a8-b0aaaf86c306"
-          ],
-          "start": true,
-          "tag": "section:roots_deeper_complete"
-        },
-        "3bbf780c-1f8f-5d82-8c60-756a2491c4b1": {
-          "id": "3bbf780c-1f8f-5d82-8c60-756a2491c4b1",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Now that Bucee's Store is open, you're ready for a Fabricator!",
-          "line": "FABRICATOR_START_01",
-          "next": [
-            "58c10b3a-5c4d-5660-9191-d2334ed79b84"
-          ],
-          "start": true,
-          "tag": "section:fabricator_start"
-        },
-        "3cae5bd6-7445-5bf8-a144-7c2837093654": {
-          "id": "3cae5bd6-7445-5bf8-a144-7c2837093654",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Keep an eye out, with things humming along like this, I have a feeling someone else familiar might drop by soon.",
-          "line": "GLIDER_Q4_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
-        "3f64425a-5d88-574b-89a1-4fb46a9a60c0": {
-          "id": "3f64425a-5d88-574b-89a1-4fb46a9a60c0",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "\"Still tidying up down here—come down to the basement in a couple of days.\"",
-          "line": "TINKERER_HATCH_DAY1_2_02",
-          "next": [],
-          "end": true
-        },
-        "3fba4a5d-59d6-553e-bbcc-ee74063ce598": {
-          "id": "3fba4a5d-59d6-553e-bbcc-ee74063ce598",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Look at that shine! Zero wobbles, cozy steam, smooth valves.",
-          "line": "FABRICATOR_COMPLETE_01",
-          "next": [
-            "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c"
-          ],
-          "start": true,
-          "tag": "section:fabricator_complete"
-        },
-        "3fec6fbc-b62f-50e4-80b4-b2873144e5f3": {
-          "id": "3fec6fbc-b62f-50e4-80b4-b2873144e5f3",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "You can call me the Tinkerer. I've been waiting a long, gentle while to finally meet you.",
-          "line": "TINKERER_INTRO_02",
-          "next": [
-            "f748b358-d1a1-51e1-8c2e-f071579e6d60"
-          ]
         },
         "40d4c7b6-d785-5ad8-8486-a9d2cbcd6ff2": {
           "id": "40d4c7b6-d785-5ad8-8486-a9d2cbcd6ff2",
@@ -3620,73 +3717,6 @@
             "83164ec5-6f94-578a-96c0-cbbb83c1bd33"
           ]
         },
-        "417f11ef-e0d8-59bc-bb03-6487c8c87fcc": {
-          "id": "417f11ef-e0d8-59bc-bb03-6487c8c87fcc",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Listen—you can almost hear every barrel humming together in harmony.",
-          "line": "MYCELIAL_COMPLETE_01",
-          "next": [
-            "89fcda3c-03ba-577e-9485-13b26d8efdbc"
-          ],
-          "start": true,
-          "tag": "section:mycelial_complete"
-        },
-        "42faa3fc-e4f3-51f6-be27-efc19afe2536": {
-          "id": "42faa3fc-e4f3-51f6-be27-efc19afe2536",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Oh, how warm they glow against the water.",
-          "line": "LANTERNS_COMPLETE_01",
-          "next": [
-            "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a"
-          ],
-          "start": true,
-          "tag": "section:lanterns_complete"
-        },
-        "4361aed1-fcc2-5bae-a6b3-310d8168ada1": {
-          "id": "4361aed1-fcc2-5bae-a6b3-310d8168ada1",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Well, hey there! Looks like you got the Processor up and running cleanly—zero lint warnings, too.",
-          "line": "BUCEE_INTRO_01",
-          "next": [
-            "db72e092-4d5d-5630-ab8d-106e9f5eb046"
-          ],
-          "start": true,
-          "tag": "section:bucee_intro"
-        },
-        "4478897d-d116-5326-a85e-f7b0af1be4a0": {
-          "id": "4478897d-d116-5326-a85e-f7b0af1be4a0",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Pssst—give me just a quiet moment to feed the little guy.",
-          "line": "GLIDER_FEEDING_PAUSE_01",
-          "next": [
-            "90e6af19-19a8-5b16-9de1-98561d016c0c"
-          ],
-          "start": true,
-          "tag": "section:glider_feeding_pause"
-        },
-        "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c": {
-          "id": "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Try brewing a cup of Dandelion Infusion Tea when you get a moment.",
-          "line": "FABRICATOR_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
-        "4596658d-55e6-5cca-8e69-859f683b1b4a": {
-          "id": "4596658d-55e6-5cca-8e69-859f683b1b4a",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Whenever you discover a new plant, material, or structure, it'll press a little page in here for you. Press [J] anytime to flip through it!",
-          "line": "GLIDER_COTTAGE_COMPLETE_03",
-          "next": [
-            "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128"
-          ]
-        },
         "465154c6-0a20-5954-b2f5-8ee74812d5bb": {
           "id": "465154c6-0a20-5954-b2f5-8ee74812d5bb",
           "type": "dialogue",
@@ -3715,15 +3745,6 @@
           "speaker": "Glider",
           "text": "A whole sky full of golden wishes... You did it, Sweetie. Take a deep breath—the morning sun is right around the corner.",
           "line": "GLIDER_BUSY_DANDELOON",
-          "next": [],
-          "end": true
-        },
-        "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128": {
-          "id": "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Next up, I think we're ready to build a Processor!",
-          "line": "GLIDER_COTTAGE_COMPLETE_04",
           "next": [],
           "end": true
         },
@@ -3758,36 +3779,6 @@
           "onTrue": "8192152a-b0ad-5991-9d7d-3a88dbab4783",
           "onFalse": "6e67d431-2ad3-53bc-9c32-afa31f1e5ec8"
         },
-        "4ea7c9b6-d735-5ea6-8ed6-bee4ea8a8aa3": {
-          "id": "4ea7c9b6-d735-5ea6-8ed6-bee4ea8a8aa3",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "The eastern shoreline grows quiet as dusk rolls in.",
-          "line": "LANTERNS_START_01",
-          "next": [
-            "263819e2-8169-52fd-ac19-4994632631d6"
-          ],
-          "start": true,
-          "tag": "section:lanterns_start"
-        },
-        "4eaea5c5-cec0-5ed7-a02e-1c358418ce14": {
-          "id": "4eaea5c5-cec0-5ed7-a02e-1c358418ce14",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "No refactors today, just sprinkles and good timber.",
-          "line": "BUCEE_BIRTHDAY_02",
-          "next": [],
-          "end": true
-        },
-        "4eeaace5-66b4-5e8f-ad56-40e561e30e2e": {
-          "id": "4eeaace5-66b4-5e8f-ad56-40e561e30e2e",
-          "type": "dialogue",
-          "speaker": "Elias",
-          "text": "Want to play Protection Battler or hang out by the meadow?",
-          "line": "ELIAS_GREETING_KID_02",
-          "next": [],
-          "end": true
-        },
         "50039510-ec45-5213-acc0-6b1a6c39f637": {
           "id": "50039510-ec45-5213-acc0-6b1a6c39f637",
           "type": "condition",
@@ -3801,51 +3792,12 @@
           "onTrue": "f32504db-7201-56bb-b222-52513ab9e6e3",
           "onFalse": "c454c6f3-2de0-5d8a-8edc-9e4dacd05dc1"
         },
-        "5023f609-1c76-5e46-8245-8781556eb5be": {
-          "id": "5023f609-1c76-5e46-8245-8781556eb5be",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "Aha, the STUART routing sheet! The Mouse Helpers will love this.",
-          "line": "TINKERER_STUART_UNLOCKED_01",
-          "next": [
-            "eeaeadab-13bb-5863-b556-fa0375561d8d"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_stuart_unlocked"
-        },
         "53295be0-118f-581c-bc9b-609f94ab9150": {
           "id": "53295be0-118f-581c-bc9b-609f94ab9150",
           "type": "dialogue",
           "speaker": "Glider",
           "text": "Bucee sold his car and started taking his bicycle and the metro! He'll be opening the store a little later on weekdays—around six—but he's been grinning ear to ear about the fresh air. He even put a Bicycle in the shop for you.",
           "line": "GLIDER_BUSY_CAR_SALE",
-          "next": [],
-          "end": true
-        },
-        "534441b6-bbfe-5087-b812-c0ad0d901a8b": {
-          "id": "534441b6-bbfe-5087-b812-c0ad0d901a8b",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "The commute is breezier, and Bucee's Store now opens at 3:00 PM weekdays.",
-          "line": "BUCEE_CAR_SALE_EVENT_02",
-          "next": [],
-          "end": true
-        },
-        "53a7f43b-db4c-5eaf-b023-c60c7dca26a7": {
-          "id": "53a7f43b-db4c-5eaf-b023-c60c7dca26a7",
-          "type": "dialogue",
-          "speaker": "Echo",
-          "text": "Inside, a folded note reads: \"We're right beside you, sweetie. Take your time.\"",
-          "line": "TIDE_BOTTLE_FOUND_02",
-          "next": [],
-          "end": true
-        },
-        "53ebb9c3-25a0-5fe5-8827-9a03f4c47788": {
-          "id": "53ebb9c3-25a0-5fe5-8827-9a03f4c47788",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Here's the pattern for a Restful Cushion and Chamomile-Dandelion Tea.",
-          "line": "MISSING_SUNDAY_COMPLETE_02",
           "next": [],
           "end": true
         },
@@ -3871,43 +3823,6 @@
             "50039510-ec45-5213-acc0-6b1a6c39f637"
           ]
         },
-        "5813ec34-9b3d-55b7-95d5-6a1448a8a677": {
-          "id": "5813ec34-9b3d-55b7-95d5-6a1448a8a677",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Alrighty, to get started on our cozy cottage, 20 shrooms, 30 wood, and 100 Dandelion Tufts should do.",
-          "line": "GLIDER_COTTAGE_START_02",
-          "next": [],
-          "end": true
-        },
-        "58c10b3a-5c4d-5660-9191-d2334ed79b84": {
-          "id": "58c10b3a-5c4d-5660-9191-d2334ed79b84",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "It blends teas, tools, and bigger upgrades without breaking a sweat.",
-          "line": "FABRICATOR_START_02",
-          "next": [],
-          "end": true
-        },
-        "59bc3d37-cd48-5d46-92a8-b0aaaf86c306": {
-          "id": "59bc3d37-cd48-5d46-92a8-b0aaaf86c306",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "From now on, your Mouse Helpers know how to auto-fertilize nearby beds.",
-          "line": "ROOTS_DEEPER_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
-        "5aa86d75-d403-5a97-b93c-81319be2c91c": {
-          "id": "5aa86d75-d403-5a97-b93c-81319be2c91c",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "I left before you were born, so I never got to meet you out in the waking world—Glider's dad, Bucee's old father-in-law.",
-          "line": "TINKERER_KEVIN_REVEAL_02",
-          "next": [
-            "03a7413a-5de0-5e44-a458-752127a4401b"
-          ]
-        },
         "629514c2-bbf4-5449-a8fd-56c62db0be2b": {
           "id": "629514c2-bbf4-5449-a8fd-56c62db0be2b",
           "type": "condition",
@@ -3929,34 +3844,6 @@
           },
           "onTrue": "0cf9ce68-1925-5efd-a321-fb7ef7dff328",
           "onFalse": "a43f7d80-ce5a-53fd-893c-caac2efb1974"
-        },
-        "62d9258d-2c96-5d16-831c-6b1574a7d699": {
-          "id": "62d9258d-2c96-5d16-831c-6b1574a7d699",
-          "type": "dialogue",
-          "speaker": "GliderUnknown",
-          "text": "Oh, sorry about that Sweetie, what’s your name?",
-          "line": "GLIDER_REVEAL_05",
-          "next": [
-            "f98b43f8-6608-538b-8de6-c35ad5227e57"
-          ]
-        },
-        "657f532e-2b76-5bd4-be62-2f195b7d7b44": {
-          "id": "657f532e-2b76-5bd4-be62-2f195b7d7b44",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "A warm cup of tea and good company is all I could wish for.",
-          "line": "GLIDER_BIRTHDAY_02",
-          "next": [],
-          "end": true
-        },
-        "666721c2-8ea3-5242-a459-e9d5b7accf0a": {
-          "id": "666721c2-8ea3-5242-a459-e9d5b7accf0a",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Try tending four Dandelion Seedbeds with Fiber and Wish Fertilizer ready.",
-          "line": "ROOTS_DEEPER_START_02",
-          "next": [],
-          "end": true
         },
         "6a3e0011-1ccf-517a-98bb-85ce4d795a7b": {
           "id": "6a3e0011-1ccf-517a-98bb-85ce4d795a7b",
@@ -3980,27 +3867,6 @@
           "onTrue": "54774ffd-376e-5417-ae12-154bc76657b5",
           "onFalse": "1a7ca03b-11f8-586d-9a23-730a06a7f117"
         },
-        "6adee26c-feea-52c7-afb1-c6795436ad84": {
-          "id": "6adee26c-feea-52c7-afb1-c6795436ad84",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Here, have some shrooms to get you started on something even cozier.",
-          "line": "GLIDER_Q1_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
-        "6dc94aa5-7223-521d-9837-554eea6023e5": {
-          "id": "6dc94aa5-7223-521d-9837-554eea6023e5",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Summer 15 already! Thank you for spending my birthday with me, Vera.",
-          "line": "GLIDER_BIRTHDAY_01",
-          "next": [
-            "657f532e-2b76-5bd4-be62-2f195b7d7b44"
-          ],
-          "start": true,
-          "tag": "section:glider_birthday"
-        },
         "6e67d431-2ad3-53bc-9c32-afa31f1e5ec8": {
           "id": "6e67d431-2ad3-53bc-9c32-afa31f1e5ec8",
           "type": "condition",
@@ -4023,15 +3889,6 @@
           "onTrue": "86b01cbe-5ee0-5204-b5a9-8dac1f8a0cfe",
           "onFalse": "76413d7c-2292-5b05-bd42-e407e60f9bfe"
         },
-        "6ee873ee-d797-550b-b793-e17455524785": {
-          "id": "6ee873ee-d797-550b-b793-e17455524785",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Ah, but they need something to put all of their hard work into. Here, have some acorns I've been saving, we should be able to make something to store supplies in.",
-          "line": "GLIDER_Q2_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
         "6f71c7de-021f-54cd-9a2d-e8df785579e8": {
           "id": "6f71c7de-021f-54cd-9a2d-e8df785579e8",
           "type": "dialogue",
@@ -4041,45 +3898,12 @@
           "next": [],
           "end": true
         },
-        "700d2435-7f60-5fac-bfa3-978f2b06a573": {
-          "id": "700d2435-7f60-5fac-bfa3-978f2b06a573",
-          "type": "dialogue",
-          "speaker": "Elias",
-          "text": "I'm a whole year older today, big sis! Look at my Paper Crown!",
-          "line": "ELIAS_BIRTHDAY_01",
-          "next": [
-            "8ae65b92-2be2-51b0-a1fa-3322121a04d4"
-          ],
-          "start": true,
-          "tag": "section:elias_birthday"
-        },
-        "706d5d6a-00cb-557a-89d0-44cf9684b079": {
-          "id": "706d5d6a-00cb-557a-89d0-44cf9684b079",
-          "type": "dialogue",
-          "speaker": "GliderUnknown",
-          "text": "Hey Sweetie!",
-          "line": "GLIDER_REVEAL_01",
-          "next": [
-            "d500949e-595b-5cd8-87a4-bbc2256f9953"
-          ],
-          "start": true,
-          "tag": "section:glider_reveal"
-        },
         "7201024c-1d8f-55b3-8d35-d4f9a31d648f": {
           "id": "7201024c-1d8f-55b3-8d35-d4f9a31d648f",
           "type": "dialogue",
           "speaker": "Glider",
           "text": "He's really here, Sweetie... our little Hallow's Eve miracle. Look at those tiny fingers. Thank you for holding the meadow together while we were away—whenever I step aside to feed him, you just keep growing at your own pace, okay?",
           "line": "GLIDER_BUSY_ELIAS",
-          "next": [],
-          "end": true
-        },
-        "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3": {
-          "id": "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Brew a Dandelion Infusion Tea and we'll swap stories about the devlog.",
-          "line": "DADS_NOTE_FOUND_02",
           "next": [],
           "end": true
         },
@@ -4129,55 +3953,12 @@
           "start": true,
           "tag": "section:glider_busy"
         },
-        "78d56ea5-23cc-58ab-b883-85023f0b173e": {
-          "id": "78d56ea5-23cc-58ab-b883-85023f0b173e",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "The meadow feels brighter every time you plant, Vera.",
-          "line": "ROOTS_DEEPER_START_01",
-          "next": [
-            "666721c2-8ea3-5242-a459-e9d5b7accf0a"
-          ],
-          "start": true,
-          "tag": "section:roots_deeper_start"
-        },
-        "7a552432-b6e4-57f7-bb90-1e02184a42bb": {
-          "id": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
-          "type": "dialogue",
-          "speaker": "GliderUnknown",
-          "text": "…",
-          "line": "GLIDER_REVEAL_03",
-          "next": [
-            "9005b662-0570-5e88-9a75-d597f6f1d0b9"
-          ]
-        },
         "7ad208cf-fc29-57a2-8bc8-00221814633e": {
           "id": "7ad208cf-fc29-57a2-8bc8-00221814633e",
           "type": "dialogue",
           "speaker": "Glider",
           "text": "Sweetie, with Hallow's Eve right around the corner, Bucee and I might have to step away for a couple of days very soon. Don't worry if the cottage feels quiet—we'll be right back with the best kind of surprise.",
           "line": "GLIDER_BUSY_PRE_ABSENCE",
-          "next": [],
-          "end": true
-        },
-        "7f7e1981-9b31-5a3b-b7ff-035c34250a33": {
-          "id": "7f7e1981-9b31-5a3b-b7ff-035c34250a33",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Across the stream there's mossy granite packed with Scrap Ore.",
-          "line": "OUT_BEYOND_START_01",
-          "next": [
-            "94c8143a-0006-5049-9292-e0e19100f188"
-          ],
-          "start": true,
-          "tag": "section:out_beyond_start"
-        },
-        "7f91e302-8e97-5317-8f7e-440a8e2b83a1": {
-          "id": "7f91e302-8e97-5317-8f7e-440a8e2b83a1",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Help me put up Bucee's Store and I'll keep the shelves stocked every morning. Deterministic inventory, guaranteed!",
-          "line": "BUCEE_STORE_START_02",
           "next": [],
           "end": true
         },
@@ -4247,24 +4028,6 @@
           "next": [],
           "end": true
         },
-        "84ae1dd4-3f45-57e6-a90c-42c03d00cb99": {
-          "id": "84ae1dd4-3f45-57e6-a90c-42c03d00cb99",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Then place a Water Pump by the stream and connect a Fungal Aqueduct.",
-          "line": "PLUMBING_START_02",
-          "next": [],
-          "end": true
-        },
-        "8568460b-830e-55a3-b23f-5b28e7dc9c77": {
-          "id": "8568460b-830e-55a3-b23f-5b28e7dc9c77",
-          "type": "dialogue",
-          "speaker": "Vera",
-          "text": "I love you, Mom and Dad. Look up when the dandelions drift—I'll always be close.",
-          "line": "DANDELOON_ENDING_04",
-          "next": [],
-          "end": true
-        },
         "865a9d9e-d8e0-517a-9ef8-d913715aac01": {
           "id": "865a9d9e-d8e0-517a-9ef8-d913715aac01",
           "type": "instruction",
@@ -4309,36 +4072,6 @@
             "380069f7-9571-55c8-9193-7a4945c44416"
           ]
         },
-        "89fcda3c-03ba-577e-9485-13b26d8efdbc": {
-          "id": "89fcda3c-03ba-577e-9485-13b26d8efdbc",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Here it is at last: the blueprint for the Dandeloon.",
-          "line": "MYCELIAL_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
-        "8ae65b92-2be2-51b0-a1fa-3322121a04d4": {
-          "id": "8ae65b92-2be2-51b0-a1fa-3322121a04d4",
-          "type": "dialogue",
-          "speaker": "Elias",
-          "text": "Promise we'll fly kites after we eat snacks?",
-          "line": "ELIAS_BIRTHDAY_02",
-          "next": [],
-          "end": true
-        },
-        "8ba9f406-f63b-5f3b-adf0-116c7de32cc1": {
-          "id": "8ba9f406-f63b-5f3b-adf0-116c7de32cc1",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "I was thinking—we could really use a proper little shop out here so you have a steady spot to trade supplies and pick up decor.",
-          "line": "BUCEE_STORE_START_01",
-          "next": [
-            "7f91e302-8e97-5317-8f7e-440a8e2b83a1"
-          ],
-          "start": true,
-          "tag": "section:bucee_store_start"
-        },
         "8ca15e0d-82cf-5bfa-a908-b52ff73e4e43": {
           "id": "8ca15e0d-82cf-5bfa-a908-b52ff73e4e43",
           "type": "dialogue",
@@ -4347,100 +4080,6 @@
           "line": "GLIDER_BUSY_HELPER",
           "next": [],
           "end": true
-        },
-        "8cea460e-50f6-531d-bb05-790248eb20cf": {
-          "id": "8cea460e-50f6-531d-bb05-790248eb20cf",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Time to plumb the dream! Craft yourself a Willow Wrench at the Fabricator.",
-          "line": "PLUMBING_START_01",
-          "next": [
-            "84ae1dd4-3f45-57e6-a90c-42c03d00cb99"
-          ],
-          "start": true,
-          "tag": "section:plumbing_start"
-        },
-        "8e7b6969-97e8-568e-b68b-a6aa8b050fbf": {
-          "id": "8e7b6969-97e8-568e-b68b-a6aa8b050fbf",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Look at you go! You're a natural!",
-          "line": "GLIDER_Q1_COMPLETE_01",
-          "next": [
-            "6adee26c-feea-52c7-afb1-c6795436ad84"
-          ],
-          "start": true,
-          "tag": "section:glider_q1_complete"
-        },
-        "9005b662-0570-5e88-9a75-d597f6f1d0b9": {
-          "id": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
-          "type": "dialogue",
-          "speaker": "HanaUnknown",
-          "text": "Hello?",
-          "line": "GLIDER_REVEAL_04",
-          "next": [
-            "62d9258d-2c96-5d16-831c-6b1574a7d699"
-          ]
-        },
-        "90e6af19-19a8-5b16-9de1-98561d016c0c": {
-          "id": "90e6af19-19a8-5b16-9de1-98561d016c0c",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "I'll be right back in the meadow when he's cozy and napping!",
-          "line": "GLIDER_FEEDING_PAUSE_02",
-          "next": [],
-          "end": true
-        },
-        "94c8143a-0006-5049-9292-e0e19100f188": {
-          "id": "94c8143a-0006-5049-9292-e0e19100f188",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Bring a few chunks back and I'll sketch out a proper Dandelion Seedbed.",
-          "line": "OUT_BEYOND_START_02",
-          "next": [],
-          "end": true
-        },
-        "9a770dc8-2bfd-5ebb-8cee-3e9191079680": {
-          "id": "9a770dc8-2bfd-5ebb-8cee-3e9191079680",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "\"Still tidying up down here—come down to the basement in a couple of days.\"",
-          "line": "TINKERER_HATCH_DAY7_9_02",
-          "next": [],
-          "end": true
-        },
-        "9d809202-69c8-5919-878b-10712c532f18": {
-          "id": "9d809202-69c8-5919-878b-10712c532f18",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Try planting those dandelion tufts in the meadow! Once they bloom, you can harvest them over and over again.",
-          "line": "GLIDER_Q1_START_01",
-          "next": [
-            "38e323be-0273-5a47-9bdd-98569846290c"
-          ],
-          "start": true,
-          "tag": "section:glider_q1_start"
-        },
-        "a11e5fe9-8a2b-559f-b784-68784c21b09d": {
-          "id": "a11e5fe9-8a2b-559f-b784-68784c21b09d",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "\"Still tidying up down here—come down to the basement in a couple of days.\"",
-          "line": "TINKERER_HATCH_DAY3_6_02",
-          "next": [],
-          "end": true
-        },
-        "a29c3534-4fd9-5ee0-9786-f56c7ea09b1c": {
-          "id": "a29c3534-4fd9-5ee0-9786-f56c7ea09b1c",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "The folded note lies neatly by the latch, its ink soft as twilight.",
-          "line": "TINKERER_HATCH_DAY7_9_01",
-          "next": [
-            "9a770dc8-2bfd-5ebb-8cee-3e9191079680"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_hatch_day7_9"
         },
         "a43f7d80-ce5a-53fd-893c-caac2efb1974": {
           "id": "a43f7d80-ce5a-53fd-893c-caac2efb1974",
@@ -4464,18 +4103,6 @@
           "onTrue": "05466d8a-9f22-5efb-b1bd-4e3b9043ba3f",
           "onFalse": "1af4a1cd-7b93-5b1f-8eae-aaf4c5ae8f19"
         },
-        "a713632b-0078-5e7e-8b09-ef33e5e97885": {
-          "id": "a713632b-0078-5e7e-8b09-ef33e5e97885",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "The roots beneath us can carry more than water, Vera.",
-          "line": "MYCELIAL_START_01",
-          "next": [
-            "d1cda947-a47f-58b9-97a9-a46767e763a3"
-          ],
-          "start": true,
-          "tag": "section:mycelial_start"
-        },
         "a73ada8c-88f9-539d-90c9-4ca7c1a0f1fe": {
           "id": "a73ada8c-88f9-539d-90c9-4ca7c1a0f1fe",
           "type": "dialogue",
@@ -4493,16 +4120,6 @@
           "line": "GLIDER_BUSY_STORE",
           "next": [],
           "end": true
-        },
-        "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b": {
-          "id": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
-          "type": "dialogue",
-          "speaker": "GliderUnknown",
-          "text": "Awww, that’s alright Sweetie, my name’s… Glider! Yes, Glider is my name.",
-          "line": "GLIDER_REVEAL_07",
-          "next": [
-            "38486e2b-32fc-5611-ba1e-b818dd0ced2f"
-          ]
         },
         "b1208185-df4b-536e-a892-5be0ff5a9da2": {
           "id": "b1208185-df4b-536e-a892-5be0ff5a9da2",
@@ -4525,58 +4142,6 @@
           "next": [
             "ae5e2980-ddd7-5211-bd74-ea03c64f68d9"
           ]
-        },
-        "b37d0507-41e4-54fd-a33f-73eb43ebfc33": {
-          "id": "b37d0507-41e4-54fd-a33f-73eb43ebfc33",
-          "type": "dialogue",
-          "speaker": "HanaUnknown",
-          "text": "I was just taking a nap, where... is this?",
-          "line": "INTRO_AWAKENING_03",
-          "next": [
-            "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c"
-          ]
-        },
-        "b40fb412-2379-5854-8a95-4e3b03cdef4a": {
-          "id": "b40fb412-2379-5854-8a95-4e3b03cdef4a",
-          "type": "dialogue",
-          "speaker": "Elias",
-          "text": "*He blinks at the drifting Dandelion Tufts and giggles softly.*",
-          "line": "ELIAS_GREETING_BABY_02",
-          "next": [],
-          "end": true
-        },
-        "b74ef7c6-4d8a-5c36-80b1-3baba2034533": {
-          "id": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "A Processor will let you refine materials into new ones, just check the stone deposits around the meadow for stone.",
-          "line": "GLIDER_Q4_START_01",
-          "next": [
-            "34c593e0-ade1-511d-8072-c34695a9e17b"
-          ],
-          "start": true,
-          "tag": "section:glider_q4_start"
-        },
-        "b7e2a8ef-8243-598e-af76-dee15693187a": {
-          "id": "b7e2a8ef-8243-598e-af76-dee15693187a",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Once you gather 20 wood, build a Storage Barrel so you and your helper rats have a tidy place to keep supplies. You can assign them by interacting with the mushroom house.",
-          "line": "GLIDER_Q3_START_02",
-          "next": [],
-          "end": true
-        },
-        "b9637108-082e-508f-9adc-dd71e142dcc3": {
-          "id": "b9637108-082e-508f-9adc-dd71e142dcc3",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "A single folded note rests beside the hatch: \"Mind the stairs, little sprout.\"",
-          "line": "TINKERER_HATCH_DAY1_2_01",
-          "next": [
-            "3f64425a-5d88-574b-89a1-4fb46a9a60c0"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_hatch_day1_2"
         },
         "baabddb2-0497-5cfd-971c-ad321ecbac3d": {
           "id": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
@@ -4682,54 +4247,6 @@
             }
           ]
         },
-        "badfbf41-414a-5f7c-9e41-f81fa4324358": {
-          "id": "badfbf41-414a-5f7c-9e41-f81fa4324358",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "The Welcome Crib looks so gentle there by the grass.",
-          "line": "BIG_SISTER_PREP_COMPLETE_01",
-          "next": [
-            "da5e4fa9-d582-5e0b-9577-ef4778830238"
-          ],
-          "start": true,
-          "tag": "section:big_sister_prep_complete"
-        },
-        "bd6dcea0-c863-5bac-bd3a-2212de2cd450": {
-          "id": "bd6dcea0-c863-5bac-bd3a-2212de2cd450",
-          "type": "dialogue",
-          "speaker": "Note",
-          "text": "\"Gone for the day on a very important errand! Back by sunrise.\"",
-          "line": "PARENTS_ABSENCE_NOTE_01",
-          "next": [
-            "154b9c58-74b7-53cf-ad68-069ce765bf15"
-          ],
-          "start": true,
-          "tag": "section:parents_absence_note"
-        },
-        "bdcd77c5-a15f-55ac-891b-b73c8a693511": {
-          "id": "bdcd77c5-a15f-55ac-891b-b73c8a693511",
-          "type": "dialogue",
-          "speaker": "HanaUnknown",
-          "text": "...",
-          "line": "INTRO_AWAKENING_01",
-          "next": [
-            "326921fd-cd60-59cc-b173-bfdd4017af02"
-          ],
-          "start": true,
-          "tag": "section:intro_awakening"
-        },
-        "c0e31eaa-93df-5a41-8d0f-15a95abcd25a": {
-          "id": "c0e31eaa-93df-5a41-8d0f-15a95abcd25a",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Steady flow, zero leaks—textbook meadow engineering!",
-          "line": "PLUMBING_COMPLETE_01",
-          "next": [
-            "0921e95c-271e-5a6e-b550-50ca24e46072"
-          ],
-          "start": true,
-          "tag": "section:plumbing_complete"
-        },
         "c126f327-9cc7-5ab5-80da-de911ae2ae97": {
           "id": "c126f327-9cc7-5ab5-80da-de911ae2ae97",
           "type": "dialogue",
@@ -4738,41 +4255,6 @@
           "line": "GLIDER_AMBIENT_HERBARIUM",
           "next": [],
           "end": true
-        },
-        "c16ea407-a420-56af-aa95-306c05249a87": {
-          "id": "c16ea407-a420-56af-aa95-306c05249a87",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Hey, kiddo! Everything seems to be running smoothly around the meadow. Holler if you need a hand.",
-          "line": "BUCEE_GREETING_01",
-          "next": [],
-          "start": true,
-          "end": true,
-          "tag": "section:bucee_greeting"
-        },
-        "c18535fc-6bca-5bd3-bff9-38ff6f937b32": {
-          "id": "c18535fc-6bca-5bd3-bff9-38ff6f937b32",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "Nice haul, Vera! That ore will refine cleanly into Metal Parts.",
-          "line": "OUT_BEYOND_COMPLETE_01",
-          "next": [
-            "f6a6c8d2-8483-5881-aa95-8da615842007"
-          ],
-          "start": true,
-          "tag": "section:out_beyond_complete"
-        },
-        "c1d01345-c593-56a6-bb9c-d68ef02afc64": {
-          "id": "c1d01345-c593-56a6-bb9c-d68ef02afc64",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Oh dear... I think my Stethoscope Charm slipped off by the west stream.",
-          "line": "MISSING_SUNDAY_START_01",
-          "next": [
-            "e432e594-90f6-5c86-a0e6-6f56a08e4993"
-          ],
-          "start": true,
-          "tag": "section:missing_sunday_start"
         },
         "c454c6f3-2de0-5d8a-8edc-9e4dacd05dc1": {
           "id": "c454c6f3-2de0-5d8a-8edc-9e4dacd05dc1",
@@ -4783,156 +4265,12 @@
           "next": [],
           "end": true
         },
-        "c9473e62-ffef-5dd7-893f-7653fa517cc2": {
-          "id": "c9473e62-ffef-5dd7-893f-7653fa517cc2",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "Easy on those six old steps, little sprout. The floorboards are quieter than I am.",
-          "line": "TINKERER_INTRO_01",
-          "next": [
-            "3fec6fbc-b62f-50e4-80b4-b2873144e5f3"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_intro"
-        },
-        "ca99d50a-1c3b-5b79-8ac3-472662fc6339": {
-          "id": "ca99d50a-1c3b-5b79-8ac3-472662fc6339",
-          "type": "dialogue",
-          "speaker": "Kevin",
-          "text": "Don't be afraid of the sky, little sprout. Walk right beside me when the wind lifts.",
-          "line": "DANDELOON_ENDING_03",
-          "next": [
-            "8568460b-830e-55a3-b23f-5b28e7dc9c77"
-          ]
-        },
-        "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d": {
-          "id": "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "\"Mind the stairs, little sprout. See you soon.\"",
-          "line": "TINKERER_HATCH_DAY10_02",
-          "next": [],
-          "end": true
-        },
-        "cd114e68-703e-5d54-9ca2-580f6d98b6bd": {
-          "id": "cd114e68-703e-5d54-9ca2-580f6d98b6bd",
-          "type": "dialogue",
-          "speaker": "Barnaby",
-          "text": "With five Mushroom Mouse Huts bustling, two Mushroom Stools would boost morale!",
-          "line": "BARNABY_INTRO_02",
-          "next": [],
-          "end": true
-        },
-        "cebc7686-d35d-5f91-84f1-c9503bf64301": {
-          "id": "cebc7686-d35d-5f91-84f1-c9503bf64301",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "You built a Processor! I'm so proud of how far you've come, Sweetie.",
-          "line": "GLIDER_Q4_COMPLETE_01",
-          "next": [
-            "3cae5bd6-7445-5bf8-a144-7c2837093654"
-          ],
-          "start": true,
-          "tag": "section:glider_q4_complete"
-        },
-        "d093123a-5bca-520c-a05e-0e98a90376a0": {
-          "id": "d093123a-5bca-520c-a05e-0e98a90376a0",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "You found the BOB Field Note! Clever little robot, isn't he?",
-          "line": "TINKERER_BOB_UNLOCKED_01",
-          "next": [
-            "104a4798-6a16-57a4-9500-b185c22c6009"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_bob_unlocked"
-        },
-        "d1cda947-a47f-58b9-97a9-a46767e763a3": {
-          "id": "d1cda947-a47f-58b9-97a9-a46767e763a3",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Craft three Mycelial Relays and ten Wish Blocks to link the outer meadow.",
-          "line": "MYCELIAL_START_02",
-          "next": [],
-          "end": true
-        },
         "d2a63417-03e9-50b8-b47e-194e60d00e4b": {
           "id": "d2a63417-03e9-50b8-b47e-194e60d00e4b",
           "type": "dialogue",
           "speaker": "Glider",
           "text": "If you need extra Wood or cozy decor, Bucee's Store opens at five on weekdays—and all day on weekends!",
           "line": "GLIDER_AMBIENT_BUCEE",
-          "next": [],
-          "end": true
-        },
-        "d500949e-595b-5cd8-87a4-bbc2256f9953": {
-          "id": "d500949e-595b-5cd8-87a4-bbc2256f9953",
-          "type": "dialogue",
-          "speaker": "HanaUnknown",
-          "text": "Oh! Um, Hi?",
-          "line": "GLIDER_REVEAL_02",
-          "next": [
-            "7a552432-b6e4-57f7-bb90-1e02184a42bb"
-          ]
-        },
-        "da5e4fa9-d582-5e0b-9577-ef4778830238": {
-          "id": "da5e4fa9-d582-5e0b-9577-ef4778830238",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "You're already going to be the very best big sister, Vera.",
-          "line": "BIG_SISTER_PREP_COMPLETE_02",
-          "next": [],
-          "end": true
-        },
-        "db58689e-f483-5d0e-873a-67c9b14912ed": {
-          "id": "db58689e-f483-5d0e-873a-67c9b14912ed",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "The folded note by the latch feels almost warm—as though the workshop below will open tomorrow.",
-          "line": "TINKERER_HATCH_DAY10_01",
-          "next": [
-            "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_hatch_day10"
-        },
-        "db72e092-4d5d-5630-ab8d-106e9f5eb046": {
-          "id": "db72e092-4d5d-5630-ab8d-106e9f5eb046",
-          "type": "dialogue",
-          "speaker": "Bucee",
-          "text": "I figured I'd wander over, keep an eye on the timber, and leave a few notes around the meadow. Let me know whenever you need supplies!",
-          "line": "BUCEE_INTRO_02",
-          "next": [],
-          "end": true
-        },
-        "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c": {
-          "id": "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c",
-          "type": "dialogue",
-          "speaker": "HanaUnknown",
-          "text": "...",
-          "line": "INTRO_AWAKENING_04",
-          "next": [
-            "e254de3b-5a08-54a2-8c7f-0fbadea0949d"
-          ]
-        },
-        "de5d3b55-94d0-567e-9155-b373659c9cd6": {
-          "id": "de5d3b55-94d0-567e-9155-b373659c9cd6",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Looks like your helper mouse is a bit too cozy in the house you made it. If you interact with the mushroom house you should be able to assign it some work.",
-          "line": "GLIDER_Q2_COMPLETE_01",
-          "next": [
-            "6ee873ee-d797-550b-b793-e17455524785"
-          ],
-          "start": true,
-          "tag": "section:glider_q2_complete"
-        },
-        "deaa6f00-9274-57dc-8acf-7983d04491b0": {
-          "id": "deaa6f00-9274-57dc-8acf-7983d04491b0",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Take a slow walk, listen to the breeze, and let everything breathe.",
-          "line": "RESURRECTION_SUNDAY_NOTE_02",
           "next": [],
           "end": true
         },
@@ -4949,36 +4287,6 @@
           "onTrue": "32e0b933-1f2a-5cf5-b9fc-6ff66f5ca2f2",
           "onFalse": "821b19c6-0b0e-50f1-9dde-bb5c5d1b3c96"
         },
-        "e254de3b-5a08-54a2-8c7f-0fbadea0949d": {
-          "id": "e254de3b-5a08-54a2-8c7f-0fbadea0949d",
-          "type": "dialogue",
-          "speaker": "HanaUnknown",
-          "text": "Dad always tells me to stay calm and gather some information first. Maybe I can get some information from the Squirrel?",
-          "line": "INTRO_AWAKENING_05",
-          "next": [],
-          "end": true
-        },
-        "e432e594-90f6-5c86-a0e6-6f56a08e4993": {
-          "id": "e432e594-90f6-5c86-a0e6-6f56a08e4993",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "If you happen to spot it on your walks, could you bring it back?",
-          "line": "MISSING_SUNDAY_START_02",
-          "next": [],
-          "end": true
-        },
-        "e4ad9f33-1dd4-57cb-b6cc-345a56b3cf27": {
-          "id": "e4ad9f33-1dd4-57cb-b6cc-345a56b3cf27",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Happy Hallow's Eve, Vera. Someone tiny has been waiting to meet you.",
-          "line": "ELIAS_ARRIVAL_CUTSCENE_01",
-          "next": [
-            "32be05ce-1781-5fba-8573-d21dba0681c2"
-          ],
-          "start": true,
-          "tag": "section:elias_arrival_cutscene"
-        },
         "e6c2bf4f-3866-5e1b-aaf5-51463230f9f6": {
           "id": "e6c2bf4f-3866-5e1b-aaf5-51463230f9f6",
           "type": "dialogue",
@@ -4987,75 +4295,6 @@
           "line": "GLIDER_TOPIC_SUNDAYS",
           "next": [],
           "end": true
-        },
-        "e78ab84d-baa3-560f-93a7-bc07f40cb3eb": {
-          "id": "e78ab84d-baa3-560f-93a7-bc07f40cb3eb",
-          "type": "dialogue",
-          "speaker": "Barnaby",
-          "text": "Ahem! Barnaby, representative of The Mouse Union, reporting in.",
-          "line": "BARNABY_INTRO_01",
-          "next": [
-            "cd114e68-703e-5d54-9ca2-580f6d98b6bd"
-          ],
-          "start": true,
-          "tag": "section:barnaby_intro"
-        },
-        "e90dd4ed-c163-53b1-93f5-0757d64aaa20": {
-          "id": "e90dd4ed-c163-53b1-93f5-0757d64aaa20",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "Look at this place, Sweetie—a real Mushroom Cottage of our own! It already feels like home.",
-          "line": "GLIDER_COTTAGE_COMPLETE_01",
-          "next": [
-            "fc465b40-0f9c-575c-803e-3af7eaaab771"
-          ],
-          "start": true,
-          "tag": "section:glider_cottage_complete"
-        },
-        "eb122a0b-8225-5837-806c-3e3e0a9f171c": {
-          "id": "eb122a0b-8225-5837-806c-3e3e0a9f171c",
-          "type": "dialogue",
-          "speaker": "FoldedNote",
-          "text": "The same folded note waits warmly beside the hatch, inviting Vera down soon.",
-          "line": "TINKERER_HATCH_DAY3_6_01",
-          "next": [
-            "a11e5fe9-8a2b-559f-b784-68784c21b09d"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_hatch_day3_6"
-        },
-        "eeaeadab-13bb-5863-b556-fa0375561d8d": {
-          "id": "eeaeadab-13bb-5863-b556-fa0375561d8d",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "Your storage loops just got a whole lot tidier.",
-          "line": "TINKERER_STUART_UNLOCKED_02",
-          "next": [],
-          "end": true
-        },
-        "f0e60cbe-2179-5236-b77a-3d0a7ea7651d": {
-          "id": "f0e60cbe-2179-5236-b77a-3d0a7ea7651d",
-          "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "Hello again, Vera. The basement lamps burn soft and cool today.",
-          "line": "TINKERER_GREETING_01",
-          "next": [
-            "1b8a5043-3ee9-55ad-b153-a69490f82008"
-          ],
-          "start": true,
-          "tag": "section:tinkerer_greeting"
-        },
-        "f23fb6e4-bcca-549f-9eed-f99e5aafc167": {
-          "id": "f23fb6e4-bcca-549f-9eed-f99e5aafc167",
-          "type": "dialogue",
-          "speaker": "Glider",
-          "text": "You found it! Thank you so much, Vera—it means the world to me.",
-          "line": "MISSING_SUNDAY_COMPLETE_01",
-          "next": [
-            "53ebb9c3-25a0-5fe5-8827-9a03f4c47788"
-          ],
-          "start": true,
-          "tag": "section:missing_sunday_complete"
         },
         "f32504db-7201-56bb-b222-52513ab9e6e3": {
           "id": "f32504db-7201-56bb-b222-52513ab9e6e3",
@@ -5088,17 +4327,408 @@
             "e6c2bf4f-3866-5e1b-aaf5-51463230f9f6"
           ]
         },
-        "f63541e3-3ef4-5d8b-ac34-ebdcee53cf51": {
-          "id": "f63541e3-3ef4-5d8b-ac34-ebdcee53cf51",
+        "f778e3aa-1eff-5453-997d-92d314df22cd": {
+          "id": "f778e3aa-1eff-5453-997d-92d314df22cd",
+          "type": "condition",
+          "condition": {
+            "expr": {
+              "get": "var",
+              "var": "Flags.bucee_arrived"
+            },
+            "source": "Flags.bucee_arrived"
+          },
+          "onTrue": "d2a63417-03e9-50b8-b47e-194e60d00e4b",
+          "onFalse": "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2"
+        },
+        "4361aed1-fcc2-5bae-a6b3-310d8168ada1": {
+          "id": "4361aed1-fcc2-5bae-a6b3-310d8168ada1",
           "type": "dialogue",
-          "speaker": "Elias",
-          "text": "Hi, big sis! I practiced my best moves in Elias's Playground!",
-          "line": "ELIAS_GREETING_KID_01",
+          "speaker": "Bucee",
+          "text": "Well, hey there! Looks like you got the Processor up and running cleanly—zero lint warnings, too.",
+          "line": "BUCEE_INTRO_01",
           "next": [
-            "4eeaace5-66b4-5e8f-ad56-40e561e30e2e"
+            "db72e092-4d5d-5630-ab8d-106e9f5eb046"
           ],
           "start": true,
-          "tag": "section:elias_greeting_kid"
+          "tag": "section:bucee_intro"
+        },
+        "db72e092-4d5d-5630-ab8d-106e9f5eb046": {
+          "id": "db72e092-4d5d-5630-ab8d-106e9f5eb046",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "I figured I'd wander over, keep an eye on the timber, and leave a few notes around the meadow. Let me know whenever you need supplies!",
+          "line": "BUCEE_INTRO_02",
+          "next": [],
+          "end": true
+        },
+        "c16ea407-a420-56af-aa95-306c05249a87": {
+          "id": "c16ea407-a420-56af-aa95-306c05249a87",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Hey, kiddo! Everything seems to be running smoothly around the meadow. Holler if you need a hand.",
+          "line": "BUCEE_GREETING_01",
+          "next": [],
+          "start": true,
+          "end": true,
+          "tag": "section:bucee_greeting"
+        },
+        "7f91e302-8e97-5317-8f7e-440a8e2b83a1": {
+          "id": "7f91e302-8e97-5317-8f7e-440a8e2b83a1",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Help me put up Bucee's Store and I'll keep the shelves stocked every morning. Deterministic inventory, guaranteed!",
+          "line": "BUCEE_STORE_START_02",
+          "next": [],
+          "end": true
+        },
+        "8ba9f406-f63b-5f3b-adf0-116c7de32cc1": {
+          "id": "8ba9f406-f63b-5f3b-adf0-116c7de32cc1",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "I was thinking—we could really use a proper little shop out here so you have a steady spot to trade supplies and pick up decor.",
+          "line": "BUCEE_STORE_START_01",
+          "next": [
+            "7f91e302-8e97-5317-8f7e-440a8e2b83a1"
+          ],
+          "start": true,
+          "tag": "section:bucee_store_start"
+        },
+        "2f6aac1b-5cc9-5987-b12d-19e320e600e3": {
+          "id": "2f6aac1b-5cc9-5987-b12d-19e320e600e3",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Now that's a solid build—square corners, clean lines, zero wobbly boards. Bucee's Store is officially open for business!",
+          "line": "BUCEE_STORE_COMPLETE_01",
+          "next": [],
+          "start": true,
+          "end": true,
+          "tag": "section:bucee_store_complete"
+        },
+        "1fedc610-aa9f-5e09-851b-4eb3c55f3d4f": {
+          "id": "1fedc610-aa9f-5e09-851b-4eb3c55f3d4f",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Big news, Vera! I finally sold my car and picked up a Bicycle.",
+          "line": "BUCEE_CAR_SALE_EVENT_01",
+          "next": [
+            "534441b6-bbfe-5087-b812-c0ad0d901a8b"
+          ],
+          "start": true,
+          "tag": "section:bucee_car_sale_event"
+        },
+        "534441b6-bbfe-5087-b812-c0ad0d901a8b": {
+          "id": "534441b6-bbfe-5087-b812-c0ad0d901a8b",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "The commute is breezier, and Bucee's Store now opens at 3:00 PM weekdays.",
+          "line": "BUCEE_CAR_SALE_EVENT_02",
+          "next": [],
+          "end": true
+        },
+        "03c1a7a9-ac8a-50cd-97b8-b9c563ba437c": {
+          "id": "03c1a7a9-ac8a-50cd-97b8-b9c563ba437c",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "Mind the stairs, little sprout.",
+          "line": "COTTAGE_BASEMENT_NOTE_01",
+          "next": [
+            "18ca7098-3e12-50ce-ba26-cc79c9925a76"
+          ],
+          "start": true,
+          "tag": "section:cottage_basement_note"
+        },
+        "18ca7098-3e12-50ce-ba26-cc79c9925a76": {
+          "id": "18ca7098-3e12-50ce-ba26-cc79c9925a76",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "Still tidying up down here—come down to the basement in a couple of days.",
+          "line": "COTTAGE_BASEMENT_NOTE_02",
+          "next": [],
+          "end": true
+        },
+        "3fec6fbc-b62f-50e4-80b4-b2873144e5f3": {
+          "id": "3fec6fbc-b62f-50e4-80b4-b2873144e5f3",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "You can call me the Tinkerer. I've been waiting a long, gentle while to finally meet you.",
+          "line": "TINKERER_INTRO_02",
+          "next": [
+            "f748b358-d1a1-51e1-8c2e-f071579e6d60"
+          ]
+        },
+        "c9473e62-ffef-5dd7-893f-7653fa517cc2": {
+          "id": "c9473e62-ffef-5dd7-893f-7653fa517cc2",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "Easy on those six old steps, little sprout. The floorboards are quieter than I am.",
+          "line": "TINKERER_INTRO_01",
+          "next": [
+            "3fec6fbc-b62f-50e4-80b4-b2873144e5f3"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_intro"
+        },
+        "f748b358-d1a1-51e1-8c2e-f071579e6d60": {
+          "id": "f748b358-d1a1-51e1-8c2e-f071579e6d60",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "Whenever you bring down Field Notes or spare Metal Parts, we'll build something light together.",
+          "line": "TINKERER_INTRO_03",
+          "next": [],
+          "end": true
+        },
+        "1b8a5043-3ee9-55ad-b153-a69490f82008": {
+          "id": "1b8a5043-3ee9-55ad-b153-a69490f82008",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "It's always a quiet joy getting to tinker alongside you.",
+          "line": "TINKERER_GREETING_02",
+          "next": [],
+          "end": true
+        },
+        "f0e60cbe-2179-5236-b77a-3d0a7ea7651d": {
+          "id": "f0e60cbe-2179-5236-b77a-3d0a7ea7651d",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "Hello again, Vera. The basement lamps burn soft and cool today.",
+          "line": "TINKERER_GREETING_01",
+          "next": [
+            "1b8a5043-3ee9-55ad-b153-a69490f82008"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_greeting"
+        },
+        "03a7413a-5de0-5e44-a458-752127a4401b": {
+          "id": "03a7413a-5de0-5e44-a458-752127a4401b",
+          "type": "dialogue",
+          "speaker": "Kevin",
+          "text": "My name is Kevin. Getting to know my granddaughter down here has been the sweetest second chance.",
+          "line": "TINKERER_KEVIN_REVEAL_03",
+          "next": [],
+          "end": true
+        },
+        "20fcc74d-7795-5492-b48e-246469ee87e9": {
+          "id": "20fcc74d-7795-5492-b48e-246469ee87e9",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "The Hot Air Balloon plans are finished, Vera. Every stitch is light enough for the breeze.",
+          "line": "TINKERER_KEVIN_REVEAL_01",
+          "next": [
+            "5aa86d75-d403-5a97-b93c-81319be2c91c"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_kevin_reveal"
+        },
+        "5aa86d75-d403-5a97-b93c-81319be2c91c": {
+          "id": "5aa86d75-d403-5a97-b93c-81319be2c91c",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "I left before you were born, so I never got to meet you out in the waking world—Glider's dad, Bucee's old father-in-law.",
+          "line": "TINKERER_KEVIN_REVEAL_02",
+          "next": [
+            "03a7413a-5de0-5e44-a458-752127a4401b"
+          ]
+        },
+        "104a4798-6a16-57a4-9500-b185c22c6009": {
+          "id": "104a4798-6a16-57a4-9500-b185c22c6009",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "You can build BOB Units at the Fabricator to clear busy plots automatically.",
+          "line": "TINKERER_BOB_UNLOCKED_02",
+          "next": [],
+          "end": true
+        },
+        "d093123a-5bca-520c-a05e-0e98a90376a0": {
+          "id": "d093123a-5bca-520c-a05e-0e98a90376a0",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "You found the BOB Field Note! Clever little robot, isn't he?",
+          "line": "TINKERER_BOB_UNLOCKED_01",
+          "next": [
+            "104a4798-6a16-57a4-9500-b185c22c6009"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_bob_unlocked"
+        },
+        "5023f609-1c76-5e46-8245-8781556eb5be": {
+          "id": "5023f609-1c76-5e46-8245-8781556eb5be",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "Aha, the STUART routing sheet! The Mouse Helpers will love this.",
+          "line": "TINKERER_STUART_UNLOCKED_01",
+          "next": [
+            "eeaeadab-13bb-5863-b556-fa0375561d8d"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_stuart_unlocked"
+        },
+        "eeaeadab-13bb-5863-b556-fa0375561d8d": {
+          "id": "eeaeadab-13bb-5863-b556-fa0375561d8d",
+          "type": "dialogue",
+          "speaker": "Tinkerer",
+          "text": "Your storage loops just got a whole lot tidier.",
+          "line": "TINKERER_STUART_UNLOCKED_02",
+          "next": [],
+          "end": true
+        },
+        "3f64425a-5d88-574b-89a1-4fb46a9a60c0": {
+          "id": "3f64425a-5d88-574b-89a1-4fb46a9a60c0",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "\"Still tidying up down here—come down to the basement in a couple of days.\"",
+          "line": "TINKERER_HATCH_DAY1_2_02",
+          "next": [],
+          "end": true
+        },
+        "b9637108-082e-508f-9adc-dd71e142dcc3": {
+          "id": "b9637108-082e-508f-9adc-dd71e142dcc3",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "A single folded note rests beside the hatch: \"Mind the stairs, little sprout.\"",
+          "line": "TINKERER_HATCH_DAY1_2_01",
+          "next": [
+            "3f64425a-5d88-574b-89a1-4fb46a9a60c0"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_hatch_day1_2"
+        },
+        "a11e5fe9-8a2b-559f-b784-68784c21b09d": {
+          "id": "a11e5fe9-8a2b-559f-b784-68784c21b09d",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "\"Still tidying up down here—come down to the basement in a couple of days.\"",
+          "line": "TINKERER_HATCH_DAY3_6_02",
+          "next": [],
+          "end": true
+        },
+        "eb122a0b-8225-5837-806c-3e3e0a9f171c": {
+          "id": "eb122a0b-8225-5837-806c-3e3e0a9f171c",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "The same folded note waits warmly beside the hatch, inviting Vera down soon.",
+          "line": "TINKERER_HATCH_DAY3_6_01",
+          "next": [
+            "a11e5fe9-8a2b-559f-b784-68784c21b09d"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_hatch_day3_6"
+        },
+        "9a770dc8-2bfd-5ebb-8cee-3e9191079680": {
+          "id": "9a770dc8-2bfd-5ebb-8cee-3e9191079680",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "\"Still tidying up down here—come down to the basement in a couple of days.\"",
+          "line": "TINKERER_HATCH_DAY7_9_02",
+          "next": [],
+          "end": true
+        },
+        "a29c3534-4fd9-5ee0-9786-f56c7ea09b1c": {
+          "id": "a29c3534-4fd9-5ee0-9786-f56c7ea09b1c",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "The folded note lies neatly by the latch, its ink soft as twilight.",
+          "line": "TINKERER_HATCH_DAY7_9_01",
+          "next": [
+            "9a770dc8-2bfd-5ebb-8cee-3e9191079680"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_hatch_day7_9"
+        },
+        "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d": {
+          "id": "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "\"Mind the stairs, little sprout. See you soon.\"",
+          "line": "TINKERER_HATCH_DAY10_02",
+          "next": [],
+          "end": true
+        },
+        "db58689e-f483-5d0e-873a-67c9b14912ed": {
+          "id": "db58689e-f483-5d0e-873a-67c9b14912ed",
+          "type": "dialogue",
+          "speaker": "FoldedNote",
+          "text": "The folded note by the latch feels almost warm—as though the workshop below will open tomorrow.",
+          "line": "TINKERER_HATCH_DAY10_01",
+          "next": [
+            "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d"
+          ],
+          "start": true,
+          "tag": "section:tinkerer_hatch_day10"
+        },
+        "3bbf780c-1f8f-5d82-8c60-756a2491c4b1": {
+          "id": "3bbf780c-1f8f-5d82-8c60-756a2491c4b1",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Now that Bucee's Store is open, you're ready for a Fabricator!",
+          "line": "FABRICATOR_START_01",
+          "next": [
+            "58c10b3a-5c4d-5660-9191-d2334ed79b84"
+          ],
+          "start": true,
+          "tag": "section:fabricator_start"
+        },
+        "58c10b3a-5c4d-5660-9191-d2334ed79b84": {
+          "id": "58c10b3a-5c4d-5660-9191-d2334ed79b84",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "It blends teas, tools, and bigger upgrades without breaking a sweat.",
+          "line": "FABRICATOR_START_02",
+          "next": [],
+          "end": true
+        },
+        "3fba4a5d-59d6-553e-bbcc-ee74063ce598": {
+          "id": "3fba4a5d-59d6-553e-bbcc-ee74063ce598",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Look at that shine! Zero wobbles, cozy steam, smooth valves.",
+          "line": "FABRICATOR_COMPLETE_01",
+          "next": [
+            "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c"
+          ],
+          "start": true,
+          "tag": "section:fabricator_complete"
+        },
+        "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c": {
+          "id": "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Try brewing a cup of Dandelion Infusion Tea when you get a moment.",
+          "line": "FABRICATOR_COMPLETE_02",
+          "next": [],
+          "end": true
+        },
+        "7f7e1981-9b31-5a3b-b7ff-035c34250a33": {
+          "id": "7f7e1981-9b31-5a3b-b7ff-035c34250a33",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Across the stream there's mossy granite packed with Scrap Ore.",
+          "line": "OUT_BEYOND_START_01",
+          "next": [
+            "94c8143a-0006-5049-9292-e0e19100f188"
+          ],
+          "start": true,
+          "tag": "section:out_beyond_start"
+        },
+        "94c8143a-0006-5049-9292-e0e19100f188": {
+          "id": "94c8143a-0006-5049-9292-e0e19100f188",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Bring a few chunks back and I'll sketch out a proper Dandelion Seedbed.",
+          "line": "OUT_BEYOND_START_02",
+          "next": [],
+          "end": true
+        },
+        "c18535fc-6bca-5bd3-bff9-38ff6f937b32": {
+          "id": "c18535fc-6bca-5bd3-bff9-38ff6f937b32",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Nice haul, Vera! That ore will refine cleanly into Metal Parts.",
+          "line": "OUT_BEYOND_COMPLETE_01",
+          "next": [
+            "f6a6c8d2-8483-5881-aa95-8da615842007"
+          ],
+          "start": true,
+          "tag": "section:out_beyond_complete"
         },
         "f6a6c8d2-8483-5881-aa95-8da615842007": {
           "id": "f6a6c8d2-8483-5881-aa95-8da615842007",
@@ -5109,24 +4739,232 @@
           "next": [],
           "end": true
         },
-        "f72ff3a0-da75-5e0b-9109-a903297b5402": {
-          "id": "f72ff3a0-da75-5e0b-9109-a903297b5402",
+        "666721c2-8ea3-5242-a459-e9d5b7accf0a": {
+          "id": "666721c2-8ea3-5242-a459-e9d5b7accf0a",
           "type": "dialogue",
           "speaker": "Glider",
-          "text": "Sundays are quiet rest days in the meadow, Vera.",
-          "line": "RESURRECTION_SUNDAY_NOTE_01",
+          "text": "Try tending four Dandelion Seedbeds with Fiber and Wish Fertilizer ready.",
+          "line": "ROOTS_DEEPER_START_02",
+          "next": [],
+          "end": true
+        },
+        "78d56ea5-23cc-58ab-b883-85023f0b173e": {
+          "id": "78d56ea5-23cc-58ab-b883-85023f0b173e",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "The meadow feels brighter every time you plant, Vera.",
+          "line": "ROOTS_DEEPER_START_01",
           "next": [
-            "deaa6f00-9274-57dc-8acf-7983d04491b0"
+            "666721c2-8ea3-5242-a459-e9d5b7accf0a"
           ],
           "start": true,
-          "tag": "section:resurrection_sunday_note"
+          "tag": "section:roots_deeper_start"
         },
-        "f748b358-d1a1-51e1-8c2e-f071579e6d60": {
-          "id": "f748b358-d1a1-51e1-8c2e-f071579e6d60",
+        "3b8ea6df-017f-57e8-9909-4bcd05ede483": {
+          "id": "3b8ea6df-017f-57e8-9909-4bcd05ede483",
           "type": "dialogue",
-          "speaker": "Tinkerer",
-          "text": "Whenever you bring down Field Notes or spare Metal Parts, we'll build something light together.",
-          "line": "TINKERER_INTRO_03",
+          "speaker": "Glider",
+          "text": "How lovely and neat they look. Even the Mouse Helpers are smiling.",
+          "line": "ROOTS_DEEPER_COMPLETE_01",
+          "next": [
+            "59bc3d37-cd48-5d46-92a8-b0aaaf86c306"
+          ],
+          "start": true,
+          "tag": "section:roots_deeper_complete"
+        },
+        "59bc3d37-cd48-5d46-92a8-b0aaaf86c306": {
+          "id": "59bc3d37-cd48-5d46-92a8-b0aaaf86c306",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "From now on, your Mouse Helpers know how to auto-fertilize nearby beds.",
+          "line": "ROOTS_DEEPER_COMPLETE_02",
+          "next": [],
+          "end": true
+        },
+        "84ae1dd4-3f45-57e6-a90c-42c03d00cb99": {
+          "id": "84ae1dd4-3f45-57e6-a90c-42c03d00cb99",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Then place a Water Pump by the stream and connect a Fungal Aqueduct.",
+          "line": "PLUMBING_START_02",
+          "next": [],
+          "end": true
+        },
+        "8cea460e-50f6-531d-bb05-790248eb20cf": {
+          "id": "8cea460e-50f6-531d-bb05-790248eb20cf",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Time to plumb the dream! Craft yourself a Willow Wrench at the Fabricator.",
+          "line": "PLUMBING_START_01",
+          "next": [
+            "84ae1dd4-3f45-57e6-a90c-42c03d00cb99"
+          ],
+          "start": true,
+          "tag": "section:plumbing_start"
+        },
+        "0921e95c-271e-5a6e-b550-50ca24e46072": {
+          "id": "0921e95c-271e-5a6e-b550-50ca24e46072",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Wish Crates and Spore-Pouch Logistics are officially unlocked.",
+          "line": "PLUMBING_COMPLETE_02",
+          "next": [],
+          "end": true
+        },
+        "c0e31eaa-93df-5a41-8d0f-15a95abcd25a": {
+          "id": "c0e31eaa-93df-5a41-8d0f-15a95abcd25a",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Steady flow, zero leaks—textbook meadow engineering!",
+          "line": "PLUMBING_COMPLETE_01",
+          "next": [
+            "0921e95c-271e-5a6e-b550-50ca24e46072"
+          ],
+          "start": true,
+          "tag": "section:plumbing_complete"
+        },
+        "a713632b-0078-5e7e-8b09-ef33e5e97885": {
+          "id": "a713632b-0078-5e7e-8b09-ef33e5e97885",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "The roots beneath us can carry more than water, Vera.",
+          "line": "MYCELIAL_START_01",
+          "next": [
+            "d1cda947-a47f-58b9-97a9-a46767e763a3"
+          ],
+          "start": true,
+          "tag": "section:mycelial_start"
+        },
+        "d1cda947-a47f-58b9-97a9-a46767e763a3": {
+          "id": "d1cda947-a47f-58b9-97a9-a46767e763a3",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Craft three Mycelial Relays and ten Wish Blocks to link the outer meadow.",
+          "line": "MYCELIAL_START_02",
+          "next": [],
+          "end": true
+        },
+        "417f11ef-e0d8-59bc-bb03-6487c8c87fcc": {
+          "id": "417f11ef-e0d8-59bc-bb03-6487c8c87fcc",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Listen—you can almost hear every barrel humming together in harmony.",
+          "line": "MYCELIAL_COMPLETE_01",
+          "next": [
+            "89fcda3c-03ba-577e-9485-13b26d8efdbc"
+          ],
+          "start": true,
+          "tag": "section:mycelial_complete"
+        },
+        "89fcda3c-03ba-577e-9485-13b26d8efdbc": {
+          "id": "89fcda3c-03ba-577e-9485-13b26d8efdbc",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Here it is at last: the blueprint for the Dandeloon.",
+          "line": "MYCELIAL_COMPLETE_02",
+          "next": [],
+          "end": true
+        },
+        "263819e2-8169-52fd-ac19-4994632631d6": {
+          "id": "263819e2-8169-52fd-ac19-4994632631d6",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Place three Wish Lanterns there and gather five Echo Petals.",
+          "line": "LANTERNS_START_02",
+          "next": [],
+          "end": true
+        },
+        "4ea7c9b6-d735-5ea6-8ed6-bee4ea8a8aa3": {
+          "id": "4ea7c9b6-d735-5ea6-8ed6-bee4ea8a8aa3",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "The eastern shoreline grows quiet as dusk rolls in.",
+          "line": "LANTERNS_START_01",
+          "next": [
+            "263819e2-8169-52fd-ac19-4994632631d6"
+          ],
+          "start": true,
+          "tag": "section:lanterns_start"
+        },
+        "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a": {
+          "id": "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "It feels like leaving a porch light on for someone we love.",
+          "line": "LANTERNS_COMPLETE_02",
+          "next": [],
+          "end": true
+        },
+        "42faa3fc-e4f3-51f6-be27-efc19afe2536": {
+          "id": "42faa3fc-e4f3-51f6-be27-efc19afe2536",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Oh, how warm they glow against the water.",
+          "line": "LANTERNS_COMPLETE_01",
+          "next": [
+            "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a"
+          ],
+          "start": true,
+          "tag": "section:lanterns_complete"
+        },
+        "154b9c58-74b7-53cf-ad68-069ce765bf15": {
+          "id": "154b9c58-74b7-53cf-ad68-069ce765bf15",
+          "type": "dialogue",
+          "speaker": "Note",
+          "text": "\"P.S. Look out over the eastern meadow tomorrow morning. —Glider & Bucee\"",
+          "line": "PARENTS_ABSENCE_NOTE_02",
+          "next": [],
+          "end": true
+        },
+        "bd6dcea0-c863-5bac-bd3a-2212de2cd450": {
+          "id": "bd6dcea0-c863-5bac-bd3a-2212de2cd450",
+          "type": "dialogue",
+          "speaker": "Note",
+          "text": "\"Gone for the day on a very important errand! Back by sunrise.\"",
+          "line": "PARENTS_ABSENCE_NOTE_01",
+          "next": [
+            "154b9c58-74b7-53cf-ad68-069ce765bf15"
+          ],
+          "start": true,
+          "tag": "section:parents_absence_note"
+        },
+        "1bb9530d-4e42-5593-9310-04728b26162a": {
+          "id": "1bb9530d-4e42-5593-9310-04728b26162a",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "This is Elias—your little brother. Elias's Playground is right over there.",
+          "line": "ELIAS_ARRIVAL_CUTSCENE_03",
+          "next": [],
+          "end": true
+        },
+        "32be05ce-1781-5fba-8573-d21dba0681c2": {
+          "id": "32be05ce-1781-5fba-8573-d21dba0681c2",
+          "type": "dialogue",
+          "speaker": "Elias",
+          "text": "*A soft sleepy coo floats up from a warm blue blanket.*",
+          "line": "ELIAS_ARRIVAL_CUTSCENE_02",
+          "next": [
+            "1bb9530d-4e42-5593-9310-04728b26162a"
+          ]
+        },
+        "e4ad9f33-1dd4-57cb-b6cc-345a56b3cf27": {
+          "id": "e4ad9f33-1dd4-57cb-b6cc-345a56b3cf27",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Happy Hallow's Eve, Vera. Someone tiny has been waiting to meet you.",
+          "line": "ELIAS_ARRIVAL_CUTSCENE_01",
+          "next": [
+            "32be05ce-1781-5fba-8573-d21dba0681c2"
+          ],
+          "start": true,
+          "tag": "section:elias_arrival_cutscene"
+        },
+        "b40fb412-2379-5854-8a95-4e3b03cdef4a": {
+          "id": "b40fb412-2379-5854-8a95-4e3b03cdef4a",
+          "type": "dialogue",
+          "speaker": "Elias",
+          "text": "*He blinks at the drifting Dandelion Tufts and giggles softly.*",
+          "line": "ELIAS_GREETING_BABY_02",
           "next": [],
           "end": true
         },
@@ -5142,38 +4980,248 @@
           "start": true,
           "tag": "section:elias_greeting_baby"
         },
-        "f778e3aa-1eff-5453-997d-92d314df22cd": {
-          "id": "f778e3aa-1eff-5453-997d-92d314df22cd",
-          "type": "condition",
-          "condition": {
-            "expr": {
-              "get": "var",
-              "var": "Flags.bucee_arrived"
-            },
-            "source": "Flags.bucee_arrived"
-          },
-          "onTrue": "d2a63417-03e9-50b8-b47e-194e60d00e4b",
-          "onFalse": "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2"
-        },
-        "f98b43f8-6608-538b-8de6-c35ad5227e57": {
-          "id": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+        "4eeaace5-66b4-5e8f-ad56-40e561e30e2e": {
+          "id": "4eeaace5-66b4-5e8f-ad56-40e561e30e2e",
           "type": "dialogue",
-          "speaker": "HanaUnknown",
-          "text": "I…don’t remember…",
-          "line": "GLIDER_REVEAL_06",
-          "next": [
-            "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b"
-          ]
+          "speaker": "Elias",
+          "text": "Want to play Protection Battler or hang out by the meadow?",
+          "line": "ELIAS_GREETING_KID_02",
+          "next": [],
+          "end": true
         },
-        "fc465b40-0f9c-575c-803e-3af7eaaab771": {
-          "id": "fc465b40-0f9c-575c-803e-3af7eaaab771",
+        "f63541e3-3ef4-5d8b-ac34-ebdcee53cf51": {
+          "id": "f63541e3-3ef4-5d8b-ac34-ebdcee53cf51",
+          "type": "dialogue",
+          "speaker": "Elias",
+          "text": "Hi, big sis! I practiced my best moves in Elias's Playground!",
+          "line": "ELIAS_GREETING_KID_01",
+          "next": [
+            "4eeaace5-66b4-5e8f-ad56-40e561e30e2e"
+          ],
+          "start": true,
+          "tag": "section:elias_greeting_kid"
+        },
+        "1230da1e-4880-59fb-88a7-1c70a584ffd1": {
+          "id": "1230da1e-4880-59fb-88a7-1c70a584ffd1",
+          "type": "dialogue",
+          "speaker": "Elias",
+          "text": "I brought the Wooden Chess Set! White goes first, right?",
+          "line": "ELIAS_CHESS_INTRO_01",
+          "next": [
+            "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb"
+          ],
+          "start": true,
+          "tag": "section:elias_chess_intro"
+        },
+        "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb": {
+          "id": "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb",
+          "type": "dialogue",
+          "speaker": "Elias",
+          "text": "Don't go easy on me... okay, maybe just a little if I ask for a take-back!",
+          "line": "ELIAS_CHESS_INTRO_02",
+          "next": [],
+          "end": true
+        },
+        "4478897d-d116-5326-a85e-f7b0af1be4a0": {
+          "id": "4478897d-d116-5326-a85e-f7b0af1be4a0",
           "type": "dialogue",
           "speaker": "Glider",
-          "text": "I tucked something away for when we had a proper table to spread it out on. Here—it's a Herbarium.",
-          "line": "GLIDER_COTTAGE_COMPLETE_02",
+          "text": "Pssst—give me just a quiet moment to feed the little guy.",
+          "line": "GLIDER_FEEDING_PAUSE_01",
           "next": [
-            "4596658d-55e6-5cca-8e69-859f683b1b4a"
-          ]
+            "90e6af19-19a8-5b16-9de1-98561d016c0c"
+          ],
+          "start": true,
+          "tag": "section:glider_feeding_pause"
+        },
+        "90e6af19-19a8-5b16-9de1-98561d016c0c": {
+          "id": "90e6af19-19a8-5b16-9de1-98561d016c0c",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "I'll be right back in the meadow when he's cozy and napping!",
+          "line": "GLIDER_FEEDING_PAUSE_02",
+          "next": [],
+          "end": true
+        },
+        "deaa6f00-9274-57dc-8acf-7983d04491b0": {
+          "id": "deaa6f00-9274-57dc-8acf-7983d04491b0",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Take a slow walk, listen to the breeze, and let everything breathe.",
+          "line": "RESURRECTION_SUNDAY_NOTE_02",
+          "next": [],
+          "end": true
+        },
+        "f72ff3a0-da75-5e0b-9109-a903297b5402": {
+          "id": "f72ff3a0-da75-5e0b-9109-a903297b5402",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Sundays are quiet rest days in the meadow, Vera.",
+          "line": "RESURRECTION_SUNDAY_NOTE_01",
+          "next": [
+            "deaa6f00-9274-57dc-8acf-7983d04491b0"
+          ],
+          "start": true,
+          "tag": "section:resurrection_sunday_note"
+        },
+        "657f532e-2b76-5bd4-be62-2f195b7d7b44": {
+          "id": "657f532e-2b76-5bd4-be62-2f195b7d7b44",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "A warm cup of tea and good company is all I could wish for.",
+          "line": "GLIDER_BIRTHDAY_02",
+          "next": [],
+          "end": true
+        },
+        "6dc94aa5-7223-521d-9837-554eea6023e5": {
+          "id": "6dc94aa5-7223-521d-9837-554eea6023e5",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Summer 15 already! Thank you for spending my birthday with me, Vera.",
+          "line": "GLIDER_BIRTHDAY_01",
+          "next": [
+            "657f532e-2b76-5bd4-be62-2f195b7d7b44"
+          ],
+          "start": true,
+          "tag": "section:glider_birthday"
+        },
+        "19451046-82bd-5bb3-a28a-8c824ac9326f": {
+          "id": "19451046-82bd-5bb3-a28a-8c824ac9326f",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Spring 17—cake day! Bucee's Store is open bright and early.",
+          "line": "BUCEE_BIRTHDAY_01",
+          "next": [
+            "4eaea5c5-cec0-5ed7-a02e-1c358418ce14"
+          ],
+          "start": true,
+          "tag": "section:bucee_birthday"
+        },
+        "4eaea5c5-cec0-5ed7-a02e-1c358418ce14": {
+          "id": "4eaea5c5-cec0-5ed7-a02e-1c358418ce14",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "No refactors today, just sprinkles and good timber.",
+          "line": "BUCEE_BIRTHDAY_02",
+          "next": [],
+          "end": true
+        },
+        "700d2435-7f60-5fac-bfa3-978f2b06a573": {
+          "id": "700d2435-7f60-5fac-bfa3-978f2b06a573",
+          "type": "dialogue",
+          "speaker": "Elias",
+          "text": "I'm a whole year older today, big sis! Look at my Paper Crown!",
+          "line": "ELIAS_BIRTHDAY_01",
+          "next": [
+            "8ae65b92-2be2-51b0-a1fa-3322121a04d4"
+          ],
+          "start": true,
+          "tag": "section:elias_birthday"
+        },
+        "8ae65b92-2be2-51b0-a1fa-3322121a04d4": {
+          "id": "8ae65b92-2be2-51b0-a1fa-3322121a04d4",
+          "type": "dialogue",
+          "speaker": "Elias",
+          "text": "Promise we'll fly kites after we eat snacks?",
+          "line": "ELIAS_BIRTHDAY_02",
+          "next": [],
+          "end": true
+        },
+        "114168c6-8fb2-5fec-af6a-01a4c4de2053": {
+          "id": "114168c6-8fb2-5fec-af6a-01a4c4de2053",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Hey, you spotted one of those tidy notes tucked around the meadow!",
+          "line": "DADS_NOTE_FOUND_01",
+          "next": [
+            "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3"
+          ],
+          "start": true,
+          "tag": "section:dads_note_found"
+        },
+        "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3": {
+          "id": "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "Brew a Dandelion Infusion Tea and we'll swap stories about the devlog.",
+          "line": "DADS_NOTE_FOUND_02",
+          "next": [],
+          "end": true
+        },
+        "c1d01345-c593-56a6-bb9c-d68ef02afc64": {
+          "id": "c1d01345-c593-56a6-bb9c-d68ef02afc64",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Oh dear... I think my Stethoscope Charm slipped off by the west stream.",
+          "line": "MISSING_SUNDAY_START_01",
+          "next": [
+            "e432e594-90f6-5c86-a0e6-6f56a08e4993"
+          ],
+          "start": true,
+          "tag": "section:missing_sunday_start"
+        },
+        "e432e594-90f6-5c86-a0e6-6f56a08e4993": {
+          "id": "e432e594-90f6-5c86-a0e6-6f56a08e4993",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "If you happen to spot it on your walks, could you bring it back?",
+          "line": "MISSING_SUNDAY_START_02",
+          "next": [],
+          "end": true
+        },
+        "53ebb9c3-25a0-5fe5-8827-9a03f4c47788": {
+          "id": "53ebb9c3-25a0-5fe5-8827-9a03f4c47788",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "Here's the pattern for a Restful Cushion and Chamomile-Dandelion Tea.",
+          "line": "MISSING_SUNDAY_COMPLETE_02",
+          "next": [],
+          "end": true
+        },
+        "f23fb6e4-bcca-549f-9eed-f99e5aafc167": {
+          "id": "f23fb6e4-bcca-549f-9eed-f99e5aafc167",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "You found it! Thank you so much, Vera—it means the world to me.",
+          "line": "MISSING_SUNDAY_COMPLETE_01",
+          "next": [
+            "53ebb9c3-25a0-5fe5-8827-9a03f4c47788"
+          ],
+          "start": true,
+          "tag": "section:missing_sunday_complete"
+        },
+        "cd114e68-703e-5d54-9ca2-580f6d98b6bd": {
+          "id": "cd114e68-703e-5d54-9ca2-580f6d98b6bd",
+          "type": "dialogue",
+          "speaker": "Barnaby",
+          "text": "With five Mushroom Mouse Huts bustling, two Mushroom Stools would boost morale!",
+          "line": "BARNABY_INTRO_02",
+          "next": [],
+          "end": true
+        },
+        "e78ab84d-baa3-560f-93a7-bc07f40cb3eb": {
+          "id": "e78ab84d-baa3-560f-93a7-bc07f40cb3eb",
+          "type": "dialogue",
+          "speaker": "Barnaby",
+          "text": "Ahem! Barnaby, representative of The Mouse Union, reporting in.",
+          "line": "BARNABY_INTRO_01",
+          "next": [
+            "cd114e68-703e-5d54-9ca2-580f6d98b6bd"
+          ],
+          "start": true,
+          "tag": "section:barnaby_intro"
+        },
+        "0668c862-41d4-568a-8089-2c8aa6a79c14": {
+          "id": "0668c862-41d4-568a-8089-2c8aa6a79c14",
+          "type": "dialogue",
+          "speaker": "Barnaby",
+          "text": "Splendid craftsmanship! The Mouse Union approves unanimously.",
+          "line": "BARNABY_COMPLETE_01",
+          "next": [
+            "fe23ecbd-22c7-5c46-9654-2c86103ca92d"
+          ],
+          "start": true,
+          "tag": "section:barnaby_complete"
         },
         "fe23ecbd-22c7-5c46-9654-2c86103ca92d": {
           "id": "fe23ecbd-22c7-5c46-9654-2c86103ca92d",
@@ -5184,16 +5232,88 @@
           "next": [],
           "end": true
         },
-        "fffdd005-b308-546d-a190-267a31f2ffff": {
-          "id": "fffdd005-b308-546d-a190-267a31f2ffff",
+        "1292e598-c56c-53ab-9110-782647a883bd": {
+          "id": "1292e598-c56c-53ab-9110-782647a883bd",
+          "type": "dialogue",
+          "speaker": "Echo",
+          "text": "A glowing bottle rests along the shore, warm as morning sunlight.",
+          "line": "TIDE_BOTTLE_FOUND_01",
+          "next": [
+            "53a7f43b-db4c-5eaf-b023-c60c7dca26a7"
+          ],
+          "start": true,
+          "tag": "section:tide_bottle_found"
+        },
+        "53a7f43b-db4c-5eaf-b023-c60c7dca26a7": {
+          "id": "53a7f43b-db4c-5eaf-b023-c60c7dca26a7",
+          "type": "dialogue",
+          "speaker": "Echo",
+          "text": "Inside, a folded note reads: \"We're right beside you, sweetie. Take your time.\"",
+          "line": "TIDE_BOTTLE_FOUND_02",
+          "next": [],
+          "end": true
+        },
+        "badfbf41-414a-5f7c-9e41-f81fa4324358": {
+          "id": "badfbf41-414a-5f7c-9e41-f81fa4324358",
           "type": "dialogue",
           "speaker": "Glider",
-          "text": "Hello again, Sweetie! How can I help?",
-          "line": "GLIDER_GREETING_01",
-          "next": [],
+          "text": "The Welcome Crib looks so gentle there by the grass.",
+          "line": "BIG_SISTER_PREP_COMPLETE_01",
+          "next": [
+            "da5e4fa9-d582-5e0b-9577-ef4778830238"
+          ],
           "start": true,
-          "end": true,
-          "tag": "section:glider_greeting"
+          "tag": "section:big_sister_prep_complete"
+        },
+        "da5e4fa9-d582-5e0b-9577-ef4778830238": {
+          "id": "da5e4fa9-d582-5e0b-9577-ef4778830238",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "You're already going to be the very best big sister, Vera.",
+          "line": "BIG_SISTER_PREP_COMPLETE_02",
+          "next": [],
+          "end": true
+        },
+        "00479274-b21b-508b-9095-3e83a52bf9bd": {
+          "id": "00479274-b21b-508b-9095-3e83a52bf9bd",
+          "type": "dialogue",
+          "speaker": "Glider",
+          "text": "The Dandeloon is ready, sweetheart. We stayed beside you for every quiet season we could.",
+          "line": "DANDELOON_ENDING_01",
+          "next": [
+            "1a36fea0-5bba-5add-83b8-289392bf5656"
+          ],
+          "start": true,
+          "tag": "section:dandeloon_ending"
+        },
+        "1a36fea0-5bba-5add-83b8-289392bf5656": {
+          "id": "1a36fea0-5bba-5add-83b8-289392bf5656",
+          "type": "dialogue",
+          "speaker": "Bucee",
+          "text": "It's okay to let go now, Vera. We love you so much—we'll find our peace holding onto every memory.",
+          "line": "DANDELOON_ENDING_02",
+          "next": [
+            "ca99d50a-1c3b-5b79-8ac3-472662fc6339"
+          ]
+        },
+        "8568460b-830e-55a3-b23f-5b28e7dc9c77": {
+          "id": "8568460b-830e-55a3-b23f-5b28e7dc9c77",
+          "type": "dialogue",
+          "speaker": "Vera",
+          "text": "I love you, Mom and Dad. Look up when the dandelions drift—I'll always be close.",
+          "line": "DANDELOON_ENDING_04",
+          "next": [],
+          "end": true
+        },
+        "ca99d50a-1c3b-5b79-8ac3-472662fc6339": {
+          "id": "ca99d50a-1c3b-5b79-8ac3-472662fc6339",
+          "type": "dialogue",
+          "speaker": "Kevin",
+          "text": "Don't be afraid of the sky, little sprout. Walk right beside me when the wind lifts.",
+          "line": "DANDELOON_ENDING_03",
+          "next": [
+            "8568460b-830e-55a3-b23f-5b28e7dc9c77"
+          ]
         }
       }
     }

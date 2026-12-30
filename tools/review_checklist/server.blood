@@ -1,0 +1,270 @@
+namespace review_checklist
+
+struct HttpRequest {
+    method: str
+    path: str
+    body: str
+}
+
+fn hex_val(b: u8) -> Option<u8> {
+    if b >= 48 && b <= 57 {
+        return .Some(b - 48)
+    }
+    if b >= 65 && b <= 70 {
+        return .Some(b - 55)
+    }
+    if b >= 97 && b <= 102 {
+        return .Some(b - 87)
+    }
+    .None
+}
+
+pub fn url_decode(s: str) -> str {
+    let out = std.bytes.Bytes.new()
+    let i: u64 = 0
+    let len = s.len()
+    while i < len {
+        let b = s.byte(i)
+        if b == 37 && i + 2 < len {
+            let hi = hex_val(s.byte(i + 1))
+            let lo = hex_val(s.byte(i + 2))
+            if hi is .Some(h) && lo is .Some(l) {
+                out.push_byte((h * 16) + l)
+                i += 3
+                continue
+            }
+        }
+        if b == 43 {
+            out.push_byte(32)
+        } else {
+            out.push_byte(b)
+        }
+        i += 1
+    }
+    out.to_str() catch { std.Malformed { .. } => s.clone() }
+}
+
+fn find_header_end(buf: [u8]) -> Option<u64> {
+    if buf.len() < 4 {
+        return .None
+    }
+    let i: u64 = 0
+    while i + 3 < buf.len() {
+        if buf[i] == 13 && buf[i + 1] == 10 && buf[i + 2] == 13 && buf[i + 3] == 10 {
+            return .Some(i + 4)
+        }
+        i += 1
+    }
+    .None
+}
+
+fn parse_content_length(header_text: str) -> u64 {
+    for raw_line in header_text.lines() {
+        let lower = std.text.ascii_lower_str(raw_line.trim())
+        if lower.starts_with("content-length:") {
+            let rest = lower[15..lower.len()].trim()
+            return std.num.parse_u64(rest) catch {
+                std.Malformed { .. } => 0,
+                std.Overflow { .. } => 0,
+            }
+        }
+    }
+    0
+}
+
+fn read_http_request(fd: std.os.Fd) -> Option<HttpRequest> needs { std.sys.Net } fails { std.sys.IoError } {
+    let raw = std.bytes.Bytes.new()
+    let header_end: Option<u64> = .None
+    let content_len: u64 = 0
+
+    while raw.len() < 2_000_000 {
+        let n = std.sys.Net.recv_upto(fd, mut raw, 8192)?
+        if n == 0 {
+            break
+        }
+        if header_end is .None {
+            if find_header_end(raw.view_of()) is .Some(end_idx) {
+                header_end = .Some(end_idx)
+                let head_slice = raw.view_of()[0..end_idx]
+                let head_str = std.text.from_utf8_slice(head_slice) catch {
+                    std.Malformed { .. } => return .None
+                }
+                content_len = parse_content_length(head_str)
+            }
+        }
+        if header_end is .Some(end_idx) {
+            if raw.len() >= end_idx + content_len {
+                break
+            }
+        }
+    }
+
+    let .Some(end_idx) = header_end else { return .None }
+    let head_str = std.text.from_utf8_slice(raw.view_of()[0..end_idx]) catch {
+        std.Malformed { .. } => return .None
+    }
+    let first_line = ""
+    for line in head_str.lines() {
+        first_line = line.trim().clone()
+        break
+    }
+    let parts = first_line.split(" ")
+    if parts.len() < 2 {
+        return .None
+    }
+    let method = parts[0].clone()
+    let raw_target = parts[1].clone()
+    let path = match raw_target.find("?") catch { NotFound => raw_target.len() } {
+        qpos => raw_target[0..qpos].clone()
+    }
+
+    let body = if content_len > 0 && raw.len() >= end_idx + content_len {
+        std.text.from_utf8_slice(raw.view_of()[end_idx..(end_idx + content_len)]) catch {
+            std.Malformed { .. } => return .None
+        }
+    } else {
+        ""
+    }
+    .Some(HttpRequest { method: method, path: path, body: body })
+}
+
+fn send_response(fd: std.os.Fd, status: str, content_type: str, body: [u8]) needs { std.sys.Net } fails { std.sys.IoError } {
+    let head = std.bytes.Bytes.new()
+    head.push_str("HTTP/1.1 $status\r\n")
+    head.push_str("Content-Type: $content_type\r\n")
+    head.push_str("Content-Length: ${body.len()}\r\n")
+    head.push_str("Cache-Control: no-cache\r\n")
+    head.push_str("Connection: close\r\n\r\n")
+    std.sys.Net.send(fd, head.view_of())?
+    if body.len() > 0 {
+        std.sys.Net.send(fd, body)?
+    }
+}
+
+fn send_text(fd: std.os.Fd, status: str, content_type: str, text: str) needs { std.sys.Net } fails { std.sys.IoError } {
+    let b = std.bytes.of_str(text)
+    send_response(fd, status, content_type, b.view_of())?
+}
+
+fn is_safe_asset_rel(rel: str) -> bool {
+    if rel.contains("..") || rel.contains("\\") || rel.starts_with("/") {
+        return false
+    }
+    rel.starts_with("assets/")
+}
+
+pub fn run_server(repo_root: str, state_path: str, port: u16) needs { std.sys.Fs, std.sys.Net, std.sys.Stdio } fails { std.sys.IoError } {
+    let root_norm = normalize_slashes(repo_root)
+    if root_norm.ends_with("/") && root_norm.len() > 1 {
+        root_norm = root_norm[0..(root_norm.len() - 1)].clone()
+    }
+
+    let (state, last_summary) = sync_workspace(root_norm, state_path)?
+
+    let addr = std.sys.SocketAddr.localhost(port)
+    let listener = std.sys.Net.listen(addr, std.sys.ListenOptions {})?
+    defer {
+        std.sys.Net.close(move listener) catch {
+            err => std.sys.Stdio.eprintln("listener close warning: $err")
+        }
+    }
+
+    std.sys.Stdio.write_out(
+        "LGD Review Checklist running at http://127.0.0.1:$port\n"
+    )?
+    std.sys.Stdio.write_out(
+        "Synced ${last_summary.total} items (${last_summary.unreviewed} to review, +${last_summary.added} new, ${last_summary.updated} updated, ${last_summary.removed} removed).\n"
+    )?
+    std.sys.Stdio.write_out("Press Ctrl+C to stop.\n")?
+
+    while true {
+        let client = std.sys.Net.accept(listener) catch {
+            std.sys.IoError { .. } => continue
+        }
+        handle_client(client, root_norm, state_path, mut state, mut last_summary) catch {
+            err => std.sys.Stdio.eprintln("request error: $err")
+        }
+        std.sys.Net.close(move client) catch {
+            err => std.sys.Stdio.eprintln("client close warning: $err")
+        }
+    }
+}
+
+fn handle_client(
+    client: std.os.Fd,
+    root_norm: str,
+    state_path: str,
+    mut state: ReviewState,
+    mut last_summary: SyncSummary,
+) needs { std.sys.Fs, std.sys.Net } fails { std.sys.IoError } {
+    let .Some(req) = read_http_request(client)? else { return }
+
+    if req.method == "GET" && (req.path == "/" || req.path == "/index.html") {
+        let html = load_ui_html(root_norm)?
+        send_text(client, "200 OK", "text/html; charset=utf-8", html)?
+        return
+    }
+
+    if req.method == "GET" && req.path == "/api/state" {
+        let payload = std.json.encode<ApiStateResponse>(ApiStateResponse {
+            state: state.clone(),
+            summary: last_summary,
+        })
+        send_text(client, "200 OK", "application/json; charset=utf-8", payload)?
+        return
+    }
+
+    if req.method == "POST" && req.path == "/api/sync" {
+        let (next_state, next_summary) = sync_workspace(root_norm, state_path)?
+        state = next_state
+        last_summary = next_summary
+        let payload = std.json.encode<ApiStateResponse>(ApiStateResponse {
+            state: state.clone(),
+            summary: last_summary,
+        })
+        send_text(client, "200 OK", "application/json; charset=utf-8", payload)?
+        return
+    }
+
+    if req.method == "POST" && req.path == "/api/update" {
+        let update_req = std.json.decode<UpdateRequest>(req.body) catch {
+            std.json.Bad { .. } => {
+                send_text(client, "400 Bad Request", "application/json; charset=utf-8", "{\"error\":\"invalid json\"}")?
+                return
+            }
+        }
+        let ok = apply_item_update(mut state, update_req)
+        if !ok {
+            send_text(client, "404 Not Found", "application/json; charset=utf-8", "{\"error\":\"item not found\"}")?
+            return
+        }
+        save_state(state_path, state)?
+        last_summary = summarize_state(state, last_summary.added, last_summary.updated, last_summary.removed)
+        let payload = std.json.encode<ApiStateResponse>(ApiStateResponse {
+            state: state.clone(),
+            summary: last_summary,
+        })
+        send_text(client, "200 OK", "application/json; charset=utf-8", payload)?
+        return
+    }
+
+    if req.method == "GET" && req.path.starts_with("/asset/") {
+        let encoded_rel = req.path[7..req.path.len()].clone()
+        let rel = url_decode(encoded_rel)
+        if !is_safe_asset_rel(rel) {
+            send_text(client, "403 Forbidden", "text/plain; charset=utf-8", "Forbidden")?
+            return
+        }
+        let full = "$root_norm/$rel"
+        if !std.sys.Fs.exists(full)? {
+            send_text(client, "404 Not Found", "text/plain; charset=utf-8", "Not Found")?
+            return
+        }
+        let bytes = std.sys.Fs.read(full)?
+        let mime = std.mime.from_path(rel) ?? "application/octet-stream"
+        send_response(client, "200 OK", mime, bytes.view_of())?
+        return
+    }
+
+    send_text(client, "404 Not Found", "text/plain; charset=utf-8", "Not Found")?
+}

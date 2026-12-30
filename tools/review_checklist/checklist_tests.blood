@@ -1,0 +1,153 @@
+namespace review_checklist
+
+test "parse_tres_quoted decodes escapes" {
+    assert parse_tres_quoted("\"Hello\\n\\\"world\\\"!\"") == .Some("Hello\n\"world\"!")
+    assert parse_tres_quoted("  \"simple\"  ") == .Some("simple")
+    assert parse_tres_quoted("not_quoted") == .None
+}
+
+test "url_decode handles percent encoding" {
+    assert url_decode("assets/ui/my%20icon.png") == "assets/ui/my icon.png"
+    assert url_decode("a+b%2Fc") == "a b/c"
+}
+
+test "merge_states adds new, preserves reviewed, flags updated, and drops removed" {
+    let existing = ReviewState {
+        version: 1,
+        items: [
+            ReviewItem {
+                id: "art:assets/a.png",
+                kind: "artwork",
+                category: "Artwork: Characters",
+                title: "A",
+                source_path: "assets/a.png",
+                content_hash: "hash_a1",
+                reviewed: true,
+                status: "reviewed",
+                notes: "looks great",
+            },
+            ReviewItem {
+                id: "dialogue:intro",
+                kind: "text",
+                category: "Dialogue",
+                title: "Intro",
+                source_path: "resources/dialogues/intro.tres",
+                content_hash: "hash_d1",
+                reviewed: true,
+                status: "reviewed",
+                notes: "check pacing",
+            },
+            ReviewItem {
+                id: "art:assets/deleted.png",
+                kind: "artwork",
+                category: "Artwork: Objects",
+                title: "Deleted",
+                source_path: "assets/deleted.png",
+                content_hash: "hash_del",
+                reviewed: false,
+                status: "pending",
+                notes: "",
+            },
+        ],
+    }
+
+    let scanned: Vec<ReviewItem> = [
+        ReviewItem {
+            id: "art:assets/a.png",
+            kind: "artwork",
+            category: "Artwork: Characters",
+            title: "A",
+            source_path: "assets/a.png",
+            content_hash: "hash_a1",
+            reviewed: false,
+            status: "new",
+            notes: "",
+        },
+        ReviewItem {
+            id: "dialogue:intro",
+            kind: "text",
+            category: "Dialogue",
+            title: "Intro",
+            source_path: "resources/dialogues/intro.tres",
+            content_hash: "hash_d2",
+            reviewed: false,
+            status: "new",
+            notes: "",
+        },
+        ReviewItem {
+            id: "art:assets/brand_new.png",
+            kind: "artwork",
+            category: "Artwork: UI",
+            title: "Brand New",
+            source_path: "assets/brand_new.png",
+            content_hash: "hash_new",
+            reviewed: false,
+            status: "new",
+            notes: "",
+        },
+    ]
+
+    let (merged, summary) = merge_states(existing, scanned)
+    assert summary.total == 3
+    assert summary.added == 1
+    assert summary.updated == 1
+    assert summary.removed == 1
+    assert summary.reviewed == 1
+    assert summary.unreviewed == 2
+
+    // Unchanged reviewed item stays reviewed with notes
+    assert merged.items[0].reviewed == true
+    assert merged.items[0].status == "reviewed"
+    assert merged.items[0].notes == "looks great"
+
+    // Changed item resets to unreviewed + updated, keeping previous notes
+    assert merged.items[1].reviewed == false
+    assert merged.items[1].status == "updated"
+    assert merged.items[1].notes == "check pacing"
+
+    // Brand new item starts unreviewed + new
+    assert merged.items[2].reviewed == false
+    assert merged.items[2].status == "new"
+}
+
+test "extract_asset_image_refs finds only image paths under assets" {
+    let sample = """
+[ext_resource type="Texture2D" path="res://assets/ui/panel_card.png" id="1"]
+[ext_resource type="FontFile" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="2"]
+var tex = preload('res://assets/characters/portraits/vera_portrait_64x64.png')
+"""
+    let refs: Set<str> = Set.new()
+    extract_asset_image_refs(sample, mut refs)
+    assert refs.len() == 2
+    assert refs.contains("assets/ui/panel_card.png")
+    assert refs.contains("assets/characters/portraits/vera_portrait_64x64.png")
+}
+
+test "apply_item_update toggles reviewed and saves notes" {
+    let state = ReviewState {
+        version: 1,
+        items: [
+            ReviewItem {
+                id: "quest:q1",
+                kind: "text",
+                category: "Quest",
+                title: "Q1",
+                source_path: "resources/quests/q1.tres",
+                content_hash: "h1",
+                reviewed: false,
+                status: "new",
+                notes: "",
+            },
+        ],
+    }
+
+    let ok = apply_item_update(mut state, UpdateRequest {
+        id: "quest:q1",
+        reviewed: true,
+        notes: "approved",
+    })
+    assert ok == true
+    assert state.items[0].reviewed == true
+    assert state.items[0].status == "reviewed"
+    assert state.items[0].notes == "approved"
+}

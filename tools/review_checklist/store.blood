@@ -1,0 +1,132 @@
+namespace review_checklist
+
+pub fn default_state_path(repo_root: str) -> str {
+    let root_norm = normalize_slashes(repo_root)
+    if root_norm.ends_with("/") && root_norm.len() > 1 {
+        let trimmed = root_norm[0..(root_norm.len() - 1)].clone()
+        return "$trimmed/tools/review_checklist/review_checklist.json"
+    }
+    "$root_norm/tools/review_checklist/review_checklist.json"
+}
+
+pub fn load_state(state_path: str) -> ReviewState needs { std.sys.Fs } fails { std.sys.IoError } {
+    if !std.sys.Fs.exists(state_path)? {
+        return ReviewState {}
+    }
+    let raw = std.sys.Fs.read_text(state_path) catch {
+        std.Malformed { .. } => return ReviewState {},
+        _ => ?,
+    }
+    std.json.decode<ReviewState>(raw) catch {
+        std.json.Bad { .. } => ReviewState {}
+    }
+}
+
+pub fn save_state(state_path: str, state: ReviewState) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let raw = std.json.encode<ReviewState>(state)
+    let pretty = std.json.format_pretty(raw) catch {
+        std.json.Bad { .. } => raw
+    }
+    std.sys.write_text(state_path, "$pretty\n")?
+}
+
+/// Merges freshly scanned items into an existing `ReviewState`:
+/// - Unchanged items keep `reviewed`, `notes`, and status (`reviewed` or `pending`/`new`).
+/// - Modified items (different `content_hash`) reset `reviewed = false` and set `status = "updated"` while preserving `notes`.
+/// - Brand-new items are added with `reviewed = false` and `status = "new"`.
+/// - Deleted items are dropped and counted in `removed`.
+pub fn merge_states(existing: ReviewState, scanned: Vec<ReviewItem>) -> (ReviewState, SyncSummary) {
+    let prev_map: Map<str, ReviewItem> = Map.new()
+    for item in existing.items {
+        prev_map.insert(item.id.clone(), item.clone())
+    }
+
+    let seen_ids: Set<str> = Set.new()
+    let merged: Vec<ReviewItem> = []
+    let added: u64 = 0
+    let updated: u64 = 0
+
+    for fresh_ref in scanned {
+        let fresh = fresh_ref.clone()
+        seen_ids.insert(fresh.id.clone())
+        if prev_map.lookup(fresh.id) is .Some(prev) {
+            if prev.content_hash == fresh.content_hash {
+                let kept_status = if prev.reviewed {
+                    "reviewed"
+                } else if prev.status == "new" || prev.status == "updated" {
+                    prev.status.clone()
+                } else {
+                    "pending"
+                }
+                fresh.reviewed = prev.reviewed
+                fresh.status = kept_status
+                fresh.notes = prev.notes.clone()
+                merged.push(move fresh)
+            } else {
+                updated += 1
+                fresh.reviewed = false
+                fresh.status = "updated"
+                fresh.notes = prev.notes.clone()
+                merged.push(move fresh)
+            }
+        } else {
+            added += 1
+            fresh.reviewed = false
+            fresh.status = "new"
+            fresh.notes = ""
+            merged.push(move fresh)
+        }
+    }
+
+    let removed: u64 = 0
+    for old_key in prev_map.keys_view() {
+        if !seen_ids.contains(old_key) {
+            removed += 1
+        }
+    }
+
+    let next_state = ReviewState { version: 1, items: merged }
+    let summary = summarize_state(next_state, added, updated, removed)
+    (next_state, summary)
+}
+
+pub fn sync_workspace(repo_root: str, state_path: str) -> (ReviewState, SyncSummary) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let existing = load_state(state_path)?
+    let scanned = scan_workspace(repo_root)?
+    let (next_state, summary) = merge_states(existing, scanned)
+    save_state(state_path, next_state)?
+    (next_state, summary)
+}
+
+pub fn apply_item_update(mut state: ReviewState, req: UpdateRequest) -> bool {
+    let i: u64 = 0
+    let updated_any = false
+    let next_items: Vec<ReviewItem> = []
+    while i < state.items.len() {
+        let item = state.items[i].clone()
+        if item.id == req.id {
+            let next_status = if req.reviewed { "reviewed" } else { "pending" }
+            next_items.push(ReviewItem {
+                id: item.id,
+                kind: item.kind,
+                category: item.category,
+                title: item.title,
+                source_path: item.source_path,
+                preview_text: item.preview_text,
+                preview_image: item.preview_image,
+                content_hash: item.content_hash,
+                reviewed: req.reviewed,
+                status: next_status,
+                notes: req.notes.clone(),
+            })
+            updated_any = true
+        } else {
+            next_items.push(item)
+        }
+        i += 1
+    }
+    if updated_any {
+        state.items = next_items
+    }
+    updated_any
+}

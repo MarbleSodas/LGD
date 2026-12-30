@@ -1,0 +1,228 @@
+namespace review_checklist
+
+fn detect_repo_root() -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    if std.sys.Fs.exists("project.godot")? {
+        return "."
+    }
+    if std.sys.Fs.exists("../../project.godot")? {
+        return "../.."
+    }
+    "."
+}
+
+fn print_help() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text = """
+LGD Content Review Checklist (written in Blood)
+
+Usage:
+  review_checklist [serve] [--port 4173] [--root DIR] [--state FILE]
+      Syncs new/updated artwork & dialogue/text and opens the local web checklist UI.
+
+  review_checklist sync [--root DIR] [--state FILE]
+      Scans the game workspace, adds new items, flags modified items, and saves checklist JSON.
+
+  review_checklist status [--root DIR] [--state FILE]
+      Syncs and prints review progress by category.
+
+  review_checklist list [--all | --art | --text] [--root DIR] [--state FILE]
+      Syncs and prints the checklist to the terminal.
+
+  review_checklist check <ID> [--note TEXT] [--root DIR] [--state FILE]
+  review_checklist uncheck <ID> [--note TEXT] [--root DIR] [--state FILE]
+      Marks a specific item reviewed or unreviewed from the terminal.
+"""
+    std.sys.Stdio.write_out(text)?
+}
+
+fn print_status(state: ReviewState, summary: SyncSummary) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("LGD Review Progress: ${summary.reviewed}/${summary.total} reviewed (${summary.unreviewed} remaining)\n")?
+    std.sys.Stdio.write_out("Last sync: +${summary.added} new, ${summary.updated} updated, ${summary.removed} removed\n\n")?
+
+    let cat_total: Map<str, u64> = Map.new()
+    let cat_done: Map<str, u64> = Map.new()
+    for item in state.items {
+        let t = cat_total.lookup(item.category) ?? 0
+        cat_total.insert(item.category.clone(), t + 1)
+        let d = cat_done.lookup(item.category) ?? 0
+        if item.reviewed {
+            cat_done.insert(item.category.clone(), d + 1)
+        } else {
+            cat_done.insert(item.category.clone(), d)
+        }
+    }
+
+    let cats: Vec<str> = []
+    for k in cat_total.keys_view() {
+        cats.push(k.clone())
+    }
+    cats.sort()
+
+    for cat in cats {
+        let t = cat_total.lookup(cat) ?? 0
+        let d = cat_done.lookup(cat) ?? 0
+        let rem = t - d
+        std.sys.Stdio.write_out("  $cat: $d/$t reviewed ($rem left)\n")?
+    }
+}
+
+fn print_list(state: ReviewState, show_all: bool, kind_filter: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let shown: u64 = 0
+    for item in state.items {
+        if !show_all && item.reviewed {
+            continue
+        }
+        if !kind_filter.is_empty() && item.kind != kind_filter {
+            continue
+        }
+        let mark = if item.reviewed { "x" } else { " " }
+        let tag = if item.status == "new" {
+            " [NEW]"
+        } else if item.status == "updated" {
+            " [UPDATED]"
+        } else {
+            ""
+        }
+        std.sys.Stdio.write_out("[$mark]$tag ${item.id}  |  ${item.category}  |  ${item.title}\n")?
+        shown += 1
+    }
+    std.sys.Stdio.write_out("\nShowing $shown items.\n")?
+}
+
+pub fn main() -> u8 {
+    let res = try {
+        provide { std.sys.Host } {
+            run_cli()?
+        }
+    }
+    match res {
+        .Ok(code) => code,
+        .Err(err) => {
+            provide { std.sys.Host } {
+                std.sys.Stdio.eprintln("review_checklist error: $err")
+            }
+            1
+        },
+    }
+}
+
+fn run_cli() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Net, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let cmd = "serve"
+    let arg_start: u64 = 0
+
+    if args.len() > 0 && !args[0].starts_with("-") {
+        cmd = args[0].clone()
+        arg_start = 1
+    }
+
+    if cmd == "help" || cmd == "--help" || cmd == "-h" {
+        print_help()?
+        return 0
+    }
+
+    let root = detect_repo_root()?
+    let state_override = ""
+    let port: u16 = 4173
+    let show_all = false
+    let kind_filter = ""
+    let target_id = ""
+    let note_arg = ""
+
+    let i = arg_start
+    while i < args.len() {
+        let a = args[i].clone()
+        if a == "--help" || a == "-h" {
+            print_help()?
+            return 0
+        } else if a == "--root" && i + 1 < args.len() {
+            root = args[i + 1].clone()
+            i += 2
+        } else if a == "--state" && i + 1 < args.len() {
+            state_override = args[i + 1].clone()
+            i += 2
+        } else if a == "--port" && i + 1 < args.len() {
+            let p = std.num.parse_u64(args[i + 1]) catch {
+                std.Malformed { .. } => 4173,
+                std.Overflow { .. } => 4173,
+            }
+            if p > 0 && p <= 65535 {
+                port = p.to_u16()
+            }
+            i += 2
+        } else if a == "--all" {
+            show_all = true
+            i += 1
+        } else if a == "--art" {
+            kind_filter = "artwork"
+            i += 1
+        } else if a == "--text" {
+            kind_filter = "text"
+            i += 1
+        } else if a == "--note" && i + 1 < args.len() {
+            note_arg = args[i + 1].clone()
+            i += 2
+        } else if target_id.is_empty() && !a.starts_with("-") {
+            target_id = a
+            i += 1
+        } else {
+            i += 1
+        }
+    }
+
+    let state_path = if state_override.is_empty() {
+        default_state_path(root)
+    } else {
+        state_override
+    }
+
+    if cmd == "serve" {
+        run_server(root, state_path, port)?
+        return 0
+    }
+
+    if cmd == "sync" {
+        let (_, summary) = sync_workspace(root, state_path)?
+        std.sys.Stdio.write_out(
+            "Synced ${summary.total} items: +${summary.added} new, ${summary.updated} updated, ${summary.removed} removed (${summary.unreviewed} still need review).\n"
+        )?
+        return 0
+    }
+
+    if cmd == "status" {
+        let (state, summary) = sync_workspace(root, state_path)?
+        print_status(state, summary)?
+        return 0
+    }
+
+    if cmd == "list" {
+        let (state, _) = sync_workspace(root, state_path)?
+        print_list(state, show_all, kind_filter)?
+        return 0
+    }
+
+    if cmd == "check" || cmd == "uncheck" {
+        if target_id.is_empty() {
+            std.sys.Stdio.eprintln("Missing item ID. Usage: review_checklist $cmd <ID>")
+            return 2
+        }
+        let (state, _) = sync_workspace(root, state_path)?
+        let mark = cmd == "check"
+        let ok = apply_item_update(mut state, UpdateRequest {
+            id: target_id.clone(),
+            reviewed: mark,
+            notes: note_arg,
+        })
+        if !ok {
+            std.sys.Stdio.eprintln("Item not found: $target_id")
+            return 1
+        }
+        save_state(state_path, state)?
+        let label = if mark { "reviewed" } else { "unreviewed" }
+        std.sys.Stdio.write_out("Marked $target_id as $label.\n")?
+        return 0
+    }
+
+    std.sys.Stdio.eprintln("Unknown command: $cmd")
+    print_help()?
+    2
+}

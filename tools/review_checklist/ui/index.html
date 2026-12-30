@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGD Review Checklist — Powered by Blood</title>
+<style>
+  :root {
+    --bg: #16151c;
+    --panel: #201f29;
+    --panel-alt: #272633;
+    --border: #363447;
+    --text: #f2efe9;
+    --muted: #a6a2b8;
+    --accent: #e8c170;
+    --accent-2: #8ecae6;
+    --green: #6fcf97;
+    --orange: #f2994a;
+    --blue: #56ccf2;
+    --red: #eb5757;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(22, 21, 28, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 22px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .blood-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(235, 87, 87, 0.18);
+    color: #ff8f8f;
+    border: 1px solid rgba(235, 87, 87, 0.4);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  button.primary {
+    background: var(--accent);
+    color: #1c1810;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  button.primary:hover { filter: brightness(1.06); }
+  button.primary:disabled { opacity: 0.55; cursor: wait; }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 10px;
+    background: var(--panel-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+  .stats-line {
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .stats-line strong { color: var(--text); }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-group {
+    display: inline-flex;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .pill {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--panel-alt);
+    color: var(--accent);
+  }
+  select, input[type="search"] {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  input[type="search"] { min-width: 220px; flex: 1; max-width: 360px; }
+  main {
+    padding: 18px 22px 60px;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  .section-meta {
+    color: var(--muted);
+    font-size: 0.86rem;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.15s ease, opacity 0.15s ease;
+  }
+  .card:hover { border-color: #555273; }
+  .card.reviewed { opacity: 0.72; border-color: rgba(111, 207, 151, 0.35); }
+  .art-stage {
+    position: relative;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #242330;
+    background-image:
+      linear-gradient(45deg, #2d2c3b 25%, transparent 25%),
+      linear-gradient(-45deg, #2d2c3b 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #2d2c3b 75%),
+      linear-gradient(-45deg, transparent 75%, #2d2c3b 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    border-bottom: 1px solid var(--border);
+    cursor: zoom-in;
+    overflow: hidden;
+    padding: 10px;
+  }
+  .art-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .art-stage.smooth img { image-rendering: auto; }
+  .card-body {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge.cat { background: var(--panel-alt); color: var(--accent-2); border: 1px solid var(--border); text-transform: none; }
+  .badge.new { background: rgba(86, 204, 242, 0.18); color: var(--blue); border: 1px solid rgba(86, 204, 242, 0.45); }
+  .badge.updated { background: rgba(242, 153, 74, 0.2); color: var(--orange); border: 1px solid rgba(242, 153, 74, 0.45); }
+  .badge.reviewed { background: rgba(111, 207, 151, 0.18); color: var(--green); border: 1px solid rgba(111, 207, 151, 0.45); }
+  .title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+  .path {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    word-break: break-all;
+  }
+  .text-preview {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.87rem;
+    white-space: pre-wrap;
+    max-height: 220px;
+    overflow-y: auto;
+    color: #ebe7de;
+  }
+  .thumb-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mini-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #242330;
+    object-fit: contain;
+    image-rendering: pixelated;
+    cursor: zoom-in;
+    flex-shrink: 0;
+  }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(54, 52, 71, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  label.check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  label.check-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .note-input {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 0.82rem;
+  }
+  .note-input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #272633;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    z-index: 40;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 15, 0.88);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .lightbox-bar button {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .lightbox-stage {
+    max-width: 92vw;
+    max-height: 78vh;
+    overflow: auto;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background-color: #242330;
+    background-image:
+      linear-gradient(45deg, #2d2c3b 25%, transparent 25%),
+      linear-gradient(-45deg, #2d2c3b 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #2d2c3b 75%),
+      linear-gradient(-45deg, transparent 75%, #2d2c3b 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  }
+  .lightbox-stage img {
+    display: block;
+    image-rendering: pixelated;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>LGD Review Checklist <span class="blood-pill">Blood</span></h1>
+    <div class="header-actions">
+      <button id="pixelToggle" class="pill" title="Toggle crisp pixel-art rendering">Pixelated: ON</button>
+      <button id="syncBtn" class="primary">Sync / Scan for New Items</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    <div id="statsLine" class="stats-line">Loading...</div>
+  </div>
+  <div class="filters">
+    <div class="pill-group" id="statusFilter">
+      <button class="pill active" data-status="unreviewed">Needs Review</button>
+      <button class="pill" data-status="fresh">New / Updated</button>
+      <button class="pill" data-status="reviewed">Reviewed</button>
+      <button class="pill" data-status="all">All</button>
+    </div>
+    <div class="pill-group" id="kindFilter">
+      <button class="pill active" data-kind="all">All Types</button>
+      <button class="pill" data-kind="artwork">Artwork</button>
+      <button class="pill" data-kind="text">Dialogue &amp; Text</button>
+    </div>
+    <select id="categoryFilter"><option value="all">All Categories</option></select>
+    <input id="searchBox" type="search" placeholder="Search title, dialogue, path, or notes...">
+  </div>
+</header>
+
+<main>
+  <div class="section-meta">
+    <span id="visibleCount">0 items shown</span>
+    <span id="lastSyncMeta"></span>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<div id="lightbox" class="lightbox">
+  <div class="lightbox-bar">
+    <span id="lbTitle" style="margin-right:12px;font-weight:700;"></span>
+    <button data-zoom="1">1x</button>
+    <button data-zoom="2">2x</button>
+    <button data-zoom="4">4x</button>
+    <button data-zoom="8">8x</button>
+    <button data-zoom="fit">Fit</button>
+    <button id="lbClose">Close</button>
+  </div>
+  <div class="lightbox-stage">
+    <img id="lbImg" alt="">
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let state = { version: 1, items: [] };
+let summary = { total: 0, unreviewed: 0, reviewed: 0, added: 0, updated: 0, removed: 0 };
+let statusFilter = "unreviewed";
+let kindFilter = "all";
+let categoryFilter = "all";
+let searchQuery = "";
+let pixelated = true;
+let lbNaturalW = 0;
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function assetUrl(rel) {
+  return "/asset/" + rel.split("/").map(encodeURIComponent).join("/");
+}
+
+function openLightbox(rel, title) {
+  const lb = document.getElementById("lightbox");
+  const img = document.getElementById("lbImg");
+  document.getElementById("lbTitle").textContent = title + " (" + rel + ")";
+  img.style.width = "";
+  img.style.maxWidth = "85vw";
+  img.style.maxHeight = "72vh";
+  img.onload = () => { lbNaturalW = img.naturalWidth; };
+  img.src = assetUrl(rel);
+  lb.classList.add("open");
+}
+
+function applyZoom(mode) {
+  const img = document.getElementById("lbImg");
+  if (mode === "fit") {
+    img.style.width = "";
+    img.style.maxWidth = "85vw";
+    img.style.maxHeight = "72vh";
+  } else {
+    const scale = Number(mode);
+    img.style.maxWidth = "none";
+    img.style.maxHeight = "none";
+    if (lbNaturalW > 0) img.style.width = (lbNaturalW * scale) + "px";
+  }
+}
+
+function rebuildCategories() {
+  const sel = document.getElementById("categoryFilter");
+  const counts = {};
+  for (const item of state.items) {
+    counts[item.category] = (counts[item.category] || 0) + 1;
+  }
+  const prev = categoryFilter;
+  sel.innerHTML = '<option value="all">All Categories (' + state.items.length + ')</option>';
+  Object.keys(counts).sort().forEach(cat => {
+    const opt = document.createElement("option");
+    opt.value = cat;
+    opt.textContent = cat + " (" + counts[cat] + ")";
+    sel.appendChild(opt);
+  });
+  if (prev === "all" || counts[prev]) sel.value = prev;
+  else { categoryFilter = "all"; sel.value = "all"; }
+}
+
+function renderSummary() {
+  const pct = summary.total ? Math.round((summary.reviewed / summary.total) * 100) : 100;
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("statsLine").innerHTML =
+    "<strong>" + summary.unreviewed + "</strong> to review &middot; " +
+    "<strong>" + summary.reviewed + "</strong> / " + summary.total + " reviewed (" + pct + "%)";
+}
+
+function filteredItems() {
+  const q = searchQuery.trim().toLowerCase();
+  return state.items.filter(item => {
+    if (statusFilter === "unreviewed" && item.reviewed) return false;
+    if (statusFilter === "reviewed" && !item.reviewed) return false;
+    if (statusFilter === "fresh" && !(item.status === "new" || item.status === "updated")) return false;
+    if (kindFilter !== "all" && item.kind !== kindFilter) return false;
+    if (categoryFilter !== "all" && item.category !== categoryFilter) return false;
+    if (q) {
+      const hay = (item.title + "\n" + item.source_path + "\n" + item.category + "\n" + item.preview_text + "\n" + item.notes).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+async function saveItem(item, reviewed, notes) {
+  const res = await fetch("/api/update", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: item.id, reviewed, notes })
+  });
+  if (!res.ok) {
+    showToast("Failed to save change");
+    return;
+  }
+  const data = await res.json();
+  state = data.state;
+  summary = data.summary;
+  renderSummary();
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById("grid");
+  const list = filteredItems();
+  document.getElementById("visibleCount").textContent = list.length + " items shown";
+  grid.innerHTML = "";
+  if (list.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = statusFilter === "unreviewed"
+      ? "All caught up! Nothing left to review in this filter."
+      : "No items match your current filter.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  for (const item of list) {
+    const card = document.createElement("article");
+    card.className = "card" + (item.reviewed ? " reviewed" : "");
+
+    if (item.kind === "artwork" && item.preview_image) {
+      const stage = document.createElement("div");
+      stage.className = "art-stage" + (pixelated ? "" : " smooth");
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.src = assetUrl(item.preview_image);
+      img.alt = item.title;
+      stage.appendChild(img);
+      stage.addEventListener("click", () => openLightbox(item.preview_image, item.title));
+      card.appendChild(stage);
+    }
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const badges = document.createElement("div");
+    badges.className = "badges";
+    const catBadge = document.createElement("span");
+    catBadge.className = "badge cat";
+    catBadge.textContent = item.category;
+    badges.appendChild(catBadge);
+
+    if (item.status === "new") {
+      const b = document.createElement("span");
+      b.className = "badge new";
+      b.textContent = "NEW";
+      badges.appendChild(b);
+    } else if (item.status === "updated") {
+      const b = document.createElement("span");
+      b.className = "badge updated";
+      b.textContent = "UPDATED";
+      badges.appendChild(b);
+    } else if (item.reviewed) {
+      const b = document.createElement("span");
+      b.className = "badge reviewed";
+      b.textContent = "REVIEWED";
+      badges.appendChild(b);
+    }
+    body.appendChild(badges);
+
+    if (item.kind === "text" && item.preview_image) {
+      const row = document.createElement("div");
+      row.className = "thumb-row";
+      const thumb = document.createElement("img");
+      thumb.className = "mini-thumb";
+      thumb.loading = "lazy";
+      thumb.src = assetUrl(item.preview_image);
+      thumb.alt = item.title;
+      thumb.addEventListener("click", () => openLightbox(item.preview_image, item.title));
+      const meta = document.createElement("div");
+      const t = document.createElement("div");
+      t.className = "title";
+      t.textContent = item.title;
+      const p = document.createElement("div");
+      p.className = "path";
+      p.textContent = item.source_path;
+      meta.appendChild(t);
+      meta.appendChild(p);
+      row.appendChild(thumb);
+      row.appendChild(meta);
+      body.appendChild(row);
+    } else {
+      const t = document.createElement("div");
+      t.className = "title";
+      t.textContent = item.title;
+      const p = document.createElement("div");
+      p.className = "path";
+      p.textContent = item.source_path + (item.kind === "artwork" && item.preview_text ? " (" + item.preview_text + ")" : "");
+      body.appendChild(t);
+      body.appendChild(p);
+    }
+
+    if (item.kind === "text" && item.preview_text) {
+      const pre = document.createElement("div");
+      pre.className = "text-preview";
+      pre.textContent = item.preview_text;
+      body.appendChild(pre);
+    }
+
+    const foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    const checkRow = document.createElement("div");
+    checkRow.className = "check-row";
+    const lbl = document.createElement("label");
+    lbl.className = "check-label";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!item.reviewed;
+    cb.addEventListener("change", () => saveItem(item, cb.checked, noteInput.value));
+    const span = document.createElement("span");
+    span.textContent = item.reviewed ? "Reviewed" : "Mark as reviewed";
+    lbl.appendChild(cb);
+    lbl.appendChild(span);
+    checkRow.appendChild(lbl);
+    foot.appendChild(checkRow);
+
+    const noteInput = document.createElement("input");
+    noteInput.className = "note-input";
+    noteInput.type = "text";
+    noteInput.placeholder = "Add review note (Enter to save)...";
+    noteInput.value = item.notes || "";
+    noteInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        noteInput.blur();
+      }
+    });
+    noteInput.addEventListener("blur", () => {
+      if (noteInput.value !== (item.notes || "")) {
+        saveItem(item, item.reviewed, noteInput.value);
+        showToast("Note saved");
+      }
+    });
+    foot.appendChild(noteInput);
+
+    body.appendChild(foot);
+    card.appendChild(body);
+    grid.appendChild(card);
+  }
+}
+
+async function loadState() {
+  const res = await fetch("/api/state");
+  const data = await res.json();
+  state = data.state;
+  summary = data.summary;
+  rebuildCategories();
+  renderSummary();
+  renderGrid();
+}
+
+async function triggerSync() {
+  const btn = document.getElementById("syncBtn");
+  btn.disabled = true;
+  btn.textContent = "Scanning...";
+  try {
+    const res = await fetch("/api/sync", { method: "POST" });
+    const data = await res.json();
+    state = data.state;
+    summary = data.summary;
+    rebuildCategories();
+    renderSummary();
+    renderGrid();
+    const msg = "Synced: +" + summary.added + " new, " + summary.updated + " updated, " + summary.removed + " removed";
+    document.getElementById("lastSyncMeta").textContent = msg;
+    showToast(msg);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sync / Scan for New Items";
+  }
+}
+
+document.getElementById("syncBtn").addEventListener("click", triggerSync);
+document.getElementById("pixelToggle").addEventListener("click", (e) => {
+  pixelated = !pixelated;
+  e.target.textContent = "Pixelated: " + (pixelated ? "ON" : "OFF");
+  renderGrid();
+});
+document.querySelectorAll("#statusFilter .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#statusFilter .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    statusFilter = btn.dataset.status;
+    renderGrid();
+  });
+});
+document.querySelectorAll("#kindFilter .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#kindFilter .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    kindFilter = btn.dataset.kind;
+    renderGrid();
+  });
+});
+document.getElementById("categoryFilter").addEventListener("change", (e) => {
+  categoryFilter = e.target.value;
+  renderGrid();
+});
+document.getElementById("searchBox").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderGrid();
+});
+document.querySelectorAll("#lightbox [data-zoom]").forEach(btn => {
+  btn.addEventListener("click", () => applyZoom(btn.dataset.zoom));
+});
+document.getElementById("lbClose").addEventListener("click", () => {
+  document.getElementById("lightbox").classList.remove("open");
+});
+document.getElementById("lightbox").addEventListener("click", (e) => {
+  if (e.target.id === "lightbox") document.getElementById("lightbox").classList.remove("open");
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+});
+
+loadState();
+</script>
+</body>
+</html>

@@ -16,6 +16,14 @@
       "target": "8ca15e0d-82cf-5bfa-a908-b52ff73e4e43",
       "targetHandle": null
     },
+    "0357156d-63a9-5db3-874f-2dd5decadc82": {
+      "id": "0357156d-63a9-5db3-874f-2dd5decadc82",
+      "order": 0,
+      "source": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
+      "sourceHandle": null,
+      "target": "ff4379ba-c981-5240-9db1-f2f8c6e2c01b",
+      "targetHandle": null
+    },
     "07f8f625-1e20-5927-968b-e843d645ef82": {
       "id": "07f8f625-1e20-5927-968b-e843d645ef82",
       "order": 0,
@@ -88,6 +96,14 @@
       "target": "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d",
       "targetHandle": null
     },
+    "207b5de8-9292-5b96-b221-27e00b002409": {
+      "id": "207b5de8-9292-5b96-b221-27e00b002409",
+      "order": 0,
+      "source": "d1d77837-7710-54bd-9ee0-733d1440b612",
+      "sourceHandle": null,
+      "target": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
+      "targetHandle": null
+    },
     "21e4a7b9-0152-518e-a225-0802aeec94d6": {
       "id": "21e4a7b9-0152-518e-a225-0802aeec94d6",
       "order": 0,
@@ -120,6 +136,14 @@
       "target": "0921e95c-271e-5a6e-b550-50ca24e46072",
       "targetHandle": null
     },
+    "294bee7a-f04f-53da-90e4-bdad9a184946": {
+      "id": "294bee7a-f04f-53da-90e4-bdad9a184946",
+      "order": 0,
+      "source": "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128",
+      "sourceHandle": null,
+      "target": "d1d77837-7710-54bd-9ee0-733d1440b612",
+      "targetHandle": null
+    },
     "2aa492e7-6995-58d6-899c-0b49e4281ff5": {
       "id": "2aa492e7-6995-58d6-899c-0b49e4281ff5",
       "order": 0,
@@ -150,17 +174,6 @@
       "source": "76547c98-286d-57ac-acf4-419e8a497c7b",
       "sourceHandle": "false",
       "target": "4d4f3250-c103-506d-9bb1-8dc0f806b3bf",
-      "targetHandle": null
-    },
-    "2e627ce1-c86e-54dd-a229-d391cb890bab": {
-      "choiceLineId": "GLIDER_BUSY_CH_2e627c",
-      "choiceText": "Why is it called a Herbarium?",
-      "id": "2e627ce1-c86e-54dd-a229-d391cb890bab",
-      "order": 0,
-      "requires": "Flags.herbarium_unlocked and not Flags.asked_glider_herbarium_name",
-      "source": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
-      "sourceHandle": null,
-      "target": "2616cd8e-441a-53e9-8e3f-7d7af3a2f0af",
       "targetHandle": null
     },
     "2e7344cd-3861-5289-830f-9fc3d3a19ac2": {
@@ -371,6 +384,14 @@
       "target": "534441b6-bbfe-5087-b812-c0ad0d901a8b",
       "targetHandle": null
     },
+    "60943209-4ef6-516c-890e-eb2923eba932": {
+      "id": "60943209-4ef6-516c-890e-eb2923eba932",
+      "order": 0,
+      "source": "38486e2b-32fc-5611-ba1e-b818dd0ced2f",
+      "sourceHandle": null,
+      "target": "2d9a97b9-050c-5d5a-8071-8cc139f06ddb",
+      "targetHandle": null
+    },
     "626c936f-a942-539a-8cd1-ed32ba14c446": {
       "id": "626c936f-a942-539a-8cd1-ed32ba14c446",
       "order": 1,
@@ -436,6 +457,14 @@
       "source": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
       "sourceHandle": null,
       "target": "40d4c7b6-d785-5ad8-8486-a9d2cbcd6ff2",
+      "targetHandle": null
+    },
+    "7788f842-a2f6-5de1-96b2-3e0c82499064": {
+      "id": "7788f842-a2f6-5de1-96b2-3e0c82499064",
+      "order": 0,
+      "source": "ff4379ba-c981-5240-9db1-f2f8c6e2c01b",
+      "sourceHandle": null,
+      "target": "2c5395aa-81c1-540b-accc-ec90a2851987",
       "targetHandle": null
     },
     "783d8e9a-bdd3-5c10-bef4-11e206e98139": {
@@ -702,6 +731,14 @@
       "target": "89fcda3c-03ba-577e-9485-13b26d8efdbc",
       "targetHandle": null
     },
+    "ac5aa314-bdaa-53f1-b825-57641dc927d5": {
+      "id": "ac5aa314-bdaa-53f1-b825-57641dc927d5",
+      "order": 0,
+      "source": "22792054-e611-524b-a860-8ec97c90f0e0",
+      "sourceHandle": null,
+      "target": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
+      "targetHandle": null
+    },
     "ad7aeb8e-78d5-5c3d-ad7a-c54ecfa45369": {
       "id": "ad7aeb8e-78d5-5c3d-ad7a-c54ecfa45369",
       "order": 0,
@@ -721,12 +758,12 @@
       "target": "2bd298e5-018a-55f2-8af4-e93a618330ef",
       "targetHandle": null
     },
-    "b758602d-1840-5076-a0d8-7e740613e217": {
-      "id": "b758602d-1840-5076-a0d8-7e740613e217",
+    "b43962eb-0c6f-58cc-a265-c2f358aed388": {
+      "id": "b43962eb-0c6f-58cc-a265-c2f358aed388",
       "order": 0,
-      "source": "2616cd8e-441a-53e9-8e3f-7d7af3a2f0af",
+      "source": "6adee26c-feea-52c7-afb1-c6795436ad84",
       "sourceHandle": null,
-      "target": "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2",
+      "target": "952ddc80-6991-5260-ae5e-0c63d68d6ce3",
       "targetHandle": null
     },
     "b8f752b5-479e-5e36-9c0b-1eb1189b0a0a": {
@@ -825,6 +862,14 @@
       "target": "380069f7-9571-55c8-9193-7a4945c44416",
       "targetHandle": null
     },
+    "d14618f1-d3c6-58b3-aa24-f479f5900799": {
+      "id": "d14618f1-d3c6-58b3-aa24-f479f5900799",
+      "order": 0,
+      "source": "952ddc80-6991-5260-ae5e-0c63d68d6ce3",
+      "sourceHandle": null,
+      "target": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
+      "targetHandle": null
+    },
     "d19a9c2f-681a-5dde-809f-0b94157a03a5": {
       "id": "d19a9c2f-681a-5dde-809f-0b94157a03a5",
       "order": 0,
@@ -855,6 +900,14 @@
       "source": "f778e3aa-1eff-5453-997d-92d314df22cd",
       "sourceHandle": "false",
       "target": "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2",
+      "targetHandle": null
+    },
+    "dc271534-b454-5222-b835-22442b22baab": {
+      "id": "dc271534-b454-5222-b835-22442b22baab",
+      "order": 0,
+      "source": "6ee873ee-d797-550b-b793-e17455524785",
+      "sourceHandle": null,
+      "target": "22792054-e611-524b-a860-8ec97c90f0e0",
       "targetHandle": null
     },
     "dd98eb64-6849-504e-a37a-ff638079759b": {
@@ -980,6 +1033,14 @@
       "source": "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2",
       "sourceHandle": "false",
       "target": "322f5127-faa6-5c07-9368-5c42c43deec1",
+      "targetHandle": null
+    },
+    "fb52bec4-d14b-5573-bafd-2807c94737a8": {
+      "id": "fb52bec4-d14b-5573-bafd-2807c94737a8",
+      "order": 0,
+      "source": "2d9a97b9-050c-5d5a-8071-8cc139f06ddb",
+      "sourceHandle": null,
+      "target": "9d809202-69c8-5919-878b-10712c532f18",
       "targetHandle": null
     },
     "fbea07d0-a5c6-5a6b-809e-d2cc30e74029": {
@@ -1273,7 +1334,7 @@
       },
       "id": "11d8eaf5-0923-5284-961a-47bf936304a3",
       "position": {
-        "x": 1950,
+        "x": 1580,
         "y": 310
       },
       "type": "dialogue"
@@ -1361,7 +1422,7 @@
         "sectionId": "bucee_birthday",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
         "startOrder": 49,
-        "text": "Spring 17—cake day! Bucee's Store is open bright and early."
+        "text": "Spring 17 cake day! Bucee's Store is open bright and early."
       },
       "id": "19451046-82bd-5bb3-a28a-8c824ac9326f",
       "position": {
@@ -1454,7 +1515,7 @@
         "sectionId": "bucee_car_sale_event",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
         "startOrder": 18,
-        "text": "Big news, Vera! I finally sold my car and picked up a Bicycle."
+        "text": "Sorry for opening a bit later nowadays. I started a new commute, so it takes me a bit longer to get to the shop."
       },
       "id": "1fedc610-aa9f-5e09-851b-4eb3c55f3d4f",
       "position": {
@@ -1499,6 +1560,19 @@
       },
       "type": "dialogue"
     },
+    "22792054-e611-524b-a860-8ec97c90f0e0": {
+      "data": {
+        "script": "Command.StartQuest = \"quest_trees_and_acorns\"",
+        "section": "glider_q2_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "22792054-e611-524b-a860-8ec97c90f0e0",
+      "position": {
+        "x": 1950,
+        "y": 500
+      },
+      "type": "instruction"
+    },
     "253b8da1-eef3-501a-a25c-0ea9a2f3e546": {
       "data": {
         "script": "Flags.seen_glider_mouse_union = true",
@@ -1509,19 +1583,6 @@
       "position": {
         "x": 5290,
         "y": 1850
-      },
-      "type": "instruction"
-    },
-    "2616cd8e-441a-53e9-8e3f-7d7af3a2f0af": {
-      "data": {
-        "script": "Flags.asked_glider_herbarium_name = true",
-        "section": "glider_busy",
-        "sectionFrame": "Arc 1 — Awakening & Glider"
-      },
-      "id": "2616cd8e-441a-53e9-8e3f-7d7af3a2f0af",
-      "position": {
-        "x": 5330,
-        "y": 2640
       },
       "type": "instruction"
     },
@@ -1577,11 +1638,11 @@
         "section": "glider_q3_complete",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "With steady resources coming in, we should start thinking about building a home for ourselves!"
+        "text": "With steady resources coming in, we should start thinking about building much bigger things and making the meadow even cozier!"
       },
       "id": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
       "position": {
-        "x": 3060,
+        "x": 2690,
         "y": 320
       },
       "type": "dialogue"
@@ -1609,15 +1670,28 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_cottage_start",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 9,
+        "startOrder": 8,
         "text": "Now that the mice have a nice little house, we should get to work on building our own cozy home Sweetie!"
       },
       "id": "2c5395aa-81c1-540b-accc-ec90a2851987",
       "position": {
-        "x": 3430,
+        "x": 3060,
         "y": 130
       },
       "type": "dialogue"
+    },
+    "2d9a97b9-050c-5d5a-8071-8cc139f06ddb": {
+      "data": {
+        "script": "Command.StartQuest = \"quest_getting_started\"",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "2d9a97b9-050c-5d5a-8071-8cc139f06ddb",
+      "position": {
+        "x": 470,
+        "y": 1570
+      },
+      "type": "instruction"
     },
     "2dbeb5a9-bb14-54e3-b653-3c98cccfb663": {
       "data": {
@@ -1629,12 +1703,12 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_q2_start",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 5,
+        "startOrder": 4,
         "text": "I heard there were some rats around here who are willing to lend a helping hand as long as you can give them a home."
       },
       "id": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
       "position": {
-        "x": 1950,
+        "x": 1580,
         "y": 130
       },
       "type": "dialogue"
@@ -1651,7 +1725,7 @@
         "sectionId": "bucee_store_complete",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
         "startOrder": 17,
-        "text": "Now that's a solid build—square corners, clean lines, zero wobbly boards. Bucee's Store is officially open for business!"
+        "text": "Now that's a solid build square corners, clean lines, zero wobbly boards. Bucee's Store is officially open for business!"
       },
       "id": "2f6aac1b-5cc9-5987-b12d-19e320e600e3",
       "position": {
@@ -1746,7 +1820,7 @@
       },
       "id": "34c593e0-ade1-511d-8072-c34695a9e17b",
       "position": {
-        "x": 4170,
+        "x": 3800,
         "y": 310
       },
       "type": "dialogue"
@@ -1758,7 +1832,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Did you hear that? Tap-tap-tap—sounds like a very familiar beaver found his way into the meadow! Go say hi to Bucee when you get a chance. He pretends he's just here to 'optimize logistics,' but he missed you."
+        "text": "Did you hear that? Tap-tap-tap sounds like a very familiar beaver found his way into the meadow! Go say hi to Bucee when you get a chance. He pretends he's just here to 'set up shop,' but he misses you."
       },
       "id": "380069f7-9571-55c8-9193-7a4945c44416",
       "position": {
@@ -1810,7 +1884,7 @@
       },
       "id": "38e323be-0273-5a47-9bdd-98569846290c",
       "position": {
-        "x": 1210,
+        "x": 840,
         "y": 310
       },
       "type": "dialogue"
@@ -1825,12 +1899,12 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_q3_start",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 7,
+        "startOrder": 6,
         "text": "Plant those acorns in the meadow. Trees take a little longer to grow, but each mature tree gives 3 wood!"
       },
       "id": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
       "position": {
-        "x": 2690,
+        "x": 2320,
         "y": 130
       },
       "type": "dialogue"
@@ -1845,29 +1919,13 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_q3_complete",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 8,
+        "startOrder": 7,
         "text": "See how cute the helper mice are? They should help speed up collecting resources and keep your hands free to build other things!"
       },
       "id": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
       "position": {
-        "x": 3060,
+        "x": 2690,
         "y": 130
-      },
-      "type": "dialogue"
-    },
-    "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2": {
-      "data": {
-        "isEnd": true,
-        "lineId": "GLIDER_TOPIC_HERBARIUM",
-        "section": "glider_busy",
-        "sectionFrame": "Arc 1 — Awakening & Glider",
-        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "A herbarium is a book where you press flowers and leaves so they stay bright forever, Sweetie. I thought you could keep your discoveries—and your favorite memories—safe between its pages."
-      },
-      "id": "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2",
-      "position": {
-        "x": 5690,
-        "y": 2640
       },
       "type": "dialogue"
     },
@@ -1922,7 +1980,7 @@
       },
       "id": "3cae5bd6-7445-5bf8-a144-7c2837093654",
       "position": {
-        "x": 4540,
+        "x": 4170,
         "y": 310
       },
       "type": "dialogue"
@@ -2055,7 +2113,7 @@
         "sectionId": "bucee_intro",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
         "startOrder": 14,
-        "text": "Well, hey there! Looks like you got the Processor up and running cleanly—zero lint warnings, too."
+        "text": "Well, hey there! Looks like you got the Processor up and running cleanly."
       },
       "id": "4361aed1-fcc2-5bae-a6b3-310d8168ada1",
       "position": {
@@ -2106,11 +2164,11 @@
         "section": "glider_cottage_complete",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Whenever you discover a new plant, material, or structure, it'll press a little page in here for you. Press [J] anytime to flip through it!"
+        "text": "Feel free to use it however you want to! Write down anything you want to remember inside it and when you want to look at it, press [J] to flip through it."
       },
       "id": "4596658d-55e6-5cca-8e69-859f683b1b4a",
       "position": {
-        "x": 3800,
+        "x": 3430,
         "y": 490
       },
       "type": "dialogue"
@@ -2122,12 +2180,12 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "A mouse in an acorn cap came to the door with a tiny clipboard earlier! I think Barnaby is trying to negotiate for Mouse Scarves. Honestly? They've earned them."
+        "text": "A mouse in an acorn cap came to the door with a tiny clipboard earlier! I think Barnaby is trying to negotiate for Mouse Scarves. Honestly? I think they've earned them."
       },
       "id": "465154c6-0a20-5954-b2f5-8ee74812d5bb",
       "position": {
-        "x": 5650,
-        "y": 1850
+        "x": 5660,
+        "y": 1860
       },
       "type": "dialogue"
     },
@@ -2171,7 +2229,7 @@
       },
       "id": "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128",
       "position": {
-        "x": 3800,
+        "x": 3430,
         "y": 670
       },
       "type": "dialogue"
@@ -2183,7 +2241,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "He loves it here, Sweetie—especially watching the dandelion tufts drift by. Having a big sister like you makes any new place feel safe."
+        "text": "He loves it here, Sweetie especially watching the dandelion tufts drift by. Having a big sister like you makes any new place feel safe."
       },
       "id": "4bc04f44-103b-5e87-ba09-361c79a70568",
       "position": {
@@ -2232,7 +2290,7 @@
         "section": "bucee_birthday",
         "sectionFrame": "Calendar, Birthdays & Holidays",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
-        "text": "No refactors today, just sprinkles and good timber."
+        "text": "No project to work on today, just sprinkles and trading."
       },
       "id": "4eaea5c5-cec0-5ed7-a02e-1c358418ce14",
       "position": {
@@ -2297,7 +2355,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Bucee sold his car and started taking his bicycle and the metro! He'll be opening the store a little later on weekdays—around six—but he's been grinning ear to ear about the fresh air. He even put a Bicycle in the shop for you."
+        "text": "Bucee doesn't want to mention it, but we sold a car, and now he has to use the bicycle and metro to get to the hospital every night, so he might be a little late opening up shop from now on."
       },
       "id": "53295be0-118f-581c-bc9b-609f94ab9150",
       "position": {
@@ -2313,7 +2371,7 @@
         "section": "bucee_car_sale_event",
         "sectionFrame": "Phase 2 — Bucee & Commerce",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
-        "text": "The commute is breezier, and Bucee's Store now opens at 3:00 PM weekdays."
+        "text": "The commute is breezier, and Bucee's Store now opens at 3:00 PM on weekdays."
       },
       "id": "534441b6-bbfe-5087-b812-c0ad0d901a8b",
       "position": {
@@ -2378,7 +2436,7 @@
       },
       "id": "5813ec34-9b3d-55b7-95d5-6a1448a8a677",
       "position": {
-        "x": 3430,
+        "x": 3060,
         "y": 310
       },
       "type": "dialogue"
@@ -2514,7 +2572,7 @@
       },
       "id": "6adee26c-feea-52c7-afb1-c6795436ad84",
       "position": {
-        "x": 1580,
+        "x": 1210,
         "y": 310
       },
       "type": "dialogue"
@@ -2563,8 +2621,8 @@
       },
       "id": "6ee873ee-d797-550b-b793-e17455524785",
       "position": {
-        "x": 2320,
-        "y": 310
+        "x": 1950,
+        "y": 320
       },
       "type": "dialogue"
     },
@@ -2599,7 +2657,7 @@
       },
       "id": "700d2435-7f60-5fac-bfa3-978f2b06a573",
       "position": {
-        "x": 1210,
+        "x": 1220,
         "y": 7380
       },
       "type": "dialogue"
@@ -2631,7 +2689,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "He's really here, Sweetie... our little Hallow's Eve miracle. Look at those tiny fingers. Thank you for holding the meadow together while we were away—whenever I step aside to feed him, you just keep growing at your own pace, okay?"
+        "text": "He's really here, Sweetie... our little Hallow's Eve miracle. Look at those tiny fingers. Thank you for holding the meadow together while we were away. I might need some time to step aside to feed him, okay?"
       },
       "id": "7201024c-1d8f-55b3-8d35-d4f9a31d648f",
       "position": {
@@ -2729,12 +2787,12 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Sweetie, with Hallow's Eve right around the corner, Bucee and I might have to step away for a couple of days very soon. Don't worry if the cottage feels quiet—we'll be right back with the best kind of surprise."
+        "text": "Sweetie, with Hallow's Eve right around the corner, Bucee and I might have to step away for a couple of days very soon. Don't worry if the cottage feels quiet; we'll be right back with the best kind of surprise."
       },
       "id": "7ad208cf-fc29-57a2-8bc8-00221814633e",
       "position": {
-        "x": 5650,
-        "y": 330
+        "x": 5640,
+        "y": 340
       },
       "type": "dialogue"
     },
@@ -2765,7 +2823,7 @@
         "section": "bucee_store_start",
         "sectionFrame": "Phase 2 — Bucee & Commerce",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
-        "text": "Help me put up Bucee's Store and I'll keep the shelves stocked every morning. Deterministic inventory, guaranteed!"
+        "text": "Help me put up Bucee's Store and I'll keep the shelves stocked every morning!"
       },
       "id": "7f91e302-8e97-5317-8f7e-440a8e2b83a1",
       "position": {
@@ -2820,7 +2878,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Those neat little Dandelion Seedbeds look wonderful, Sweetie. Wild Dandelions will always take care of you, of course—but it's nice seeing the meadow bloom in tidy rows, too."
+        "text": "Those neat little Dandelion Seedbeds look wonderful, Sweetie. Wild Dandelions will always take care of you, but it's nice seeing the meadow bloom in tidy rows, too."
       },
       "id": "83164ec5-6f94-578a-96c0-cbbb83c1bd33",
       "position": {
@@ -2930,7 +2988,7 @@
         "sectionId": "bucee_store_start",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
         "startOrder": 16,
-        "text": "I was thinking—we could really use a proper little shop out here so you have a steady spot to trade supplies and pick up decor."
+        "text": "I was thinking we could really use a proper little shop out here so you have a steady spot to trade supplies and pick up some decor."
       },
       "id": "8ba9f406-f63b-5f3b-adf0-116c7de32cc1",
       "position": {
@@ -2946,7 +3004,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Oh! Did you see that little Mouse Helper carrying a tuft almost bigger than its head? They're so earnest—make sure you give them plenty of Barrels so they don't tire out their little paws."
+        "text": "Oh! Did you see that little Mouse Helper carrying a tuft almost bigger than its head? They're so earnest! Make sure you give them plenty of Barrels so they don't get bored out there."
       },
       "id": "8ca15e0d-82cf-5bfa-a908-b52ff73e4e43",
       "position": {
@@ -2985,12 +3043,12 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_q1_complete",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 4,
+        "startOrder": 3,
         "text": "Look at you go! You're a natural!"
       },
       "id": "8e7b6969-97e8-568e-b68b-a6aa8b050fbf",
       "position": {
-        "x": 1580,
+        "x": 1210,
         "y": 130
       },
       "type": "dialogue"
@@ -3042,6 +3100,19 @@
       },
       "type": "dialogue"
     },
+    "952ddc80-6991-5260-ae5e-0c63d68d6ce3": {
+      "data": {
+        "script": "Command.StartQuest = \"quest_shrooms_and_helpers\"",
+        "section": "glider_q1_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "952ddc80-6991-5260-ae5e-0c63d68d6ce3",
+      "position": {
+        "x": 1210,
+        "y": 490
+      },
+      "type": "instruction"
+    },
     "9a770dc8-2bfd-5ebb-8cee-3e9191079680": {
       "data": {
         "isEnd": true,
@@ -3068,12 +3139,12 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_q1_start",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 3,
+        "startOrder": 2,
         "text": "Try planting those dandelion tufts in the meadow! Once they bloom, you can harvest them over and over again."
       },
       "id": "9d809202-69c8-5919-878b-10712c532f18",
       "position": {
-        "x": 1210,
+        "x": 840,
         "y": 130
       },
       "type": "dialogue"
@@ -3154,7 +3225,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "So you found the Tinkerer down those six steps! He's been tinkering in the Cottage Basement longer than I can remember. If anyone can figure out how to help your Mouse Helpers carry more, it's him."
+        "text": "So you found someone named the Tinkerer in the basement? Funny, we don't have a basement in the cottage. Haha, enough with the jokes, Sweetie. "
       },
       "id": "a73ada8c-88f9-539d-90c9-4ca7c1a0f1fe",
       "position": {
@@ -3170,7 +3241,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Bucee already reorganized the shelves three times this morning! He says the stock is 'deterministically curated.' I just think it's nice having him right across the yard."
+        "text": "Bucee already reorganized the shelves three times this morning! He says the stock is 'deterministically curated.' I just think it's nice having him not too far."
       },
       "id": "ae5e2980-ddd7-5211-bd74-ea03c64f68d9",
       "position": {
@@ -3248,12 +3319,12 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_q4_start",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 11,
+        "startOrder": 10,
         "text": "A Processor will let you refine materials into new ones, just check the stone deposits around the meadow for stone."
       },
       "id": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
       "position": {
-        "x": 4170,
+        "x": 3800,
         "y": 130
       },
       "type": "dialogue"
@@ -3269,7 +3340,7 @@
       },
       "id": "b7e2a8ef-8243-598e-af76-dee15693187a",
       "position": {
-        "x": 2690,
+        "x": 2320,
         "y": 310
       },
       "type": "dialogue"
@@ -3558,12 +3629,12 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_q4_complete",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 12,
+        "startOrder": 11,
         "text": "You built a Processor! I'm so proud of how far you've come, Sweetie."
       },
       "id": "cebc7686-d35d-5f91-84f1-c9503bf64301",
       "position": {
-        "x": 4540,
+        "x": 4170,
         "y": 130
       },
       "type": "dialogue"
@@ -3604,6 +3675,19 @@
       },
       "type": "dialogue"
     },
+    "d1d77837-7710-54bd-9ee0-733d1440b612": {
+      "data": {
+        "script": "Command.StartQuest = \"quest_the_processor\"",
+        "section": "glider_cottage_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "d1d77837-7710-54bd-9ee0-733d1440b612",
+      "position": {
+        "x": 3430,
+        "y": 850
+      },
+      "type": "instruction"
+    },
     "d2a63417-03e9-50b8-b47e-194e60d00e4b": {
       "data": {
         "isEnd": true,
@@ -3611,7 +3695,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "If you need extra Wood or cozy decor, Bucee's Store opens at five on weekdays—and all day on weekends!"
+        "text": "If you need extra Wood or cozy decor, Bucee's Store opens at five on weekdays and all day on weekends!"
       },
       "id": "d2a63417-03e9-50b8-b47e-194e60d00e4b",
       "position": {
@@ -3678,7 +3762,7 @@
         "section": "bucee_intro",
         "sectionFrame": "Phase 2 — Bucee & Commerce",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
-        "text": "I figured I'd wander over, keep an eye on the timber, and leave a few notes around the meadow. Let me know whenever you need supplies!"
+        "text": "I figured I'd wander over, keep an eye on the timber, and set up shop! Let me know whenever you need supplies!"
       },
       "id": "db72e092-4d5d-5630-ab8d-106e9f5eb046",
       "position": {
@@ -3712,13 +3796,13 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_q2_complete",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 6,
+        "startOrder": 5,
         "text": "Looks like your helper mouse is a bit too cozy in the house you made it. If you interact with the mushroom house you should be able to assign it some work."
       },
       "id": "de5d3b55-94d0-567e-9155-b373659c9cd6",
       "position": {
-        "x": 2320,
-        "y": 120
+        "x": 1950,
+        "y": 130
       },
       "type": "dialogue"
     },
@@ -3810,7 +3894,7 @@
         "section": "glider_busy",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Just a long shift looking after folks who need a gentle hand, Sweetie. Even when I'm away for a day, I'm always thinking of you."
+        "text": "I go to a place where I make my wishes for you Sweetie."
       },
       "id": "e6c2bf4f-3866-5e1b-aaf5-51463230f9f6",
       "position": {
@@ -3849,13 +3933,13 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_cottage_complete",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 10,
-        "text": "Look at this place, Sweetie—a real Mushroom Cottage of our own! It already feels like home."
+        "startOrder": 9,
+        "text": "Look at this place, Sweetie, a Mushroom Cottage of our own! It already feels like home."
       },
       "id": "e90dd4ed-c163-53b1-93f5-0757d64aaa20",
       "position": {
-        "x": 3800,
-        "y": 130
+        "x": 3420,
+        "y": 120
       },
       "type": "dialogue"
     },
@@ -4090,11 +4174,11 @@
         "section": "glider_cottage_complete",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "I tucked something away for when we had a proper table to spread it out on. Here—it's a Herbarium."
+        "text": "I tucked something away for when we had a proper table to spread it out on. Here it's a Herbarium."
       },
       "id": "fc465b40-0f9c-575c-803e-3af7eaaab771",
       "position": {
-        "x": 3800,
+        "x": 3430,
         "y": 310
       },
       "type": "dialogue"
@@ -4115,6 +4199,19 @@
       },
       "type": "dialogue"
     },
+    "ff4379ba-c981-5240-9db1-f2f8c6e2c01b": {
+      "data": {
+        "script": "Command.StartQuest = \"quest_mushroom_cottage\"",
+        "section": "glider_q3_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "ff4379ba-c981-5240-9db1-f2f8c6e2c01b",
+      "position": {
+        "x": 2690,
+        "y": 500
+      },
+      "type": "instruction"
+    },
     "fffdd005-b308-546d-a190-267a31f2ffff": {
       "data": {
         "flowAlias": "glider_greeting",
@@ -4126,12 +4223,12 @@
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "sectionId": "glider_greeting",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "startOrder": 2,
+        "startOrder": 12,
         "text": "Hello again, Sweetie! How can I help?"
       },
       "id": "fffdd005-b308-546d-a190-267a31f2ffff",
       "position": {
-        "x": 840,
+        "x": 4540,
         "y": 130
       },
       "type": "dialogue"

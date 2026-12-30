@@ -325,3 +325,54 @@ func test_journal_and_calendar_event_overlays_load_and_update_on_reload() -> voi
 			assert_eq(str(ev.get("title", "")), "Glider's Special Day")
 			found_birthday = true
 	assert_true(found_birthday, "CalendarEvent overlay must apply to TimeManager events")
+
+
+func test_arc1_quest_chains_flow_directly_in_skein() -> void:
+	var box: Control = DIALOGUE_BOX_SCENE.instantiate()
+	add_child_autofree(box)
+	await get_tree().process_frame
+	DialogueManager.register_dialogue_box(box)
+
+	# 1. glider_reveal chains through Command.StartQuest("quest_getting_started") into glider_q1_start.
+	var reveal_res: DialogueResource = load("res://resources/dialogues/glider_reveal.tres")
+	DialogueManager.start_dialogue(reveal_res)
+	assert_true(DialogueManager.is_active())
+	var steps: int = 0
+	while DialogueManager.is_active() and steps < 30:
+		box.advance()
+		steps += 1
+	assert_false(DialogueManager.is_active(), "glider_reveal -> glider_q1_start chain must finish cleanly")
+	assert_true(
+		QuestManager.is_quest_active("quest_getting_started"),
+		"Skein instruction node must unlock and activate quest_getting_started"
+	)
+
+	# 2. Each Arc 1 completion section chains directly into the next quest's start section in Skein.
+	var chains: Array[Array] = [
+		["glider_q1_complete", "quest_shrooms_and_helpers", "GLIDER_Q2_START_01"],
+		["glider_q2_complete", "quest_trees_and_acorns", "GLIDER_Q3_START_01"],
+		["glider_q3_complete", "quest_mushroom_cottage", "GLIDER_COTTAGE_START_01"],
+		["glider_cottage_complete", "quest_the_processor", "GLIDER_Q4_START_01"],
+	]
+	for chain in chains:
+		var section_id: String = chain[0]
+		var next_quest_id: String = chain[1]
+		var next_line_id: String = chain[2]
+		QuestManager.unlock_quest(next_quest_id)
+		var story: SkeinStory = SkeinManager.create_story(section_id)
+		assert_not_null(story)
+		var saw_next_line: bool = false
+		var beat: Dictionary = story.start()
+		var guard: int = 0
+		while String(beat.get("kind", "")) != "end" and guard < 20:
+			if String(beat.get("lineId", "")) == next_line_id:
+				saw_next_line = true
+			beat = story.choose(0)
+			guard += 1
+		assert_true(saw_next_line, "Skein section %s must chain directly into %s" % [section_id, next_line_id])
+		var cmds: Dictionary = SkeinManager.consume_commands()
+		assert_eq(
+			String(cmds.get("start_quest", "")),
+			next_quest_id,
+			"Skein section %s must emit Command.StartQuest = %s" % [section_id, next_quest_id]
+		)

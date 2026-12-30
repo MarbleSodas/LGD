@@ -6,6 +6,7 @@ extends RefCounted
 
 const MAX_AUTO_STEPS: int = 10000
 const MAX_CALL_DEPTH: int = 100
+const SECTION_TAG_PREFIX: String = "section:"
 
 var world: SkeinWorld
 var flow: Dictionary = {}
@@ -14,6 +15,7 @@ var calls: Array[Dictionary] = []
 var last_error: String = ""
 
 var _pending: Array[Dictionary] = []
+var _section_node_id: Variant = null
 
 
 func _init(skein_world: SkeinWorld, flow_id_or_name: String) -> void:
@@ -34,14 +36,34 @@ func _init(skein_world: SkeinWorld, flow_id_or_name: String) -> void:
 		if f_v is Dictionary and String(f_v.get("name", "")) == flow_id_or_name:
 			flow = f_v
 			return
+	var target_tag: String = SECTION_TAG_PREFIX + flow_id_or_name
+	for f_v: Variant in flows.values():
+		if not (f_v is Dictionary):
+			continue
+		var nodes_v: Variant = f_v.get("nodes", null)
+		if not (nodes_v is Dictionary):
+			continue
+		var nodes_dict: Dictionary = nodes_v
+		for nid_v: Variant in nodes_dict.keys():
+			var n_v: Variant = nodes_dict[nid_v]
+			if n_v is Dictionary and String(n_v.get("tag", "")) == target_tag:
+				flow = f_v
+				_section_node_id = String(nid_v)
+				return
 	last_error = "No flow “%s” in this export." % flow_id_or_name
+
+
+func set_start_node_id(node_id: String) -> void:
+	_section_node_id = node_id if not node_id.is_empty() else null
 
 
 func start(node_id: Variant = null) -> Dictionary:
 	if not last_error.is_empty():
 		return _error_beat(last_error)
 	world.playing = String(flow.get("id", ""))
-	var target_id: Variant = node_id if node_id != null else _first_start()
+	var target_id: Variant = node_id
+	if target_id == null:
+		target_id = _section_node_id if _section_node_id != null else _first_start()
 	if target_id == null:
 		return _end_beat(null)
 	return _enter(String(target_id))
@@ -261,6 +283,15 @@ func _enter(start_id: String) -> Dictionary:
 						return _error_beat("Call nodes nested %d deep: check for flows that call each other in a loop." % MAX_CALL_DEPTH)
 					calls.append({"flow": flow, "node": node})
 					id = _switch_to(String(cflow))
+				elif cflow != null and not String(cflow).is_empty():
+					var sec_nid: Variant = _find_section_node(flow, String(cflow))
+					if sec_nid != null:
+						if calls.size() >= MAX_CALL_DEPTH:
+							return _error_beat("Call nodes nested %d deep: check for flows that call each other in a loop." % MAX_CALL_DEPTH)
+						calls.append({"flow": flow, "node": node})
+						id = String(sec_nid)
+					else:
+						id = _first_available(node.get("next", []))
 				else:
 					id = _first_available(node.get("next", []))
 			_:
@@ -279,4 +310,17 @@ func _first_available(next_arr: Array) -> Variant:
 	for n: Variant in next_arr:
 		if available(n):
 			return String(n)
+	return null
+
+
+func _find_section_node(target_flow: Dictionary, section_name: String) -> Variant:
+	var nodes_v: Variant = target_flow.get("nodes", null)
+	if not (nodes_v is Dictionary):
+		return null
+	var target_tag: String = SECTION_TAG_PREFIX + section_name
+	var nodes_dict: Dictionary = nodes_v
+	for nid_v: Variant in nodes_dict.keys():
+		var n_v: Variant = nodes_dict[nid_v]
+		if n_v is Dictionary and String(n_v.get("tag", "")) == target_tag:
+			return String(nid_v)
 	return null

@@ -10,7 +10,7 @@ text = "Wonderful! Everything feels so much more organized with a Storage Barrel
 
 [sub_resource type="Resource" id="Entry_2"]
 script = ExtResource("2_entry")
-text = "You're ready for a Processor now—I've unlocked its blueprint and a recipe to turn wood into acorns!"
+text = "With steady resources coming in, we should start thinking about building a home for ourselves!"
 
 [resource]
 script = ExtResource("1_res")

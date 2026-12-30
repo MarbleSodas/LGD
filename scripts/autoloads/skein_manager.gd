@@ -138,6 +138,12 @@ func has_flow(flow_id_or_name: String) -> bool:
 func create_story(flow_id_or_name: String) -> SkeinStory:
 	if not is_loaded():
 		return null
+	var sec: Dictionary = database.resolve_section(flow_id_or_name)
+	if not sec.is_empty():
+		sync_flags_from_game_state()
+		var story: SkeinStory = SkeinStory.new(world, String(sec["flow_id"]))
+		story.set_start_node_id(String(sec["node_id"]))
+		return story
 	var fid: String = database.resolve_flow_id(flow_id_or_name)
 	if fid.is_empty():
 		return null

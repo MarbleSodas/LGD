@@ -18,7 +18,7 @@ text = "Whenever you discover a new plant, material, or structure, it'll press a
 
 [sub_resource type="Resource" id="Entry_4"]
 script = ExtResource("2_entry")
-text = "Next up, we're ready to build a Processor—talk to me whenever you'd like to get started."
+text = "Next up, I think we're ready to build a Processor!"
 
 [resource]
 script = ExtResource("1_res")

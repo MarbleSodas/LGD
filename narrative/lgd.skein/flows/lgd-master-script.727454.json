@@ -1,0 +1,4141 @@
+{
+  "edges": {
+    "00993c40-4a29-579d-88e3-2ef16c61cd15": {
+      "id": "00993c40-4a29-579d-88e3-2ef16c61cd15",
+      "order": 0,
+      "source": "411ac46a-0e6a-5cf2-ae01-ddc2aab1c839",
+      "sourceHandle": null,
+      "target": "83164ec5-6f94-578a-96c0-cbbb83c1bd33",
+      "targetHandle": null
+    },
+    "00b80a06-c710-581d-9131-a62cff84bfdc": {
+      "id": "00b80a06-c710-581d-9131-a62cff84bfdc",
+      "order": 0,
+      "source": "0cf9ce68-1925-5efd-a321-fb7ef7dff328",
+      "sourceHandle": null,
+      "target": "8ca15e0d-82cf-5bfa-a908-b52ff73e4e43",
+      "targetHandle": null
+    },
+    "07f8f625-1e20-5927-968b-e843d645ef82": {
+      "id": "07f8f625-1e20-5927-968b-e843d645ef82",
+      "order": 0,
+      "source": "76413d7c-2292-5b05-bd42-e407e60f9bfe",
+      "sourceHandle": "true",
+      "target": "b1208185-df4b-536e-a892-5be0ff5a9da2",
+      "targetHandle": null
+    },
+    "08e56496-3586-597b-bf1a-f8f372f35030": {
+      "id": "08e56496-3586-597b-bf1a-f8f372f35030",
+      "order": 0,
+      "source": "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2",
+      "sourceHandle": "true",
+      "target": "c126f327-9cc7-5ab5-80da-de911ae2ae97",
+      "targetHandle": null
+    },
+    "0c027be7-4279-57a1-bcc5-8aea53c5fb2f": {
+      "id": "0c027be7-4279-57a1-bcc5-8aea53c5fb2f",
+      "order": 1,
+      "source": "088c0139-d584-595b-a0e1-bd9d27698e5f",
+      "sourceHandle": "false",
+      "target": "629514c2-bbf4-5449-a8fd-56c62db0be2b",
+      "targetHandle": null
+    },
+    "0c5fcd01-e7bb-5bba-b8d7-27b06ddfce4d": {
+      "id": "0c5fcd01-e7bb-5bba-b8d7-27b06ddfce4d",
+      "order": 0,
+      "source": "ca99d50a-1c3b-5b79-8ac3-472662fc6339",
+      "sourceHandle": null,
+      "target": "8568460b-830e-55a3-b23f-5b28e7dc9c77",
+      "targetHandle": null
+    },
+    "12196168-2df3-55ec-b2bc-8b0dea690f8b": {
+      "id": "12196168-2df3-55ec-b2bc-8b0dea690f8b",
+      "order": 0,
+      "source": "088c0139-d584-595b-a0e1-bd9d27698e5f",
+      "sourceHandle": "true",
+      "target": "2b1640cc-b877-5a8c-8a16-946d4177d4c7",
+      "targetHandle": null
+    },
+    "12541219-e0a0-5887-84ef-8fa19f731390": {
+      "id": "12541219-e0a0-5887-84ef-8fa19f731390",
+      "order": 0,
+      "source": "d093123a-5bca-520c-a05e-0e98a90376a0",
+      "sourceHandle": null,
+      "target": "104a4798-6a16-57a4-9500-b185c22c6009",
+      "targetHandle": null
+    },
+    "129a1fee-45d5-5bf8-8052-c48b4372f529": {
+      "id": "129a1fee-45d5-5bf8-8052-c48b4372f529",
+      "order": 0,
+      "source": "8ba9f406-f63b-5f3b-adf0-116c7de32cc1",
+      "sourceHandle": null,
+      "target": "7f91e302-8e97-5317-8f7e-440a8e2b83a1",
+      "targetHandle": null
+    },
+    "14bb30d4-c2f0-504f-b112-060bd8a90d35": {
+      "id": "14bb30d4-c2f0-504f-b112-060bd8a90d35",
+      "order": 0,
+      "source": "00479274-b21b-508b-9095-3e83a52bf9bd",
+      "sourceHandle": null,
+      "target": "1a36fea0-5bba-5add-83b8-289392bf5656",
+      "targetHandle": null
+    },
+    "156abf3f-3080-5bc3-9dd1-1fa11c553b8e": {
+      "id": "156abf3f-3080-5bc3-9dd1-1fa11c553b8e",
+      "order": 0,
+      "source": "db58689e-f483-5d0e-873a-67c9b14912ed",
+      "sourceHandle": null,
+      "target": "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d",
+      "targetHandle": null
+    },
+    "21e4a7b9-0152-518e-a225-0802aeec94d6": {
+      "id": "21e4a7b9-0152-518e-a225-0802aeec94d6",
+      "order": 0,
+      "source": "32be05ce-1781-5fba-8573-d21dba0681c2",
+      "sourceHandle": null,
+      "target": "1bb9530d-4e42-5593-9310-04728b26162a",
+      "targetHandle": null
+    },
+    "23c19fd7-d0bc-5bde-bd54-49cf7db50d54": {
+      "id": "23c19fd7-d0bc-5bde-bd54-49cf7db50d54",
+      "order": 0,
+      "source": "8cea460e-50f6-531d-bb05-790248eb20cf",
+      "sourceHandle": null,
+      "target": "84ae1dd4-3f45-57e6-a90c-42c03d00cb99",
+      "targetHandle": null
+    },
+    "250a2b51-6466-56cc-af79-792dc6316553": {
+      "id": "250a2b51-6466-56cc-af79-792dc6316553",
+      "order": 0,
+      "source": "e09f5a82-9178-5de5-a8ef-2a916da2245c",
+      "sourceHandle": "true",
+      "target": "32e0b933-1f2a-5cf5-b9fc-6ff66f5ca2f2",
+      "targetHandle": null
+    },
+    "26bc4f84-6eda-5b25-8d75-a36c34960c92": {
+      "id": "26bc4f84-6eda-5b25-8d75-a36c34960c92",
+      "order": 0,
+      "source": "c0e31eaa-93df-5a41-8d0f-15a95abcd25a",
+      "sourceHandle": null,
+      "target": "0921e95c-271e-5a6e-b550-50ca24e46072",
+      "targetHandle": null
+    },
+    "2aa492e7-6995-58d6-899c-0b49e4281ff5": {
+      "id": "2aa492e7-6995-58d6-899c-0b49e4281ff5",
+      "order": 0,
+      "source": "0668c862-41d4-568a-8089-2c8aa6a79c14",
+      "sourceHandle": null,
+      "target": "fe23ecbd-22c7-5c46-9654-2c86103ca92d",
+      "targetHandle": null
+    },
+    "2ba66099-6943-58b7-9a87-ef83fcffbca5": {
+      "id": "2ba66099-6943-58b7-9a87-ef83fcffbca5",
+      "order": 0,
+      "source": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
+      "sourceHandle": null,
+      "target": "11d8eaf5-0923-5284-961a-47bf936304a3",
+      "targetHandle": null
+    },
+    "2bbb6581-f111-5e4e-8327-1a86961da2cb": {
+      "id": "2bbb6581-f111-5e4e-8327-1a86961da2cb",
+      "order": 0,
+      "source": "1af4a1cd-7b93-5b1f-8eae-aaf4c5ae8f19",
+      "sourceHandle": "true",
+      "target": "411ac46a-0e6a-5cf2-ae01-ddc2aab1c839",
+      "targetHandle": null
+    },
+    "2e073b5e-1451-55cb-b079-d3b6d67b87d3": {
+      "id": "2e073b5e-1451-55cb-b079-d3b6d67b87d3",
+      "order": 1,
+      "source": "76547c98-286d-57ac-acf4-419e8a497c7b",
+      "sourceHandle": "false",
+      "target": "4d4f3250-c103-506d-9bb1-8dc0f806b3bf",
+      "targetHandle": null
+    },
+    "2e627ce1-c86e-54dd-a229-d391cb890bab": {
+      "choiceLineId": "GLIDER_BUSY_CH_2e627c",
+      "choiceText": "Why is it called a Herbarium?",
+      "id": "2e627ce1-c86e-54dd-a229-d391cb890bab",
+      "order": 0,
+      "requires": "Flags.herbarium_unlocked and not Flags.asked_glider_herbarium_name",
+      "source": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
+      "sourceHandle": null,
+      "target": "2616cd8e-441a-53e9-8e3f-7d7af3a2f0af",
+      "targetHandle": null
+    },
+    "2e7344cd-3861-5289-830f-9fc3d3a19ac2": {
+      "id": "2e7344cd-3861-5289-830f-9fc3d3a19ac2",
+      "order": 0,
+      "source": "a29c3534-4fd9-5ee0-9786-f56c7ea09b1c",
+      "sourceHandle": null,
+      "target": "9a770dc8-2bfd-5ebb-8cee-3e9191079680",
+      "targetHandle": null
+    },
+    "2eceab11-c000-5a9b-ac90-7d94e82f0583": {
+      "id": "2eceab11-c000-5a9b-ac90-7d94e82f0583",
+      "order": 0,
+      "source": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
+      "sourceHandle": null,
+      "target": "34c593e0-ade1-511d-8072-c34695a9e17b",
+      "targetHandle": null
+    },
+    "35deef38-3ce0-58e8-8e09-74e6c5d7a4d1": {
+      "id": "35deef38-3ce0-58e8-8e09-74e6c5d7a4d1",
+      "order": 0,
+      "source": "f63541e3-3ef4-5d8b-ac34-ebdcee53cf51",
+      "sourceHandle": null,
+      "target": "4eeaace5-66b4-5e8f-ad56-40e561e30e2e",
+      "targetHandle": null
+    },
+    "36707b1e-9a36-54e6-b6a2-41aae6ea8906": {
+      "id": "36707b1e-9a36-54e6-b6a2-41aae6ea8906",
+      "order": 0,
+      "source": "a713632b-0078-5e7e-8b09-ef33e5e97885",
+      "sourceHandle": null,
+      "target": "d1cda947-a47f-58b9-97a9-a46767e763a3",
+      "targetHandle": null
+    },
+    "37699294-e04e-5dba-b73a-4a8e705073c0": {
+      "id": "37699294-e04e-5dba-b73a-4a8e705073c0",
+      "order": 0,
+      "source": "6a3e0011-1ccf-517a-98bb-85ce4d795a7b",
+      "sourceHandle": "true",
+      "target": "54774ffd-376e-5417-ae12-154bc76657b5",
+      "targetHandle": null
+    },
+    "3c7cd249-04a2-5ef5-8065-998610586d9b": {
+      "id": "3c7cd249-04a2-5ef5-8065-998610586d9b",
+      "order": 0,
+      "source": "1a36fea0-5bba-5add-83b8-289392bf5656",
+      "sourceHandle": null,
+      "target": "ca99d50a-1c3b-5b79-8ac3-472662fc6339",
+      "targetHandle": null
+    },
+    "3c8735d9-863a-5c11-83f3-9b2b6c3b51ec": {
+      "id": "3c8735d9-863a-5c11-83f3-9b2b6c3b51ec",
+      "order": 0,
+      "source": "821b19c6-0b0e-50f1-9dde-bb5c5d1b3c96",
+      "sourceHandle": "true",
+      "target": "20ee2193-cb4b-5f3f-842f-575e8eda9ba1",
+      "targetHandle": null
+    },
+    "3e2a089c-1742-5f6f-bdf0-72b44457d1cf": {
+      "id": "3e2a089c-1742-5f6f-bdf0-72b44457d1cf",
+      "order": 0,
+      "source": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
+      "sourceHandle": null,
+      "target": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
+      "targetHandle": null
+    },
+    "43829b2e-3d46-56c8-a5ef-7358d1900828": {
+      "id": "43829b2e-3d46-56c8-a5ef-7358d1900828",
+      "order": 0,
+      "source": "3b8ea6df-017f-57e8-9909-4bcd05ede483",
+      "sourceHandle": null,
+      "target": "59bc3d37-cd48-5d46-92a8-b0aaaf86c306",
+      "targetHandle": null
+    },
+    "4478fd80-138a-53cd-9b21-6269bfd6c311": {
+      "id": "4478fd80-138a-53cd-9b21-6269bfd6c311",
+      "order": 0,
+      "source": "4ea7c9b6-d735-5ea6-8ed6-bee4ea8a8aa3",
+      "sourceHandle": null,
+      "target": "263819e2-8169-52fd-ac19-4994632631d6",
+      "targetHandle": null
+    },
+    "44c5c1e3-e739-5b58-9091-19d1e1377b3e": {
+      "id": "44c5c1e3-e739-5b58-9091-19d1e1377b3e",
+      "order": 0,
+      "source": "5aa86d75-d403-5a97-b93c-81319be2c91c",
+      "sourceHandle": null,
+      "target": "03a7413a-5de0-5e44-a458-752127a4401b",
+      "targetHandle": null
+    },
+    "44d07e86-ef46-5f61-af03-3a3c116058b7": {
+      "id": "44d07e86-ef46-5f61-af03-3a3c116058b7",
+      "order": 0,
+      "source": "8192152a-b0ad-5991-9d7d-3a88dbab4783",
+      "sourceHandle": null,
+      "target": "7ad208cf-fc29-57a2-8bc8-00221814633e",
+      "targetHandle": null
+    },
+    "4582b689-90ad-5c42-bd07-8c7ba5ca7edd": {
+      "id": "4582b689-90ad-5c42-bd07-8c7ba5ca7edd",
+      "order": 0,
+      "source": "326921fd-cd60-59cc-b173-bfdd4017af02",
+      "sourceHandle": null,
+      "target": "b37d0507-41e4-54fd-a33f-73eb43ebfc33",
+      "targetHandle": null
+    },
+    "468135e4-1083-5de6-b5b6-cc0c48042da2": {
+      "id": "468135e4-1083-5de6-b5b6-cc0c48042da2",
+      "order": 0,
+      "source": "40d4c7b6-d785-5ad8-8486-a9d2cbcd6ff2",
+      "sourceHandle": null,
+      "target": "6f71c7de-021f-54cd-9a2d-e8df785579e8",
+      "targetHandle": null
+    },
+    "468415ca-d178-5be7-a4f1-8704c21783d0": {
+      "id": "468415ca-d178-5be7-a4f1-8704c21783d0",
+      "order": 0,
+      "source": "3fec6fbc-b62f-50e4-80b4-b2873144e5f3",
+      "sourceHandle": null,
+      "target": "f748b358-d1a1-51e1-8c2e-f071579e6d60",
+      "targetHandle": null
+    },
+    "4bc08aef-00d2-5f63-a43f-ae14090bd066": {
+      "id": "4bc08aef-00d2-5f63-a43f-ae14090bd066",
+      "order": 1,
+      "source": "4d4f3250-c103-506d-9bb1-8dc0f806b3bf",
+      "sourceHandle": "false",
+      "target": "6e67d431-2ad3-53bc-9c32-afa31f1e5ec8",
+      "targetHandle": null
+    },
+    "4db6d3cc-81fe-5b24-9bcd-dbf47b1a562a": {
+      "id": "4db6d3cc-81fe-5b24-9bcd-dbf47b1a562a",
+      "order": 0,
+      "source": "76547c98-286d-57ac-acf4-419e8a497c7b",
+      "sourceHandle": "true",
+      "target": "865a9d9e-d8e0-517a-9ef8-d913715aac01",
+      "targetHandle": null
+    },
+    "4df2e024-b73a-547e-ba00-38a152e2ec1f": {
+      "id": "4df2e024-b73a-547e-ba00-38a152e2ec1f",
+      "order": 0,
+      "source": "20fcc74d-7795-5492-b48e-246469ee87e9",
+      "sourceHandle": null,
+      "target": "5aa86d75-d403-5a97-b93c-81319be2c91c",
+      "targetHandle": null
+    },
+    "4edf99f0-e4c1-5155-9e44-a4efd9379fef": {
+      "id": "4edf99f0-e4c1-5155-9e44-a4efd9379fef",
+      "order": 0,
+      "source": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
+      "sourceHandle": null,
+      "target": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
+      "targetHandle": null
+    },
+    "53b939b5-6b5a-521f-b207-c923f7815708": {
+      "id": "53b939b5-6b5a-521f-b207-c923f7815708",
+      "order": 1,
+      "source": "1af4a1cd-7b93-5b1f-8eae-aaf4c5ae8f19",
+      "sourceHandle": "false",
+      "target": "33641cb3-8b63-516e-89d0-85000165e19e",
+      "targetHandle": null
+    },
+    "544352df-47d9-57f2-8196-39b75b917736": {
+      "id": "544352df-47d9-57f2-8196-39b75b917736",
+      "order": 1,
+      "source": "629514c2-bbf4-5449-a8fd-56c62db0be2b",
+      "sourceHandle": "false",
+      "target": "a43f7d80-ce5a-53fd-893c-caac2efb1974",
+      "targetHandle": null
+    },
+    "54a4bb14-33f9-5da3-93b2-1e00e12d7857": {
+      "id": "54a4bb14-33f9-5da3-93b2-1e00e12d7857",
+      "order": 0,
+      "source": "fc465b40-0f9c-575c-803e-3af7eaaab771",
+      "sourceHandle": null,
+      "target": "4596658d-55e6-5cca-8e69-859f683b1b4a",
+      "targetHandle": null
+    },
+    "59a0502d-64bb-5ce2-afba-21cce4bafa40": {
+      "id": "59a0502d-64bb-5ce2-afba-21cce4bafa40",
+      "order": 0,
+      "source": "5023f609-1c76-5e46-8245-8781556eb5be",
+      "sourceHandle": null,
+      "target": "eeaeadab-13bb-5863-b556-fa0375561d8d",
+      "targetHandle": null
+    },
+    "5d134f4b-0c53-52fe-8d03-0af7825d1056": {
+      "id": "5d134f4b-0c53-52fe-8d03-0af7825d1056",
+      "order": 0,
+      "source": "253b8da1-eef3-501a-a25c-0ea9a2f3e546",
+      "sourceHandle": null,
+      "target": "465154c6-0a20-5954-b2f5-8ee74812d5bb",
+      "targetHandle": null
+    },
+    "5dc89aca-c614-5b37-9e68-ad00a298dc9f": {
+      "id": "5dc89aca-c614-5b37-9e68-ad00a298dc9f",
+      "order": 0,
+      "source": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
+      "sourceHandle": null,
+      "target": "62d9258d-2c96-5d16-831c-6b1574a7d699",
+      "targetHandle": null
+    },
+    "6048d159-bdd5-5c6c-bdde-3c91f06397ca": {
+      "id": "6048d159-bdd5-5c6c-bdde-3c91f06397ca",
+      "order": 0,
+      "source": "1fedc610-aa9f-5e09-851b-4eb3c55f3d4f",
+      "sourceHandle": null,
+      "target": "534441b6-bbfe-5087-b812-c0ad0d901a8b",
+      "targetHandle": null
+    },
+    "626c936f-a942-539a-8cd1-ed32ba14c446": {
+      "id": "626c936f-a942-539a-8cd1-ed32ba14c446",
+      "order": 1,
+      "source": "6e67d431-2ad3-53bc-9c32-afa31f1e5ec8",
+      "sourceHandle": "false",
+      "target": "76413d7c-2292-5b05-bd42-e407e60f9bfe",
+      "targetHandle": null
+    },
+    "652401ca-e371-5c71-a2a9-736e9b296a75": {
+      "id": "652401ca-e371-5c71-a2a9-736e9b296a75",
+      "order": 1,
+      "source": "821b19c6-0b0e-50f1-9dde-bb5c5d1b3c96",
+      "sourceHandle": "false",
+      "target": "f778e3aa-1eff-5453-997d-92d314df22cd",
+      "targetHandle": null
+    },
+    "6ba64895-7302-5f8b-aea6-0cc1d5bf53c7": {
+      "id": "6ba64895-7302-5f8b-aea6-0cc1d5bf53c7",
+      "order": 0,
+      "source": "f778e3aa-1eff-5453-997d-92d314df22cd",
+      "sourceHandle": "true",
+      "target": "d2a63417-03e9-50b8-b47e-194e60d00e4b",
+      "targetHandle": null
+    },
+    "6ced07ee-1ba3-5f96-a06a-c150c1eb84c6": {
+      "id": "6ced07ee-1ba3-5f96-a06a-c150c1eb84c6",
+      "order": 0,
+      "source": "19451046-82bd-5bb3-a28a-8c824ac9326f",
+      "sourceHandle": null,
+      "target": "4eaea5c5-cec0-5ed7-a02e-1c358418ce14",
+      "targetHandle": null
+    },
+    "6cfc9f7a-9065-5693-9900-6abedd4464ef": {
+      "id": "6cfc9f7a-9065-5693-9900-6abedd4464ef",
+      "order": 0,
+      "source": "4478897d-d116-5326-a85e-f7b0af1be4a0",
+      "sourceHandle": null,
+      "target": "90e6af19-19a8-5b16-9de1-98561d016c0c",
+      "targetHandle": null
+    },
+    "6d757cfe-c32a-53d0-bf3e-bcb79d75bde3": {
+      "id": "6d757cfe-c32a-53d0-bf3e-bcb79d75bde3",
+      "order": 0,
+      "source": "03c1a7a9-ac8a-50cd-97b8-b9c563ba437c",
+      "sourceHandle": null,
+      "target": "18ca7098-3e12-50ce-ba26-cc79c9925a76",
+      "targetHandle": null
+    },
+    "7278b9d9-561a-506b-8537-7a0a1660376f": {
+      "id": "7278b9d9-561a-506b-8537-7a0a1660376f",
+      "order": 0,
+      "source": "2c5395aa-81c1-540b-accc-ec90a2851987",
+      "sourceHandle": null,
+      "target": "5813ec34-9b3d-55b7-95d5-6a1448a8a677",
+      "targetHandle": null
+    },
+    "760aa704-03e3-5828-b01e-e5c54acd0ad0": {
+      "choiceLineId": "GLIDER_BUSY_CH_760aa7",
+      "choiceText": "Why does Bucee look like a beaver?",
+      "id": "760aa704-03e3-5828-b01e-e5c54acd0ad0",
+      "order": 1,
+      "requires": "Flags.bucee_arrived and not Flags.asked_glider_bucee_beaver",
+      "source": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
+      "sourceHandle": null,
+      "target": "40d4c7b6-d785-5ad8-8486-a9d2cbcd6ff2",
+      "targetHandle": null
+    },
+    "783d8e9a-bdd3-5c10-bef4-11e206e98139": {
+      "id": "783d8e9a-bdd3-5c10-bef4-11e206e98139",
+      "order": 0,
+      "source": "c18535fc-6bca-5bd3-bff9-38ff6f937b32",
+      "sourceHandle": null,
+      "target": "f6a6c8d2-8483-5881-aa95-8da615842007",
+      "targetHandle": null
+    },
+    "787f1aa1-9b2f-510a-b848-d6b292e57a91": {
+      "id": "787f1aa1-9b2f-510a-b848-d6b292e57a91",
+      "order": 0,
+      "source": "7f7e1981-9b31-5a3b-b7ff-035c34250a33",
+      "sourceHandle": null,
+      "target": "94c8143a-0006-5049-9292-e0e19100f188",
+      "targetHandle": null
+    },
+    "7c96ebb7-8260-576b-8f2f-436dee388d9f": {
+      "id": "7c96ebb7-8260-576b-8f2f-436dee388d9f",
+      "order": 0,
+      "source": "114168c6-8fb2-5fec-af6a-01a4c4de2053",
+      "sourceHandle": null,
+      "target": "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3",
+      "targetHandle": null
+    },
+    "7cb92f6f-22f1-57e1-bb1a-05f8d6281020": {
+      "id": "7cb92f6f-22f1-57e1-bb1a-05f8d6281020",
+      "order": 1,
+      "source": "33641cb3-8b63-516e-89d0-85000165e19e",
+      "sourceHandle": "false",
+      "target": "6a3e0011-1ccf-517a-98bb-85ce4d795a7b",
+      "targetHandle": null
+    },
+    "7d655c0e-e21c-535d-a041-8540a8599ca2": {
+      "id": "7d655c0e-e21c-535d-a041-8540a8599ca2",
+      "order": 0,
+      "source": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
+      "sourceHandle": null,
+      "target": "b7e2a8ef-8243-598e-af76-dee15693187a",
+      "targetHandle": null
+    },
+    "7f5a43fb-7749-5e5e-980d-869ca47080d9": {
+      "id": "7f5a43fb-7749-5e5e-980d-869ca47080d9",
+      "order": 0,
+      "source": "d500949e-595b-5cd8-87a4-bbc2256f9953",
+      "sourceHandle": null,
+      "target": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
+      "targetHandle": null
+    },
+    "82cc0623-27fc-5cdd-ac6a-9b82df16e4ce": {
+      "id": "82cc0623-27fc-5cdd-ac6a-9b82df16e4ce",
+      "order": 0,
+      "source": "3bbf780c-1f8f-5d82-8c60-756a2491c4b1",
+      "sourceHandle": null,
+      "target": "58c10b3a-5c4d-5660-9191-d2334ed79b84",
+      "targetHandle": null
+    },
+    "82fa7c28-c39d-5e23-a970-b371a8be4ca4": {
+      "id": "82fa7c28-c39d-5e23-a970-b371a8be4ca4",
+      "order": 0,
+      "source": "cebc7686-d35d-5f91-84f1-c9503bf64301",
+      "sourceHandle": null,
+      "target": "3cae5bd6-7445-5bf8-a144-7c2837093654",
+      "targetHandle": null
+    },
+    "87751bee-b639-5020-aff8-57a770e4fe1c": {
+      "id": "87751bee-b639-5020-aff8-57a770e4fe1c",
+      "order": 0,
+      "source": "b9637108-082e-508f-9adc-dd71e142dcc3",
+      "sourceHandle": null,
+      "target": "3f64425a-5d88-574b-89a1-4fb46a9a60c0",
+      "targetHandle": null
+    },
+    "87d61d24-a8f0-5d78-81ac-e2c74d7b9fb7": {
+      "id": "87d61d24-a8f0-5d78-81ac-e2c74d7b9fb7",
+      "order": 0,
+      "source": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+      "sourceHandle": null,
+      "target": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
+      "targetHandle": null
+    },
+    "889be272-b514-53cb-a745-00331f307e94": {
+      "id": "889be272-b514-53cb-a745-00331f307e94",
+      "order": 1,
+      "source": "50039510-ec45-5213-acc0-6b1a6c39f637",
+      "sourceHandle": "false",
+      "target": "c454c6f3-2de0-5d8a-8edc-9e4dacd05dc1",
+      "targetHandle": null
+    },
+    "89c7ca5e-3bac-5e50-a1e5-f1f280e96566": {
+      "id": "89c7ca5e-3bac-5e50-a1e5-f1f280e96566",
+      "order": 0,
+      "source": "62d9258d-2c96-5d16-831c-6b1574a7d699",
+      "sourceHandle": null,
+      "target": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+      "targetHandle": null
+    },
+    "8b6b9451-eeae-593f-adef-011ff346a684": {
+      "id": "8b6b9451-eeae-593f-adef-011ff346a684",
+      "order": 0,
+      "source": "54774ffd-376e-5417-ae12-154bc76657b5",
+      "sourceHandle": null,
+      "target": "50039510-ec45-5213-acc0-6b1a6c39f637",
+      "targetHandle": null
+    },
+    "8d86cd4c-811b-5950-ada8-2d5d621f7b98": {
+      "id": "8d86cd4c-811b-5950-ada8-2d5d621f7b98",
+      "order": 0,
+      "source": "33641cb3-8b63-516e-89d0-85000165e19e",
+      "sourceHandle": "true",
+      "target": "253b8da1-eef3-501a-a25c-0ea9a2f3e546",
+      "targetHandle": null
+    },
+    "8e2407a7-c8ff-5786-a0b6-542740dda0d3": {
+      "id": "8e2407a7-c8ff-5786-a0b6-542740dda0d3",
+      "order": 0,
+      "source": "f776ddb2-333a-58c1-8a4e-739b4bb46b7f",
+      "sourceHandle": null,
+      "target": "b40fb412-2379-5854-8a95-4e3b03cdef4a",
+      "targetHandle": null
+    },
+    "8e8ab022-1f5f-56fa-88f2-bbce8ce175f8": {
+      "id": "8e8ab022-1f5f-56fa-88f2-bbce8ce175f8",
+      "order": 0,
+      "source": "8e7b6969-97e8-568e-b68b-a6aa8b050fbf",
+      "sourceHandle": null,
+      "target": "6adee26c-feea-52c7-afb1-c6795436ad84",
+      "targetHandle": null
+    },
+    "8ecd01cc-8305-5a7e-9af7-078aca3f437e": {
+      "id": "8ecd01cc-8305-5a7e-9af7-078aca3f437e",
+      "order": 0,
+      "source": "706d5d6a-00cb-557a-89d0-44cf9684b079",
+      "sourceHandle": null,
+      "target": "d500949e-595b-5cd8-87a4-bbc2256f9953",
+      "targetHandle": null
+    },
+    "912ec34e-5528-56d0-9d21-1b23bed6ed34": {
+      "id": "912ec34e-5528-56d0-9d21-1b23bed6ed34",
+      "order": 0,
+      "source": "bd6dcea0-c863-5bac-bd3a-2212de2cd450",
+      "sourceHandle": null,
+      "target": "154b9c58-74b7-53cf-ad68-069ce765bf15",
+      "targetHandle": null
+    },
+    "91c7a41f-b0ce-5197-ab60-ea59a5e1b9d9": {
+      "id": "91c7a41f-b0ce-5197-ab60-ea59a5e1b9d9",
+      "order": 0,
+      "source": "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c",
+      "sourceHandle": null,
+      "target": "e254de3b-5a08-54a2-8c7f-0fbadea0949d",
+      "targetHandle": null
+    },
+    "95bc18a1-ae65-5bc6-b635-3e42c61958c1": {
+      "id": "95bc18a1-ae65-5bc6-b635-3e42c61958c1",
+      "order": 0,
+      "source": "a43f7d80-ce5a-53fd-893c-caac2efb1974",
+      "sourceHandle": "true",
+      "target": "05466d8a-9f22-5efb-b1bd-4e3b9043ba3f",
+      "targetHandle": null
+    },
+    "98cbeda2-1480-5fff-90ac-a5e421e6b779": {
+      "id": "98cbeda2-1480-5fff-90ac-a5e421e6b779",
+      "order": 1,
+      "source": "e09f5a82-9178-5de5-a8ef-2a916da2245c",
+      "sourceHandle": "false",
+      "target": "821b19c6-0b0e-50f1-9dde-bb5c5d1b3c96",
+      "targetHandle": null
+    },
+    "98f51d80-320e-5481-915a-0bc438230e4d": {
+      "id": "98f51d80-320e-5481-915a-0bc438230e4d",
+      "order": 0,
+      "source": "4d4f3250-c103-506d-9bb1-8dc0f806b3bf",
+      "sourceHandle": "true",
+      "target": "8192152a-b0ad-5991-9d7d-3a88dbab4783",
+      "targetHandle": null
+    },
+    "9b0819cb-4202-5876-9a64-1bc6a6d4ca55": {
+      "id": "9b0819cb-4202-5876-9a64-1bc6a6d4ca55",
+      "order": 0,
+      "source": "b1208185-df4b-536e-a892-5be0ff5a9da2",
+      "sourceHandle": null,
+      "target": "ae5e2980-ddd7-5211-bd74-ea03c64f68d9",
+      "targetHandle": null
+    },
+    "9c0a6766-d794-56d7-a31f-9bdee6919000": {
+      "id": "9c0a6766-d794-56d7-a31f-9bdee6919000",
+      "order": 0,
+      "source": "1a7ca03b-11f8-586d-9a23-730a06a7f117",
+      "sourceHandle": "true",
+      "target": "7fd88b15-9e6e-57ff-aaeb-e1325dcfcb67",
+      "targetHandle": null
+    },
+    "9cbdc521-c3a1-5dcf-96f3-368260d9c3e8": {
+      "id": "9cbdc521-c3a1-5dcf-96f3-368260d9c3e8",
+      "order": 0,
+      "source": "bdcd77c5-a15f-55ac-891b-b73c8a693511",
+      "sourceHandle": null,
+      "target": "326921fd-cd60-59cc-b173-bfdd4017af02",
+      "targetHandle": null
+    },
+    "a04c2af7-988b-5195-a613-14c56246f898": {
+      "id": "a04c2af7-988b-5195-a613-14c56246f898",
+      "order": 0,
+      "source": "6e67d431-2ad3-53bc-9c32-afa31f1e5ec8",
+      "sourceHandle": "true",
+      "target": "86b01cbe-5ee0-5204-b5a9-8dac1f8a0cfe",
+      "targetHandle": null
+    },
+    "a1674d19-0916-5da6-9720-233439ad3226": {
+      "id": "a1674d19-0916-5da6-9720-233439ad3226",
+      "order": 0,
+      "source": "f4b4ccf7-0ba9-5633-bb42-a2c1998736c5",
+      "sourceHandle": null,
+      "target": "e6c2bf4f-3866-5e1b-aaf5-51463230f9f6",
+      "targetHandle": null
+    },
+    "a1aab745-c370-5bf2-80f7-4d317030aa44": {
+      "id": "a1aab745-c370-5bf2-80f7-4d317030aa44",
+      "order": 0,
+      "source": "de5d3b55-94d0-567e-9155-b373659c9cd6",
+      "sourceHandle": null,
+      "target": "6ee873ee-d797-550b-b793-e17455524785",
+      "targetHandle": null
+    },
+    "a4bd177f-098a-58c8-b4a9-552fe4e6c181": {
+      "id": "a4bd177f-098a-58c8-b4a9-552fe4e6c181",
+      "order": 0,
+      "source": "78d56ea5-23cc-58ab-b883-85023f0b173e",
+      "sourceHandle": null,
+      "target": "666721c2-8ea3-5242-a459-e9d5b7accf0a",
+      "targetHandle": null
+    },
+    "a5e7b9fc-bf6a-52e0-afac-6be210ab2cff": {
+      "id": "a5e7b9fc-bf6a-52e0-afac-6be210ab2cff",
+      "order": 0,
+      "source": "1230da1e-4880-59fb-88a7-1c70a584ffd1",
+      "sourceHandle": null,
+      "target": "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb",
+      "targetHandle": null
+    },
+    "a6d2685b-3575-55d3-9e37-c1ec37c220d7": {
+      "id": "a6d2685b-3575-55d3-9e37-c1ec37c220d7",
+      "order": 0,
+      "source": "e4ad9f33-1dd4-57cb-b6cc-345a56b3cf27",
+      "sourceHandle": null,
+      "target": "32be05ce-1781-5fba-8573-d21dba0681c2",
+      "targetHandle": null
+    },
+    "a70f6d4f-cc80-5aad-b036-e22664710884": {
+      "id": "a70f6d4f-cc80-5aad-b036-e22664710884",
+      "order": 0,
+      "source": "629514c2-bbf4-5449-a8fd-56c62db0be2b",
+      "sourceHandle": "true",
+      "target": "0cf9ce68-1925-5efd-a321-fb7ef7dff328",
+      "targetHandle": null
+    },
+    "a9aafb6b-ecbd-5fb2-a342-2261db34a496": {
+      "id": "a9aafb6b-ecbd-5fb2-a342-2261db34a496",
+      "order": 0,
+      "source": "417f11ef-e0d8-59bc-bb03-6487c8c87fcc",
+      "sourceHandle": null,
+      "target": "89fcda3c-03ba-577e-9485-13b26d8efdbc",
+      "targetHandle": null
+    },
+    "ad7aeb8e-78d5-5c3d-ad7a-c54ecfa45369": {
+      "id": "ad7aeb8e-78d5-5c3d-ad7a-c54ecfa45369",
+      "order": 0,
+      "source": "badfbf41-414a-5f7c-9e41-f81fa4324358",
+      "sourceHandle": null,
+      "target": "da5e4fa9-d582-5e0b-9577-ef4778830238",
+      "targetHandle": null
+    },
+    "b1f0cf69-3b0e-58df-b5f8-01b0fd755ad7": {
+      "choiceLineId": "GLIDER_BUSY_CH_b1f0cf",
+      "choiceText": "Do you think Elias likes the meadow?",
+      "id": "b1f0cf69-3b0e-58df-b5f8-01b0fd755ad7",
+      "order": 3,
+      "requires": "Flags.elias_arrived and not Flags.asked_glider_elias_meadow",
+      "source": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
+      "sourceHandle": null,
+      "target": "2bd298e5-018a-55f2-8af4-e93a618330ef",
+      "targetHandle": null
+    },
+    "b758602d-1840-5076-a0d8-7e740613e217": {
+      "id": "b758602d-1840-5076-a0d8-7e740613e217",
+      "order": 0,
+      "source": "2616cd8e-441a-53e9-8e3f-7d7af3a2f0af",
+      "sourceHandle": null,
+      "target": "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2",
+      "targetHandle": null
+    },
+    "b8f752b5-479e-5e36-9c0b-1eb1189b0a0a": {
+      "id": "b8f752b5-479e-5e36-9c0b-1eb1189b0a0a",
+      "order": 1,
+      "source": "1a7ca03b-11f8-586d-9a23-730a06a7f117",
+      "sourceHandle": "false",
+      "target": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
+      "targetHandle": null
+    },
+    "bb003bad-15e6-5e86-ac36-b3d111fa957c": {
+      "id": "bb003bad-15e6-5e86-ac36-b3d111fa957c",
+      "order": 0,
+      "source": "2b1640cc-b877-5a8c-8a16-946d4177d4c7",
+      "sourceHandle": null,
+      "target": "53295be0-118f-581c-bc9b-609f94ab9150",
+      "targetHandle": null
+    },
+    "bccd7d76-d25f-5b71-9e08-f40f74c52393": {
+      "id": "bccd7d76-d25f-5b71-9e08-f40f74c52393",
+      "order": 0,
+      "source": "1292e598-c56c-53ab-9110-782647a883bd",
+      "sourceHandle": null,
+      "target": "53a7f43b-db4c-5eaf-b023-c60c7dca26a7",
+      "targetHandle": null
+    },
+    "c241a4d9-7039-5660-a501-9b782185dd77": {
+      "id": "c241a4d9-7039-5660-a501-9b782185dd77",
+      "order": 0,
+      "source": "e90dd4ed-c163-53b1-93f5-0757d64aaa20",
+      "sourceHandle": null,
+      "target": "fc465b40-0f9c-575c-803e-3af7eaaab771",
+      "targetHandle": null
+    },
+    "c462d3e7-af58-5601-a144-7fcc174f697b": {
+      "id": "c462d3e7-af58-5601-a144-7fcc174f697b",
+      "order": 0,
+      "source": "eb122a0b-8225-5837-806c-3e3e0a9f171c",
+      "sourceHandle": null,
+      "target": "a11e5fe9-8a2b-559f-b784-68784c21b09d",
+      "targetHandle": null
+    },
+    "c8633f5e-0b77-526b-99fd-78bd645bd6c2": {
+      "id": "c8633f5e-0b77-526b-99fd-78bd645bd6c2",
+      "order": 0,
+      "source": "3fba4a5d-59d6-553e-bbcc-ee74063ce598",
+      "sourceHandle": null,
+      "target": "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c",
+      "targetHandle": null
+    },
+    "c88477fc-369b-5372-8a62-7ac1ff2aa8bb": {
+      "id": "c88477fc-369b-5372-8a62-7ac1ff2aa8bb",
+      "order": 0,
+      "source": "f23fb6e4-bcca-549f-9eed-f99e5aafc167",
+      "sourceHandle": null,
+      "target": "53ebb9c3-25a0-5fe5-8827-9a03f4c47788",
+      "targetHandle": null
+    },
+    "c9d10a07-a39e-57d9-acf3-686e60e82f02": {
+      "id": "c9d10a07-a39e-57d9-acf3-686e60e82f02",
+      "order": 0,
+      "source": "c1d01345-c593-56a6-bb9c-d68ef02afc64",
+      "sourceHandle": null,
+      "target": "e432e594-90f6-5c86-a0e6-6f56a08e4993",
+      "targetHandle": null
+    },
+    "ccc0c461-1765-56d9-9914-d24b44d07d9e": {
+      "id": "ccc0c461-1765-56d9-9914-d24b44d07d9e",
+      "order": 0,
+      "source": "4596658d-55e6-5cca-8e69-859f683b1b4a",
+      "sourceHandle": null,
+      "target": "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128",
+      "targetHandle": null
+    },
+    "ce351a6a-3d92-54ce-91a9-426ecf58be93": {
+      "id": "ce351a6a-3d92-54ce-91a9-426ecf58be93",
+      "order": 0,
+      "source": "4361aed1-fcc2-5bae-a6b3-310d8168ada1",
+      "sourceHandle": null,
+      "target": "db72e092-4d5d-5630-ab8d-106e9f5eb046",
+      "targetHandle": null
+    },
+    "ce7f4479-f4e6-5239-acbc-6b73433764d4": {
+      "id": "ce7f4479-f4e6-5239-acbc-6b73433764d4",
+      "order": 1,
+      "source": "76413d7c-2292-5b05-bd42-e407e60f9bfe",
+      "sourceHandle": "false",
+      "target": "088c0139-d584-595b-a0e1-bd9d27698e5f",
+      "targetHandle": null
+    },
+    "cef00a83-880a-5b6b-b55a-2768a8ce35c9": {
+      "id": "cef00a83-880a-5b6b-b55a-2768a8ce35c9",
+      "order": 0,
+      "source": "86b01cbe-5ee0-5204-b5a9-8dac1f8a0cfe",
+      "sourceHandle": null,
+      "target": "380069f7-9571-55c8-9193-7a4945c44416",
+      "targetHandle": null
+    },
+    "d19a9c2f-681a-5dde-809f-0b94157a03a5": {
+      "id": "d19a9c2f-681a-5dde-809f-0b94157a03a5",
+      "order": 0,
+      "source": "6dc94aa5-7223-521d-9837-554eea6023e5",
+      "sourceHandle": null,
+      "target": "657f532e-2b76-5bd4-be62-2f195b7d7b44",
+      "targetHandle": null
+    },
+    "d2bee88f-d568-5226-b238-e9b59a87e2fe": {
+      "id": "d2bee88f-d568-5226-b238-e9b59a87e2fe",
+      "order": 0,
+      "source": "700d2435-7f60-5fac-bfa3-978f2b06a573",
+      "sourceHandle": null,
+      "target": "8ae65b92-2be2-51b0-a1fa-3322121a04d4",
+      "targetHandle": null
+    },
+    "d3208fed-e1e0-539a-8ef7-fa557b75c1bc": {
+      "id": "d3208fed-e1e0-539a-8ef7-fa557b75c1bc",
+      "order": 0,
+      "source": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
+      "sourceHandle": null,
+      "target": "38486e2b-32fc-5611-ba1e-b818dd0ced2f",
+      "targetHandle": null
+    },
+    "dba5970e-aa64-5a11-9a52-4b8bb752873a": {
+      "id": "dba5970e-aa64-5a11-9a52-4b8bb752873a",
+      "order": 1,
+      "source": "f778e3aa-1eff-5453-997d-92d314df22cd",
+      "sourceHandle": "false",
+      "target": "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2",
+      "targetHandle": null
+    },
+    "dd98eb64-6849-504e-a37a-ff638079759b": {
+      "choiceLineId": "GLIDER_BUSY_CH_dd98eb",
+      "choiceText": "Where do you go on Sundays?",
+      "id": "dd98eb64-6849-504e-a37a-ff638079759b",
+      "order": 2,
+      "requires": "Flags.first_sunday_missed and not Flags.asked_glider_sundays",
+      "source": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
+      "sourceHandle": null,
+      "target": "f4b4ccf7-0ba9-5633-bb42-a2c1998736c5",
+      "targetHandle": null
+    },
+    "de0c6657-c556-551f-a580-90f72b41e9c7": {
+      "id": "de0c6657-c556-551f-a580-90f72b41e9c7",
+      "order": 0,
+      "source": "c9473e62-ffef-5dd7-893f-7653fa517cc2",
+      "sourceHandle": null,
+      "target": "3fec6fbc-b62f-50e4-80b4-b2873144e5f3",
+      "targetHandle": null
+    },
+    "dfb839a4-5415-514f-9fba-09dd4ccccb9a": {
+      "id": "dfb839a4-5415-514f-9fba-09dd4ccccb9a",
+      "order": 0,
+      "source": "9d809202-69c8-5919-878b-10712c532f18",
+      "sourceHandle": null,
+      "target": "38e323be-0273-5a47-9bdd-98569846290c",
+      "targetHandle": null
+    },
+    "e3be6198-7e1d-52c4-8c99-c21d08ee00f5": {
+      "id": "e3be6198-7e1d-52c4-8c99-c21d08ee00f5",
+      "order": 0,
+      "source": "865a9d9e-d8e0-517a-9ef8-d913715aac01",
+      "sourceHandle": null,
+      "target": "7201024c-1d8f-55b3-8d35-d4f9a31d648f",
+      "targetHandle": null
+    },
+    "e61c8b8b-93f5-5377-858e-7efd0d2614f4": {
+      "id": "e61c8b8b-93f5-5377-858e-7efd0d2614f4",
+      "order": 0,
+      "source": "7fd88b15-9e6e-57ff-aaeb-e1325dcfcb67",
+      "sourceHandle": null,
+      "target": "4985f353-accc-5642-9d6d-2aa81138c41b",
+      "targetHandle": null
+    },
+    "e6d52efb-81ac-5432-858e-19b0e846c62e": {
+      "id": "e6d52efb-81ac-5432-858e-19b0e846c62e",
+      "order": 0,
+      "source": "f72ff3a0-da75-5e0b-9109-a903297b5402",
+      "sourceHandle": null,
+      "target": "deaa6f00-9274-57dc-8acf-7983d04491b0",
+      "targetHandle": null
+    },
+    "e77714a7-691a-5e95-99ff-55bb2b0d2c90": {
+      "id": "e77714a7-691a-5e95-99ff-55bb2b0d2c90",
+      "order": 1,
+      "source": "a43f7d80-ce5a-53fd-893c-caac2efb1974",
+      "sourceHandle": "false",
+      "target": "1af4a1cd-7b93-5b1f-8eae-aaf4c5ae8f19",
+      "targetHandle": null
+    },
+    "ee8bb95a-1e63-5f26-9889-343de969ff8c": {
+      "id": "ee8bb95a-1e63-5f26-9889-343de969ff8c",
+      "order": 0,
+      "source": "50039510-ec45-5213-acc0-6b1a6c39f637",
+      "sourceHandle": "true",
+      "target": "f32504db-7201-56bb-b222-52513ab9e6e3",
+      "targetHandle": null
+    },
+    "f23a71f2-4cce-524a-a4d7-9ff52d3ba1c9": {
+      "id": "f23a71f2-4cce-524a-a4d7-9ff52d3ba1c9",
+      "order": 0,
+      "source": "05466d8a-9f22-5efb-b1bd-4e3b9043ba3f",
+      "sourceHandle": null,
+      "target": "a73ada8c-88f9-539d-90c9-4ca7c1a0f1fe",
+      "targetHandle": null
+    },
+    "f29f88bb-5022-5fa9-9674-740c66758b31": {
+      "id": "f29f88bb-5022-5fa9-9674-740c66758b31",
+      "order": 0,
+      "source": "2bd298e5-018a-55f2-8af4-e93a618330ef",
+      "sourceHandle": null,
+      "target": "4bc04f44-103b-5e87-ba09-361c79a70568",
+      "targetHandle": null
+    },
+    "f3849cb2-a20b-5e58-8759-09bc5c46a335": {
+      "id": "f3849cb2-a20b-5e58-8759-09bc5c46a335",
+      "order": 0,
+      "source": "f0e60cbe-2179-5236-b77a-3d0a7ea7651d",
+      "sourceHandle": null,
+      "target": "1b8a5043-3ee9-55ad-b153-a69490f82008",
+      "targetHandle": null
+    },
+    "f6e1dbf4-0892-56de-9096-6ff30c653d8e": {
+      "choiceLineId": "GLIDER_BUSY_CH_f6e1db",
+      "choiceText": "Just checking in",
+      "id": "f6e1dbf4-0892-56de-9096-6ff30c653d8e",
+      "order": 4,
+      "source": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
+      "sourceHandle": null,
+      "target": "e09f5a82-9178-5de5-a8ef-2a916da2245c",
+      "targetHandle": null
+    },
+    "f7821e53-9dcf-5ca7-b15a-30f972f7e2be": {
+      "id": "f7821e53-9dcf-5ca7-b15a-30f972f7e2be",
+      "order": 0,
+      "source": "42faa3fc-e4f3-51f6-be27-efc19afe2536",
+      "sourceHandle": null,
+      "target": "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a",
+      "targetHandle": null
+    },
+    "f97bba51-98e7-51ed-a45b-d34ecd6a86e9": {
+      "id": "f97bba51-98e7-51ed-a45b-d34ecd6a86e9",
+      "order": 1,
+      "source": "6a3e0011-1ccf-517a-98bb-85ce4d795a7b",
+      "sourceHandle": "false",
+      "target": "1a7ca03b-11f8-586d-9a23-730a06a7f117",
+      "targetHandle": null
+    },
+    "fb210889-ede4-54ee-bf55-5dd9ed1eed6f": {
+      "id": "fb210889-ede4-54ee-bf55-5dd9ed1eed6f",
+      "order": 1,
+      "source": "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2",
+      "sourceHandle": "false",
+      "target": "322f5127-faa6-5c07-9368-5c42c43deec1",
+      "targetHandle": null
+    },
+    "fbea07d0-a5c6-5a6b-809e-d2cc30e74029": {
+      "id": "fbea07d0-a5c6-5a6b-809e-d2cc30e74029",
+      "order": 0,
+      "source": "e78ab84d-baa3-560f-93a7-bc07f40cb3eb",
+      "sourceHandle": null,
+      "target": "cd114e68-703e-5d54-9ca2-580f6d98b6bd",
+      "targetHandle": null
+    },
+    "feec4c74-6be4-5b4f-8257-1bd36d993ec3": {
+      "id": "feec4c74-6be4-5b4f-8257-1bd36d993ec3",
+      "order": 0,
+      "source": "b37d0507-41e4-54fd-a33f-73eb43ebfc33",
+      "sourceHandle": null,
+      "target": "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c",
+      "targetHandle": null
+    }
+  },
+  "folderId": null,
+  "format": "skein.flow",
+  "frames": {
+    "05b42849-d23d-576c-9128-8c06f5591f61": {
+      "color": "#D98FA2",
+      "height": 470,
+      "id": "05b42849-d23d-576c-9128-8c06f5591f61",
+      "label": "Calendar, Birthdays & Holidays",
+      "position": {
+        "x": 40,
+        "y": 7290
+      },
+      "width": 1510
+    },
+    "1b36d22b-fb3f-5ad7-83eb-a83c726b6e15": {
+      "color": "#E09F6D",
+      "height": 470,
+      "id": "1b36d22b-fb3f-5ad7-83eb-a83c726b6e15",
+      "label": "Phase 2 — Bucee & Commerce",
+      "position": {
+        "x": 40,
+        "y": 4570
+      },
+      "width": 1880
+    },
+    "213143a6-ea94-5e15-a86b-1b7621c9c884": {
+      "color": "#B39CD0",
+      "height": 650,
+      "id": "213143a6-ea94-5e15-a86b-1b7621c9c884",
+      "label": "Elias & Playground",
+      "position": {
+        "x": 40,
+        "y": 6520
+      },
+      "width": 2250
+    },
+    "7b9a81d7-ba19-5449-a3e5-0556611fe8e2": {
+      "color": "#7EA6C9",
+      "height": 650,
+      "id": "7b9a81d7-ba19-5449-a3e5-0556611fe8e2",
+      "label": "Cottage Basement — The Tinkerer",
+      "position": {
+        "x": 40,
+        "y": 5160
+      },
+      "width": 3730
+    },
+    "7dd6efb7-c2e7-5227-befa-75de0e4317bc": {
+      "color": "#78B7B2",
+      "height": 470,
+      "id": "7dd6efb7-c2e7-5227-befa-75de0e4317bc",
+      "label": "Optional Side Arcs",
+      "position": {
+        "x": 40,
+        "y": 7880
+      },
+      "width": 2620
+    },
+    "8031ebc2-b0c9-53e7-8f8b-6ad809910087": {
+      "color": "#E8C170",
+      "height": 4410,
+      "id": "8031ebc2-b0c9-53e7-8f8b-6ad809910087",
+      "label": "Arc 1 — Awakening & Glider",
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "width": 6250
+    },
+    "91729297-a6fb-5f41-8e5f-44dff9346108": {
+      "color": "#8FB996",
+      "height": 470,
+      "id": "91729297-a6fb-5f41-8e5f-44dff9346108",
+      "label": "Mid-Game Quests & Automation",
+      "position": {
+        "x": 40,
+        "y": 5930
+      },
+      "width": 4470
+    },
+    "f3c34dc5-914b-5899-8083-98a64fd4f89d": {
+      "color": "#F2D06B",
+      "height": 830,
+      "id": "f3c34dc5-914b-5899-8083-98a64fd4f89d",
+      "label": "Dandeloon Ending",
+      "position": {
+        "x": 40,
+        "y": 8470
+      },
+      "width": 480
+    }
+  },
+  "id": "7274546f-a976-5a17-8dd2-6c0c06ca4555",
+  "linePrefix": "LGD",
+  "name": "lgd_master_script",
+  "nodes": {
+    "00479274-b21b-508b-9095-3e83a52bf9bd": {
+      "data": {
+        "flowAlias": "dandeloon_ending",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "DANDELOON_ENDING_01",
+        "section": "dandeloon_ending",
+        "sectionFrame": "Dandeloon Ending",
+        "sectionId": "dandeloon_ending",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 58,
+        "text": "The Dandeloon is ready, sweetheart. We stayed beside you for every quiet season we could."
+      },
+      "id": "00479274-b21b-508b-9095-3e83a52bf9bd",
+      "position": {
+        "x": 100,
+        "y": 8560
+      },
+      "type": "dialogue"
+    },
+    "03a7413a-5de0-5e44-a458-752127a4401b": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_KEVIN_REVEAL_03",
+        "section": "tinkerer_kevin_reveal",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "2f61dee7-d5a7-53cc-b786-e13340608d01",
+        "text": "My name is Kevin. Getting to know my granddaughter down here has been the sweetest second chance."
+      },
+      "id": "03a7413a-5de0-5e44-a458-752127a4401b",
+      "position": {
+        "x": 1210,
+        "y": 5610
+      },
+      "type": "dialogue"
+    },
+    "03c1a7a9-ac8a-50cd-97b8-b9c563ba437c": {
+      "data": {
+        "flowAlias": "cottage_basement_note",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "COTTAGE_BASEMENT_NOTE_01",
+        "section": "cottage_basement_note",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "cottage_basement_note",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "startOrder": 19,
+        "text": "Mind the stairs, little sprout."
+      },
+      "id": "03c1a7a9-ac8a-50cd-97b8-b9c563ba437c",
+      "position": {
+        "x": 100,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "05466d8a-9f22-5efb-b1bd-4e3b9043ba3f": {
+      "data": {
+        "script": "Flags.seen_glider_kevin_met = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "05466d8a-9f22-5efb-b1bd-4e3b9043ba3f",
+      "position": {
+        "x": 5290,
+        "y": 1450
+      },
+      "type": "instruction"
+    },
+    "0668c862-41d4-568a-8089-2c8aa6a79c14": {
+      "data": {
+        "flowAlias": "barnaby_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BARNABY_COMPLETE_01",
+        "section": "barnaby_complete",
+        "sectionFrame": "Optional Side Arcs",
+        "sectionId": "barnaby_complete",
+        "speakerId": "78cbc56b-1bec-5a52-904d-58a13bbbd7aa",
+        "startOrder": 55,
+        "text": "Splendid craftsmanship! The Mouse Union approves unanimously."
+      },
+      "id": "0668c862-41d4-568a-8089-2c8aa6a79c14",
+      "position": {
+        "x": 1580,
+        "y": 7970
+      },
+      "type": "dialogue"
+    },
+    "088c0139-d584-595b-a0e1-bd9d27698e5f": {
+      "data": {
+        "expression": "Flags.bucee_car_sold and not Flags.seen_glider_car_sale",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "088c0139-d584-595b-a0e1-bd9d27698e5f",
+      "position": {
+        "x": 4910,
+        "y": 930
+      },
+      "type": "condition"
+    },
+    "0921e95c-271e-5a6e-b550-50ca24e46072": {
+      "data": {
+        "isEnd": true,
+        "lineId": "PLUMBING_COMPLETE_02",
+        "section": "plumbing_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "Wish Crates and Spore-Pouch Logistics are officially unlocked."
+      },
+      "id": "0921e95c-271e-5a6e-b550-50ca24e46072",
+      "position": {
+        "x": 2690,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "0cf9ce68-1925-5efd-a321-fb7ef7dff328": {
+      "data": {
+        "script": "Flags.seen_glider_first_helper = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "0cf9ce68-1925-5efd-a321-fb7ef7dff328",
+      "position": {
+        "x": 5290,
+        "y": 1250
+      },
+      "type": "instruction"
+    },
+    "104a4798-6a16-57a4-9500-b185c22c6009": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_BOB_UNLOCKED_02",
+        "section": "tinkerer_bob_unlocked",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "text": "You can build BOB Units at the Fabricator to clear busy plots automatically."
+      },
+      "id": "104a4798-6a16-57a4-9500-b185c22c6009",
+      "position": {
+        "x": 1580,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "114168c6-8fb2-5fec-af6a-01a4c4de2053": {
+      "data": {
+        "flowAlias": "dads_note_found",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "DADS_NOTE_FOUND_01",
+        "section": "dads_note_found",
+        "sectionFrame": "Optional Side Arcs",
+        "sectionId": "dads_note_found",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 51,
+        "text": "Hey, you spotted one of those tidy notes tucked around the meadow!"
+      },
+      "id": "114168c6-8fb2-5fec-af6a-01a4c4de2053",
+      "position": {
+        "x": 100,
+        "y": 7970
+      },
+      "type": "dialogue"
+    },
+    "11d8eaf5-0923-5284-961a-47bf936304a3": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_Q2_START_02",
+        "section": "glider_q2_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "So, let's get to work on making a home for them, 50 shrooms should do to build a Mushroom House. I'm sure they'll love it!"
+      },
+      "id": "11d8eaf5-0923-5284-961a-47bf936304a3",
+      "position": {
+        "x": 1950,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "1230da1e-4880-59fb-88a7-1c70a584ffd1": {
+      "data": {
+        "flowAlias": "elias_chess_intro",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "ELIAS_CHESS_INTRO_01",
+        "section": "elias_chess_intro",
+        "sectionFrame": "Elias & Playground",
+        "sectionId": "elias_chess_intro",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "startOrder": 45,
+        "text": "I brought the Wooden Chess Set! White goes first, right?"
+      },
+      "id": "1230da1e-4880-59fb-88a7-1c70a584ffd1",
+      "position": {
+        "x": 1580,
+        "y": 6610
+      },
+      "type": "dialogue"
+    },
+    "1292e598-c56c-53ab-9110-782647a883bd": {
+      "data": {
+        "flowAlias": "tide_bottle_found",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TIDE_BOTTLE_FOUND_01",
+        "section": "tide_bottle_found",
+        "sectionFrame": "Optional Side Arcs",
+        "sectionId": "tide_bottle_found",
+        "speakerId": "a547bb88-860f-547b-801d-b73c81763c50",
+        "startOrder": 56,
+        "text": "A glowing bottle rests along the shore, warm as morning sunlight."
+      },
+      "id": "1292e598-c56c-53ab-9110-782647a883bd",
+      "position": {
+        "x": 1950,
+        "y": 7970
+      },
+      "type": "dialogue"
+    },
+    "154b9c58-74b7-53cf-ad68-069ce765bf15": {
+      "data": {
+        "isEnd": true,
+        "lineId": "PARENTS_ABSENCE_NOTE_02",
+        "section": "parents_absence_note",
+        "sectionFrame": "Elias & Playground",
+        "speakerId": "11d0b293-0988-5976-9f97-5ff8b3747690",
+        "text": "\"P.S. Look out over the eastern meadow tomorrow morning. —Glider & Bucee\""
+      },
+      "id": "154b9c58-74b7-53cf-ad68-069ce765bf15",
+      "position": {
+        "x": 100,
+        "y": 6790
+      },
+      "type": "dialogue"
+    },
+    "18ca7098-3e12-50ce-ba26-cc79c9925a76": {
+      "data": {
+        "isEnd": true,
+        "lineId": "COTTAGE_BASEMENT_NOTE_02",
+        "section": "cottage_basement_note",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "text": "Still tidying up down here—come down to the basement in a couple of days."
+      },
+      "id": "18ca7098-3e12-50ce-ba26-cc79c9925a76",
+      "position": {
+        "x": 100,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "19451046-82bd-5bb3-a28a-8c824ac9326f": {
+      "data": {
+        "flowAlias": "bucee_birthday",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BUCEE_BIRTHDAY_01",
+        "section": "bucee_birthday",
+        "sectionFrame": "Calendar, Birthdays & Holidays",
+        "sectionId": "bucee_birthday",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 49,
+        "text": "Spring 17—cake day! Bucee's Store is open bright and early."
+      },
+      "id": "19451046-82bd-5bb3-a28a-8c824ac9326f",
+      "position": {
+        "x": 840,
+        "y": 7380
+      },
+      "type": "dialogue"
+    },
+    "1a36fea0-5bba-5add-83b8-289392bf5656": {
+      "data": {
+        "lineId": "DANDELOON_ENDING_02",
+        "section": "dandeloon_ending",
+        "sectionFrame": "Dandeloon Ending",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "It's okay to let go now, Vera. We love you so much—we'll find our peace holding onto every memory."
+      },
+      "id": "1a36fea0-5bba-5add-83b8-289392bf5656",
+      "position": {
+        "x": 100,
+        "y": 8740
+      },
+      "type": "dialogue"
+    },
+    "1a7ca03b-11f8-586d-9a23-730a06a7f117": {
+      "data": {
+        "expression": "Flags.dandeloon_built and not Flags.seen_glider_dandeloon",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "1a7ca03b-11f8-586d-9a23-730a06a7f117",
+      "position": {
+        "x": 4910,
+        "y": 2330
+      },
+      "type": "condition"
+    },
+    "1af4a1cd-7b93-5b1f-8eae-aaf4c5ae8f19": {
+      "data": {
+        "expression": "Flags.first_seedbed_built and not Flags.seen_glider_first_seedbed",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "1af4a1cd-7b93-5b1f-8eae-aaf4c5ae8f19",
+      "position": {
+        "x": 4910,
+        "y": 1650
+      },
+      "type": "condition"
+    },
+    "1b8a5043-3ee9-55ad-b153-a69490f82008": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_GREETING_02",
+        "section": "tinkerer_greeting",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "text": "It's always a quiet joy getting to tinker alongside you."
+      },
+      "id": "1b8a5043-3ee9-55ad-b153-a69490f82008",
+      "position": {
+        "x": 840,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "1bb9530d-4e42-5593-9310-04728b26162a": {
+      "data": {
+        "isEnd": true,
+        "lineId": "ELIAS_ARRIVAL_CUTSCENE_03",
+        "section": "elias_arrival_cutscene",
+        "sectionFrame": "Elias & Playground",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "This is Elias—your little brother. Elias's Playground is right over there."
+      },
+      "id": "1bb9530d-4e42-5593-9310-04728b26162a",
+      "position": {
+        "x": 470,
+        "y": 6970
+      },
+      "type": "dialogue"
+    },
+    "1fedc610-aa9f-5e09-851b-4eb3c55f3d4f": {
+      "data": {
+        "flowAlias": "bucee_car_sale_event",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BUCEE_CAR_SALE_EVENT_01",
+        "section": "bucee_car_sale_event",
+        "sectionFrame": "Phase 2 — Bucee & Commerce",
+        "sectionId": "bucee_car_sale_event",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 18,
+        "text": "Big news, Vera! I finally sold my car and picked up a Bicycle."
+      },
+      "id": "1fedc610-aa9f-5e09-851b-4eb3c55f3d4f",
+      "position": {
+        "x": 1580,
+        "y": 4660
+      },
+      "type": "dialogue"
+    },
+    "20ee2193-cb4b-5f3f-842f-575e8eda9ba1": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_AMBIENT_BUCEE_BIKE",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "If you need extra Wood or cozy decor, remember Bucee's Store opens at six on weekdays now that he's biking in!"
+      },
+      "id": "20ee2193-cb4b-5f3f-842f-575e8eda9ba1",
+      "position": {
+        "x": 5350,
+        "y": 3730
+      },
+      "type": "dialogue"
+    },
+    "20fcc74d-7795-5492-b48e-246469ee87e9": {
+      "data": {
+        "flowAlias": "tinkerer_kevin_reveal",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_KEVIN_REVEAL_01",
+        "section": "tinkerer_kevin_reveal",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_kevin_reveal",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "startOrder": 22,
+        "text": "The Hot Air Balloon plans are finished, Vera. Every stitch is light enough for the breeze."
+      },
+      "id": "20fcc74d-7795-5492-b48e-246469ee87e9",
+      "position": {
+        "x": 1210,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "253b8da1-eef3-501a-a25c-0ea9a2f3e546": {
+      "data": {
+        "script": "Flags.seen_glider_mouse_union = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "253b8da1-eef3-501a-a25c-0ea9a2f3e546",
+      "position": {
+        "x": 5290,
+        "y": 1850
+      },
+      "type": "instruction"
+    },
+    "2616cd8e-441a-53e9-8e3f-7d7af3a2f0af": {
+      "data": {
+        "script": "Flags.asked_glider_herbarium_name = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "2616cd8e-441a-53e9-8e3f-7d7af3a2f0af",
+      "position": {
+        "x": 5330,
+        "y": 2640
+      },
+      "type": "instruction"
+    },
+    "263819e2-8169-52fd-ac19-4994632631d6": {
+      "data": {
+        "isEnd": true,
+        "lineId": "LANTERNS_START_02",
+        "section": "lanterns_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Place three Wish Lanterns there and gather five Echo Petals."
+      },
+      "id": "263819e2-8169-52fd-ac19-4994632631d6",
+      "position": {
+        "x": 3800,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a": {
+      "data": {
+        "isEnd": true,
+        "lineId": "LANTERNS_COMPLETE_02",
+        "section": "lanterns_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "It feels like leaving a porch light on for someone we love."
+      },
+      "id": "2860cbb7-9b5a-5aa8-8a0e-e154a73b3e0a",
+      "position": {
+        "x": 4170,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "2b1640cc-b877-5a8c-8a16-946d4177d4c7": {
+      "data": {
+        "script": "Flags.seen_glider_car_sale = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "2b1640cc-b877-5a8c-8a16-946d4177d4c7",
+      "position": {
+        "x": 5290,
+        "y": 930
+      },
+      "type": "instruction"
+    },
+    "2b6a2482-efda-588d-80d1-ca58db50d1d8": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_Q3_COMPLETE_02",
+        "section": "glider_q3_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "With steady resources coming in, we should start thinking about building a home for ourselves!"
+      },
+      "id": "2b6a2482-efda-588d-80d1-ca58db50d1d8",
+      "position": {
+        "x": 3060,
+        "y": 320
+      },
+      "type": "dialogue"
+    },
+    "2bd298e5-018a-55f2-8af4-e93a618330ef": {
+      "data": {
+        "script": "Flags.asked_glider_elias_meadow = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "2bd298e5-018a-55f2-8af4-e93a618330ef",
+      "position": {
+        "x": 5330,
+        "y": 3210
+      },
+      "type": "instruction"
+    },
+    "2c5395aa-81c1-540b-accc-ec90a2851987": {
+      "data": {
+        "flowAlias": "glider_cottage_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_COTTAGE_START_01",
+        "section": "glider_cottage_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_cottage_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 9,
+        "text": "Now that the mice have a nice little house, we should get to work on building our own cozy home Sweetie!"
+      },
+      "id": "2c5395aa-81c1-540b-accc-ec90a2851987",
+      "position": {
+        "x": 3430,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "2dbeb5a9-bb14-54e3-b653-3c98cccfb663": {
+      "data": {
+        "flowAlias": "glider_q2_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q2_START_01",
+        "section": "glider_q2_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_q2_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 5,
+        "text": "I heard there were some rats around here who are willing to lend a helping hand as long as you can give them a home."
+      },
+      "id": "2dbeb5a9-bb14-54e3-b653-3c98cccfb663",
+      "position": {
+        "x": 1950,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "2f6aac1b-5cc9-5987-b12d-19e320e600e3": {
+      "data": {
+        "flowAlias": "bucee_store_complete",
+        "isEnd": true,
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BUCEE_STORE_COMPLETE_01",
+        "section": "bucee_store_complete",
+        "sectionFrame": "Phase 2 — Bucee & Commerce",
+        "sectionId": "bucee_store_complete",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 17,
+        "text": "Now that's a solid build—square corners, clean lines, zero wobbly boards. Bucee's Store is officially open for business!"
+      },
+      "id": "2f6aac1b-5cc9-5987-b12d-19e320e600e3",
+      "position": {
+        "x": 1210,
+        "y": 4660
+      },
+      "type": "dialogue"
+    },
+    "322f5127-faa6-5c07-9368-5c42c43deec1": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_01",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "I don't have any tasks for you right now, Sweetie. Why don't you explore a bit?"
+      },
+      "id": "322f5127-faa6-5c07-9368-5c42c43deec1",
+      "position": {
+        "x": 4910,
+        "y": 4250
+      },
+      "type": "dialogue"
+    },
+    "326921fd-cd60-59cc-b173-bfdd4017af02": {
+      "data": {
+        "lineId": "INTRO_AWAKENING_02",
+        "section": "intro_awakening",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "Where... am I?"
+      },
+      "id": "326921fd-cd60-59cc-b173-bfdd4017af02",
+      "position": {
+        "x": 100,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "32be05ce-1781-5fba-8573-d21dba0681c2": {
+      "data": {
+        "lineId": "ELIAS_ARRIVAL_CUTSCENE_02",
+        "section": "elias_arrival_cutscene",
+        "sectionFrame": "Elias & Playground",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "text": "*A soft sleepy coo floats up from a warm blue blanket.*"
+      },
+      "id": "32be05ce-1781-5fba-8573-d21dba0681c2",
+      "position": {
+        "x": 470,
+        "y": 6790
+      },
+      "type": "dialogue"
+    },
+    "32e0b933-1f2a-5cf5-b9fc-6ff66f5ca2f2": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_AMBIENT_ELIAS",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Elias was giggling at a floating dandelion puff earlier. Go say hi to your brother in Elias's Playground when you have a moment, Sweetie!"
+      },
+      "id": "32e0b933-1f2a-5cf5-b9fc-6ff66f5ca2f2",
+      "position": {
+        "x": 5350,
+        "y": 3560
+      },
+      "type": "dialogue"
+    },
+    "33641cb3-8b63-516e-89d0-85000165e19e": {
+      "data": {
+        "expression": "Flags.mouse_union_started and not Flags.seen_glider_mouse_union",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "33641cb3-8b63-516e-89d0-85000165e19e",
+      "position": {
+        "x": 4910,
+        "y": 1850
+      },
+      "type": "condition"
+    },
+    "34c593e0-ade1-511d-8072-c34695a9e17b": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_Q4_START_02",
+        "section": "glider_q4_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Build a Processor using 40 wood, 10 stone, and 200 dandelion tufts, and come tell me when it's up and running!"
+      },
+      "id": "34c593e0-ade1-511d-8072-c34695a9e17b",
+      "position": {
+        "x": 4170,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "380069f7-9571-55c8-9193-7a4945c44416": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_BUCEE",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Did you hear that? Tap-tap-tap—sounds like a very familiar beaver found his way into the meadow! Go say hi to Bucee when you get a chance. He pretends he's just here to 'optimize logistics,' but he missed you."
+      },
+      "id": "380069f7-9571-55c8-9193-7a4945c44416",
+      "position": {
+        "x": 5650,
+        "y": 530
+      },
+      "type": "dialogue"
+    },
+    "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb": {
+      "data": {
+        "isEnd": true,
+        "lineId": "ELIAS_CHESS_INTRO_02",
+        "section": "elias_chess_intro",
+        "sectionFrame": "Elias & Playground",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "text": "Don't go easy on me... okay, maybe just a little if I ask for a take-back!"
+      },
+      "id": "38347fc7-d165-5b29-89dd-b6f5b5eaa3bb",
+      "position": {
+        "x": 1580,
+        "y": 6790
+      },
+      "type": "dialogue"
+    },
+    "38486e2b-32fc-5611-ba1e-b818dd0ced2f": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_REVEAL_08",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "I’ll help you get things started around here. Let me know if you have any questions! Here are some dandelion tufts to get you started."
+      },
+      "id": "38486e2b-32fc-5611-ba1e-b818dd0ced2f",
+      "position": {
+        "x": 470,
+        "y": 1390
+      },
+      "type": "dialogue"
+    },
+    "38e323be-0273-5a47-9bdd-98569846290c": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_Q1_START_02",
+        "section": "glider_q1_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Bring me 10 dandelion tufts when you have them, Sweetie. I have something for you once you're done."
+      },
+      "id": "38e323be-0273-5a47-9bdd-98569846290c",
+      "position": {
+        "x": 1210,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "3a50ef29-ff76-50f7-b9b2-8b179ac94e02": {
+      "data": {
+        "flowAlias": "glider_q3_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q3_START_01",
+        "section": "glider_q3_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_q3_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 7,
+        "text": "Plant those acorns in the meadow. Trees take a little longer to grow, but each mature tree gives 3 wood!"
+      },
+      "id": "3a50ef29-ff76-50f7-b9b2-8b179ac94e02",
+      "position": {
+        "x": 2690,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "3a603a97-3336-5b1e-bfad-acfeae9977a2": {
+      "data": {
+        "flowAlias": "glider_q3_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q3_COMPLETE_01",
+        "section": "glider_q3_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_q3_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 8,
+        "text": "See how cute the helper mice are? They should help speed up collecting resources and keep your hands free to build other things!"
+      },
+      "id": "3a603a97-3336-5b1e-bfad-acfeae9977a2",
+      "position": {
+        "x": 3060,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_TOPIC_HERBARIUM",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "A herbarium is a book where you press flowers and leaves so they stay bright forever, Sweetie. I thought you could keep your discoveries—and your favorite memories—safe between its pages."
+      },
+      "id": "3abcd3a1-4b28-5c3e-8f19-49c4b1382fe2",
+      "position": {
+        "x": 5690,
+        "y": 2640
+      },
+      "type": "dialogue"
+    },
+    "3b8ea6df-017f-57e8-9909-4bcd05ede483": {
+      "data": {
+        "flowAlias": "roots_deeper_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "ROOTS_DEEPER_COMPLETE_01",
+        "section": "roots_deeper_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "roots_deeper_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 34,
+        "text": "How lovely and neat they look. Even the Mouse Helpers are smiling."
+      },
+      "id": "3b8ea6df-017f-57e8-9909-4bcd05ede483",
+      "position": {
+        "x": 1950,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "3bbf780c-1f8f-5d82-8c60-756a2491c4b1": {
+      "data": {
+        "flowAlias": "fabricator_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "FABRICATOR_START_01",
+        "section": "fabricator_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "fabricator_start",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 29,
+        "text": "Now that Bucee's Store is open, you're ready for a Fabricator!"
+      },
+      "id": "3bbf780c-1f8f-5d82-8c60-756a2491c4b1",
+      "position": {
+        "x": 100,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "3cae5bd6-7445-5bf8-a144-7c2837093654": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_Q4_COMPLETE_02",
+        "section": "glider_q4_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Keep an eye out, with things humming along like this, I have a feeling someone else familiar might drop by soon."
+      },
+      "id": "3cae5bd6-7445-5bf8-a144-7c2837093654",
+      "position": {
+        "x": 4540,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "3f64425a-5d88-574b-89a1-4fb46a9a60c0": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_HATCH_DAY1_2_02",
+        "section": "tinkerer_hatch_day1_2",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "text": "\"Still tidying up down here—come down to the basement in a couple of days.\""
+      },
+      "id": "3f64425a-5d88-574b-89a1-4fb46a9a60c0",
+      "position": {
+        "x": 2320,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "3fba4a5d-59d6-553e-bbcc-ee74063ce598": {
+      "data": {
+        "flowAlias": "fabricator_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "FABRICATOR_COMPLETE_01",
+        "section": "fabricator_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "fabricator_complete",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 30,
+        "text": "Look at that shine! Zero wobbles, cozy steam, smooth valves."
+      },
+      "id": "3fba4a5d-59d6-553e-bbcc-ee74063ce598",
+      "position": {
+        "x": 470,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "3fec6fbc-b62f-50e4-80b4-b2873144e5f3": {
+      "data": {
+        "lineId": "TINKERER_INTRO_02",
+        "section": "tinkerer_intro",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "text": "You can call me the Tinkerer. I've been waiting a long, gentle while to finally meet you."
+      },
+      "id": "3fec6fbc-b62f-50e4-80b4-b2873144e5f3",
+      "position": {
+        "x": 470,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "40d4c7b6-d785-5ad8-8486-a9d2cbcd6ff2": {
+      "data": {
+        "script": "Flags.asked_glider_bucee_beaver = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "40d4c7b6-d785-5ad8-8486-a9d2cbcd6ff2",
+      "position": {
+        "x": 5330,
+        "y": 2830
+      },
+      "type": "instruction"
+    },
+    "411ac46a-0e6a-5cf2-ae01-ddc2aab1c839": {
+      "data": {
+        "script": "Flags.seen_glider_first_seedbed = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "411ac46a-0e6a-5cf2-ae01-ddc2aab1c839",
+      "position": {
+        "x": 5290,
+        "y": 1650
+      },
+      "type": "instruction"
+    },
+    "417f11ef-e0d8-59bc-bb03-6487c8c87fcc": {
+      "data": {
+        "flowAlias": "mycelial_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "MYCELIAL_COMPLETE_01",
+        "section": "mycelial_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "mycelial_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 38,
+        "text": "Listen—you can almost hear every barrel humming together in harmony."
+      },
+      "id": "417f11ef-e0d8-59bc-bb03-6487c8c87fcc",
+      "position": {
+        "x": 3430,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "42faa3fc-e4f3-51f6-be27-efc19afe2536": {
+      "data": {
+        "flowAlias": "lanterns_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "LANTERNS_COMPLETE_01",
+        "section": "lanterns_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "lanterns_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 40,
+        "text": "Oh, how warm they glow against the water."
+      },
+      "id": "42faa3fc-e4f3-51f6-be27-efc19afe2536",
+      "position": {
+        "x": 4170,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "4361aed1-fcc2-5bae-a6b3-310d8168ada1": {
+      "data": {
+        "flowAlias": "bucee_intro",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BUCEE_INTRO_01",
+        "section": "bucee_intro",
+        "sectionFrame": "Phase 2 — Bucee & Commerce",
+        "sectionId": "bucee_intro",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 14,
+        "text": "Well, hey there! Looks like you got the Processor up and running cleanly—zero lint warnings, too."
+      },
+      "id": "4361aed1-fcc2-5bae-a6b3-310d8168ada1",
+      "position": {
+        "x": 100,
+        "y": 4660
+      },
+      "type": "dialogue"
+    },
+    "4478897d-d116-5326-a85e-f7b0af1be4a0": {
+      "data": {
+        "flowAlias": "glider_feeding_pause",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_FEEDING_PAUSE_01",
+        "section": "glider_feeding_pause",
+        "sectionFrame": "Elias & Playground",
+        "sectionId": "glider_feeding_pause",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 46,
+        "text": "Pssst—give me just a quiet moment to feed the little guy."
+      },
+      "id": "4478897d-d116-5326-a85e-f7b0af1be4a0",
+      "position": {
+        "x": 1950,
+        "y": 6610
+      },
+      "type": "dialogue"
+    },
+    "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c": {
+      "data": {
+        "isEnd": true,
+        "lineId": "FABRICATOR_COMPLETE_02",
+        "section": "fabricator_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "Try brewing a cup of Dandelion Infusion Tea when you get a moment."
+      },
+      "id": "457e1b3c-5ba7-5ba8-a32f-05a836c8ed9c",
+      "position": {
+        "x": 470,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "4596658d-55e6-5cca-8e69-859f683b1b4a": {
+      "data": {
+        "lineId": "GLIDER_COTTAGE_COMPLETE_03",
+        "section": "glider_cottage_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Whenever you discover a new plant, material, or structure, it'll press a little page in here for you. Press [J] anytime to flip through it!"
+      },
+      "id": "4596658d-55e6-5cca-8e69-859f683b1b4a",
+      "position": {
+        "x": 3800,
+        "y": 490
+      },
+      "type": "dialogue"
+    },
+    "465154c6-0a20-5954-b2f5-8ee74812d5bb": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_UNION",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "A mouse in an acorn cap came to the door with a tiny clipboard earlier! I think Barnaby is trying to negotiate for Mouse Scarves. Honestly? They've earned them."
+      },
+      "id": "465154c6-0a20-5954-b2f5-8ee74812d5bb",
+      "position": {
+        "x": 5650,
+        "y": 1850
+      },
+      "type": "dialogue"
+    },
+    "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2": {
+      "data": {
+        "expression": "Flags.herbarium_unlocked",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "482ad1e4-fb1f-517f-8eac-d4a81c9f73c2",
+      "position": {
+        "x": 4910,
+        "y": 4070
+      },
+      "type": "condition"
+    },
+    "4985f353-accc-5642-9d6d-2aa81138c41b": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_DANDELOON",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "A whole sky full of golden wishes... You did it, Sweetie. Take a deep breath—the morning sun is right around the corner."
+      },
+      "id": "4985f353-accc-5642-9d6d-2aa81138c41b",
+      "position": {
+        "x": 5650,
+        "y": 2330
+      },
+      "type": "dialogue"
+    },
+    "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_COTTAGE_COMPLETE_04",
+        "section": "glider_cottage_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Next up, I think we're ready to build a Processor!"
+      },
+      "id": "4b54906c-0fe8-5c82-a9c1-e7c1efd4e128",
+      "position": {
+        "x": 3800,
+        "y": 670
+      },
+      "type": "dialogue"
+    },
+    "4bc04f44-103b-5e87-ba09-361c79a70568": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_TOPIC_ELIAS",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "He loves it here, Sweetie—especially watching the dandelion tufts drift by. Having a big sister like you makes any new place feel safe."
+      },
+      "id": "4bc04f44-103b-5e87-ba09-361c79a70568",
+      "position": {
+        "x": 5690,
+        "y": 3210
+      },
+      "type": "dialogue"
+    },
+    "4d4f3250-c103-506d-9bb1-8dc0f806b3bf": {
+      "data": {
+        "expression": "Flags.pre_absence_window and not Flags.seen_glider_pre_absence",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "4d4f3250-c103-506d-9bb1-8dc0f806b3bf",
+      "position": {
+        "x": 4910,
+        "y": 330
+      },
+      "type": "condition"
+    },
+    "4ea7c9b6-d735-5ea6-8ed6-bee4ea8a8aa3": {
+      "data": {
+        "flowAlias": "lanterns_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "LANTERNS_START_01",
+        "section": "lanterns_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "lanterns_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 39,
+        "text": "The eastern shoreline grows quiet as dusk rolls in."
+      },
+      "id": "4ea7c9b6-d735-5ea6-8ed6-bee4ea8a8aa3",
+      "position": {
+        "x": 3800,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "4eaea5c5-cec0-5ed7-a02e-1c358418ce14": {
+      "data": {
+        "isEnd": true,
+        "lineId": "BUCEE_BIRTHDAY_02",
+        "section": "bucee_birthday",
+        "sectionFrame": "Calendar, Birthdays & Holidays",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "No refactors today, just sprinkles and good timber."
+      },
+      "id": "4eaea5c5-cec0-5ed7-a02e-1c358418ce14",
+      "position": {
+        "x": 840,
+        "y": 7560
+      },
+      "type": "dialogue"
+    },
+    "4eeaace5-66b4-5e8f-ad56-40e561e30e2e": {
+      "data": {
+        "isEnd": true,
+        "lineId": "ELIAS_GREETING_KID_02",
+        "section": "elias_greeting_kid",
+        "sectionFrame": "Elias & Playground",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "text": "Want to play Protection Battler or hang out by the meadow?"
+      },
+      "id": "4eeaace5-66b4-5e8f-ad56-40e561e30e2e",
+      "position": {
+        "x": 1210,
+        "y": 6790
+      },
+      "type": "dialogue"
+    },
+    "50039510-ec45-5213-acc0-6b1a6c39f637": {
+      "data": {
+        "expression": "Flags.elias_arrived",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "50039510-ec45-5213-acc0-6b1a6c39f637",
+      "position": {
+        "x": 5610,
+        "y": 2050
+      },
+      "type": "condition"
+    },
+    "5023f609-1c76-5e46-8245-8781556eb5be": {
+      "data": {
+        "flowAlias": "tinkerer_stuart_unlocked",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_STUART_UNLOCKED_01",
+        "section": "tinkerer_stuart_unlocked",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_stuart_unlocked",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "startOrder": 24,
+        "text": "Aha, the STUART routing sheet! The Mouse Helpers will love this."
+      },
+      "id": "5023f609-1c76-5e46-8245-8781556eb5be",
+      "position": {
+        "x": 1950,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "53295be0-118f-581c-bc9b-609f94ab9150": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_CAR_SALE",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Bucee sold his car and started taking his bicycle and the metro! He'll be opening the store a little later on weekdays—around six—but he's been grinning ear to ear about the fresh air. He even put a Bicycle in the shop for you."
+      },
+      "id": "53295be0-118f-581c-bc9b-609f94ab9150",
+      "position": {
+        "x": 5650,
+        "y": 930
+      },
+      "type": "dialogue"
+    },
+    "534441b6-bbfe-5087-b812-c0ad0d901a8b": {
+      "data": {
+        "isEnd": true,
+        "lineId": "BUCEE_CAR_SALE_EVENT_02",
+        "section": "bucee_car_sale_event",
+        "sectionFrame": "Phase 2 — Bucee & Commerce",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "The commute is breezier, and Bucee's Store now opens at 3:00 PM weekdays."
+      },
+      "id": "534441b6-bbfe-5087-b812-c0ad0d901a8b",
+      "position": {
+        "x": 1580,
+        "y": 4840
+      },
+      "type": "dialogue"
+    },
+    "53a7f43b-db4c-5eaf-b023-c60c7dca26a7": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TIDE_BOTTLE_FOUND_02",
+        "section": "tide_bottle_found",
+        "sectionFrame": "Optional Side Arcs",
+        "speakerId": "a547bb88-860f-547b-801d-b73c81763c50",
+        "text": "Inside, a folded note reads: \"We're right beside you, sweetie. Take your time.\""
+      },
+      "id": "53a7f43b-db4c-5eaf-b023-c60c7dca26a7",
+      "position": {
+        "x": 1950,
+        "y": 8150
+      },
+      "type": "dialogue"
+    },
+    "53ebb9c3-25a0-5fe5-8827-9a03f4c47788": {
+      "data": {
+        "isEnd": true,
+        "lineId": "MISSING_SUNDAY_COMPLETE_02",
+        "section": "missing_sunday_complete",
+        "sectionFrame": "Optional Side Arcs",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Here's the pattern for a Restful Cushion and Chamomile-Dandelion Tea."
+      },
+      "id": "53ebb9c3-25a0-5fe5-8827-9a03f4c47788",
+      "position": {
+        "x": 840,
+        "y": 8150
+      },
+      "type": "dialogue"
+    },
+    "54774ffd-376e-5417-ae12-154bc76657b5": {
+      "data": {
+        "script": "Flags.seen_glider_shore_lanterns = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "54774ffd-376e-5417-ae12-154bc76657b5",
+      "position": {
+        "x": 5290,
+        "y": 2050
+      },
+      "type": "instruction"
+    },
+    "5813ec34-9b3d-55b7-95d5-6a1448a8a677": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_COTTAGE_START_02",
+        "section": "glider_cottage_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Alrighty, to get started on our cozy cottage, 20 shrooms, 30 wood, and 100 Dandelion Tufts should do."
+      },
+      "id": "5813ec34-9b3d-55b7-95d5-6a1448a8a677",
+      "position": {
+        "x": 3430,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "58c10b3a-5c4d-5660-9191-d2334ed79b84": {
+      "data": {
+        "isEnd": true,
+        "lineId": "FABRICATOR_START_02",
+        "section": "fabricator_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "It blends teas, tools, and bigger upgrades without breaking a sweat."
+      },
+      "id": "58c10b3a-5c4d-5660-9191-d2334ed79b84",
+      "position": {
+        "x": 100,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "59bc3d37-cd48-5d46-92a8-b0aaaf86c306": {
+      "data": {
+        "isEnd": true,
+        "lineId": "ROOTS_DEEPER_COMPLETE_02",
+        "section": "roots_deeper_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "From now on, your Mouse Helpers know how to auto-fertilize nearby beds."
+      },
+      "id": "59bc3d37-cd48-5d46-92a8-b0aaaf86c306",
+      "position": {
+        "x": 1950,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "5aa86d75-d403-5a97-b93c-81319be2c91c": {
+      "data": {
+        "lineId": "TINKERER_KEVIN_REVEAL_02",
+        "section": "tinkerer_kevin_reveal",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "text": "I left before you were born, so I never got to meet you out in the waking world—Glider's dad, Bucee's old father-in-law."
+      },
+      "id": "5aa86d75-d403-5a97-b93c-81319be2c91c",
+      "position": {
+        "x": 1210,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "629514c2-bbf4-5449-a8fd-56c62db0be2b": {
+      "data": {
+        "expression": "Flags.helpers_unlocked and not Flags.seen_glider_first_helper",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "629514c2-bbf4-5449-a8fd-56c62db0be2b",
+      "position": {
+        "x": 4910,
+        "y": 1250
+      },
+      "type": "condition"
+    },
+    "62d9258d-2c96-5d16-831c-6b1574a7d699": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_05",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "e5facea8-e93b-5af7-b958-b96eb853c607",
+        "text": "Oh, sorry about that Sweetie, what’s your name?"
+      },
+      "id": "62d9258d-2c96-5d16-831c-6b1574a7d699",
+      "position": {
+        "x": 470,
+        "y": 850
+      },
+      "type": "dialogue"
+    },
+    "657f532e-2b76-5bd4-be62-2f195b7d7b44": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BIRTHDAY_02",
+        "section": "glider_birthday",
+        "sectionFrame": "Calendar, Birthdays & Holidays",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "A warm cup of tea and good company is all I could wish for."
+      },
+      "id": "657f532e-2b76-5bd4-be62-2f195b7d7b44",
+      "position": {
+        "x": 470,
+        "y": 7560
+      },
+      "type": "dialogue"
+    },
+    "666721c2-8ea3-5242-a459-e9d5b7accf0a": {
+      "data": {
+        "isEnd": true,
+        "lineId": "ROOTS_DEEPER_START_02",
+        "section": "roots_deeper_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Try tending four Dandelion Seedbeds with Fiber and Wish Fertilizer ready."
+      },
+      "id": "666721c2-8ea3-5242-a459-e9d5b7accf0a",
+      "position": {
+        "x": 1580,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "6a3e0011-1ccf-517a-98bb-85ce4d795a7b": {
+      "data": {
+        "expression": "Flags.shore_lanterns_placed and not Flags.seen_glider_shore_lanterns",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "6a3e0011-1ccf-517a-98bb-85ce4d795a7b",
+      "position": {
+        "x": 4910,
+        "y": 2050
+      },
+      "type": "condition"
+    },
+    "6adee26c-feea-52c7-afb1-c6795436ad84": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_Q1_COMPLETE_02",
+        "section": "glider_q1_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Here, have some shrooms to get you started on something even cozier."
+      },
+      "id": "6adee26c-feea-52c7-afb1-c6795436ad84",
+      "position": {
+        "x": 1580,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "6dc94aa5-7223-521d-9837-554eea6023e5": {
+      "data": {
+        "flowAlias": "glider_birthday",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_BIRTHDAY_01",
+        "section": "glider_birthday",
+        "sectionFrame": "Calendar, Birthdays & Holidays",
+        "sectionId": "glider_birthday",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 48,
+        "text": "Summer 15 already! Thank you for spending my birthday with me, Vera."
+      },
+      "id": "6dc94aa5-7223-521d-9837-554eea6023e5",
+      "position": {
+        "x": 470,
+        "y": 7380
+      },
+      "type": "dialogue"
+    },
+    "6e67d431-2ad3-53bc-9c32-afa31f1e5ec8": {
+      "data": {
+        "expression": "Flags.bucee_arrived and not Flags.seen_glider_bucee_arrived",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "6e67d431-2ad3-53bc-9c32-afa31f1e5ec8",
+      "position": {
+        "x": 4910,
+        "y": 530
+      },
+      "type": "condition"
+    },
+    "6ee873ee-d797-550b-b793-e17455524785": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_Q2_COMPLETE_02",
+        "section": "glider_q2_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Ah, but they need something to put all of their hard work into. Here, have some acorns I've been saving, we should be able to make something to store supplies in."
+      },
+      "id": "6ee873ee-d797-550b-b793-e17455524785",
+      "position": {
+        "x": 2320,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "6f71c7de-021f-54cd-9a2d-e8df785579e8": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_TOPIC_BUCEE",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Always building, always fixing, always chewing on a problem until it's solved! Honestly, Sweetie, I think it suits him a little too well."
+      },
+      "id": "6f71c7de-021f-54cd-9a2d-e8df785579e8",
+      "position": {
+        "x": 5690,
+        "y": 2830
+      },
+      "type": "dialogue"
+    },
+    "700d2435-7f60-5fac-bfa3-978f2b06a573": {
+      "data": {
+        "flowAlias": "elias_birthday",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "ELIAS_BIRTHDAY_01",
+        "section": "elias_birthday",
+        "sectionFrame": "Calendar, Birthdays & Holidays",
+        "sectionId": "elias_birthday",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "startOrder": 50,
+        "text": "I'm a whole year older today, big sis! Look at my Paper Crown!"
+      },
+      "id": "700d2435-7f60-5fac-bfa3-978f2b06a573",
+      "position": {
+        "x": 1210,
+        "y": 7380
+      },
+      "type": "dialogue"
+    },
+    "706d5d6a-00cb-557a-89d0-44cf9684b079": {
+      "data": {
+        "flowAlias": "glider_reveal",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_REVEAL_01",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_reveal",
+        "speakerId": "e5facea8-e93b-5af7-b958-b96eb853c607",
+        "startOrder": 1,
+        "text": "Hey Sweetie!"
+      },
+      "id": "706d5d6a-00cb-557a-89d0-44cf9684b079",
+      "position": {
+        "x": 470,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "7201024c-1d8f-55b3-8d35-d4f9a31d648f": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_ELIAS",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "He's really here, Sweetie... our little Hallow's Eve miracle. Look at those tiny fingers. Thank you for holding the meadow together while we were away—whenever I step aside to feed him, you just keep growing at your own pace, okay?"
+      },
+      "id": "7201024c-1d8f-55b3-8d35-d4f9a31d648f",
+      "position": {
+        "x": 5650,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3": {
+      "data": {
+        "isEnd": true,
+        "lineId": "DADS_NOTE_FOUND_02",
+        "section": "dads_note_found",
+        "sectionFrame": "Optional Side Arcs",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "Brew a Dandelion Infusion Tea and we'll swap stories about the devlog."
+      },
+      "id": "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3",
+      "position": {
+        "x": 100,
+        "y": 8150
+      },
+      "type": "dialogue"
+    },
+    "76413d7c-2292-5b05-bd42-e407e60f9bfe": {
+      "data": {
+        "expression": "Flags.bucees_store_built and not Flags.seen_glider_bucees_store",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "76413d7c-2292-5b05-bd42-e407e60f9bfe",
+      "position": {
+        "x": 4910,
+        "y": 730
+      },
+      "type": "condition"
+    },
+    "76547c98-286d-57ac-acf4-419e8a497c7b": {
+      "data": {
+        "expression": "Flags.elias_arrived and not Flags.seen_glider_elias_arrived",
+        "flowAlias": "glider_busy",
+        "isSectionStart": true,
+        "isStart": true,
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_busy",
+        "startOrder": 13
+      },
+      "id": "76547c98-286d-57ac-acf4-419e8a497c7b",
+      "position": {
+        "x": 4910,
+        "y": 130
+      },
+      "type": "condition"
+    },
+    "78d56ea5-23cc-58ab-b883-85023f0b173e": {
+      "data": {
+        "flowAlias": "roots_deeper_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "ROOTS_DEEPER_START_01",
+        "section": "roots_deeper_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "roots_deeper_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 33,
+        "text": "The meadow feels brighter every time you plant, Vera."
+      },
+      "id": "78d56ea5-23cc-58ab-b883-85023f0b173e",
+      "position": {
+        "x": 1580,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "7a552432-b6e4-57f7-bb90-1e02184a42bb": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_03",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "e5facea8-e93b-5af7-b958-b96eb853c607",
+        "text": "…"
+      },
+      "id": "7a552432-b6e4-57f7-bb90-1e02184a42bb",
+      "position": {
+        "x": 470,
+        "y": 490
+      },
+      "type": "dialogue"
+    },
+    "7ad208cf-fc29-57a2-8bc8-00221814633e": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_PRE_ABSENCE",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Sweetie, with Hallow's Eve right around the corner, Bucee and I might have to step away for a couple of days very soon. Don't worry if the cottage feels quiet—we'll be right back with the best kind of surprise."
+      },
+      "id": "7ad208cf-fc29-57a2-8bc8-00221814633e",
+      "position": {
+        "x": 5650,
+        "y": 330
+      },
+      "type": "dialogue"
+    },
+    "7f7e1981-9b31-5a3b-b7ff-035c34250a33": {
+      "data": {
+        "flowAlias": "out_beyond_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "OUT_BEYOND_START_01",
+        "section": "out_beyond_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "out_beyond_start",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 31,
+        "text": "Across the stream there's mossy granite packed with Scrap Ore."
+      },
+      "id": "7f7e1981-9b31-5a3b-b7ff-035c34250a33",
+      "position": {
+        "x": 840,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "7f91e302-8e97-5317-8f7e-440a8e2b83a1": {
+      "data": {
+        "isEnd": true,
+        "lineId": "BUCEE_STORE_START_02",
+        "section": "bucee_store_start",
+        "sectionFrame": "Phase 2 — Bucee & Commerce",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "Help me put up Bucee's Store and I'll keep the shelves stocked every morning. Deterministic inventory, guaranteed!"
+      },
+      "id": "7f91e302-8e97-5317-8f7e-440a8e2b83a1",
+      "position": {
+        "x": 840,
+        "y": 4840
+      },
+      "type": "dialogue"
+    },
+    "7fd88b15-9e6e-57ff-aaeb-e1325dcfcb67": {
+      "data": {
+        "script": "Flags.seen_glider_dandeloon = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "7fd88b15-9e6e-57ff-aaeb-e1325dcfcb67",
+      "position": {
+        "x": 5290,
+        "y": 2330
+      },
+      "type": "instruction"
+    },
+    "8192152a-b0ad-5991-9d7d-3a88dbab4783": {
+      "data": {
+        "script": "Flags.seen_glider_pre_absence = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "8192152a-b0ad-5991-9d7d-3a88dbab4783",
+      "position": {
+        "x": 5290,
+        "y": 330
+      },
+      "type": "instruction"
+    },
+    "821b19c6-0b0e-50f1-9dde-bb5c5d1b3c96": {
+      "data": {
+        "expression": "Flags.bucee_car_sold",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "821b19c6-0b0e-50f1-9dde-bb5c5d1b3c96",
+      "position": {
+        "x": 4910,
+        "y": 3730
+      },
+      "type": "condition"
+    },
+    "83164ec5-6f94-578a-96c0-cbbb83c1bd33": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_SEEDBED",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Those neat little Dandelion Seedbeds look wonderful, Sweetie. Wild Dandelions will always take care of you, of course—but it's nice seeing the meadow bloom in tidy rows, too."
+      },
+      "id": "83164ec5-6f94-578a-96c0-cbbb83c1bd33",
+      "position": {
+        "x": 5650,
+        "y": 1650
+      },
+      "type": "dialogue"
+    },
+    "84ae1dd4-3f45-57e6-a90c-42c03d00cb99": {
+      "data": {
+        "isEnd": true,
+        "lineId": "PLUMBING_START_02",
+        "section": "plumbing_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "Then place a Water Pump by the stream and connect a Fungal Aqueduct."
+      },
+      "id": "84ae1dd4-3f45-57e6-a90c-42c03d00cb99",
+      "position": {
+        "x": 2320,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "8568460b-830e-55a3-b23f-5b28e7dc9c77": {
+      "data": {
+        "isEnd": true,
+        "lineId": "DANDELOON_ENDING_04",
+        "section": "dandeloon_ending",
+        "sectionFrame": "Dandeloon Ending",
+        "speakerId": "4efe29f6-9401-599a-abaa-b83c8501cf21",
+        "text": "I love you, Mom and Dad. Look up when the dandelions drift—I'll always be close."
+      },
+      "id": "8568460b-830e-55a3-b23f-5b28e7dc9c77",
+      "position": {
+        "x": 100,
+        "y": 9100
+      },
+      "type": "dialogue"
+    },
+    "865a9d9e-d8e0-517a-9ef8-d913715aac01": {
+      "data": {
+        "script": "Flags.seen_glider_elias_arrived = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "865a9d9e-d8e0-517a-9ef8-d913715aac01",
+      "position": {
+        "x": 5290,
+        "y": 130
+      },
+      "type": "instruction"
+    },
+    "86b01cbe-5ee0-5204-b5a9-8dac1f8a0cfe": {
+      "data": {
+        "script": "Flags.seen_glider_bucee_arrived = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "86b01cbe-5ee0-5204-b5a9-8dac1f8a0cfe",
+      "position": {
+        "x": 5290,
+        "y": 530
+      },
+      "type": "instruction"
+    },
+    "89fcda3c-03ba-577e-9485-13b26d8efdbc": {
+      "data": {
+        "isEnd": true,
+        "lineId": "MYCELIAL_COMPLETE_02",
+        "section": "mycelial_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Here it is at last: the blueprint for the Dandeloon."
+      },
+      "id": "89fcda3c-03ba-577e-9485-13b26d8efdbc",
+      "position": {
+        "x": 3430,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "8ae65b92-2be2-51b0-a1fa-3322121a04d4": {
+      "data": {
+        "isEnd": true,
+        "lineId": "ELIAS_BIRTHDAY_02",
+        "section": "elias_birthday",
+        "sectionFrame": "Calendar, Birthdays & Holidays",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "text": "Promise we'll fly kites after we eat snacks?"
+      },
+      "id": "8ae65b92-2be2-51b0-a1fa-3322121a04d4",
+      "position": {
+        "x": 1210,
+        "y": 7560
+      },
+      "type": "dialogue"
+    },
+    "8ba9f406-f63b-5f3b-adf0-116c7de32cc1": {
+      "data": {
+        "flowAlias": "bucee_store_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BUCEE_STORE_START_01",
+        "section": "bucee_store_start",
+        "sectionFrame": "Phase 2 — Bucee & Commerce",
+        "sectionId": "bucee_store_start",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 16,
+        "text": "I was thinking—we could really use a proper little shop out here so you have a steady spot to trade supplies and pick up decor."
+      },
+      "id": "8ba9f406-f63b-5f3b-adf0-116c7de32cc1",
+      "position": {
+        "x": 840,
+        "y": 4660
+      },
+      "type": "dialogue"
+    },
+    "8ca15e0d-82cf-5bfa-a908-b52ff73e4e43": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_HELPER",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Oh! Did you see that little Mouse Helper carrying a tuft almost bigger than its head? They're so earnest—make sure you give them plenty of Barrels so they don't tire out their little paws."
+      },
+      "id": "8ca15e0d-82cf-5bfa-a908-b52ff73e4e43",
+      "position": {
+        "x": 5650,
+        "y": 1250
+      },
+      "type": "dialogue"
+    },
+    "8cea460e-50f6-531d-bb05-790248eb20cf": {
+      "data": {
+        "flowAlias": "plumbing_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "PLUMBING_START_01",
+        "section": "plumbing_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "plumbing_start",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 35,
+        "text": "Time to plumb the dream! Craft yourself a Willow Wrench at the Fabricator."
+      },
+      "id": "8cea460e-50f6-531d-bb05-790248eb20cf",
+      "position": {
+        "x": 2320,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "8e7b6969-97e8-568e-b68b-a6aa8b050fbf": {
+      "data": {
+        "flowAlias": "glider_q1_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q1_COMPLETE_01",
+        "section": "glider_q1_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_q1_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 4,
+        "text": "Look at you go! You're a natural!"
+      },
+      "id": "8e7b6969-97e8-568e-b68b-a6aa8b050fbf",
+      "position": {
+        "x": 1580,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "9005b662-0570-5e88-9a75-d597f6f1d0b9": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_04",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "Hello?"
+      },
+      "id": "9005b662-0570-5e88-9a75-d597f6f1d0b9",
+      "position": {
+        "x": 470,
+        "y": 670
+      },
+      "type": "dialogue"
+    },
+    "90e6af19-19a8-5b16-9de1-98561d016c0c": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_FEEDING_PAUSE_02",
+        "section": "glider_feeding_pause",
+        "sectionFrame": "Elias & Playground",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "I'll be right back in the meadow when he's cozy and napping!"
+      },
+      "id": "90e6af19-19a8-5b16-9de1-98561d016c0c",
+      "position": {
+        "x": 1950,
+        "y": 6790
+      },
+      "type": "dialogue"
+    },
+    "94c8143a-0006-5049-9292-e0e19100f188": {
+      "data": {
+        "isEnd": true,
+        "lineId": "OUT_BEYOND_START_02",
+        "section": "out_beyond_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "Bring a few chunks back and I'll sketch out a proper Dandelion Seedbed."
+      },
+      "id": "94c8143a-0006-5049-9292-e0e19100f188",
+      "position": {
+        "x": 840,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "9a770dc8-2bfd-5ebb-8cee-3e9191079680": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_HATCH_DAY7_9_02",
+        "section": "tinkerer_hatch_day7_9",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "text": "\"Still tidying up down here—come down to the basement in a couple of days.\""
+      },
+      "id": "9a770dc8-2bfd-5ebb-8cee-3e9191079680",
+      "position": {
+        "x": 3060,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "9d809202-69c8-5919-878b-10712c532f18": {
+      "data": {
+        "flowAlias": "glider_q1_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q1_START_01",
+        "section": "glider_q1_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_q1_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 3,
+        "text": "Try planting those dandelion tufts in the meadow! Once they bloom, you can harvest them over and over again."
+      },
+      "id": "9d809202-69c8-5919-878b-10712c532f18",
+      "position": {
+        "x": 1210,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "a11e5fe9-8a2b-559f-b784-68784c21b09d": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_HATCH_DAY3_6_02",
+        "section": "tinkerer_hatch_day3_6",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "text": "\"Still tidying up down here—come down to the basement in a couple of days.\""
+      },
+      "id": "a11e5fe9-8a2b-559f-b784-68784c21b09d",
+      "position": {
+        "x": 2690,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "a29c3534-4fd9-5ee0-9786-f56c7ea09b1c": {
+      "data": {
+        "flowAlias": "tinkerer_hatch_day7_9",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_HATCH_DAY7_9_01",
+        "section": "tinkerer_hatch_day7_9",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_hatch_day7_9",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "startOrder": 27,
+        "text": "The folded note lies neatly by the latch, its ink soft as twilight."
+      },
+      "id": "a29c3534-4fd9-5ee0-9786-f56c7ea09b1c",
+      "position": {
+        "x": 3060,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "a43f7d80-ce5a-53fd-893c-caac2efb1974": {
+      "data": {
+        "expression": "Flags.kevin_met and not Flags.seen_glider_kevin_met",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "a43f7d80-ce5a-53fd-893c-caac2efb1974",
+      "position": {
+        "x": 4910,
+        "y": 1450
+      },
+      "type": "condition"
+    },
+    "a713632b-0078-5e7e-8b09-ef33e5e97885": {
+      "data": {
+        "flowAlias": "mycelial_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "MYCELIAL_START_01",
+        "section": "mycelial_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "mycelial_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 37,
+        "text": "The roots beneath us can carry more than water, Vera."
+      },
+      "id": "a713632b-0078-5e7e-8b09-ef33e5e97885",
+      "position": {
+        "x": 3060,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "a73ada8c-88f9-539d-90c9-4ca7c1a0f1fe": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_KEVIN",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "So you found the Tinkerer down those six steps! He's been tinkering in the Cottage Basement longer than I can remember. If anyone can figure out how to help your Mouse Helpers carry more, it's him."
+      },
+      "id": "a73ada8c-88f9-539d-90c9-4ca7c1a0f1fe",
+      "position": {
+        "x": 5650,
+        "y": 1450
+      },
+      "type": "dialogue"
+    },
+    "ae5e2980-ddd7-5211-bd74-ea03c64f68d9": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_STORE",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Bucee already reorganized the shelves three times this morning! He says the stock is 'deterministically curated.' I just think it's nice having him right across the yard."
+      },
+      "id": "ae5e2980-ddd7-5211-bd74-ea03c64f68d9",
+      "position": {
+        "x": 5650,
+        "y": 730
+      },
+      "type": "dialogue"
+    },
+    "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_07",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "e5facea8-e93b-5af7-b958-b96eb853c607",
+        "text": "Awww, that’s alright Sweetie, my name’s… Glider! Yes, Glider is my name."
+      },
+      "id": "b09c1f6a-97b5-5d7e-a86d-311bf0eb0a0b",
+      "position": {
+        "x": 470,
+        "y": 1210
+      },
+      "type": "dialogue"
+    },
+    "b1208185-df4b-536e-a892-5be0ff5a9da2": {
+      "data": {
+        "script": "Flags.seen_glider_bucees_store = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "b1208185-df4b-536e-a892-5be0ff5a9da2",
+      "position": {
+        "x": 5290,
+        "y": 730
+      },
+      "type": "instruction"
+    },
+    "b37d0507-41e4-54fd-a33f-73eb43ebfc33": {
+      "data": {
+        "lineId": "INTRO_AWAKENING_03",
+        "section": "intro_awakening",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "I was just taking a nap, where... is this?"
+      },
+      "id": "b37d0507-41e4-54fd-a33f-73eb43ebfc33",
+      "position": {
+        "x": 100,
+        "y": 490
+      },
+      "type": "dialogue"
+    },
+    "b40fb412-2379-5854-8a95-4e3b03cdef4a": {
+      "data": {
+        "isEnd": true,
+        "lineId": "ELIAS_GREETING_BABY_02",
+        "section": "elias_greeting_baby",
+        "sectionFrame": "Elias & Playground",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "text": "*He blinks at the drifting Dandelion Tufts and giggles softly.*"
+      },
+      "id": "b40fb412-2379-5854-8a95-4e3b03cdef4a",
+      "position": {
+        "x": 840,
+        "y": 6790
+      },
+      "type": "dialogue"
+    },
+    "b74ef7c6-4d8a-5c36-80b1-3baba2034533": {
+      "data": {
+        "flowAlias": "glider_q4_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q4_START_01",
+        "section": "glider_q4_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_q4_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 11,
+        "text": "A Processor will let you refine materials into new ones, just check the stone deposits around the meadow for stone."
+      },
+      "id": "b74ef7c6-4d8a-5c36-80b1-3baba2034533",
+      "position": {
+        "x": 4170,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "b7e2a8ef-8243-598e-af76-dee15693187a": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_Q3_START_02",
+        "section": "glider_q3_start",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Once you gather 20 wood, build a Storage Barrel so you and your helper rats have a tidy place to keep supplies. You can assign them by interacting with the mushroom house."
+      },
+      "id": "b7e2a8ef-8243-598e-af76-dee15693187a",
+      "position": {
+        "x": 2690,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "b9637108-082e-508f-9adc-dd71e142dcc3": {
+      "data": {
+        "flowAlias": "tinkerer_hatch_day1_2",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_HATCH_DAY1_2_01",
+        "section": "tinkerer_hatch_day1_2",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_hatch_day1_2",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "startOrder": 25,
+        "text": "A single folded note rests beside the hatch: \"Mind the stairs, little sprout.\""
+      },
+      "id": "b9637108-082e-508f-9adc-dd71e142dcc3",
+      "position": {
+        "x": 2320,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "baabddb2-0497-5cfd-971c-ad321ecbac3d": {
+      "data": {
+        "label": "Optional Curiosity Topics",
+        "lineId": "GLIDER_BUSY_HUB_baabdd",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "baabddb2-0497-5cfd-971c-ad321ecbac3d",
+      "position": {
+        "x": 4910,
+        "y": 2910
+      },
+      "type": "hub"
+    },
+    "badfbf41-414a-5f7c-9e41-f81fa4324358": {
+      "data": {
+        "flowAlias": "big_sister_prep_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BIG_SISTER_PREP_COMPLETE_01",
+        "section": "big_sister_prep_complete",
+        "sectionFrame": "Optional Side Arcs",
+        "sectionId": "big_sister_prep_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 57,
+        "text": "The Welcome Crib looks so gentle there by the grass."
+      },
+      "id": "badfbf41-414a-5f7c-9e41-f81fa4324358",
+      "position": {
+        "x": 2320,
+        "y": 7970
+      },
+      "type": "dialogue"
+    },
+    "bd6dcea0-c863-5bac-bd3a-2212de2cd450": {
+      "data": {
+        "flowAlias": "parents_absence_note",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "PARENTS_ABSENCE_NOTE_01",
+        "section": "parents_absence_note",
+        "sectionFrame": "Elias & Playground",
+        "sectionId": "parents_absence_note",
+        "speakerId": "11d0b293-0988-5976-9f97-5ff8b3747690",
+        "startOrder": 41,
+        "text": "\"Gone for the day on a very important errand! Back by sunrise.\""
+      },
+      "id": "bd6dcea0-c863-5bac-bd3a-2212de2cd450",
+      "position": {
+        "x": 100,
+        "y": 6610
+      },
+      "type": "dialogue"
+    },
+    "bdcd77c5-a15f-55ac-891b-b73c8a693511": {
+      "data": {
+        "flowAlias": "intro_awakening",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "INTRO_AWAKENING_01",
+        "section": "intro_awakening",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "intro_awakening",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "startOrder": 0,
+        "text": "..."
+      },
+      "id": "bdcd77c5-a15f-55ac-891b-b73c8a693511",
+      "position": {
+        "x": 100,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "c0e31eaa-93df-5a41-8d0f-15a95abcd25a": {
+      "data": {
+        "flowAlias": "plumbing_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "PLUMBING_COMPLETE_01",
+        "section": "plumbing_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "plumbing_complete",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 36,
+        "text": "Steady flow, zero leaks—textbook meadow engineering!"
+      },
+      "id": "c0e31eaa-93df-5a41-8d0f-15a95abcd25a",
+      "position": {
+        "x": 2690,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "c126f327-9cc7-5ab5-80da-de911ae2ae97": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_AMBIENT_HERBARIUM",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Have you checked your Herbarium lately, Sweetie? Filling in a whole chapter always feels so satisfying."
+      },
+      "id": "c126f327-9cc7-5ab5-80da-de911ae2ae97",
+      "position": {
+        "x": 5350,
+        "y": 4070
+      },
+      "type": "dialogue"
+    },
+    "c16ea407-a420-56af-aa95-306c05249a87": {
+      "data": {
+        "flowAlias": "bucee_greeting",
+        "isEnd": true,
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BUCEE_GREETING_01",
+        "section": "bucee_greeting",
+        "sectionFrame": "Phase 2 — Bucee & Commerce",
+        "sectionId": "bucee_greeting",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 15,
+        "text": "Hey, kiddo! Everything seems to be running smoothly around the meadow. Holler if you need a hand."
+      },
+      "id": "c16ea407-a420-56af-aa95-306c05249a87",
+      "position": {
+        "x": 470,
+        "y": 4660
+      },
+      "type": "dialogue"
+    },
+    "c18535fc-6bca-5bd3-bff9-38ff6f937b32": {
+      "data": {
+        "flowAlias": "out_beyond_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "OUT_BEYOND_COMPLETE_01",
+        "section": "out_beyond_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "sectionId": "out_beyond_complete",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "startOrder": 32,
+        "text": "Nice haul, Vera! That ore will refine cleanly into Metal Parts."
+      },
+      "id": "c18535fc-6bca-5bd3-bff9-38ff6f937b32",
+      "position": {
+        "x": 1210,
+        "y": 6020
+      },
+      "type": "dialogue"
+    },
+    "c1d01345-c593-56a6-bb9c-d68ef02afc64": {
+      "data": {
+        "flowAlias": "missing_sunday_start",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "MISSING_SUNDAY_START_01",
+        "section": "missing_sunday_start",
+        "sectionFrame": "Optional Side Arcs",
+        "sectionId": "missing_sunday_start",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 52,
+        "text": "Oh dear... I think my Stethoscope Charm slipped off by the west stream."
+      },
+      "id": "c1d01345-c593-56a6-bb9c-d68ef02afc64",
+      "position": {
+        "x": 470,
+        "y": 7970
+      },
+      "type": "dialogue"
+    },
+    "c454c6f3-2de0-5d8a-8edc-9e4dacd05dc1": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_LANTERNS_PRE",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Those Wish Lanterns along the eastern shore are so warm... almost like we're leaving a porch light on for someone who hasn't arrived yet."
+      },
+      "id": "c454c6f3-2de0-5d8a-8edc-9e4dacd05dc1",
+      "position": {
+        "x": 5950,
+        "y": 2160
+      },
+      "type": "dialogue"
+    },
+    "c9473e62-ffef-5dd7-893f-7653fa517cc2": {
+      "data": {
+        "flowAlias": "tinkerer_intro",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_INTRO_01",
+        "section": "tinkerer_intro",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_intro",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "startOrder": 20,
+        "text": "Easy on those six old steps, little sprout. The floorboards are quieter than I am."
+      },
+      "id": "c9473e62-ffef-5dd7-893f-7653fa517cc2",
+      "position": {
+        "x": 470,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "ca99d50a-1c3b-5b79-8ac3-472662fc6339": {
+      "data": {
+        "lineId": "DANDELOON_ENDING_03",
+        "section": "dandeloon_ending",
+        "sectionFrame": "Dandeloon Ending",
+        "speakerId": "2f61dee7-d5a7-53cc-b786-e13340608d01",
+        "text": "Don't be afraid of the sky, little sprout. Walk right beside me when the wind lifts."
+      },
+      "id": "ca99d50a-1c3b-5b79-8ac3-472662fc6339",
+      "position": {
+        "x": 100,
+        "y": 8920
+      },
+      "type": "dialogue"
+    },
+    "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_HATCH_DAY10_02",
+        "section": "tinkerer_hatch_day10",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "text": "\"Mind the stairs, little sprout. See you soon.\""
+      },
+      "id": "cae80b9d-2ed0-55f5-9260-d1e7ebfed94d",
+      "position": {
+        "x": 3430,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "cd114e68-703e-5d54-9ca2-580f6d98b6bd": {
+      "data": {
+        "isEnd": true,
+        "lineId": "BARNABY_INTRO_02",
+        "section": "barnaby_intro",
+        "sectionFrame": "Optional Side Arcs",
+        "speakerId": "78cbc56b-1bec-5a52-904d-58a13bbbd7aa",
+        "text": "With five Mushroom Mouse Huts bustling, two Mushroom Stools would boost morale!"
+      },
+      "id": "cd114e68-703e-5d54-9ca2-580f6d98b6bd",
+      "position": {
+        "x": 1210,
+        "y": 8150
+      },
+      "type": "dialogue"
+    },
+    "cebc7686-d35d-5f91-84f1-c9503bf64301": {
+      "data": {
+        "flowAlias": "glider_q4_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q4_COMPLETE_01",
+        "section": "glider_q4_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_q4_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 12,
+        "text": "You built a Processor! I'm so proud of how far you've come, Sweetie."
+      },
+      "id": "cebc7686-d35d-5f91-84f1-c9503bf64301",
+      "position": {
+        "x": 4540,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "d093123a-5bca-520c-a05e-0e98a90376a0": {
+      "data": {
+        "flowAlias": "tinkerer_bob_unlocked",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_BOB_UNLOCKED_01",
+        "section": "tinkerer_bob_unlocked",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_bob_unlocked",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "startOrder": 23,
+        "text": "You found the BOB Field Note! Clever little robot, isn't he?"
+      },
+      "id": "d093123a-5bca-520c-a05e-0e98a90376a0",
+      "position": {
+        "x": 1580,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "d1cda947-a47f-58b9-97a9-a46767e763a3": {
+      "data": {
+        "isEnd": true,
+        "lineId": "MYCELIAL_START_02",
+        "section": "mycelial_start",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Craft three Mycelial Relays and ten Wish Blocks to link the outer meadow."
+      },
+      "id": "d1cda947-a47f-58b9-97a9-a46767e763a3",
+      "position": {
+        "x": 3060,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "d2a63417-03e9-50b8-b47e-194e60d00e4b": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_AMBIENT_BUCEE",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "If you need extra Wood or cozy decor, Bucee's Store opens at five on weekdays—and all day on weekends!"
+      },
+      "id": "d2a63417-03e9-50b8-b47e-194e60d00e4b",
+      "position": {
+        "x": 5350,
+        "y": 3900
+      },
+      "type": "dialogue"
+    },
+    "d500949e-595b-5cd8-87a4-bbc2256f9953": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_02",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "Oh! Um, Hi?"
+      },
+      "id": "d500949e-595b-5cd8-87a4-bbc2256f9953",
+      "position": {
+        "x": 470,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "da5e4fa9-d582-5e0b-9577-ef4778830238": {
+      "data": {
+        "isEnd": true,
+        "lineId": "BIG_SISTER_PREP_COMPLETE_02",
+        "section": "big_sister_prep_complete",
+        "sectionFrame": "Optional Side Arcs",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "You're already going to be the very best big sister, Vera."
+      },
+      "id": "da5e4fa9-d582-5e0b-9577-ef4778830238",
+      "position": {
+        "x": 2320,
+        "y": 8150
+      },
+      "type": "dialogue"
+    },
+    "db58689e-f483-5d0e-873a-67c9b14912ed": {
+      "data": {
+        "flowAlias": "tinkerer_hatch_day10",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_HATCH_DAY10_01",
+        "section": "tinkerer_hatch_day10",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_hatch_day10",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "startOrder": 28,
+        "text": "The folded note by the latch feels almost warm—as though the workshop below will open tomorrow."
+      },
+      "id": "db58689e-f483-5d0e-873a-67c9b14912ed",
+      "position": {
+        "x": 3430,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "db72e092-4d5d-5630-ab8d-106e9f5eb046": {
+      "data": {
+        "isEnd": true,
+        "lineId": "BUCEE_INTRO_02",
+        "section": "bucee_intro",
+        "sectionFrame": "Phase 2 — Bucee & Commerce",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "I figured I'd wander over, keep an eye on the timber, and leave a few notes around the meadow. Let me know whenever you need supplies!"
+      },
+      "id": "db72e092-4d5d-5630-ab8d-106e9f5eb046",
+      "position": {
+        "x": 100,
+        "y": 4840
+      },
+      "type": "dialogue"
+    },
+    "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c": {
+      "data": {
+        "lineId": "INTRO_AWAKENING_04",
+        "section": "intro_awakening",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "..."
+      },
+      "id": "dc62ef99-71a8-5c23-85ed-df9d0fa1ee3c",
+      "position": {
+        "x": 100,
+        "y": 670
+      },
+      "type": "dialogue"
+    },
+    "de5d3b55-94d0-567e-9155-b373659c9cd6": {
+      "data": {
+        "flowAlias": "glider_q2_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_Q2_COMPLETE_01",
+        "section": "glider_q2_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_q2_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 6,
+        "text": "Looks like your helper mouse is a bit too cozy in the house you made it. If you interact with the mushroom house you should be able to assign it some work."
+      },
+      "id": "de5d3b55-94d0-567e-9155-b373659c9cd6",
+      "position": {
+        "x": 2320,
+        "y": 120
+      },
+      "type": "dialogue"
+    },
+    "deaa6f00-9274-57dc-8acf-7983d04491b0": {
+      "data": {
+        "isEnd": true,
+        "lineId": "RESURRECTION_SUNDAY_NOTE_02",
+        "section": "resurrection_sunday_note",
+        "sectionFrame": "Calendar, Birthdays & Holidays",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Take a slow walk, listen to the breeze, and let everything breathe."
+      },
+      "id": "deaa6f00-9274-57dc-8acf-7983d04491b0",
+      "position": {
+        "x": 100,
+        "y": 7560
+      },
+      "type": "dialogue"
+    },
+    "e09f5a82-9178-5de5-a8ef-2a916da2245c": {
+      "data": {
+        "expression": "Flags.elias_arrived",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "e09f5a82-9178-5de5-a8ef-2a916da2245c",
+      "position": {
+        "x": 4910,
+        "y": 3560
+      },
+      "type": "condition"
+    },
+    "e254de3b-5a08-54a2-8c7f-0fbadea0949d": {
+      "data": {
+        "isEnd": true,
+        "lineId": "INTRO_AWAKENING_05",
+        "section": "intro_awakening",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "Dad always tells me to stay calm and gather some information first. Maybe I can get some information from the Squirrel?"
+      },
+      "id": "e254de3b-5a08-54a2-8c7f-0fbadea0949d",
+      "position": {
+        "x": 100,
+        "y": 850
+      },
+      "type": "dialogue"
+    },
+    "e432e594-90f6-5c86-a0e6-6f56a08e4993": {
+      "data": {
+        "isEnd": true,
+        "lineId": "MISSING_SUNDAY_START_02",
+        "section": "missing_sunday_start",
+        "sectionFrame": "Optional Side Arcs",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "If you happen to spot it on your walks, could you bring it back?"
+      },
+      "id": "e432e594-90f6-5c86-a0e6-6f56a08e4993",
+      "position": {
+        "x": 470,
+        "y": 8150
+      },
+      "type": "dialogue"
+    },
+    "e4ad9f33-1dd4-57cb-b6cc-345a56b3cf27": {
+      "data": {
+        "flowAlias": "elias_arrival_cutscene",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "ELIAS_ARRIVAL_CUTSCENE_01",
+        "section": "elias_arrival_cutscene",
+        "sectionFrame": "Elias & Playground",
+        "sectionId": "elias_arrival_cutscene",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 42,
+        "text": "Happy Hallow's Eve, Vera. Someone tiny has been waiting to meet you."
+      },
+      "id": "e4ad9f33-1dd4-57cb-b6cc-345a56b3cf27",
+      "position": {
+        "x": 470,
+        "y": 6610
+      },
+      "type": "dialogue"
+    },
+    "e6c2bf4f-3866-5e1b-aaf5-51463230f9f6": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_TOPIC_SUNDAYS",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "Just a long shift looking after folks who need a gentle hand, Sweetie. Even when I'm away for a day, I'm always thinking of you."
+      },
+      "id": "e6c2bf4f-3866-5e1b-aaf5-51463230f9f6",
+      "position": {
+        "x": 5690,
+        "y": 3020
+      },
+      "type": "dialogue"
+    },
+    "e78ab84d-baa3-560f-93a7-bc07f40cb3eb": {
+      "data": {
+        "flowAlias": "barnaby_intro",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "BARNABY_INTRO_01",
+        "section": "barnaby_intro",
+        "sectionFrame": "Optional Side Arcs",
+        "sectionId": "barnaby_intro",
+        "speakerId": "78cbc56b-1bec-5a52-904d-58a13bbbd7aa",
+        "startOrder": 54,
+        "text": "Ahem! Barnaby, representative of The Mouse Union, reporting in."
+      },
+      "id": "e78ab84d-baa3-560f-93a7-bc07f40cb3eb",
+      "position": {
+        "x": 1210,
+        "y": 7970
+      },
+      "type": "dialogue"
+    },
+    "e90dd4ed-c163-53b1-93f5-0757d64aaa20": {
+      "data": {
+        "flowAlias": "glider_cottage_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_COTTAGE_COMPLETE_01",
+        "section": "glider_cottage_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_cottage_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 10,
+        "text": "Look at this place, Sweetie—a real Mushroom Cottage of our own! It already feels like home."
+      },
+      "id": "e90dd4ed-c163-53b1-93f5-0757d64aaa20",
+      "position": {
+        "x": 3800,
+        "y": 130
+      },
+      "type": "dialogue"
+    },
+    "eb122a0b-8225-5837-806c-3e3e0a9f171c": {
+      "data": {
+        "flowAlias": "tinkerer_hatch_day3_6",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_HATCH_DAY3_6_01",
+        "section": "tinkerer_hatch_day3_6",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_hatch_day3_6",
+        "speakerId": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+        "startOrder": 26,
+        "text": "The same folded note waits warmly beside the hatch, inviting Vera down soon."
+      },
+      "id": "eb122a0b-8225-5837-806c-3e3e0a9f171c",
+      "position": {
+        "x": 2690,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "eeaeadab-13bb-5863-b556-fa0375561d8d": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_STUART_UNLOCKED_02",
+        "section": "tinkerer_stuart_unlocked",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "text": "Your storage loops just got a whole lot tidier."
+      },
+      "id": "eeaeadab-13bb-5863-b556-fa0375561d8d",
+      "position": {
+        "x": 1950,
+        "y": 5430
+      },
+      "type": "dialogue"
+    },
+    "f0e60cbe-2179-5236-b77a-3d0a7ea7651d": {
+      "data": {
+        "flowAlias": "tinkerer_greeting",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "TINKERER_GREETING_01",
+        "section": "tinkerer_greeting",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "sectionId": "tinkerer_greeting",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "startOrder": 21,
+        "text": "Hello again, Vera. The basement lamps burn soft and cool today."
+      },
+      "id": "f0e60cbe-2179-5236-b77a-3d0a7ea7651d",
+      "position": {
+        "x": 840,
+        "y": 5250
+      },
+      "type": "dialogue"
+    },
+    "f23fb6e4-bcca-549f-9eed-f99e5aafc167": {
+      "data": {
+        "flowAlias": "missing_sunday_complete",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "MISSING_SUNDAY_COMPLETE_01",
+        "section": "missing_sunday_complete",
+        "sectionFrame": "Optional Side Arcs",
+        "sectionId": "missing_sunday_complete",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 53,
+        "text": "You found it! Thank you so much, Vera—it means the world to me."
+      },
+      "id": "f23fb6e4-bcca-549f-9eed-f99e5aafc167",
+      "position": {
+        "x": 840,
+        "y": 7970
+      },
+      "type": "dialogue"
+    },
+    "f32504db-7201-56bb-b222-52513ab9e6e3": {
+      "data": {
+        "isEnd": true,
+        "lineId": "GLIDER_BUSY_LANTERNS_POST",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "The Wish Lanterns make the path to Elias's Playground glow even at dusk. You're such a thoughtful big sister."
+      },
+      "id": "f32504db-7201-56bb-b222-52513ab9e6e3",
+      "position": {
+        "x": 5950,
+        "y": 2010
+      },
+      "type": "dialogue"
+    },
+    "f4b4ccf7-0ba9-5633-bb42-a2c1998736c5": {
+      "data": {
+        "script": "Flags.asked_glider_sundays = true",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "f4b4ccf7-0ba9-5633-bb42-a2c1998736c5",
+      "position": {
+        "x": 5330,
+        "y": 3020
+      },
+      "type": "instruction"
+    },
+    "f63541e3-3ef4-5d8b-ac34-ebdcee53cf51": {
+      "data": {
+        "flowAlias": "elias_greeting_kid",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "ELIAS_GREETING_KID_01",
+        "section": "elias_greeting_kid",
+        "sectionFrame": "Elias & Playground",
+        "sectionId": "elias_greeting_kid",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "startOrder": 44,
+        "text": "Hi, big sis! I practiced my best moves in Elias's Playground!"
+      },
+      "id": "f63541e3-3ef4-5d8b-ac34-ebdcee53cf51",
+      "position": {
+        "x": 1210,
+        "y": 6610
+      },
+      "type": "dialogue"
+    },
+    "f6a6c8d2-8483-5881-aa95-8da615842007": {
+      "data": {
+        "isEnd": true,
+        "lineId": "OUT_BEYOND_COMPLETE_02",
+        "section": "out_beyond_complete",
+        "sectionFrame": "Mid-Game Quests & Automation",
+        "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
+        "text": "Here's the blueprint for the Dandelion Seedbed—happy planting!"
+      },
+      "id": "f6a6c8d2-8483-5881-aa95-8da615842007",
+      "position": {
+        "x": 1210,
+        "y": 6200
+      },
+      "type": "dialogue"
+    },
+    "f72ff3a0-da75-5e0b-9109-a903297b5402": {
+      "data": {
+        "flowAlias": "resurrection_sunday_note",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "RESURRECTION_SUNDAY_NOTE_01",
+        "section": "resurrection_sunday_note",
+        "sectionFrame": "Calendar, Birthdays & Holidays",
+        "sectionId": "resurrection_sunday_note",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 47,
+        "text": "Sundays are quiet rest days in the meadow, Vera."
+      },
+      "id": "f72ff3a0-da75-5e0b-9109-a903297b5402",
+      "position": {
+        "x": 100,
+        "y": 7380
+      },
+      "type": "dialogue"
+    },
+    "f748b358-d1a1-51e1-8c2e-f071579e6d60": {
+      "data": {
+        "isEnd": true,
+        "lineId": "TINKERER_INTRO_03",
+        "section": "tinkerer_intro",
+        "sectionFrame": "Cottage Basement — The Tinkerer",
+        "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
+        "text": "Whenever you bring down Field Notes or spare Metal Parts, we'll build something light together."
+      },
+      "id": "f748b358-d1a1-51e1-8c2e-f071579e6d60",
+      "position": {
+        "x": 470,
+        "y": 5610
+      },
+      "type": "dialogue"
+    },
+    "f776ddb2-333a-58c1-8a4e-739b4bb46b7f": {
+      "data": {
+        "flowAlias": "elias_greeting_baby",
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "ELIAS_GREETING_BABY_01",
+        "section": "elias_greeting_baby",
+        "sectionFrame": "Elias & Playground",
+        "sectionId": "elias_greeting_baby",
+        "speakerId": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+        "startOrder": 43,
+        "text": "*Tiny fingers curl gently around Vera's thumb.*"
+      },
+      "id": "f776ddb2-333a-58c1-8a4e-739b4bb46b7f",
+      "position": {
+        "x": 840,
+        "y": 6610
+      },
+      "type": "dialogue"
+    },
+    "f778e3aa-1eff-5453-997d-92d314df22cd": {
+      "data": {
+        "expression": "Flags.bucee_arrived",
+        "section": "glider_busy",
+        "sectionFrame": "Arc 1 — Awakening & Glider"
+      },
+      "id": "f778e3aa-1eff-5453-997d-92d314df22cd",
+      "position": {
+        "x": 4910,
+        "y": 3900
+      },
+      "type": "condition"
+    },
+    "f98b43f8-6608-538b-8de6-c35ad5227e57": {
+      "data": {
+        "lineId": "GLIDER_REVEAL_06",
+        "section": "glider_reveal",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "44778728-34b3-58a8-b004-b738b28c37be",
+        "text": "I…don’t remember…"
+      },
+      "id": "f98b43f8-6608-538b-8de6-c35ad5227e57",
+      "position": {
+        "x": 470,
+        "y": 1030
+      },
+      "type": "dialogue"
+    },
+    "fc465b40-0f9c-575c-803e-3af7eaaab771": {
+      "data": {
+        "lineId": "GLIDER_COTTAGE_COMPLETE_02",
+        "section": "glider_cottage_complete",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "text": "I tucked something away for when we had a proper table to spread it out on. Here—it's a Herbarium."
+      },
+      "id": "fc465b40-0f9c-575c-803e-3af7eaaab771",
+      "position": {
+        "x": 3800,
+        "y": 310
+      },
+      "type": "dialogue"
+    },
+    "fe23ecbd-22c7-5c46-9654-2c86103ca92d": {
+      "data": {
+        "isEnd": true,
+        "lineId": "BARNABY_COMPLETE_02",
+        "section": "barnaby_complete",
+        "sectionFrame": "Optional Side Arcs",
+        "speakerId": "78cbc56b-1bec-5a52-904d-58a13bbbd7aa",
+        "text": "Please accept these Mouse Hats and Mouse Scarves—cozy workers are happy workers."
+      },
+      "id": "fe23ecbd-22c7-5c46-9654-2c86103ca92d",
+      "position": {
+        "x": 1580,
+        "y": 8150
+      },
+      "type": "dialogue"
+    },
+    "fffdd005-b308-546d-a190-267a31f2ffff": {
+      "data": {
+        "flowAlias": "glider_greeting",
+        "isEnd": true,
+        "isSectionStart": true,
+        "isStart": true,
+        "lineId": "GLIDER_GREETING_01",
+        "section": "glider_greeting",
+        "sectionFrame": "Arc 1 — Awakening & Glider",
+        "sectionId": "glider_greeting",
+        "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
+        "startOrder": 2,
+        "text": "Hello again, Sweetie! How can I help?"
+      },
+      "id": "fffdd005-b308-546d-a190-267a31f2ffff",
+      "position": {
+        "x": 840,
+        "y": 130
+      },
+      "type": "dialogue"
+    }
+  },
+  "order": 0
+}

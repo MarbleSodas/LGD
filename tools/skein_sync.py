@@ -35,6 +35,152 @@ def det_id(kind: str, key: str) -> str:
     return str(uuid.uuid5(NAMESPACE, f"{kind}:{key}"))
 
 
+MASTER_FLOW_NAME = "lgd_master_script"
+MASTER_FLOW_ID = det_id("flow", MASTER_FLOW_NAME)
+MASTER_FLOW_FILENAME = f"lgd-master-script.{MASTER_FLOW_ID[:6]}.json"
+
+# Color-coded Act/Arc frames for the single-page master Skein v10 canvas.
+# Note: Frame 3 intentionally uses "The Tinkerer" (no spoiler) so "Kevin"
+# remains strictly confined to the `tinkerer_kevin_reveal` section.
+MASTER_FRAMES: list[dict[str, Any]] = [
+    {
+        "key": "arc1_glider",
+        "label": "Arc 1 — Awakening & Glider",
+        "color": "#E8C170",
+        "sections": [
+            "intro_awakening",
+            "glider_reveal",
+            "glider_greeting",
+            "glider_q1_start",
+            "glider_q1_complete",
+            "glider_q2_start",
+            "glider_q2_complete",
+            "glider_q3_start",
+            "glider_q3_complete",
+            "glider_cottage_start",
+            "glider_cottage_complete",
+            "glider_q4_start",
+            "glider_q4_complete",
+            "glider_busy",
+        ],
+    },
+    {
+        "key": "phase2_bucee",
+        "label": "Phase 2 — Bucee & Commerce",
+        "color": "#E09F6D",
+        "sections": [
+            "bucee_intro",
+            "bucee_greeting",
+            "bucee_store_start",
+            "bucee_store_complete",
+            "bucee_car_sale_event",
+        ],
+    },
+    {
+        "key": "cottage_basement_tinkerer",
+        "label": "Cottage Basement — The Tinkerer",
+        "color": "#7EA6C9",
+        "sections": [
+            "cottage_basement_note",
+            "tinkerer_intro",
+            "tinkerer_greeting",
+            "tinkerer_kevin_reveal",
+            "tinkerer_bob_unlocked",
+            "tinkerer_stuart_unlocked",
+            "tinkerer_hatch_day1_2",
+            "tinkerer_hatch_day3_6",
+            "tinkerer_hatch_day7_9",
+            "tinkerer_hatch_day10",
+        ],
+    },
+    {
+        "key": "midgame_automation",
+        "label": "Mid-Game Quests & Automation",
+        "color": "#8FB996",
+        "sections": [
+            "fabricator_start",
+            "fabricator_complete",
+            "out_beyond_start",
+            "out_beyond_complete",
+            "roots_deeper_start",
+            "roots_deeper_complete",
+            "plumbing_start",
+            "plumbing_complete",
+            "mycelial_start",
+            "mycelial_complete",
+            "lanterns_start",
+            "lanterns_complete",
+        ],
+    },
+    {
+        "key": "elias_playground",
+        "label": "Elias & Playground",
+        "color": "#B39CD0",
+        "sections": [
+            "parents_absence_note",
+            "elias_arrival_cutscene",
+            "elias_greeting_baby",
+            "elias_greeting_kid",
+            "elias_chess_intro",
+            "glider_feeding_pause",
+        ],
+    },
+    {
+        "key": "calendar_holidays",
+        "label": "Calendar, Birthdays & Holidays",
+        "color": "#D98FA2",
+        "sections": [
+            "resurrection_sunday_note",
+            "glider_birthday",
+            "bucee_birthday",
+            "elias_birthday",
+        ],
+    },
+    {
+        "key": "optional_side_arcs",
+        "label": "Optional Side Arcs",
+        "color": "#78B7B2",
+        "sections": [
+            "dads_note_found",
+            "missing_sunday_start",
+            "missing_sunday_complete",
+            "barnaby_intro",
+            "barnaby_complete",
+            "tide_bottle_found",
+            "big_sister_prep_complete",
+        ],
+    },
+    {
+        "key": "dandeloon_ending",
+        "label": "Dandeloon Ending",
+        "color": "#F2D06B",
+        "sections": [
+            "dandeloon_ending",
+        ],
+    },
+]
+
+SECTION_TO_FRAME_KEY: dict[str, str] = {
+    sec: frame["key"]
+    for frame in MASTER_FRAMES
+    for sec in frame["sections"]
+}
+
+FRAME_LABEL_BY_KEY: dict[str, str] = {
+    frame["key"]: frame["label"]
+    for frame in MASTER_FRAMES
+}
+
+# Approximate rendered node dimensions for guaranteed non-overlapping frame layout
+NODE_BOX_W = 280
+NODE_BOX_H = 140
+SECTION_GAP_X = 90
+FRAME_PAD_X = 60
+FRAME_PAD_TOP = 90
+FRAME_PAD_BOTTOM = 60
+FRAME_GAP_Y = 120
+
+
 def unescape_gd_string(raw: str) -> str:
     escapes = {'"': '"', "n": "\n", "t": "\t", "\\": "\\"}
     return re.sub(r'\\(["nt\\])', lambda m: escapes[m.group(1)], raw)
@@ -113,20 +259,22 @@ def parse_dialogue_tres(path: Path) -> dict[str, Any]:
 
 
 def extract_herbarium_entries() -> list[dict[str, str]]:
-    """Parse every `_register({...})` block from `scripts/autoloads/herbarium_manager.gd`."""
-    hp = REPO_ROOT / "scripts" / "autoloads" / "herbarium_manager.gd"
+    """Parse catalog entry dicts from `scripts/data/herbarium_catalog.gd`."""
+    hp = REPO_ROOT / "scripts" / "data" / "herbarium_catalog.gd"
     if not hp.exists():
         return []
     text = hp.read_text(encoding="utf-8")
+    fn_idx = text.find("static func get_entries()")
+    section = text[fn_idx:] if fn_idx >= 0 else text
+    # Strip GDScript comment lines so commented entry templates are ignored
+    section = "\n".join(line for line in section.splitlines() if not line.lstrip().startswith("#"))
     tab_consts = {
-        "TAB_FLORA": "flora",
-        "TAB_MATERIALS": "materials",
-        "TAB_STRUCTURES": "structures",
+        "TAB_NOTES": "notes",
         "TAB_PEOPLE": "people",
         "TAB_MEMORIES": "memories",
     }
     entries: list[dict[str, str]] = []
-    for m in re.finditer(r"_register\(\{(.*?)\}\)", text, re.S):
+    for m in re.finditer(r"\{([^{}]*?\"id\"\s*:\s*\"[^\"]+\"[^{}]*?)\}", section, re.S):
         block = m.group(1)
         rec: dict[str, str] = {}
         for fm in re.finditer(r'"([a-zA-Z0-9_]+)"\s*:\s*"((?:\\.|[^"\\])*)"', block):
@@ -168,12 +316,20 @@ RETIRED_UI_STRINGS: set[str] = {
     "UI_CALENDAR_GLIDER_SCHEDULE",
     "UI_CALENDAR_SEASON",
     "UI_COMMON_DEPOSIT",
+    "UI_HERBARIUM_TAB_FLORA",
+    "UI_HERBARIUM_TAB_MATERIALS",
+    "UI_HERBARIUM_TAB_STRUCTURES",
     "UI_RAT_PRIORITY_HELP",
 }
+
+RETIRED_JOURNAL_TABS: set[str] = {"flora", "materials", "structures"}
 
 # All newly added player-facing UI strings (key -> (text, context))
 NEW_UI_STRINGS: dict[str, tuple[str, str]] = {
     # Herbarium Panel
+    "UI_HERBARIUM_TAB_NOTES": ("Field Notes", "Herbarium Field Notes bookmark tab label"),
+    "UI_HERBARIUM_NO_NOTES": ("No field notes yet.", "Herbarium empty field notes tab text"),
+    "UI_HERBARIUM_NO_MEMORIES": ("No memories yet.", "Herbarium empty memories tab text"),
     "UI_HERBARIUM_CHAPTER_HEADER": ("%s — Field Notes", "Herbarium right-page chapter header format"),
     "UI_HERBARIUM_PAGE_NUM": ("p. %d", "Herbarium page number format"),
     "UI_HERBARIUM_SEARCH_RESULTS": ("Search Results: %d", "Herbarium search result count format"),
@@ -507,6 +663,11 @@ def compile_export(proj: dict[str, Any], flows_by_id: dict[str, dict[str, Any]])
                     n_out["start"] = True
                 if data.get("isEnd"):
                     n_out["end"] = True
+                sec_id = data.get("sectionId") or data.get("flowAlias")
+                if sec_id:
+                    n_out["tag"] = f"section:{sec_id}"
+                elif data.get("tag"):
+                    n_out["tag"] = str(data["tag"])
                 exp_nodes[nid] = n_out
                 continue
 
@@ -563,6 +724,11 @@ def compile_export(proj: dict[str, Any], flows_by_id: dict[str, dict[str, Any]])
                 n_out["start"] = True
             if data.get("isEnd"):
                 n_out["end"] = True
+            sec_id = data.get("sectionId") or data.get("flowAlias")
+            if sec_id:
+                n_out["tag"] = f"section:{sec_id}"
+            elif data.get("tag"):
+                n_out["tag"] = str(data["tag"])
             exp_nodes[nid] = n_out
 
         exp_flows[fid] = {
@@ -723,24 +889,33 @@ def sync_project() -> tuple[dict[str, Any], dict[str, tuple[Path, dict[str, Any]
     folder_buildables = _ensure_folder(proj, "buildables", "Buildables", "entities", 3)
     folder_journal = _ensure_folder(proj, "journal", "Herbarium (Journal)", "entities", 4)
     folder_journal_tabs = {
-        "flora": _ensure_folder(proj, "journal_flora", "Flora & Fauna", "entities", 0, folder_journal),
-        "materials": _ensure_folder(proj, "journal_materials", "Materials & Crafts", "entities", 1, folder_journal),
-        "structures": _ensure_folder(proj, "journal_structures", "Structures & Tools", "entities", 2, folder_journal),
-        "people": _ensure_folder(proj, "journal_people", "People & Schedules", "entities", 3, folder_journal),
-        "memories": _ensure_folder(proj, "journal_memories", "Pressed Memories", "entities", 4, folder_journal),
+        "notes": _ensure_folder(proj, "journal_notes", "Field Notes", "entities", 0, folder_journal),
+        "people": _ensure_folder(proj, "journal_people", "People & Schedules", "entities", 1, folder_journal),
+        "memories": _ensure_folder(proj, "journal_memories", "Pressed Memories", "entities", 2, folder_journal),
     }
+    # Remove retired Herbarium tab folders
+    retired_folder_ids = {det_id("folder", f"entities:journal_{t}") for t in RETIRED_JOURNAL_TABS}
+    for rfid in retired_folder_ids:
+        proj.get("folders", {}).pop(rfid, None)
     folder_events = _ensure_folder(proj, "calendar_events", "Calendar Events", "entities", 5)
     folder_tips = _ensure_folder(proj, "tips", "Tips", "entities", 6)
     folder_ui = _ensure_folder(proj, "ui_strings", "UI Strings", "entities", 7)
 
     entities = proj.setdefault("entities", {})
 
-    # Remove retired/obsolete UIString entities
+    # Remove retired/obsolete UIString entities and retired Herbarium tab JournalEntry entities
+    je_tab_prop_id = prop_maps["JournalEntry"]["tab"]
     to_remove = [
         eid
         for eid, ent in entities.items()
-        if ent.get("templateId") == tmpl_ids.get("UIString")
-        and ent.get("technicalName") in RETIRED_UI_STRINGS
+        if (
+            ent.get("templateId") == tmpl_ids.get("UIString")
+            and ent.get("technicalName") in RETIRED_UI_STRINGS
+        )
+        or (
+            ent.get("templateId") == tmpl_ids.get("JournalEntry")
+            and ent.get("values", {}).get(je_tab_prop_id) in RETIRED_JOURNAL_TABS
+        )
     ]
     for eid in to_remove:
         del entities[eid]
@@ -788,13 +963,26 @@ def sync_project() -> tuple[dict[str, Any], dict[str, tuple[Path, dict[str, Any]
         return eid
 
     # Characters
-    ensure_entity(
-        "Character",
-        "Bucee",
-        "Bucee",
-        {"speaker_label": "Bucee", "portrait_res": "res://resources/ui/bucee_portrait.tres"},
-        folder_chars,
-    )
+    character_defs = [
+        ("Bucee", "Bucee", "Bucee", "res://resources/ui/bucee_portrait.tres"),
+        ("Vera", "Vera", "Vera", "res://resources/ui/player_portrait.tres"),
+        ("Tinkerer", "The Tinkerer", "The Tinkerer", "res://assets/placeholders/tinkerer_portrait.png"),
+        ("TinkererUnknown", "??? (The Tinkerer)", "???", "res://assets/placeholders/tinkerer_portrait.png"),
+        ("Kevin", "Kevin", "Kevin", "res://assets/placeholders/tinkerer_portrait.png"),
+        ("Elias", "Elias", "Elias", "res://assets/placeholders/elias_portrait.png"),
+        ("Barnaby", "Barnaby", "Barnaby", "res://assets/placeholders/barnaby_portrait.png"),
+        ("Note", "Note", "Note", ""),
+        ("FoldedNote", "A Folded Note", "A Folded Note", ""),
+        ("Echo", "Echo", "Echo", ""),
+    ]
+    for tech, disp, label, portrait in character_defs:
+        ensure_entity(
+            "Character",
+            tech,
+            disp,
+            {"speaker_label": label, "portrait_res": portrait},
+            folder_chars,
+        )
 
     # Quests (.tres)
     for qp in sorted((REPO_ROOT / "resources" / "quests").glob("*.tres")):
@@ -897,31 +1085,68 @@ def sync_project() -> tuple[dict[str, Any], dict[str, tuple[Path, dict[str, Any]
             folder_ui,
         )
 
-    # 3. Missing Dialogue Flows (.tres -> flows/*.json)
-    existing_flow_names = {fl.get("name") for _, fl in flows_map.values()}
-    next_flow_order = max((int(fl.get("order", 0)) for _, fl in flows_map.values()), default=0) + 1
-
+    # 3. Aggregate ALL dialogues into ONE master Skein v10 flow with color-coded frames
     def resolve_speaker_eid(dlg: dict[str, Any], entry: dict[str, Any]) -> str:
         spk = entry.get("speaker_override") or dlg.get("speaker_name") or ""
         portrait = entry.get("portrait_override_path") or dlg.get("portrait_path") or ""
+        if spk == "Kevin":
+            return existing_by_tech["Kevin"]
+        if spk == "The Tinkerer":
+            return existing_by_tech["Tinkerer"]
+        if spk == "???" and "tinkerer_portrait" in portrait:
+            return existing_by_tech["TinkererUnknown"]
+        if spk == "Elias" or "elias_portrait" in portrait:
+            return existing_by_tech["Elias"]
+        if spk == "Barnaby" or "barnaby_portrait" in portrait:
+            return existing_by_tech["Barnaby"]
         if spk == "Bucee" or "bucee_portrait" in portrait:
             return existing_by_tech["Bucee"]
+        if spk == "A Folded Note":
+            return existing_by_tech["FoldedNote"]
+        if spk == "Note":
+            return existing_by_tech["Note"]
+        if spk == "Echo":
+            return existing_by_tech["Echo"]
+        if spk == "Vera":
+            return existing_by_tech["Vera"]
         is_hana = "player_portrait" in portrait
         if spk == "???":
             return existing_by_tech["HanaUnknown" if is_hana else "GliderUnknown"]
         if spk == "Hana" or is_hana:
             return existing_by_tech["Hana"]
+        if "tinkerer_portrait" in portrait:
+            return existing_by_tech["Tinkerer"]
         return existing_by_tech["Glider"]
 
-    for dp in sorted((REPO_ROOT / "resources" / "dialogues").glob("*.tres")):
-        dlg = parse_dialogue_tres(dp)
+    def _find_entry_node_id(nodes: dict[str, Any], edges: dict[str, Any]) -> str | None:
+        explicit = [
+            (n.get("data", {}).get("startOrder", 0), nid)
+            for nid, n in nodes.items()
+            if n.get("data", {}).get("isStart")
+        ]
+        if explicit:
+            explicit.sort()
+            return explicit[0][1]
+        in_deg = {nid: 0 for nid in nodes}
+        for e in edges.values():
+            dst = e.get("target")
+            if dst in in_deg:
+                in_deg[dst] += 1
+        zero = [
+            (n.get("position", {}).get("y", 0), n.get("position", {}).get("x", 0), nid)
+            for nid, n in nodes.items()
+            if in_deg.get(nid, 0) == 0
+        ]
+        if zero:
+            zero.sort()
+            return zero[0][2]
+        return next(iter(nodes.keys()), None)
+
+    def _build_tres_section(dlg: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], str]:
         did = dlg["dialogue_id"]
-        if did in existing_flow_names:
-            continue
-        fid = det_id("flow", did)
         prefix = re.sub(r"[^A-Z0-9]+", "_", did.upper()).strip("_")
-        proj_nodes: dict[str, Any] = {}
-        proj_edges: dict[str, Any] = {}
+        sec_nodes: dict[str, Any] = {}
+        sec_edges: dict[str, Any] = {}
         node_ids: list[str] = []
         for idx, entry in enumerate(dlg["entries"]):
             nid = det_id("node", f"{did}:{idx}")
@@ -932,20 +1157,17 @@ def sync_project() -> tuple[dict[str, Any], dict[str, tuple[Path, dict[str, Any]
                 "text": entry.get("text", ""),
                 "lineId": f"{prefix}_{idx + 1:02d}",
             }
-            if idx == 0:
-                data["isStart"] = True
-                data["startOrder"] = 0
             if idx == len(dlg["entries"]) - 1:
                 data["isEnd"] = True
-            proj_nodes[nid] = {
+            sec_nodes[nid] = {
                 "id": nid,
                 "type": "dialogue",
-                "position": {"x": 120, "y": 80 + idx * 180},
+                "position": {"x": 0, "y": idx * 180},
                 "data": data,
             }
         for idx in range(len(node_ids) - 1):
             eid = det_id("edge", f"{did}:{idx}->{idx + 1}")
-            proj_edges[eid] = {
+            sec_edges[eid] = {
                 "id": eid,
                 "source": node_ids[idx],
                 "target": node_ids[idx + 1],
@@ -953,25 +1175,191 @@ def sync_project() -> tuple[dict[str, Any], dict[str, tuple[Path, dict[str, Any]
                 "targetHandle": None,
                 "order": 0,
             }
-        slug = did.replace("_", "-")
-        fp = FLOWS_DIR / f"{slug}.{fid[:6]}.json"
-        fl_obj = {
-            "format": "skein.flow",
-            "id": fid,
-            "name": did,
-            "linePrefix": prefix,
-            "order": next_flow_order,
-            "folderId": None,
-            "nodes": proj_nodes,
-            "edges": proj_edges,
-            "frames": {},
-            "comments": {},
-            "tests": {},
+        return sec_nodes, sec_edges, node_ids[0]
+
+    # Separate existing master flow (if present) vs any legacy standalone flows to migrate
+    master_fp = FLOWS_DIR / MASTER_FLOW_FILENAME
+    master_flow: dict[str, Any] | None = None
+    legacy_flows: list[tuple[Path, dict[str, Any]]] = []
+    old_flow_id_to_name: dict[str, str] = {}
+
+    for fid, (fp, fl) in list(flows_map.items()):
+        old_flow_id_to_name[fid] = fl.get("name", fid)
+        if fl.get("name") == MASTER_FLOW_NAME or fp.name.startswith("lgd-master-script."):
+            master_fp = fp
+            master_flow = fl
+        else:
+            legacy_flows.append((fp, fl))
+
+    # Extract sections grouped by section name: section_name -> {nodes, edges, entry_id}
+    sections_data: dict[str, dict[str, Any]] = {}
+
+    if master_flow is not None:
+        m_nodes = master_flow.get("nodes", {})
+        m_edges = master_flow.get("edges", {})
+        node_to_sec: dict[str, str] = {}
+        for nid, node in m_nodes.items():
+            d = node.get("data", {})
+            sec_name = d.get("section") or d.get("sectionId") or d.get("flowAlias")
+            if sec_name:
+                node_to_sec[nid] = str(sec_name)
+                sec_bucket = sections_data.setdefault(
+                    str(sec_name), {"nodes": {}, "edges": {}, "entry_id": None}
+                )
+                sec_bucket["nodes"][nid] = node
+                if d.get("isSectionStart") or d.get("sectionId"):
+                    sec_bucket["entry_id"] = nid
+        for eid, edge in m_edges.items():
+            sec_name = node_to_sec.get(edge.get("source", ""))
+            if sec_name and sec_name in sections_data:
+                sections_data[sec_name]["edges"][eid] = edge
+
+    # Merge any legacy standalone flow files (preserving ALL hand-authored edits!)
+    files_to_delete: list[Path] = []
+    for fp, fl in sorted(legacy_flows, key=lambda p: (p[1].get("order", 0), p[1].get("name", ""))):
+        sec_name = fl.get("name", fp.stem)
+        files_to_delete.append(fp)
+        if sec_name in sections_data:
+            continue
+        fl_nodes = json.loads(json.dumps(fl.get("nodes", {})))
+        fl_edges = json.loads(json.dumps(fl.get("edges", {})))
+        # Rewrite call node flowId UUIDs to section names so calls stay inside lgd_master_script
+        for node in fl_nodes.values():
+            if node.get("type") == "call":
+                target_fid = node.get("data", {}).get("flowId")
+                if target_fid and target_fid in old_flow_id_to_name:
+                    node["data"]["flowId"] = old_flow_id_to_name[target_fid]
+        entry_id = _find_entry_node_id(fl_nodes, fl_edges)
+        sections_data[sec_name] = {
+            "nodes": fl_nodes,
+            "edges": fl_edges,
+            "entry_id": entry_id,
         }
-        flows_map[fid] = (fp, fl_obj)
-        existing_flow_names.add(did)
-        next_flow_order += 1
         stats["flows_added"] += 1
+
+    # Add any missing .tres dialogues as sections (non-destructive: never overwrite existing!)
+    for dp in sorted((REPO_ROOT / "resources" / "dialogues").glob("*.tres")):
+        dlg = parse_dialogue_tres(dp)
+        did = dlg["dialogue_id"]
+        if did in sections_data:
+            continue
+        if not dlg["entries"]:
+            continue
+        sec_nodes, sec_edges, entry_id = _build_tres_section(dlg)
+        sections_data[did] = {
+            "nodes": sec_nodes,
+            "edges": sec_edges,
+            "entry_id": entry_id,
+        }
+        stats["flows_added"] += 1
+
+    # Rebuild clean, strictly non-overlapping layout grouped inside the 8 color-coded Act frames
+    frame_sections_map: dict[str, list[str]] = {f["key"]: [] for f in MASTER_FRAMES}
+    for f in MASTER_FRAMES:
+        for sec_name in f["sections"]:
+            if sec_name in sections_data:
+                frame_sections_map[f["key"]].append(sec_name)
+    # Place any unmapped future dialogues inside Optional Side Arcs
+    known_secs = {s for lst in frame_sections_map.values() for s in lst}
+    for sec_name in sorted(sections_data.keys()):
+        if sec_name not in known_secs:
+            frame_sections_map["optional_side_arcs"].append(sec_name)
+
+    all_nodes: dict[str, Any] = {}
+    all_edges: dict[str, Any] = {}
+    all_frames: dict[str, Any] = {}
+    cur_frame_y = 40
+    start_order = 0
+
+    for f_def in MASTER_FRAMES:
+        fkey = f_def["key"]
+        flabel = f_def["label"]
+        fcolor = f_def["color"]
+        sec_list = frame_sections_map[fkey]
+        if not sec_list:
+            continue
+
+        cur_x = 40 + FRAME_PAD_X
+        max_sec_h = 0
+
+        for sec_name in sec_list:
+            bucket = sections_data[sec_name]
+            s_nodes = bucket["nodes"]
+            s_edges = bucket["edges"]
+            entry_id = bucket["entry_id"] or _find_entry_node_id(s_nodes, s_edges)
+
+            min_x = min(float(n["position"]["x"]) for n in s_nodes.values())
+            min_y = min(float(n["position"]["y"]) for n in s_nodes.values())
+            max_x = max(float(n["position"]["x"]) for n in s_nodes.values())
+            max_y = max(float(n["position"]["y"]) for n in s_nodes.values())
+
+            sec_w = (max_x - min_x) + NODE_BOX_W
+            sec_h = (max_y - min_y) + NODE_BOX_H
+            offset_x = cur_x - min_x
+            offset_y = (cur_frame_y + FRAME_PAD_TOP) - min_y
+
+            for nid, node in s_nodes.items():
+                pos = node["position"]
+                pos["x"] = round(float(pos["x"]) + offset_x, 2)
+                pos["y"] = round(float(pos["y"]) + offset_y, 2)
+                d = node.setdefault("data", {})
+                d["section"] = sec_name
+                d["sectionFrame"] = flabel
+                if nid == entry_id:
+                    d["sectionId"] = sec_name
+                    d["flowAlias"] = sec_name
+                    d["isSectionStart"] = True
+                    d["isStart"] = True
+                    d["startOrder"] = start_order
+                    start_order += 1
+                else:
+                    d.pop("isStart", None)
+                    d.pop("startOrder", None)
+                    d.pop("sectionId", None)
+                    d.pop("flowAlias", None)
+                    d.pop("isSectionStart", None)
+                all_nodes[nid] = node
+
+            for eid, edge in s_edges.items():
+                all_edges[eid] = edge
+
+            cur_x += sec_w + SECTION_GAP_X
+            if sec_h > max_sec_h:
+                max_sec_h = sec_h
+
+        frame_w = max(480, (cur_x - SECTION_GAP_X) - 40 + FRAME_PAD_X)
+        frame_h = max(320, max_sec_h + FRAME_PAD_TOP + FRAME_PAD_BOTTOM)
+        frame_id = det_id("frame", f"master:{fkey}")
+        all_frames[frame_id] = {
+            "id": frame_id,
+            "label": flabel,
+            "color": fcolor,
+            "position": {"x": 40, "y": cur_frame_y},
+            "width": round(frame_w, 2),
+            "height": round(frame_h, 2),
+        }
+        cur_frame_y += frame_h + FRAME_GAP_Y
+
+    master_obj: dict[str, Any] = {
+        "format": "skein.flow",
+        "id": MASTER_FLOW_ID,
+        "name": MASTER_FLOW_NAME,
+        "linePrefix": "LGD",
+        "order": 0,
+        "folderId": None,
+        "nodes": all_nodes,
+        "edges": all_edges,
+        "frames": all_frames,
+        "comments": master_flow.get("comments", {}) if master_flow else {},
+        "tests": master_flow.get("tests", {}) if master_flow else {},
+    }
+
+    # Replace flows_map with ONLY the single master flow & delete migrated legacy files
+    flows_map.clear()
+    flows_map[MASTER_FLOW_ID] = (FLOWS_DIR / MASTER_FLOW_FILENAME, master_obj)
+    for old_fp in files_to_delete:
+        if old_fp.exists():
+            old_fp.unlink()
 
     return proj, flows_map, stats
 

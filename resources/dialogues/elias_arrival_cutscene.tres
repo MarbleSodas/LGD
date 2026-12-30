@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Script" uid="uid://dbe7cvoq4aa2u" path="res://scripts/resources/dialogue_choice.gd" id="3_choice"]
+[ext_resource type="Texture2D" path="res://resources/ui/glider_portrait.tres" id="4_portrait"]
+
+[sub_resource type="Resource" id="Entry1"]
+script = ExtResource("2_entry")
+text = "Happy Hallow's Eve, Vera. Someone tiny has been waiting to meet you."
+
+[sub_resource type="Resource" id="Entry2"]
+script = ExtResource("2_entry")
+text = "*A soft sleepy coo floats up from a warm blue blanket.*"
+speaker_override = "Elias"
+
+[sub_resource type="Resource" id="Entry3"]
+script = ExtResource("2_entry")
+text = "This is Elias—your little brother. Elias's Playground is right over there."
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "elias_arrival_cutscene"
+speaker_name = "Glider"
+portrait = ExtResource("4_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry1"), SubResource("Entry2"), SubResource("Entry3")])

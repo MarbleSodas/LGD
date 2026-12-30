@@ -10,7 +10,7 @@ text = "Look at you go! You're a natural at tending this meadow."
 
 [sub_resource type="Resource" id="Entry_2"]
 script = ExtResource("2_entry")
-text = "Here are some shrooms to get you started on something even cozier. Talk to me again when you're ready for the next step!"
+text = "Here, have some shrooms to get you started on something even cozier."
 
 [resource]
 script = ExtResource("1_res")

@@ -1,5 +1,31 @@
 {
   "entities": {
+    "0057c36e-fdde-5cee-82b3-b3729c136562": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "0057c36e-fdde-5cee-82b3-b3729c136562",
+      "name": "Restful Cushion",
+      "order": 245,
+      "technicalName": "Item_restful_cushion",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "restful_cushion",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A plump floor pillow for drifting calmly to tomorrow.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Restful Cushion"
+      }
+    },
+    "0088c4ab-bf1e-55e8-9a81-c1c81671138d": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "0088c4ab-bf1e-55e8-9a81-c1c81671138d",
+      "name": "Wish Fertilizer",
+      "order": 253,
+      "technicalName": "Item_wish_fertilizer",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "wish_fertilizer",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Enriched compost that triples Dandelion Seedbed yield.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Wish Fertilizer"
+      }
+    },
     "00d8ca13-c693-5b8d-81e3-ea8476abfddc": {
       "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
       "id": "00d8ca13-c693-5b8d-81e3-ea8476abfddc",
@@ -12,6 +38,19 @@
         "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
         "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Christmas Day",
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "christmas_day"
+      }
+    },
+    "01a3e01f-9d8f-5c47-ae98-cc870ba80fac": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "01a3e01f-9d8f-5c47-ae98-cc870ba80fac",
+      "name": "Flower Barrel",
+      "order": 235,
+      "technicalName": "Item_flower_barrel",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "flower_barrel",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A small barrel overflowing with cheerful dandelions.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Flower Barrel"
       }
     },
     "01fbcddb-03ff-5b15-9292-aa796bdfe42e": {
@@ -40,6 +79,19 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium undiscovered entry title"
       }
     },
+    "02394dfb-8901-59fd-8898-0a9660fa5f17": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "02394dfb-8901-59fd-8898-0a9660fa5f17",
+      "name": "Fungal Aqueduct",
+      "order": 264,
+      "technicalName": "Buildable_fungal_aqueduct",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Fungal Aqueduct",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "fungal_aqueduct",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
     "039488f3-319c-5a3e-9102-f03f4a3e005e": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "039488f3-319c-5a3e-9102-f03f4a3e005e",
@@ -51,6 +103,32 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_SELECT_WORLD",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "SELECT WORLD",
         "ff292839-5fb1-59ea-8c51-267993068623": "World list panel header"
+      }
+    },
+    "06402da4-3abc-5b1c-be4a-f8cce21bee92": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "06402da4-3abc-5b1c-be4a-f8cce21bee92",
+      "name": "Wooden Chess Set",
+      "order": 275,
+      "technicalName": "Buildable_wooden_chess_set",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Wooden Chess Set",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "wooden_chess_set",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "06ddb60d-4f4a-5f7a-8070-5febfa0a0b29": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "06ddb60d-4f4a-5f7a-8070-5febfa0a0b29",
+      "name": "Park Bench",
+      "order": 243,
+      "technicalName": "Item_park_bench",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "park_bench",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A quiet bench for resting and watching the clouds.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Park Bench"
       }
     },
     "07488ed0-27b4-526a-84f8-f0ba19e94ba7": {
@@ -131,6 +209,32 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium People detail section header"
       }
     },
+    "0c672bbb-2181-584b-94e2-a65aa69f9db7": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "0c672bbb-2181-584b-94e2-a65aa69f9db7",
+      "name": "Wish Lantern",
+      "order": 274,
+      "technicalName": "Buildable_wish_lantern",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Wish Lantern",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "wish_lantern",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "0c766711-6a7c-5369-adbf-e4289ab6b782": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "0c766711-6a7c-5369-adbf-e4289ab6b782",
+      "name": "Stepping Stones",
+      "order": 271,
+      "technicalName": "Buildable_stepping_stones",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Stepping Stones",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "stepping_stones",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
     "0d3b8a62-73c4-5027-bf36-89dfbc9070a7": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "0d3b8a62-73c4-5027-bf36-89dfbc9070a7",
@@ -142,25 +246,6 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_TASKBOARD_EMPTY",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "No quests posted yet. Explore the meadow!",
         "ff292839-5fb1-59ea-8c51-267993068623": "Cottage taskboard empty state"
-      }
-    },
-    "0d55ffef-c1fd-5b67-8bc7-a607696c4cbc": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "0d55ffef-c1fd-5b67-8bc7-a607696c4cbc",
-      "name": "Metal Parts",
-      "order": 107,
-      "technicalName": "Journal_mat_metal_parts",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Metal Parts",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_metal_parts",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Sturdy brackets and gears smelted from Scrap Ore and Wood. Essential for the Willow Wrench and the Dandeloon.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Processor / Fabricator: 2 Scrap Ore + 1 Wood (10s).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Crafted • Processor / Fabricator",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Refine Scrap Ore from Mossy Granite in the 150–400 tile ring.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
     "1069cc59-cf8d-5fc8-be4b-6d6ec14c753b": {
@@ -176,6 +261,18 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "NPC action menu Talk button"
       }
     },
+    "11d0b293-0988-5976-9f97-5ff8b3747690": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "11d0b293-0988-5976-9f97-5ff8b3747690",
+      "name": "Note",
+      "order": 214,
+      "technicalName": "Note",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Note",
+        "e4172de4-dd04-585a-8072-be6595673266": ""
+      }
+    },
     "12896153-1f76-52a7-b3ed-6882e6edf5f6": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "12896153-1f76-52a7-b3ed-6882e6edf5f6",
@@ -187,6 +284,19 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_TITLE",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Cottage Calendar",
         "ff292839-5fb1-59ea-8c51-267993068623": "Cottage calendar panel header"
+      }
+    },
+    "12a53372-eb1e-52b9-8795-0dd27d8a146d": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "12a53372-eb1e-52b9-8795-0dd27d8a146d",
+      "name": "The Mouse Union",
+      "order": 221,
+      "technicalName": "Quest_quest_mouse_union",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Meet Barnaby and place 2 Mushroom Stools so Mouse Helpers have cozy break spots.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "The Mouse Union",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_mouse_union"
       }
     },
     "14424505-4df1-5091-81fb-a22e120ffb90": {
@@ -227,6 +337,18 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_START_PLAY",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Play",
         "ff292839-5fb1-59ea-8c51-267993068623": "Start menu Play button"
+      }
+    },
+    "160fec7b-5663-52eb-8221-9c1707b502cb": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "160fec7b-5663-52eb-8221-9c1707b502cb",
+      "name": "The Tinkerer",
+      "order": 209,
+      "technicalName": "Tinkerer",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "The Tinkerer",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://assets/placeholders/tinkerer_portrait.png"
       }
     },
     "167ec06e-3080-58f3-9442-2f7938ee883e": {
@@ -321,6 +443,19 @@
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "bucee_birthday"
       }
     },
+    "1bc6d060-b778-5871-8805-d5bd2d18ade1": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "1bc6d060-b778-5871-8805-d5bd2d18ade1",
+      "name": "Nurse's Thermos",
+      "order": 241,
+      "technicalName": "Item_nurses_thermos",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "nurses_thermos",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Glider's keepsake thermos, always pleasantly warm.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Nurse's Thermos"
+      }
+    },
     "1c455748-4dd3-5abc-aac7-f2bb9ea15e84": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "1c455748-4dd3-5abc-aac7-f2bb9ea15e84",
@@ -360,25 +495,6 @@
         "bc8f7254-b028-5642-9d01-e7291db25108": "Shroom"
       }
     },
-    "1f861a81-8a65-5667-a834-c9456ae5fb55": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "1f861a81-8a65-5667-a834-c9456ae5fb55",
-      "name": "Wish Fertilizer",
-      "order": 108,
-      "technicalName": "Journal_mat_wish_fertilizer",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Wish Fertilizer",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_wish_fertilizer",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A shimmering fungal compost that triples Dandelion Seedbed yield for a full day. Mouse Helpers can apply it automatically once upgraded.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Processor: 50 Dandelion Tufts + 2 Shrooms → 3 Wish Fertilizer (10s).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Crafted • Processor (Tier I)",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Crafted in a Processor from 50 Dandelion Tufts + 2 Shrooms.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
-      }
-    },
     "2174c3a4-425e-508b-934f-2748b1512bfc": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "2174c3a4-425e-508b-934f-2748b1512bfc",
@@ -390,6 +506,38 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_PROCESSOR_RECIPES",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Recipes",
         "ff292839-5fb1-59ea-8c51-267993068623": "Processor recipes section header"
+      }
+    },
+    "2265adff-f4a6-525c-a2c9-48a0bc5c603c": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "2265adff-f4a6-525c-a2c9-48a0bc5c603c",
+      "name": "The Missing Sunday",
+      "order": 220,
+      "technicalName": "Quest_quest_missing_sunday",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Find Glider's lost Stethoscope Charm near the western stream and return it gently.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "The Missing Sunday",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_missing_sunday"
+      }
+    },
+    "22e50760-efce-5251-a896-67d3190e1358": {
+      "folderId": "55ab572d-cfd7-5c95-8178-20862be50f35",
+      "id": "22e50760-efce-5251-a896-67d3190e1358",
+      "name": "Hot-Press Scrap Smelting",
+      "order": 280,
+      "technicalName": "Journal_note_proc_metal_efficient",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Hot-Press Scrap Smelting",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "note_proc_metal_efficient",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "notes",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Unlocks Processor Recipe: 1 Scrap Ore + 1 Wood -> 1 Metal Parts (8s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Field Note • Alternate Processor Recipe",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Found near mossy granite outcrops past the stream.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
     "23aba5f1-1b31-50d2-b5da-82b1596c120e": {
@@ -437,23 +585,30 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel already completed notice"
       }
     },
-    "2468cf7c-96a9-5598-9a50-062fa2f0f8a1": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "2468cf7c-96a9-5598-9a50-062fa2f0f8a1",
-      "name": "Dandeloon",
-      "order": 121,
-      "technicalName": "Journal_struct_dandeloon",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "250df1ff-5cc8-565b-9eec-4c44b351f76d": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "250df1ff-5cc8-565b-9eec-4c44b351f76d",
+      "name": "Bicycle",
+      "order": 228,
+      "technicalName": "Item_bicycle",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandeloon",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_dandeloon",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "The ultimate golden wish monument rising above the meadow—built from a billion wishes and every craft learned along the way.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "1,000 Wood, 40 Stone, 1,000,000,000 Dandelion Tufts, 4 Shrooms, 20 Metal Parts.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Monument • Endgame Wish",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Blueprint revealed after mastering the Mycelial Web.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "bicycle",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A breezy two-wheeler for swift meadow rides.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Bicycle"
+      }
+    },
+    "25342433-9cfe-5baa-bf01-b6843da67e67": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "25342433-9cfe-5baa-bf01-b6843da67e67",
+      "name": "Wish Shard",
+      "order": 255,
+      "technicalName": "Item_wish_shard",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "wish_shard",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A luminous crystal humming with meadow warmth.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Wish Shard"
       }
     },
     "263d0cb6-ba03-5dad-87f4-6cc6e5a34839": {
@@ -528,42 +683,17 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel unlocked-only notice"
       }
     },
-    "2c135edf-f019-5807-92fd-fa1540178b93": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "2c135edf-f019-5807-92fd-fa1540178b93",
-      "name": "4. Two Wheels in the Driveway",
-      "order": 130,
-      "technicalName": "Journal_mem_04",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "2b09dc92-17ad-56a5-9866-13f7e5e66dd1": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "2b09dc92-17ad-56a5-9866-13f7e5e66dd1",
+      "name": "Scrap Ore",
+      "order": 246,
+      "technicalName": "Item_scrap_ore",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "4. Two Wheels in the Driveway",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_04",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Dad jogging beside Vera's wobbly bicycle, promising he'll trade his car for two wheels too once the weather turns crisp.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +4 Inventory Slots & Metal Parts recipe.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Mid-Game Ring • Reward: +4 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Bucee's Store and experience Bucee's Car Sale.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+4 Inventory Slots"
-      }
-    },
-    "2c27a9bd-5124-541a-af50-c8982106c97d": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "2c27a9bd-5124-541a-af50-c8982106c97d",
-      "name": "Mushroom Mouse Hut",
-      "order": 113,
-      "technicalName": "Journal_struct_mushroom_mouse_hut",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Mushroom Mouse Hut",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_mushroom_mouse_hut",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A cozy red-capped miniature home that invites a Mouse Helper to live and work in your meadow.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 50 Shrooms.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Helper Housing",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build a Mushroom Mouse Hut using 50 Shrooms.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "scrap_ore",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Rough mineral chunks flecked with old metal.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Scrap Ore"
       }
     },
     "2d8e502a-3854-5898-968a-816c1b53f6f3": {
@@ -580,25 +710,6 @@
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "parents_absence"
       }
     },
-    "2e77f536-0f0e-5a8a-86ad-22a6c0caf611": {
-      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
-      "id": "2e77f536-0f0e-5a8a-86ad-22a6c0caf611",
-      "name": "Dandelion",
-      "order": 96,
-      "technicalName": "Journal_flora_dandelion",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_dandelion",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A sunny meadow flower whose soft tufts carry wishes on the breeze. Wild Dandelions always give their full yield—no wind can steal them away.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Inner Base Sanctuary (0–150 tile ring); regrows naturally after harvest.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Flora • Wild Wish Crop",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Plant or harvest a Dandelion in the Sanctuary Meadow.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
-      }
-    },
     "2ed5a7c2-d5ad-5484-912b-b84028baae34": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "2ed5a7c2-d5ad-5484-912b-b84028baae34",
@@ -612,17 +723,55 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium empty detail title"
       }
     },
-    "2f3a522f-d717-5c9b-b429-171cea333117": {
-      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
-      "id": "2f3a522f-d717-5c9b-b429-171cea333117",
-      "name": "UI_HERBARIUM_TAB_FLORA",
-      "order": 88,
-      "technicalName": "UI_HERBARIUM_TAB_FLORA",
-      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+    "2f61dee7-d5a7-53cc-b786-e13340608d01": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "2f61dee7-d5a7-53cc-b786-e13340608d01",
+      "name": "Kevin",
+      "order": 211,
+      "technicalName": "Kevin",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
       "values": {
-        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_FLORA",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Flora",
-        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Flora & Fauna tab"
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Kevin",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://assets/placeholders/tinkerer_portrait.png"
+      }
+    },
+    "301a00b7-a31f-50b3-ab0b-b8c7fc0240ae": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "301a00b7-a31f-50b3-ab0b-b8c7fc0240ae",
+      "name": "The Mycelial Web",
+      "order": 222,
+      "technicalName": "Quest_quest_mycelial_web",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Craft 3 Mycelial Relays and compress 10 Wish Blocks to link the outer meadow.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "The Mycelial Web",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_mycelial_web"
+      }
+    },
+    "3040a1bc-2a28-58e0-acac-c7a6043a2af4": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "3040a1bc-2a28-58e0-acac-c7a6043a2af4",
+      "name": "Stepping Stones",
+      "order": 247,
+      "technicalName": "Item_stepping_stones",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "stepping_stones",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Smooth flat stones for cozy meadow footpaths.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Stepping Stones"
+      }
+    },
+    "308108ab-ed33-5266-a5de-a7f83e439a1c": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "308108ab-ed33-5266-a5de-a7f83e439a1c",
+      "name": "Developer Duck",
+      "order": 233,
+      "technicalName": "Item_developer_duck",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "developer_duck",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A cheerful rubber duck that listens patiently to bugs.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Developer Duck"
       }
     },
     "30c804cc-ce4d-5c5b-8fb9-65f7b13e1901": {
@@ -652,6 +801,64 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "349f99bf-4038-5656-989f-2ef9b08adfc9": {
+      "folderId": "55ab572d-cfd7-5c95-8178-20862be50f35",
+      "id": "349f99bf-4038-5656-989f-2ef9b08adfc9",
+      "name": "Messages in the Tide",
+      "order": 283,
+      "technicalName": "Journal_note_tide_echoes",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Messages in the Tide",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "note_tide_echoes",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "notes",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Unlocks the Shoreline Echo keepsake display in the Mushroom Cottage.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Field Note • Shoreline Keepsake",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Walk along the outer eastern shoreline to spot a glowing bottle.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
+    "34d31ef6-b891-55d3-b652-af02a8b97ece": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "34d31ef6-b891-55d3-b652-af02a8b97ece",
+      "name": "Restful Cushion",
+      "order": 270,
+      "technicalName": "Buildable_restful_cushion",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Restful Cushion",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "restful_cushion",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "354b92ee-7206-5a87-935d-e44fc57b778c": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "354b92ee-7206-5a87-935d-e44fc57b778c",
+      "name": "Water Pump",
+      "order": 272,
+      "technicalName": "Buildable_water_pump",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Water Pump",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "water_pump",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "3706b9af-9683-5910-83b7-b590f6164074": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "3706b9af-9683-5910-83b7-b590f6164074",
+      "name": "Refactor Patch",
+      "order": 244,
+      "technicalName": "Item_refactor_patch",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "refactor_patch",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Bucee's neat stitched patch (+15% Processor speed).",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Refactor Patch"
+      }
+    },
     "37f5579f-b81f-516f-8300-57436c7eb938": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "37f5579f-b81f-516f-8300-57436c7eb938",
@@ -663,6 +870,25 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_CLAIM_CLAIMED",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Claimed (%s)",
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium claimed memory button format"
+      }
+    },
+    "382bbd6a-789f-5a45-b89d-54f3d5386b51": {
+      "folderId": "55ab572d-cfd7-5c95-8178-20862be50f35",
+      "id": "382bbd6a-789f-5a45-b89d-54f3d5386b51",
+      "name": "Blueprint: STUART",
+      "order": 278,
+      "technicalName": "Journal_note_stuart",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Blueprint: STUART",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "note_stuart",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "notes",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Unlocks STUART routing notes with the Tinkerer.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Field Note • Helper Logistics",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Tucked near the Mushroom Cottage workbench once the Tinkerer settles in.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
     "3b51782d-6871-5cfd-8676-db474b982264": {
@@ -690,6 +916,32 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "3dbb56fe-ccd3-538d-9b04-d86d8ddce345": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "3dbb56fe-ccd3-538d-9b04-d86d8ddce345",
+      "name": "BOB Unit",
+      "order": 229,
+      "technicalName": "Item_bob_unit",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "bob_unit",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Breaker of Buildings—a helpful little harvester robot.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "BOB Unit"
+      }
+    },
+    "3e445ffe-d6af-5fc7-b2c2-f3eeeb010e11": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "3e445ffe-d6af-5fc7-b2c2-f3eeeb010e11",
+      "name": "Welcome Crib",
+      "order": 273,
+      "technicalName": "Buildable_welcome_crib",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Welcome Crib",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "welcome_crib",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
     "3ef4602b-ab0d-5f98-8587-b9ec97ffa414": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "3ef4602b-ab0d-5f98-8587-b9ec97ffa414",
@@ -701,6 +953,19 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_COMPLETE_FAILED",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Could not complete the quest.",
         "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel generic failure notice"
+      }
+    },
+    "3f459804-50bf-570c-89c1-10954451db88": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "3f459804-50bf-570c-89c1-10954451db88",
+      "name": "Dandelion Seedbed",
+      "order": 259,
+      "technicalName": "Buildable_dandelion_seedbed",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Dandelion Seedbed",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "dandelion_seedbed",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
     "407c09b3-bd0f-557f-beed-8f0551f0e38c": {
@@ -729,25 +994,6 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
-    "42925776-7c41-5d11-af6b-3a0a383ec785": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "42925776-7c41-5d11-af6b-3a0a383ec785",
-      "name": "Fabricator",
-      "order": 117,
-      "technicalName": "Journal_struct_fabricator",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Fabricator",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_fabricator",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "An advanced crafting bench for brewing Dandelion Infusion Tea, forging the Willow Wrench, and assembling late-game parts.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 100 Wood, 20 Stone, 600 Dandelion Tufts, 20 Acorns.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Advanced Crafting",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Unlocked in Phase 3 after Bucee's Store is running.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
-      }
-    },
     "42dc578e-2142-55d4-8db1-b58af041061b": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "42dc578e-2142-55d4-8db1-b58af041061b",
@@ -771,6 +1017,19 @@
       "values": {
         "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "???",
         "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/player_portrait.tres"
+      }
+    },
+    "447a3cfa-d9d7-5583-9956-a1cb834b0d50": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "447a3cfa-d9d7-5583-9956-a1cb834b0d50",
+      "name": "Geode Node",
+      "order": 265,
+      "technicalName": "Buildable_geode_node",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Geode Node",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "geode_node",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
     "44ef5417-9937-5774-b401-8d7626a75e4c": {
@@ -799,6 +1058,18 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings V-Sync label"
       }
     },
+    "47e4bdca-9d44-511e-806f-7e8b0c001336": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "47e4bdca-9d44-511e-806f-7e8b0c001336",
+      "name": "Elias",
+      "order": 212,
+      "technicalName": "Elias",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Elias",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://assets/placeholders/elias_portrait.png"
+      }
+    },
     "4af0971d-8835-50f2-9c4f-c286fbd1f425": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4af0971d-8835-50f2-9c4f-c286fbd1f425",
@@ -810,6 +1081,19 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_SELECT_DESC",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Turn to any pressed page on the left to read its notes.",
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium empty detail prompt"
+      }
+    },
+    "4c5ecaa0-0b58-50b4-b220-b7465ab71f14": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "4c5ecaa0-0b58-50b4-b220-b7465ab71f14",
+      "name": "UI_HERBARIUM_TAB_NOTES",
+      "order": 207,
+      "technicalName": "UI_HERBARIUM_TAB_NOTES",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_NOTES",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Field Notes",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Field Notes bookmark tab label"
       }
     },
     "4cb57150-eaac-50c0-9d50-98f440d66220": {
@@ -890,6 +1174,18 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager controls help text"
       }
     },
+    "4efe29f6-9401-599a-abaa-b83c8501cf21": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "4efe29f6-9401-599a-abaa-b83c8501cf21",
+      "name": "Vera",
+      "order": 208,
+      "technicalName": "Vera",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Vera",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/player_portrait.tres"
+      }
+    },
     "4fbd70cb-2e6b-51f3-bc32-e4fab540b916": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "4fbd70cb-2e6b-51f3-bc32-e4fab540b916",
@@ -916,23 +1212,17 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
-    "50f78402-7b83-5df4-a418-d9181f52feec": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "50f78402-7b83-5df4-a418-d9181f52feec",
-      "name": "8. Little Fingers",
-      "order": 134,
-      "technicalName": "Journal_mem_08",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "51bda962-42e5-5723-8b7a-247516e218b7": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "51bda962-42e5-5723-8b7a-247516e218b7",
+      "name": "Developer Duck",
+      "order": 261,
+      "technicalName": "Buildable_developer_duck",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "8. Little Fingers",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_08",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: A tiny, impossibly warm hand curling tightly around Vera's thumb on a crisp Hallow's Eve morning.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & +10% Sibling EXP.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Elias's Playground • Reward: +2 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Welcome Elias at the first Hallow's Eve event.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Developer Duck",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "developer_duck",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
     "53a51661-d1ac-5bb4-bc80-0d88084fd8be": {
@@ -946,6 +1236,19 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_TASKBOARD_TITLE",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Cottage Taskboard",
         "ff292839-5fb1-59ea-8c51-267993068623": "Cottage taskboard panel header"
+      }
+    },
+    "545abcfc-8ec1-53cd-b453-28aff37e4c8c": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "545abcfc-8ec1-53cd-b453-28aff37e4c8c",
+      "name": "Mushroom Stool",
+      "order": 267,
+      "technicalName": "Buildable_mushroom_stool",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Mushroom Stool",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "mushroom_stool",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
     "54b5805b-9ebb-57a6-9ee5-d8106436e437": {
@@ -975,23 +1278,30 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Settings key rebinding instruction"
       }
     },
-    "581be18e-1f6a-5d5e-aec0-be62bc51eb1b": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "581be18e-1f6a-5d5e-aec0-be62bc51eb1b",
-      "name": "Dandelion Fiber",
-      "order": 106,
-      "technicalName": "Journal_mat_dandelion_fiber",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "588c0171-bcc8-5823-b1a8-46d48683c250": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "588c0171-bcc8-5823-b1a8-46d48683c250",
+      "name": "Welcome Crib",
+      "order": 250,
+      "technicalName": "Item_welcome_crib",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion Fiber",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_dandelion_fiber",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Silky, resilient thread spun from Dandelion Tufts. Used to weave Water Pumps, Fungal Aqueducts, and cozy Mouse Helper gear.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Processor: 10 Dandelion Tufts (5s).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Crafted • Processor (10 Tufts → 1)",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Crafted in a Processor from 10 Dandelion Tufts.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "welcome_crib",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A cozy wooden crib waiting for someone very small.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Welcome Crib"
+      }
+    },
+    "59c7256a-8e92-531d-8d68-2ac332d882e5": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "59c7256a-8e92-531d-8d68-2ac332d882e5",
+      "name": "Super Wish Nectar",
+      "order": 249,
+      "technicalName": "Item_super_wish_nectar",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "super_wish_nectar",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Radiant nectar for instant maturity and peak harvests.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Super Wish Nectar"
       }
     },
     "5b0b00ad-c3f9-589c-95d2-4b6d7d3df843": {
@@ -1020,23 +1330,30 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Memories detail section header"
       }
     },
-    "5e18c680-15b5-5a8a-b428-07e5d2b22775": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "5e18c680-15b5-5a8a-b428-07e5d2b22775",
-      "name": "3. Click-Clack Keyboard",
-      "order": 129,
-      "technicalName": "Journal_mem_03",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "5d77c883-bcfc-5f6e-822e-c0a31c8040d5": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "5d77c883-bcfc-5f6e-822e-c0a31c8040d5",
+      "name": "Willow Wrench",
+      "order": 251,
+      "technicalName": "Item_willow_wrench",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "3. Click-Clack Keyboard",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_03",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Soft, rhythmic typing from a laptop beside the chair—Dad working late in a quiet room so he doesn't have to leave.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Dandelion Fiber recipe.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Workshop Basics • Reward: +2 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Processor, Stone, and welcome Bucee to the meadow.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+        "1299f46d-fe28-5693-9250-f89868c5567f": "willow_wrench",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A sturdy wrench wrapped in supple willow leaves.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Willow Wrench"
+      }
+    },
+    "60b81b27-34c2-5fc3-9ccb-ea861bbb319b": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "60b81b27-34c2-5fc3-9ccb-ea861bbb319b",
+      "name": "Out Beyond the Stream",
+      "order": 223,
+      "technicalName": "Quest_quest_out_beyond_stream",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Cross past the stream and mine mossy granite to bring back Scrap Ore.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Out Beyond the Stream",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_out_beyond_stream"
       }
     },
     "60d07fd5-4277-5724-a62f-abbffc0466b5": {
@@ -1049,6 +1366,19 @@
       "values": {
         "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Bucee",
         "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/bucee_portrait.tres"
+      }
+    },
+    "61fdfe8e-57cd-5c74-95b5-6a9e92106f74": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "61fdfe8e-57cd-5c74-95b5-6a9e92106f74",
+      "name": "Dandeloon",
+      "order": 260,
+      "technicalName": "Buildable_dandeloon",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Dandeloon",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "dandeloon",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
     "62bfcbf0-e1e9-594b-8060-af09f9c78164": {
@@ -1090,25 +1420,6 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager assigned outputs counter"
       }
     },
-    "66fca8b2-fa4e-59f8-a381-7311d2d749f9": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "66fca8b2-fa4e-59f8-a381-7311d2d749f9",
-      "name": "2. Warm Tea & Bandages",
-      "order": 128,
-      "technicalName": "Journal_mem_02",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "2. Warm Tea & Bandages",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_02",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: The clean scent of lavender soap, a smoothed quilt tucked around Vera's shoulders, and Glider humming softly while measuring out warm tea.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Mouse Helper Auto-Fertilize.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Cozy Remedies • Reward: +2 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Glider, Mouse Helper, Mushroom Mouse Hut, and Barrel.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
-      }
-    },
     "69c4ff6f-47a7-5ce1-b83b-628498e5df6d": {
       "folderId": "050f07b1-0330-5be0-8f9d-14748d5df51d",
       "id": "69c4ff6f-47a7-5ce1-b83b-628498e5df6d",
@@ -1120,11 +1431,11 @@
         "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
         "2ac293c6-121c-5876-b30f-f79766b74e34": "The Tinkerer",
         "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "npc_kevin",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "The resident inventor working six steps beneath the Mushroom Cottage. Crafts global Mouse Helper upgrades, Spore-Pouch Logistics, and player augments.",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A quiet, almost translucent elder working six steps beneath the Mushroom Cottage. Soft-spoken and endlessly patient, he tends Mouse Helper upgrades, Spore-Pouch Logistics, and delicate workshop plans.",
         "b575edbe-15e8-5530-8879-32111cd30e88": "people",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Cottage Basement Workshop.",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Cottage Basement Workshop (Day 11+).",
         "c7f10830-1054-5596-aae5-69cd8c40ec61": "Basement Tinkerer • Cottage Basement",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Descend six steps through the interior door in the Mushroom Cottage.",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Read the folded note inside the Mushroom Cottage; the basement opens on Day 11.",
         "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
@@ -1193,25 +1504,6 @@
         "d3ddee2e-71ee-5992-a6e5-5476ad457bbd": "Hint"
       }
     },
-    "70e0c772-64ee-5c3a-a07d-0aa992d84701": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "70e0c772-64ee-5c3a-a07d-0aa992d84701",
-      "name": "Wood",
-      "order": 103,
-      "technicalName": "Journal_mat_wood",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Wood",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_wood",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Clean-grained meadow timber cut from mature trees. Forms the backbone of Barrels, cottages, and workshops.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Mature Trees (3 Wood per tree); can be transmuted into Acorns in a Processor.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Timber",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Chop a mature Meadow Oak Tree.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
-      }
-    },
     "74285039-5f39-54e9-b750-ad5656ee93c2": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "74285039-5f39-54e9-b750-ad5656ee93c2",
@@ -1264,6 +1556,25 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium right-page chapter header format"
       }
     },
+    "770b3df0-38b0-56bb-b72b-ec53a77b5293": {
+      "folderId": "55ab572d-cfd7-5c95-8178-20862be50f35",
+      "id": "770b3df0-38b0-56bb-b72b-ec53a77b5293",
+      "name": "Dad's Devlog",
+      "order": 282,
+      "technicalName": "Journal_note_dads_devlog",
+      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+      "values": {
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dad's Devlog",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "note_dads_devlog",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "notes",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Part of the Dad's Devlog side arc.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Field Note • Warm Side-Note",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discoverable around the meadow after Bucee opens shop.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+      }
+    },
     "776226e8-038d-51c5-8b25-b169b1037590": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "776226e8-038d-51c5-8b25-b169b1037590",
@@ -1275,6 +1586,44 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_CALENDAR_IN_DAYS",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "in %d days",
         "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel event timing: N days away"
+      }
+    },
+    "78cbc56b-1bec-5a52-904d-58a13bbbd7aa": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "78cbc56b-1bec-5a52-904d-58a13bbbd7aa",
+      "name": "Barnaby",
+      "order": 213,
+      "technicalName": "Barnaby",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Barnaby",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://assets/placeholders/barnaby_portrait.png"
+      }
+    },
+    "7994212c-6c27-57b6-8a2d-a426bffb8a99": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "7994212c-6c27-57b6-8a2d-a426bffb8a99",
+      "name": "Constructing the Dandeloon",
+      "order": 217,
+      "technicalName": "Quest_quest_construct_dandeloon",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Build the Dandeloon monument (1,000 Wood, 40 Stone, 1,000,000,000 Dandelion Tufts, 4 Shrooms, 20 Metal Parts).",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Constructing the Dandeloon",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_construct_dandeloon"
+      }
+    },
+    "79ad5682-b656-56f5-8a50-d812db8e763b": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "79ad5682-b656-56f5-8a50-d812db8e763b",
+      "name": "Chamomile-Dandelion Tea",
+      "order": 230,
+      "technicalName": "Item_chamomile_dandelion_tea",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "chamomile_dandelion_tea",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A gentle bedtime blend made with Echo Petals.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Chamomile-Dandelion Tea"
       }
     },
     "79b256f2-e775-5de8-a8d3-259eb81ab65a": {
@@ -1304,23 +1653,37 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel locked/unavailable notice"
       }
     },
-    "7c9dd6c8-293f-5c55-abb2-e3968706881a": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "7c9dd6c8-293f-5c55-abb2-e3968706881a",
-      "name": "7. A Tiny Moon in a Snowglobe",
-      "order": 133,
-      "technicalName": "Journal_mem_07",
+    "7b599c26-23bb-5766-a3e2-d3801ab305ad": {
+      "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
+      "id": "7b599c26-23bb-5766-a3e2-d3801ab305ad",
+      "name": "The Tinkerer Arrives",
+      "order": 284,
+      "technicalName": "Event_tinkerer_unlock",
+      "templateId": "77da0f7a-28c4-5e61-bf7e-04a6ec47b0bf",
+      "values": {
+        "33b30c67-0c34-5753-a8b2-24acc6095dd8": "A curious visitor sets up a workshop beneath the Mushroom Cottage.",
+        "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "milestone",
+        "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "The Tinkerer Arrives",
+        "f3b42666-e128-5dac-b90d-4f5efa532d9b": "tinkerer_unlock"
+      }
+    },
+    "7b64baba-f3c0-50ca-a787-f6ea7ba1e0d4": {
+      "folderId": "55ab572d-cfd7-5c95-8178-20862be50f35",
+      "id": "7b64baba-f3c0-50ca-a787-f6ea7ba1e0d4",
+      "name": "Blueprint: BOB",
+      "order": 277,
+      "technicalName": "Journal_note_bob",
       "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "Memory Echo: A tiny inked baby footprint taped right beside the old ultrasound photo—the crescent moon finally came home.",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "7. A Tiny Moon in a Snowglobe",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_07",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: A fuzzy black-and-white ultrasound photo taped beside the bed—like a tiny crescent moon tucked inside a snowglobe.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Wish Lantern decor.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Shoreline Echoes • Reward: +2 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Echo Petals and place Wish Lanterns along the eastern shore.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
+        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Blueprint: BOB",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "note_bob",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "notes",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Unlocks the BOB Harvester recipe at the Fabricator and BOB blueprint.",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Field Note • Automated Harvester",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Find this note while exploring the Outer Wilderness or chatting with the Tinkerer.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
     "7d1591fc-ef63-5605-a1ac-560bd8fd88ff": {
@@ -1375,6 +1738,19 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium empty search results text"
       }
     },
+    "7ed5d48b-5014-5bd4-9746-9caf6637a436": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "7ed5d48b-5014-5bd4-9746-9caf6637a436",
+      "name": "Wooden Fence",
+      "order": 276,
+      "technicalName": "Buildable_wooden_fence",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Wooden Fence",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "wooden_fence",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
     "8025b73d-a7e4-5f05-85e6-35ac1f93436b": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "8025b73d-a7e4-5f05-85e6-35ac1f93436b",
@@ -1414,6 +1790,19 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium fallback undiscovered hint"
       }
     },
+    "8105bf05-17d1-5873-ac58-16b7fa3b893c": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "8105bf05-17d1-5873-ac58-16b7fa3b893c",
+      "name": "Mouse Scarf",
+      "order": 238,
+      "technicalName": "Item_mouse_scarf",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "mouse_scarf",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A soft knitted scarf to keep Mouse Helpers cozy.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Mouse Scarf"
+      }
+    },
     "81fcd54c-54b4-5d4f-8fe8-b33d45effbf5": {
       "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
       "id": "81fcd54c-54b4-5d4f-8fe8-b33d45effbf5",
@@ -1426,6 +1815,18 @@
         "3c83b7aa-2207-54fc-ba26-02d7b32c3576": "holiday",
         "ed6b1f4a-8a04-5600-9de4-080f10f431f9": "Harvest Opening",
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "harvest_opening"
+      }
+    },
+    "825df349-6729-5c8f-a795-b3a4ff16d92a": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "825df349-6729-5c8f-a795-b3a4ff16d92a",
+      "name": "A Folded Note",
+      "order": 285,
+      "technicalName": "FoldedNote",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "A Folded Note",
+        "e4172de4-dd04-585a-8072-be6595673266": ""
       }
     },
     "82889033-5fe4-5810-9103-4a7c7b7fd8fb": {
@@ -1467,6 +1868,19 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Bucee's Store currency balance format"
       }
     },
+    "86fa3657-5652-5133-b711-d294c7488859": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "86fa3657-5652-5133-b711-d294c7488859",
+      "name": "Echo Petals",
+      "order": 234,
+      "technicalName": "Item_echo_petals",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "echo_petals",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Soft petals gathered where shoreline whispers linger.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Echo Petals"
+      }
+    },
     "879c151f-3435-5e95-818e-0494e8f86868": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "879c151f-3435-5e95-818e-0494e8f86868",
@@ -1478,6 +1892,19 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_TASKBOARD_DONE_PREFIX",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "[Done] ",
         "ff292839-5fb1-59ea-8c51-267993068623": "Taskboard completed quest title prefix"
+      }
+    },
+    "87b3a6d4-85b3-50a8-b946-0607dd2bd7e8": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "87b3a6d4-85b3-50a8-b946-0607dd2bd7e8",
+      "name": "Plumbing the Dream",
+      "order": 224,
+      "technicalName": "Quest_quest_plumbing_the_dream",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Craft a Willow Wrench and connect a Water Pump with a Fungal Aqueduct.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Plumbing the Dream",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_plumbing_the_dream"
       }
     },
     "88908c90-733d-5247-a3ca-8c998493cee2": {
@@ -1532,23 +1959,30 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Calendar panel event timing: tomorrow"
       }
     },
-    "8e13c18e-5a84-5485-883c-7806511d5422": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "8e13c18e-5a84-5485-883c-7806511d5422",
-      "name": "Stone",
-      "order": 105,
-      "technicalName": "Journal_mat_stone",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "8d4c5cb6-3cdc-5ca3-b687-80ee6fc2ea21": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "8d4c5cb6-3cdc-5ca3-b687-80ee6fc2ea21",
+      "name": "Mycelial Relay",
+      "order": 240,
+      "technicalName": "Item_mycelial_relay",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Stone",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_stone",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Solid meadow stone quarried from outcrops and boulders. Needed for Processors, Fabricators, and sturdy foundations.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Stone Deposits, Mossy Granite (150–400 ring), and Geodes (400+ ring).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Mineral",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Mine a Stone Deposit in the meadow.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "mycelial_relay",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A glowing relay linking barrels across the island.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Mycelial Relay"
+      }
+    },
+    "8d53d517-8a8f-5693-9c85-0ce8552e913c": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "8d53d517-8a8f-5693-9c85-0ce8552e913c",
+      "name": "Big Sister Prep",
+      "order": 216,
+      "technicalName": "Quest_quest_big_sister_prep",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Craft and place a Welcome Crib to get ready for a tiny new visitor.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Big Sister Prep",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_big_sister_prep"
       }
     },
     "8edbdbbc-83d2-57ba-a175-62f396ae19a7": {
@@ -1577,23 +2011,29 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Dialog Cancel button"
       }
     },
-    "93564f57-0990-500d-8184-c39562b17a4b": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "93564f57-0990-500d-8184-c39562b17a4b",
-      "name": "Dandelion Infusion Tea",
-      "order": 109,
-      "technicalName": "Journal_mat_infusion_tea",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "90233606-99f8-5201-b373-5f3da80322e0": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "90233606-99f8-5201-b373-5f3da80322e0",
+      "name": "Roots Run Deeper",
+      "order": 225,
+      "technicalName": "Quest_quest_roots_run_deeper",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion Infusion Tea",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_infusion_tea",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A warm, golden mug that grants +50% movement speed and 2× manual pickup radius for a full day (lasts 2× longer in Winter).",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Fabricator: 20 Dandelion Tufts + 1 Shroom + 1 Acorn (20s).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Consumable • Fabricator",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Brewed in a Fabricator from 20 Dandelion Tufts, 1 Shroom, and 1 Acorn.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Tend 4 Dandelion Seedbeds and prepare Dandelion Fiber and Wish Fertilizer.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Roots Run Deeper",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_roots_run_deeper"
+      }
+    },
+    "91a9b9be-8fcf-54e3-aae8-77b81cceff55": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "91a9b9be-8fcf-54e3-aae8-77b81cceff55",
+      "name": "??? (The Tinkerer)",
+      "order": 210,
+      "technicalName": "TinkererUnknown",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "???",
+        "e4172de4-dd04-585a-8072-be6595673266": "res://assets/placeholders/tinkerer_portrait.png"
       }
     },
     "945ccfbf-abea-5f6e-be79-098c3694ac8a": {
@@ -1607,25 +2047,6 @@
         "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Stone Deposit",
         "b7ce805b-794f-550d-a6d3-33e300679766": "stone_deposit",
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
-      }
-    },
-    "947f06f5-0f40-57d4-b6f1-19306bca75e3": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "947f06f5-0f40-57d4-b6f1-19306bca75e3",
-      "name": "Processor",
-      "order": 115,
-      "technicalName": "Journal_struct_processor",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Processor",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_processor",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A humming workshop station that transmutes raw materials and refines Dandelion Tufts into Fiber, Fertilizer, and Wish Blocks.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 40 Wood, 10 Stone, 200 Dandelion Tufts.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Refining Station",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Unlocked after completing Q4: The Mushroom Cottage.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
     "978c2617-8f2b-522f-b5aa-376c864b41e5": {
@@ -1642,23 +2063,30 @@
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "remembrance_day"
       }
     },
-    "9bf24eae-3b58-5d63-b3cd-d5017716f199": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "9bf24eae-3b58-5d63-b3cd-d5017716f199",
-      "name": "Dandelion Tuft",
-      "order": 101,
-      "technicalName": "Journal_mat_dandelion_tuft",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "97c171f4-2f9f-588f-bf7f-689cc908ec04": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "97c171f4-2f9f-588f-bf7f-689cc908ec04",
+      "name": "Park Bench",
+      "order": 269,
+      "technicalName": "Buildable_park_bench",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion Tuft",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_dandelion_tuft",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A weightless puff of golden wishes. The heart of Vera's meadow—used to build, trade, and fuel every grand contraption.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Harvested from Dandelions and Dandelion Seedbeds.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Wish Currency",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Harvest a Dandelion or accept Glider's welcome gift.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Park Bench",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "park_bench",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
+    "9a7a66b3-8b6d-5ab6-9ad4-6121df6446b4": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "9a7a66b3-8b6d-5ab6-9ad4-6121df6446b4",
+      "name": "UI_HERBARIUM_NO_MEMORIES",
+      "order": 286,
+      "technicalName": "UI_HERBARIUM_NO_MEMORIES",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_NO_MEMORIES",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "No memories yet.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium empty memories tab text"
       }
     },
     "9ed4d9e9-9ef1-595d-95f9-516e2acbdcd2": {
@@ -1674,25 +2102,6 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Taskboard active quests section header"
       }
     },
-    "9ef9ead7-f997-5243-88b5-2fea28f9c4ec": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "9ef9ead7-f997-5243-88b5-2fea28f9c4ec",
-      "name": "Shroom",
-      "order": 102,
-      "technicalName": "Journal_mat_shroom",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Shroom",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_shroom",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A freshly picked Shroom with a spongy cap—essential for constructing Mushroom Mouse Huts, the Mushroom Cottage, and Wish Fertilizer.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Harvested from Wild Shrooms.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Fungal Resource",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Harvest Wild Shrooms or complete Q1: Getting Started.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
-      }
-    },
     "a0e894a7-4765-5fc6-89f5-4264ddb884fa": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "a0e894a7-4765-5fc6-89f5-4264ddb884fa",
@@ -1706,23 +2115,29 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium footer progress format"
       }
     },
-    "a3b6378c-f5e4-5581-9d28-b420e1e86bcc": {
-      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
-      "id": "a3b6378c-f5e4-5581-9d28-b420e1e86bcc",
-      "name": "Mouse Helper",
-      "order": 99,
-      "technicalName": "Journal_flora_mouse_helper",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "a3d05d12-084d-5791-b357-f5b880436241": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "a3d05d12-084d-5791-b357-f5b880436241",
+      "name": "Paper Crown",
+      "order": 242,
+      "technicalName": "Item_paper_crown",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Mouse Helper",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_mouse_helper",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "An earnest, all-purpose helper who harvests crops, gathers timber and stone, feeds Processors, and hauls goods into Barrels before resting in a Mushroom Mouse Hut.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Lives in Mushroom Mouse Huts; upgrades apply globally to all helpers.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Fauna • Generalist Companion",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build a Mushroom Mouse Hut (50 Shrooms) to invite your first helper.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "paper_crown",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A bright folded crown from Elias (bonus sibling EXP).",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Paper Crown"
+      }
+    },
+    "a547bb88-860f-547b-801d-b73c81763c50": {
+      "folderId": "df7ea1ef-ff70-5bb0-838a-01c16e82ad2a",
+      "id": "a547bb88-860f-547b-801d-b73c81763c50",
+      "name": "Echo",
+      "order": 215,
+      "technicalName": "Echo",
+      "templateId": "7afad206-fe53-5829-9cdd-61f2a0aceacb",
+      "values": {
+        "943b9f7a-ae2f-5dfe-9e72-93524eee1cd0": "Echo",
+        "e4172de4-dd04-585a-8072-be6595673266": ""
       }
     },
     "a5baccec-302e-5070-ad57-005e12173947": {
@@ -1788,6 +2203,19 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_RAT_SOURCES",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Sources: %d / %d",
         "ff292839-5fb1-59ea-8c51-267993068623": "Rat manager assigned sources counter"
+      }
+    },
+    "a9120311-de8f-5896-9380-4e45d4db5b30": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "a9120311-de8f-5896-9380-4e45d4db5b30",
+      "name": "The Tinkerer Below",
+      "order": 227,
+      "technicalName": "Quest_quest_the_tinkerer",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Descend six steps into the Cottage Basement and meet the Tinkerer.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "The Tinkerer Below",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_the_tinkerer"
       }
     },
     "acc75659-46c3-56f2-82e9-fa90f1812f79": {
@@ -1902,6 +2330,19 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Delete world confirmation Delete button"
       }
     },
+    "b6ec5a12-bdbc-53e6-84b8-96620ff57958": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "b6ec5a12-bdbc-53e6-84b8-96620ff57958",
+      "name": "Mossy Granite",
+      "order": 266,
+      "technicalName": "Buildable_mossy_granite",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Mossy Granite",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "mossy_granite",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
     "b8054adb-4358-5f31-b9a7-2f394ff81419": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "b8054adb-4358-5f31-b9a7-2f394ff81419",
@@ -1928,23 +2369,30 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium live schedule for Bucee before car sale"
       }
     },
-    "b922cde0-de0f-5e5f-b020-0adecbd5a6e2": {
-      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
-      "id": "b922cde0-de0f-5e5f-b020-0adecbd5a6e2",
-      "name": "Echo Petals",
-      "order": 100,
-      "technicalName": "Journal_flora_echo_petals",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "b8b8dafd-c41d-5123-b614-2ecbb7a0ee7d": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "b8b8dafd-c41d-5123-b614-2ecbb7a0ee7d",
+      "name": "Dad's Devlog",
+      "order": 218,
+      "technicalName": "Quest_quest_dads_devlog",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Echo Petals",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_echo_petals",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Luminous petals that drift on Summer Firefly Evenings and along the quiet eastern shoreline, carrying faint warmth from beyond the dream.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Summer Firefly Evenings & Eastern Shoreline.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Flora • Rare Phenomenon",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Rumored to drift on Summer evenings and near the eastern shore.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Brew a warm cup of Dandelion Infusion Tea and check in with Bucee about the hidden notes.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Dad's Devlog",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_dads_devlog"
+      }
+    },
+    "b96b7471-f968-5f1a-897a-0fc3a17a78bd": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "b96b7471-f968-5f1a-897a-0fc3a17a78bd",
+      "name": "Wooden Fence",
+      "order": 257,
+      "technicalName": "Item_wooden_fence",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "wooden_fence",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A low timber rail for tidying garden borders.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Wooden Fence"
       }
     },
     "ba91475a-b876-505a-81cc-5c86f7d2bdca": {
@@ -1973,23 +2421,17 @@
         "bc8f7254-b028-5642-9d01-e7291db25108": "Stone"
       }
     },
-    "beed0344-0c77-5425-9b7d-bcd3b2317c9b": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "beed0344-0c77-5425-9b7d-bcd3b2317c9b",
-      "name": "Water Pump & Fungal Aqueduct",
-      "order": 119,
-      "technicalName": "Journal_struct_water_pump",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "c076c8c7-1042-5637-ae3f-81396404cfff": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "c076c8c7-1042-5637-ae3f-81396404cfff",
+      "name": "Stethoscope Charm",
+      "order": 248,
+      "technicalName": "Item_stethoscope_charm",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Water Pump & Fungal Aqueduct",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_water_pump",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Place a Water Pump beside any stream, pond, or river and link Fungal Aqueducts up to 30 tiles underground to keep Tier III Seedbeds continuously hydrated.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Pump: 20 Wood, 10 Stone, 5 Dandelion Fiber. Aqueduct: 2 Fiber/segment.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Hydration • Simple Binary Flow",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Unlocked as you expand toward the western stream and pond clusters.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "stethoscope_charm",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Glider's misplaced silver charm, lost near the stream.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Stethoscope Charm"
       }
     },
     "c0a11237-3534-5546-b017-dab81dcad52d": {
@@ -2003,6 +2445,19 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_QUEST_INVENTORY_FULL",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Make room in your inventory to claim rewards.",
         "ff292839-5fb1-59ea-8c51-267993068623": "Quest deposit panel inventory full warning"
+      }
+    },
+    "c22195b4-5600-5334-aa8c-e5cb9e7a12bc": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "c22195b4-5600-5334-aa8c-e5cb9e7a12bc",
+      "name": "Fabricator",
+      "order": 262,
+      "technicalName": "Buildable_fabricator",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Fabricator",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "fabricator",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
     "c358a79f-5d62-54d7-b671-836635a48150": {
@@ -2031,6 +2486,19 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
+    "c5cc7e1a-d3b5-5e83-ad80-edfff1c04f62": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "c5cc7e1a-d3b5-5e83-ad80-edfff1c04f62",
+      "name": "Mycelial Relay",
+      "order": 268,
+      "technicalName": "Buildable_mycelial_relay",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
+      "values": {
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Mycelial Relay",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "mycelial_relay",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
+      }
+    },
     "c5d6425d-025f-5852-ba9d-0399965120f2": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "c5d6425d-025f-5852-ba9d-0399965120f2",
@@ -2042,6 +2510,19 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_CLAIM_LOCKED",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Locked (%s)",
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium locked memory button format"
+      }
+    },
+    "c7b21421-0406-5501-8c21-23aecaecd5b9": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "c7b21421-0406-5501-8c21-23aecaecd5b9",
+      "name": "Wooden Chess Set",
+      "order": 256,
+      "technicalName": "Item_wooden_chess_set",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "wooden_chess_set",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A hand-carved board for Companion Chess with Elias.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Wooden Chess Set"
       }
     },
     "c7f9e493-a8a8-52ec-b2a0-e0ca418807bd": {
@@ -2057,6 +2538,19 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "New world dialog prompt"
       }
     },
+    "ca23f12f-0cc8-5870-8bc7-3aaf7dacd139": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "ca23f12f-0cc8-5870-8bc7-3aaf7dacd139",
+      "name": "The Fabricator",
+      "order": 226,
+      "technicalName": "Quest_quest_the_fabricator",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
+      "values": {
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Build a Fabricator to craft teas, tools, and advanced meadow gear (100 Wood, 20 Stone, 600 Dandelion Tufts, 20 Acorns).",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "The Fabricator",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_the_fabricator"
+      }
+    },
     "cb76fd1e-6346-5078-ba62-81674bbf05bf": {
       "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
       "id": "cb76fd1e-6346-5078-ba62-81674bbf05bf",
@@ -2070,17 +2564,17 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
-    "cd9f5ada-1edc-574b-9fcd-e8fe6c71d367": {
-      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
-      "id": "cd9f5ada-1edc-574b-9fcd-e8fe6c71d367",
-      "name": "UI_HERBARIUM_TAB_MATERIALS",
-      "order": 89,
-      "technicalName": "UI_HERBARIUM_TAB_MATERIALS",
-      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+    "cd1655b6-edf6-5a10-9087-d3c2c73bf8ab": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "cd1655b6-edf6-5a10-9087-d3c2c73bf8ab",
+      "name": "Mouse Hat",
+      "order": 237,
+      "technicalName": "Item_mouse_hat",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_MATERIALS",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Materials",
-        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Materials & Crafts tab"
+        "1299f46d-fe28-5693-9250-f89868c5567f": "mouse_hat",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A tiny acorn-cap hat requested by The Mouse Union.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Mouse Hat"
       }
     },
     "cddf91ac-35b1-567c-bb05-92932ee706c2": {
@@ -2096,25 +2590,6 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Generic panel Close button"
       }
     },
-    "d101cc48-a631-54b1-a634-5e1f7a7e858f": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "d101cc48-a631-54b1-a634-5e1f7a7e858f",
-      "name": "Barrel",
-      "order": 114,
-      "technicalName": "Journal_struct_barrel",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Barrel",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_barrel",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A sturdy oak storage barrel accessible by both Vera and her Mouse Helpers for organizing harvests and materials.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 20 Wood.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Storage Container",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build a Barrel using 20 Wood.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
-      }
-    },
     "d399b382-aab6-514b-a5b4-935309be4d67": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "d399b382-aab6-514b-a5b4-935309be4d67",
@@ -2128,23 +2603,30 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Glider schedule label when no cottage is built"
       }
     },
-    "d489c244-159c-5568-96b1-0a8f7ba69110": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "d489c244-159c-5568-96b1-0a8f7ba69110",
-      "name": "5. Rain on the Windowpane",
-      "order": 131,
-      "technicalName": "Journal_mem_05",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "d45ff774-d8b4-5e49-bf76-cd8d5161ecb7": {
+      "folderId": "375b81ca-fe7c-5c6c-99e5-ce255d256851",
+      "id": "d45ff774-d8b4-5e49-bf76-cd8d5161ecb7",
+      "name": "Lanterns on the Shore",
+      "order": 219,
+      "technicalName": "Quest_quest_lanterns_on_shore",
+      "templateId": "a8f6a51c-a6d3-5133-aa7b-dbf8370f706c",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "5. Rain on the Windowpane",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_05",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Gentle raindrops tapping against glass, blending into the steady, reassuring rhythm of a quiet room.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +4 Inventory Slots & Spore-Pouch Logistics.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Subsurface Flow • Reward: +4 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Dandelion Seedbed, Water Pump, and Willow Wrench.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+4 Inventory Slots"
+        "71a6d191-bfd3-5831-a925-046413836ebc": "Place 3 Wish Lanterns near the eastern shore and gather 5 Echo Petals.",
+        "adf77ff7-24c1-5cad-871e-2570c52fe206": "Lanterns on the Shore",
+        "e4eafc0f-fa21-5c4b-a69e-20c7cfdf1c01": "quest_lanterns_on_shore"
+      }
+    },
+    "d460a44c-e320-54b8-910f-56cbadc96acf": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "d460a44c-e320-54b8-910f-56cbadc96acf",
+      "name": "Wish Block",
+      "order": 252,
+      "technicalName": "Item_wish_block",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "wish_block",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "One thousand Dandelion Tufts pressed into one tidy block.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Wish Block"
       }
     },
     "d4ab1338-3ae7-5c63-a0d5-7c5558cc822e": {
@@ -2172,23 +2654,17 @@
         "e4172de4-dd04-585a-8072-be6595673266": "res://resources/ui/glider_portrait.tres"
       }
     },
-    "d6e3516d-4ebf-5a18-84b7-d52fe3ccf7c7": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "d6e3516d-4ebf-5a18-84b7-d52fe3ccf7c7",
-      "name": "Acorn",
-      "order": 104,
-      "technicalName": "Journal_mat_acorn",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "d5cd3fc8-69f3-5a83-8105-3b6b0ad14011": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "d5cd3fc8-69f3-5a83-8105-3b6b0ad14011",
+      "name": "Flower Barrel",
+      "order": 263,
+      "technicalName": "Buildable_flower_barrel",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Acorn",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_acorn",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A glossy little nut that sprouts into a full Meadow Oak Tree—or brews into a nutty mug of Dandelion Infusion Tea.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Trees (2× during Autumn Acorn Harvest) and Processor recipes.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Material • Tree Seed",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Receive Acorns from Glider or refine Wood in a Processor.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "Flower Barrel",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "flower_barrel",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
     "d85a269a-d81f-5398-b1de-4a5ff2a3db5b": {
@@ -2204,23 +2680,17 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
-    "d8a35193-d718-5500-b62d-14538e4c7d18": {
-      "folderId": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "id": "d8a35193-d718-5500-b62d-14538e4c7d18",
-      "name": "Wish Block",
-      "order": 110,
-      "technicalName": "Journal_mat_wish_block",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "d86b51cb-196d-55db-ac0c-f416cb340878": {
+      "folderId": "7ed1bdd3-6dd9-5995-b836-05729ae83019",
+      "id": "d86b51cb-196d-55db-ac0c-f416cb340878",
+      "name": "BOB Harvester",
+      "order": 258,
+      "technicalName": "Buildable_bob_harvester",
+      "templateId": "76f8bba2-44cc-512e-bcf4-bf87c37c157e",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Wish Block",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mat_wish_block",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A thousand Dandelion Tufts pressed into a neat, glowing golden cube for bulk storage and grand construction.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "materials",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Processor: 1,000 Dandelion Tufts → 1 Wish Block (15s).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Crafted • Processor Compression",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Compress 1,000 Dandelion Tufts inside a Processor.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "9d231830-c6f8-5321-92eb-a5e8746b81e9": "BOB Harvester",
+        "b7ce805b-794f-550d-a6d3-33e300679766": "bob_harvester",
+        "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
     "db72766f-e6f2-599b-8ebe-b25052d252fe": {
@@ -2249,55 +2719,17 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "New world name input placeholder"
       }
     },
-    "dce9c92a-2609-5a88-ac60-abbc4d84cfc5": {
-      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
-      "id": "dce9c92a-2609-5a88-ac60-abbc4d84cfc5",
-      "name": "UI_HERBARIUM_TAB_STRUCTURES",
-      "order": 90,
-      "technicalName": "UI_HERBARIUM_TAB_STRUCTURES",
-      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+    "dc907e5e-ec8f-581a-b5c3-8409f49210e5": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "dc907e5e-ec8f-581a-b5c3-8409f49210e5",
+      "name": "Metal Parts",
+      "order": 236,
+      "technicalName": "Item_metal_parts",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_TAB_STRUCTURES",
-        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "Structures",
-        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium Structures & Tools tab"
-      }
-    },
-    "dd690a2d-2d7f-59a3-a6ed-27a92ec61b5b": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "dd690a2d-2d7f-59a3-a6ed-27a92ec61b5b",
-      "name": "Mushroom Cottage",
-      "order": 111,
-      "technicalName": "Journal_struct_mushroom_cottage",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Mushroom Cottage",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_mushroom_cottage",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Vera and Glider's warm woodland home. Houses the wall calendar, outdoor taskboard, a cozy bed for manual saves, and the interior door leading 6 steps down to the Cottage Basement.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 30 Wood, 20 Shrooms, 100 Dandelion Tufts (Max 1 per world).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Home Base (5×3)",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build the Mushroom Cottage (30 Wood, 20 Shrooms, 100 Dandelion Tufts) for Glider's Q4 quest.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
-      }
-    },
-    "ddeda7a2-5e12-5c83-9841-20d975eb52f8": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "ddeda7a2-5e12-5c83-9841-20d975eb52f8",
-      "name": "Willow Wrench",
-      "order": 120,
-      "technicalName": "Journal_struct_willow_wrench",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Willow Wrench",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_willow_wrench",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A handcrafted wrench that toggles the underground Fungal Aqueduct overlay and snaps pipe routes cleanly beneath the grass.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Fabricator: 15 Wood, 5 Dandelion Fiber, 2 Metal Parts (30s).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Tool • Subsurface Overlay",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Crafted in the Fabricator once Metal Parts are available.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "metal_parts",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Clean gears and fasteners refined from Scrap Ore.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Metal Parts"
       }
     },
     "de1a75c3-4954-583a-b91b-e8022db23691": {
@@ -2311,44 +2743,6 @@
         "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_PAGE_NUM",
         "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "p. %d",
         "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium page number format"
-      }
-    },
-    "de629430-3d5a-531e-8ae4-1e899332528c": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "de629430-3d5a-531e-8ae4-1e899332528c",
-      "name": "9. Checkmate, Big Sis",
-      "order": 135,
-      "technicalName": "Journal_mem_09",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "9. Checkmate, Big Sis",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_09",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Wooden chess pieces clacking softly on a tray table, followed by an excited whisper: \"Wait—can I take that move back?\"",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Wooden Chess Set decor.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Growing Up • Reward: +2 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Play Companion Chess with Elias once he turns 6.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
-      }
-    },
-    "dee50b88-e06f-571b-abb3-f6f183d68b5e": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "dee50b88-e06f-571b-abb3-f6f183d68b5e",
-      "name": "Bucee's Store",
-      "order": 116,
-      "technicalName": "Journal_struct_bucees_store",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Bucee's Store",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_bucees_store",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Bucee's cozy neighborhood supply shop featuring 6 deterministic daily stock slots—materials, cozy decor, rare seasonal goods, and milestone items like the Bicycle.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 100 Wood, 40 Stone, 1,000 Dandelion Tufts, 200 Shrooms.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Structure • Daily Shop (6 Slots)",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Build Bucee's Store after Bucee arrives in the meadow.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
     "df6962ff-9e1b-5a3d-9a00-99976cb9336a": {
@@ -2409,23 +2803,30 @@
         "e445be71-7866-50f1-a934-d0af04a6aaa2": ""
       }
     },
-    "e484eee8-9f31-55d7-abb7-f397c022e647": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "e484eee8-9f31-55d7-abb7-f397c022e647",
-      "name": "6. Stories Under the Covers",
-      "order": 132,
-      "technicalName": "Journal_mem_06",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "e4a12357-5086-5e7c-aa98-98bdaa810a4a": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "e4a12357-5086-5e7c-aa98-98bdaa810a4a",
+      "name": "Mushroom Stool",
+      "order": 239,
+      "technicalName": "Item_mushroom_stool",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "6. Stories Under the Covers",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_06",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Mom reading a worn storybook aloud, pausing to do every funny voice even when Vera's eyes stay closed.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +4 Inventory Slots & Mycelial Network Storage.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Outer Wilderness • Reward: +4 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Fabricator, Dandelion Infusion Tea, and Wish Block.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+4 Inventory Slots"
+        "1299f46d-fe28-5693-9250-f89868c5567f": "mushroom_stool",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A spotted toadstool seat—Mouse Helper approved.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Mushroom Stool"
+      }
+    },
+    "e5338662-0483-5457-aab6-c69b9b9de301": {
+      "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
+      "id": "e5338662-0483-5457-aab6-c69b9b9de301",
+      "name": "UI_HERBARIUM_NO_NOTES",
+      "order": 206,
+      "technicalName": "UI_HERBARIUM_NO_NOTES",
+      "templateId": "8df99593-b780-504d-8be1-b0293b203b65",
+      "values": {
+        "357cb8bd-a55e-59a0-8841-1b5d3434a8a3": "UI_HERBARIUM_NO_NOTES",
+        "70667ac2-0174-5bbd-a0e2-aa33f0d16532": "No field notes yet.",
+        "ff292839-5fb1-59ea-8c51-267993068623": "Herbarium empty field notes tab text"
       }
     },
     "e593a495-afef-5242-806c-1b8b051dea65": {
@@ -2558,6 +2959,19 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Inventory/container Sort button"
       }
     },
+    "ead3f5c5-3c1a-5112-97a6-02ac3278594f": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "ead3f5c5-3c1a-5112-97a6-02ac3278594f",
+      "name": "Dandelion Fiber",
+      "order": 231,
+      "technicalName": "Item_dandelion_fiber",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
+      "values": {
+        "1299f46d-fe28-5693-9250-f89868c5567f": "dandelion_fiber",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Braided threads spun from Dandelion Tufts.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Dandelion Fiber"
+      }
+    },
     "ec88eb02-b151-541d-acf5-0d9c8a1ead7b": {
       "folderId": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "id": "ec88eb02-b151-541d-acf5-0d9c8a1ead7b",
@@ -2623,22 +3037,22 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Inventory panel header"
       }
     },
-    "eff3e4cb-3040-54df-b2c8-a0ffa8794790": {
-      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
-      "id": "eff3e4cb-3040-54df-b2c8-a0ffa8794790",
-      "name": "Wild Shroom",
-      "order": 97,
-      "technicalName": "Journal_flora_shroom",
+    "f427bbf5-833c-5748-b4d9-4d27bff429c0": {
+      "folderId": "55ab572d-cfd7-5c95-8178-20862be50f35",
+      "id": "f427bbf5-833c-5748-b4d9-4d27bff429c0",
+      "name": "Mycelial Compost Ratio",
+      "order": 281,
+      "technicalName": "Journal_note_proc_fertilizer_rich",
       "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
       "values": {
         "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Wild Shroom",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_shroom",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Plump, warm-capped meadow fungi prized by Mouse Helpers for building cozy huts and brewing rich garden fertilizer.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Sanctuary Meadow & shaded groves; regrows cleanly after harvesting.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Flora • Cozy Fungus",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Forage or plant Shrooms in the meadow.",
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Mycelial Compost Ratio",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "note_proc_fertilizer_rich",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "notes",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Unlocks Processor Recipe: 35 Dandelion Tufts + 1 Shroom -> 4 Wish Fertilizer (8s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Field Note • Alternate Processor Recipe",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Look beneath the shaded oaks near the eastern clearing.",
         "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
@@ -2681,23 +3095,17 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Pause menu Quit Game button"
       }
     },
-    "f50be8b4-8e17-552e-adfd-53c345fba98c": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "f50be8b4-8e17-552e-adfd-53c345fba98c",
-      "name": "Cottage Basement",
-      "order": 112,
-      "technicalName": "Journal_struct_cottage_basement",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "f4ab3105-efa6-59bc-a863-6e9bbdfcbae0": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "f4ab3105-efa6-59bc-a863-6e9bbdfcbae0",
+      "name": "Dandelion Infusion Tea",
+      "order": 232,
+      "technicalName": "Item_dandelion_infusion_tea",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Cottage Basement",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_cottage_basement",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A snug underground workshop beneath the Mushroom Cottage where the Tinkerer works on player augments and global Mouse Helper upgrades.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Accessed inside the Mushroom Cottage (6 steps down).",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Workshop • 6 Steps Down",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Step through the interior basement door inside the Mushroom Cottage.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "dandelion_infusion_tea",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "Warm, soothing tea steeped from tufts and Shrooms.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Dandelion Infusion Tea"
       }
     },
     "f5af25a0-c57b-5eed-8872-8c8062099edc": {
@@ -2739,44 +3147,6 @@
         "ff292839-5fb1-59ea-8c51-267993068623": "Controls hint label for interact key"
       }
     },
-    "f6261400-7721-5edf-b442-285662aa7054": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "f6261400-7721-5edf-b442-285662aa7054",
-      "name": "1. Blowing on a Wish",
-      "order": 127,
-      "technicalName": "Journal_mem_01",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "1. Blowing on a Wish",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_01",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: \"Blow gently, sweetie—don't rush it.\" A warm breeze in a sunlit park, and Mom steadying a dandelion stem in Vera's hand.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: +2 Inventory Slots & Dandelion Seedbed blueprint.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Sanctuary Meadow • Reward: +2 Inventory Slots",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Discover Dandelion, Wild Shroom, Meadow Oak Tree, and Mushroom Cottage.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "+2 Inventory Slots"
-      }
-    },
-    "f68609bb-b2a1-50c2-8049-482790701ae1": {
-      "folderId": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
-      "id": "f68609bb-b2a1-50c2-8049-482790701ae1",
-      "name": "Meadow Oak Tree",
-      "order": 98,
-      "technicalName": "Journal_flora_tree",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
-      "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Meadow Oak Tree",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "flora_tree",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Sturdy shade trees that grow from Acorns (30 seconds per stage) and provide reliable Wood for Barrels, cottages, and workshops.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "flora",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Grown from Acorns; mature trees yield 3 Wood.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Flora • Timber & Acorns",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Plant an Acorn or harvest Wood from a mature tree.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
-      }
-    },
     "f7a07224-a0df-53ac-bafe-05c1cc82e5d1": {
       "folderId": "8b6db674-8baf-555a-8494-0033cb49e1f5",
       "id": "f7a07224-a0df-53ac-bafe-05c1cc82e5d1",
@@ -2791,42 +3161,36 @@
         "f3b42666-e128-5dac-b90d-4f5efa532d9b": "bucee_car_sale"
       }
     },
-    "f824e852-b515-5371-9a52-5a94d81c69e1": {
-      "folderId": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "id": "f824e852-b515-5371-9a52-5a94d81c69e1",
-      "name": "Dandelion Seedbed",
-      "order": 118,
-      "technicalName": "Journal_struct_dandelion_seedbed",
-      "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
+    "fad26178-5d04-5e61-932c-c8c6dc8c05eb": {
+      "folderId": "89ef3539-8345-5191-84dd-6790f92d2cbe",
+      "id": "fad26178-5d04-5e61-932c-c8c6dc8c05eb",
+      "name": "Wish Lantern",
+      "order": 254,
+      "technicalName": "Item_wish_lantern",
+      "templateId": "66fb8fee-6378-5cf1-82fd-ff246543c753",
       "values": {
-        "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "Dandelion Seedbed",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "struct_dandelion_seedbed",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "A neat 2×2 garden bed that doubles growth speed and upgrades through Sprout Cluster (2×), Deep-Root Network (5×), and Golden Canopy (10× / 20× hydrated).",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "structures",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Build Cost: 15 Wood, 50 Dandelion Tufts.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Agriculture • 2×2 Upgradeable Plot",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Earned via Herbarium Chapter 1 or Bucee's 'Out Beyond the Stream' quest.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
+        "1299f46d-fe28-5693-9250-f89868c5567f": "wish_lantern",
+        "19542565-f489-5271-8cd2-3e2cc5d9a576": "A warm glowing lantern for paths and shorelines.",
+        "bc8f7254-b028-5642-9d01-e7291db25108": "Wish Lantern"
       }
     },
-    "fa58b650-6f03-5ae1-86fe-056ed7d1ec88": {
-      "folderId": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
-      "id": "fa58b650-6f03-5ae1-86fe-056ed7d1ec88",
-      "name": "10. A Field of Golden Wishes",
-      "order": 136,
-      "technicalName": "Journal_mem_10",
+    "fb8d3666-47e1-5b37-9274-0d28fbe8afb7": {
+      "folderId": "55ab572d-cfd7-5c95-8178-20862be50f35",
+      "id": "fb8d3666-47e1-5b37-9274-0d28fbe8afb7",
+      "name": "Braided Fiber Shortcut",
+      "order": 279,
+      "technicalName": "Journal_note_proc_fiber_bulk",
       "templateId": "960bba2d-6eb0-54c0-b77a-4990b48ec221",
       "values": {
         "13aaf042-afef-53eb-b35a-c1bebbb8a63a": "",
-        "2ac293c6-121c-5876-b30f-f79766b74e34": "10. A Field of Golden Wishes",
-        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "mem_10",
-        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "Memory Echo: Bright morning sunlight streaming through warm curtains as Vera takes a deep breath—and her eyes flutter open.",
-        "b575edbe-15e8-5530-8879-32111cd30e88": "memories",
-        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Chapter Reward: Golden Herbarium Cover & Ending Keepsake.",
-        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Chapter: Master Herbarium • Reward: Golden Cover",
-        "f951e620-f4bf-5af1-8dea-83f988194f00": "Construct the Dandeloon monument.",
-        "ff0f2713-785e-5d16-8aff-8903041c83d4": "Golden Herbarium Cover"
+        "2ac293c6-121c-5876-b30f-f79766b74e34": "Braided Fiber Shortcut",
+        "47859a9d-9d6d-5a59-8dce-10e174aedbc1": "note_proc_fiber_bulk",
+        "81395a6b-d0b0-5aff-9f8f-2777eb17afd6": "",
+        "b575edbe-15e8-5530-8879-32111cd30e88": "notes",
+        "c3aa7f6f-9fb4-5ad4-bb5a-2d71329778d2": "Unlocks Processor Recipe: 8 Dandelion Tufts -> 1 Dandelion Fiber (4s).",
+        "c7f10830-1054-5596-aae5-69cd8c40ec61": "Field Note • Alternate Processor Recipe",
+        "f951e620-f4bf-5af1-8dea-83f988194f00": "Check around Bucee's lumber pile and the western meadow.",
+        "ff0f2713-785e-5d16-8aff-8903041c83d4": ""
       }
     },
     "fd3d884c-cccb-5bfa-922e-d4862a4d6e3c": {
@@ -2878,13 +3242,6 @@
       "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
       "section": "entities"
     },
-    "25577b61-118c-52f3-9282-c9c2f23c755e": {
-      "id": "25577b61-118c-52f3-9282-c9c2f23c755e",
-      "name": "Structures & Tools",
-      "order": 2,
-      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
-      "section": "entities"
-    },
     "34ccdd52-f200-5e46-8eae-36de1131b9cb": {
       "id": "34ccdd52-f200-5e46-8eae-36de1131b9cb",
       "name": "Tips",
@@ -2903,6 +3260,13 @@
       "id": "377f9ca9-0c7c-56e8-962e-ce3a45dd4a83",
       "name": "Pressed Memories",
       "order": 4,
+      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
+      "section": "entities"
+    },
+    "55ab572d-cfd7-5c95-8178-20862be50f35": {
+      "id": "55ab572d-cfd7-5c95-8178-20862be50f35",
+      "name": "Field Notes",
+      "order": 0,
       "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
       "section": "entities"
     },
@@ -2934,25 +3298,11 @@
       "parentId": null,
       "section": "entities"
     },
-    "e52217da-8c26-5ae7-9c73-909a6fbb2c68": {
-      "id": "e52217da-8c26-5ae7-9c73-909a6fbb2c68",
-      "name": "Materials & Crafts",
-      "order": 1,
-      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
-      "section": "entities"
-    },
     "edbbb37c-390f-5210-9491-b02c778fe62c": {
       "id": "edbbb37c-390f-5210-9491-b02c778fe62c",
       "name": "UI Strings",
       "order": 7,
       "parentId": null,
-      "section": "entities"
-    },
-    "f1c99691-f277-5e12-be04-2350ad3a3bb2": {
-      "id": "f1c99691-f277-5e12-be04-2350ad3a3bb2",
-      "name": "Flora & Fauna",
-      "order": 0,
-      "parentId": "f27297d1-5b84-5b00-91c8-1e77f621ebc4",
       "section": "entities"
     },
     "f27297d1-5b84-5b00-91c8-1e77f621ebc4": {

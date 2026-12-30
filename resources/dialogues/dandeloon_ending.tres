@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Script" uid="uid://dbe7cvoq4aa2u" path="res://scripts/resources/dialogue_choice.gd" id="3_choice"]
+[ext_resource type="Texture2D" path="res://resources/ui/glider_portrait.tres" id="4_portrait"]
+
+[sub_resource type="Resource" id="Entry1"]
+script = ExtResource("2_entry")
+text = "The Dandeloon is ready, sweetheart. We stayed beside you for every quiet season we could."
+
+[sub_resource type="Resource" id="Entry2"]
+script = ExtResource("2_entry")
+speaker_override = "Bucee"
+text = "It's okay to let go now, Vera. We love you so much—we'll find our peace holding onto every memory."
+
+[sub_resource type="Resource" id="Entry3"]
+script = ExtResource("2_entry")
+speaker_override = "Kevin"
+text = "Don't be afraid of the sky, little sprout. Walk right beside me when the wind lifts."
+
+[sub_resource type="Resource" id="Entry4"]
+script = ExtResource("2_entry")
+speaker_override = "Vera"
+text = "I love you, Mom and Dad. Look up when the dandelions drift—I'll always be close."
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "dandeloon_ending"
+speaker_name = "Glider"
+portrait = ExtResource("4_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry1"), SubResource("Entry2"), SubResource("Entry3"), SubResource("Entry4")])

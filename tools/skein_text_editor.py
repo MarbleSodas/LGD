@@ -46,30 +46,41 @@ def build_editor_payload() -> dict[str, Any]:
 
     items: list[dict[str, Any]] = []
 
-    # 1. Dialogues & Choices from flows/*.json
+    # 1. Dialogues & Choices from the unified master flow (grouped by Frame / Section)
     sorted_flows = sorted(flows_map.values(), key=lambda pair: (pair[1].get("order", 0), pair[1].get("name", "")))
+    frame_order: dict[str, int] = {f["label"]: idx for idx, f in enumerate(skein_sync.MASTER_FRAMES)}
     for fp, fl in sorted_flows:
         fid = fl["id"]
         fname = fl.get("name", fp.stem)
         nodes = fl.get("nodes", {})
         edges = fl.get("edges", {})
 
-        # Sort dialogue nodes top-to-bottom by y, x
+        # Sort dialogue nodes by Frame order, then section, then top-to-bottom (y, x)
         dlg_nodes = [
             n for n in nodes.values() if n.get("type") == "dialogue"
         ]
-        dlg_nodes.sort(key=lambda n: (n.get("position", {}).get("y", 0), n.get("position", {}).get("x", 0), n["id"]))
+        dlg_nodes.sort(
+            key=lambda n: (
+                frame_order.get(n.get("data", {}).get("sectionFrame", ""), 999),
+                n.get("data", {}).get("section", fname),
+                n.get("position", {}).get("y", 0),
+                n.get("position", {}).get("x", 0),
+                n["id"],
+            )
+        )
         for node in dlg_nodes:
             data = node.get("data", {})
             spk = char_names.get(data.get("speakerId", ""), "")
             line_id = data.get("lineId") or node["id"][:8]
+            sec_name = data.get("section") or fname
+            sec_frame = data.get("sectionFrame") or fname
             items.append({
                 "uid": f"flow_node:{fid}:{node['id']}",
                 "category": "dialogues",
-                "subcategory": fname,
-                "title": f"{fname} · {line_id}",
+                "subcategory": sec_frame,
+                "title": f"{sec_name} · {line_id}",
                 "badge": spk or "Narrator",
-                "meta": f"Flow: {fname} ({fp.name})",
+                "meta": f"Frame: {sec_frame} | Section: {sec_name} ({fp.name})",
                 "fields": [
                     {
                         "key": "text",
@@ -85,13 +96,20 @@ def build_editor_payload() -> dict[str, Any]:
         choice_edges.sort(key=lambda e: (e.get("order", 0), e["id"]))
         for edge in choice_edges:
             cid = edge.get("choiceLineId") or edge["id"][:8]
+            src_node = nodes.get(edge.get("source", ""), {})
+            src_data = src_node.get("data", {})
+            sec_name = src_data.get("section") or fname
+            sec_frame = src_data.get("sectionFrame") or fname
             items.append({
                 "uid": f"flow_choice:{fid}:{edge['id']}",
                 "category": "dialogues",
-                "subcategory": fname,
-                "title": f"{fname} · Choice ({cid})",
+                "subcategory": sec_frame,
+                "title": f"{sec_name} · Choice ({cid})",
                 "badge": "Player Choice",
-                "meta": f"Flow: {fname} ({fp.name})" + (f" | Requires: {edge['requires']}" if edge.get("requires") else ""),
+                "meta": (
+                    f"Frame: {sec_frame} | Section: {sec_name} ({fp.name})"
+                    + (f" | Requires: {edge['requires']}" if edge.get("requires") else "")
+                ),
                 "fields": [
                     {
                         "key": "choiceText",
@@ -660,7 +678,7 @@ function renderSubfilters() {
 
   const allBtn = document.createElement("button");
   allBtn.className = "pill" + (activeSubcategory === "all" ? " active" : "");
-  allBtn.textContent = `All ${activeCategory === "journal" ? "Tabs" : "Flows"}`;
+  allBtn.textContent = `All ${activeCategory === "journal" ? "Tabs" : "Frames"}`;
   allBtn.onclick = () => { activeSubcategory = "all"; renderSubfilters(); renderList(); };
   wrap.appendChild(allBtn);
 

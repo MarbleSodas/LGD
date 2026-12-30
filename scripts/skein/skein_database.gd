@@ -8,7 +8,10 @@ var data: Dictionary = {}
 var is_loaded: bool = false
 var load_error: String = ""
 
+const SECTION_TAG_PREFIX: String = "section:"
+
 var _flows_by_name: Dictionary = {}      # flow.name -> flow.id
+var _sections_by_name: Dictionary = {}   # section_name -> { "flow_id": String, "node_id": String }
 var _characters_by_name: Dictionary = {} # technical name -> entity dict
 var _quests_by_id: Dictionary = {}       # quest_id -> entity dict
 var _items_by_id: Dictionary = {}        # item_id -> entity dict
@@ -91,7 +94,26 @@ func resolve_flow_id(flow_id_or_name: String) -> String:
 	var flows: Dictionary = data.get("flows", {})
 	if flows.has(flow_id_or_name):
 		return flow_id_or_name
-	return String(_flows_by_name.get(flow_id_or_name, ""))
+	if _flows_by_name.has(flow_id_or_name):
+		return String(_flows_by_name[flow_id_or_name])
+	var sec: Variant = _sections_by_name.get(flow_id_or_name, null)
+	if sec is Dictionary:
+		return String(sec.get("flow_id", ""))
+	return ""
+
+
+func resolve_section(section_name: String) -> Dictionary:
+	if not is_loaded or section_name.is_empty():
+		return {}
+	var flows: Dictionary = data.get("flows", {})
+	if flows.has(section_name) or _flows_by_name.has(section_name):
+		return {}
+	var sec: Variant = _sections_by_name.get(section_name, null)
+	return sec if sec is Dictionary else {}
+
+
+func get_all_sections() -> Dictionary:
+	return _sections_by_name
 
 
 func has_flow(flow_id_or_name: String) -> bool:
@@ -154,6 +176,7 @@ func _clear() -> void:
 	is_loaded = false
 	load_error = ""
 	_flows_by_name.clear()
+	_sections_by_name.clear()
 	_characters_by_name.clear()
 	_quests_by_id.clear()
 	_items_by_id.clear()
@@ -177,6 +200,28 @@ func _index() -> void:
 				push_warning("SkeinDatabase: Duplicate flow name '%s' (%s vs %s)." % [fname, _flows_by_name[fname], fid])
 			else:
 				_flows_by_name[fname] = fid
+
+		var nodes_v: Variant = f_v.get("nodes", null)
+		if nodes_v is Dictionary:
+			var nodes_dict: Dictionary = nodes_v
+			for nid_v: Variant in nodes_dict.keys():
+				var node_v: Variant = nodes_dict[nid_v]
+				if not (node_v is Dictionary):
+					continue
+				var tag: String = String(node_v.get("tag", ""))
+				if tag.begins_with(SECTION_TAG_PREFIX):
+					var sec_name: String = tag.substr(SECTION_TAG_PREFIX.length())
+					if not sec_name.is_empty():
+						if _sections_by_name.has(sec_name):
+							push_warning(
+								"SkeinDatabase: Duplicate section '%s' (%s vs %s)."
+								% [sec_name, _sections_by_name[sec_name]["node_id"], str(nid_v)]
+							)
+						else:
+							_sections_by_name[sec_name] = {
+								"flow_id": fid,
+								"node_id": String(nid_v),
+							}
 
 	var entities: Dictionary = data.get("entities", {})
 	for tech_v: Variant in entities.keys():

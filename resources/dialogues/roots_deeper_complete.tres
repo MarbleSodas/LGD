@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://d10y68jdlor51" path="res://scripts/resources/dialogue_resource.gd" id="1_res"]
+[ext_resource type="Script" uid="uid://chjekfnu2fuhc" path="res://scripts/resources/dialogue_entry.gd" id="2_entry"]
+[ext_resource type="Script" uid="uid://dbe7cvoq4aa2u" path="res://scripts/resources/dialogue_choice.gd" id="3_choice"]
+[ext_resource type="Texture2D" path="res://resources/ui/glider_portrait.tres" id="4_portrait"]
+
+[sub_resource type="Resource" id="Entry1"]
+script = ExtResource("2_entry")
+text = "How lovely and neat they look. Even the Mouse Helpers are smiling."
+
+[sub_resource type="Resource" id="Entry2"]
+script = ExtResource("2_entry")
+text = "From now on, your Mouse Helpers know how to auto-fertilize nearby beds."
+
+[resource]
+script = ExtResource("1_res")
+dialogue_id = "roots_deeper_complete"
+speaker_name = "Glider"
+portrait = ExtResource("4_portrait")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry1"), SubResource("Entry2")])

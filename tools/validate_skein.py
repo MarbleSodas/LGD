@@ -46,16 +46,57 @@ def main() -> int:
     flow_files = sorted(flows_dir.glob("*.json")) if flows_dir.exists() else []
     if not flow_files:
         errors.append(f"No flow JSON files in {flows_dir}")
+    elif len(flow_files) != 1 or not flow_files[0].name.startswith("lgd-master-script."):
+        errors.append(
+            f"Expected single master flow 'lgd-master-script.<id>.json' in {flows_dir}, "
+            f"found {[fp.name for fp in flow_files]}"
+        )
+
+    master_sections_seen: set[str] = set()
+    master_frame_count = 0
     for fp in flow_files:
         fl = json.loads(fp.read_text(encoding="utf-8"))
         if fl.get("format") != "skein.flow":
             errors.append(f"{fp.name}: format != 'skein.flow'")
         if not fl.get("id") or not fl.get("name"):
             errors.append(f"{fp.name}: missing id or name")
+        frames = fl.get("frames", {})
+        master_frame_count = len(frames)
+        if not isinstance(frames, dict) or master_frame_count < 8:
+            errors.append(f"{fp.name}: expected at least 8 color-coded frames, found {master_frame_count}")
+        else:
+            # Verify frame schema fields & zero frame overlap
+            frame_rects: list[tuple[str, float, float, float, float]] = []
+            for fid, fr in frames.items():
+                if not fr.get("color") or not fr.get("label"):
+                    errors.append(f"{fp.name}: frame {fid} missing 'color' or 'label'")
+                pos = fr.get("position", {})
+                x1, y1 = float(pos.get("x", 0)), float(pos.get("y", 0))
+                w, h = float(fr.get("width", 0)), float(fr.get("height", 0))
+                if w <= 0 or h <= 0:
+                    errors.append(f"{fp.name}: frame {fid} has non-positive size ({w}x{h})")
+                x2, y2 = x1 + w, y1 + h
+                for oname, ox1, oy1, ox2, oy2 in frame_rects:
+                    if x1 < ox2 and x2 > ox1 and y1 < oy2 and y2 > oy1:
+                        errors.append(f"{fp.name}: frame '{fr.get('label')}' overlaps frame '{oname}'")
+                frame_rects.append((fr.get("label", fid), x1, y1, x2, y2))
+
         for nid, node in fl.get("nodes", {}).items():
             for req in ("id", "type", "position"):
                 if req not in node:
                     errors.append(f"{fp.name}: node {nid} missing '{req}'")
+            sec_id = node.get("data", {}).get("sectionId")
+            if sec_id:
+                if sec_id in master_sections_seen:
+                    errors.append(f"{fp.name}: duplicate sectionId '{sec_id}' on node {nid}")
+                master_sections_seen.add(sec_id)
+
+        for eid, edge in fl.get("edges", {}).items():
+            nodes_dict = fl.get("nodes", {})
+            if edge.get("source") not in nodes_dict:
+                errors.append(f"{fp.name}: edge {eid} references missing source node {edge.get('source')}")
+            if edge.get("target") not in nodes_dict:
+                errors.append(f"{fp.name}: edge {eid} references missing target node {edge.get('target')}")
 
     if not EXPORT_PATH.exists():
         errors.append(f"Missing export {EXPORT_PATH}")
@@ -71,12 +112,24 @@ def main() -> int:
             if not isinstance(exp.get(req), dict):
                 errors.append(f"lgd.game.json missing object '{req}'")
 
-        # Check parity against live .tres IDs
+        # Check parity against live .tres IDs (matches either standalone flow name OR section tag)
         exp_flow_names = {f.get("name") for f in exp.get("flows", {}).values()}
+        exp_section_names: set[str] = set()
+        for f in exp.get("flows", {}).values():
+            for n in f.get("nodes", {}).values():
+                tag = str(n.get("tag", ""))
+                if tag.startswith("section:"):
+                    sname = tag[len("section:"):]
+                    if sname in exp_section_names:
+                        errors.append(f"Duplicate exported section tag 'section:{sname}'")
+                    exp_section_names.add(sname)
+        available_dialogues = exp_flow_names | exp_section_names
         for dp in sorted((REPO_ROOT / "resources" / "dialogues").glob("*.tres")):
             did = _extract_id(dp, "dialogue_id")
-            if did not in exp_flow_names:
-                errors.append(f"Dialogue '{did}' ({dp.name}) missing from lgd.game.json flows")
+            if did not in available_dialogues:
+                errors.append(f"Dialogue '{did}' ({dp.name}) missing from lgd.game.json flows/sections")
+        if "lgd_arc_overview" in available_dialogues:
+            errors.append("Deprecated section 'lgd_arc_overview' should be removed from lgd.game.json")
 
         exp_quests = {
             e["values"].get("quest_id")
@@ -127,12 +180,16 @@ def main() -> int:
             for e in exp.get("entities", {}).values()
             if e.get("template") == "JournalEntry"
         }
-        herb_path = REPO_ROOT / "scripts" / "autoloads" / "herbarium_manager.gd"
+        herb_path = REPO_ROOT / "scripts" / "data" / "herbarium_catalog.gd"
         if herb_path.exists():
             herb_txt = herb_path.read_text(encoding="utf-8", errors="ignore")
-            for m in re.finditer(r'_register\(\{.*?"id"\s*:\s*"([^"]+)"', herb_txt, re.S):
+            fn_idx = herb_txt.find("static func get_entries()")
+            herb_sec = herb_txt[fn_idx:] if fn_idx >= 0 else herb_txt
+            # Strip GDScript comment lines so commented entry templates are ignored
+            herb_sec = "\n".join(line for line in herb_sec.splitlines() if not line.lstrip().startswith("#"))
+            for m in re.finditer(r'\{[^{}]*?"id"\s*:\s*"([^"]+)"[^{}]*?\}', herb_sec, re.S):
                 if m.group(1) not in exp_journals:
-                    errors.append(f"JournalEntry '{m.group(1)}' (herbarium_manager.gd) missing from lgd.game.json entities")
+                    errors.append(f"JournalEntry '{m.group(1)}' (herbarium_catalog.gd) missing from lgd.game.json entities")
 
         # Verify every canonical TimeManager calendar event has a matching CalendarEvent entity
         exp_events = {
@@ -187,9 +244,10 @@ def main() -> int:
         return 1
 
     print(
-        f"OK: Skein project ({len(flow_files)} flows) and export "
-        f"({len(exp.get('entities', {}))} entities, {len(exp.get('flows', {}))} flows) "
-        f"validated cleanly with 100% .tres ID parity."
+        f"OK: Skein master flow ({len(flow_files)} file, {master_frame_count} frames, "
+        f"{len(master_sections_seen)} sections) and export "
+        f"({len(exp.get('entities', {}))} entities, {len(exp.get('flows', {}))} flow, "
+        f"{len(exp_section_names)} sections) validated cleanly with 100% parity."
     )
     return 0
 

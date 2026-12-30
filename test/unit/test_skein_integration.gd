@@ -268,37 +268,34 @@ func test_non_en_locale_still_resolves_skein_translation() -> void:
 	TranslationServer.set_locale(prev_locale)
 
 
-func test_master_overview_flow_connects_entire_arc_and_sets_flags() -> void:
-	assert_true(SkeinManager.has_flow("lgd_arc_overview"), "Master overview flow must exist")
-	var story: SkeinStory = SkeinManager.create_story("lgd_arc_overview")
-	assert_not_null(story)
-	var beat: Dictionary = story.start()
-	var steps: int = 0
-	var line_count: int = 0
-	var choice_hubs: int = 0
-	while String(beat.get("kind", "")) != "end" and steps < 200:
-		assert_ne(String(beat.get("kind", "")), "error", "Master overview flow must not error")
-		if String(beat.get("kind", "")) == "line":
-			line_count += 1
-		elif String(beat.get("kind", "")) == "choice":
-			choice_hubs += 1
-		beat = story.choose(0)
-		steps += 1
-	assert_eq(String(beat.get("kind", "")), "end", "Master overview flow must reach end cleanly")
-	assert_gt(line_count, 20, "Master overview flow must play through all connected dialogue flows")
-	assert_eq(choice_hubs, 1, "Master overview flow must present Post-Arc hub without wait-dialogue branches")
+func test_master_script_routes_active_sections_without_arc_overview() -> void:
+	assert_true(SkeinManager.has_flow("lgd_master_script"), "Master script flow must exist")
+	assert_false(SkeinManager.has_flow("lgd_arc_overview"), "Unused lgd_arc_overview must be removed")
 	assert_false(SkeinManager.has_flow("glider_q1_wait"))
 	assert_false(SkeinManager.has_flow("glider_q2_wait"))
 	assert_false(SkeinManager.has_flow("glider_q3_wait"))
 	assert_false(SkeinManager.has_flow("glider_q4_wait"))
 	assert_false(SkeinManager.has_flow("glider_cottage_wait"))
+
+	# Verify active sections route cleanly inside lgd_master_script.
+	GameState.set_flag("elias_arrived", true)
+	for section_id in ["glider_reveal", "glider_cottage_complete", "glider_busy"]:
+		assert_true(SkeinManager.has_flow(section_id), "Section %s must resolve" % section_id)
+		var story: SkeinStory = SkeinManager.create_story(section_id)
+		assert_not_null(story, "Section %s must create a story" % section_id)
+		var beat: Dictionary = story.start()
+		var steps: int = 0
+		while String(beat.get("kind", "")) != "end" and steps < 40:
+			assert_ne(String(beat.get("kind", "")), "error", "Section %s must not error" % section_id)
+			beat = story.choose(0)
+			steps += 1
+		assert_eq(String(beat.get("kind", "")), "end", "Section %s must reach end cleanly" % section_id)
+
 	SkeinManager.sync_flags_to_game_state()
-	assert_true(GameState.get_flag("glider_intro_gift_given"))
-	assert_true(GameState.get_flag("mushroom_cottage_built"))
-	assert_true(GameState.get_flag("herbarium_unlocked"))
-	assert_true(GameState.get_flag("helpers_unlocked"))
-	assert_true(GameState.get_flag("bucee_arrived"))
-	assert_true(GameState.get_flag("dads_notes_unlocked"))
+	assert_true(
+		GameState.get_flag("seen_glider_elias_arrived"),
+		"Playing glider_busy with elias_arrived must set seen_glider_elias_arrived"
+	)
 
 
 func test_journal_and_calendar_event_overlays_load_and_update_on_reload() -> void:
@@ -306,19 +303,19 @@ func test_journal_and_calendar_event_overlays_load_and_update_on_reload() -> voi
 	assert_true(SkeinManager.has_flow("bucee_intro"), "Bucee intro flow must be exported")
 	assert_true(SkeinManager.has_flow("bucee_store_start"), "Bucee store start flow must be exported")
 
-	var orig_entry: Dictionary = HerbariumManager.get_entry("flora_dandelion")
+	var orig_entry: Dictionary = HerbariumManager.get_entry("npc_glider")
 	assert_false(orig_entry.is_empty())
-	assert_false(SkeinManager.get_journal_entry_values("flora_dandelion").is_empty())
+	assert_false(SkeinManager.get_journal_entry_values("npc_glider").is_empty())
 	assert_false(SkeinManager.get_calendar_event_values("glider_birthday").is_empty())
 
 	var modified: Dictionary = SkeinManager.database.data.duplicate(true)
-	modified["entities"]["Journal_flora_dandelion"]["values"]["description"] = "Skein-edited meadow dandelion note."
+	modified["entities"]["Journal_npc_glider"]["values"]["description"] = "Skein-edited Glider profile note."
 	modified["entities"]["Event_glider_birthday"]["values"]["title"] = "Glider's Special Day"
 
 	assert_true(SkeinManager.load_export_from_dict(modified, "<test_journal_calendar_overlay>"))
 	assert_eq(
-		HerbariumManager.get_entry_description(HerbariumManager.get_entry("flora_dandelion")),
-		"Skein-edited meadow dandelion note.",
+		HerbariumManager.get_entry_description(HerbariumManager.get_entry("npc_glider")),
+		"Skein-edited Glider profile note.",
 		"Herbarium journal entry description must update live on Skein reload"
 	)
 	var events_day1: Array[Dictionary] = TimeManager.get_events_for_day(1)

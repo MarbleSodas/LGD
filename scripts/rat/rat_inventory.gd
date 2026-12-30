@@ -48,11 +48,19 @@ func get_total_count() -> int:
 		total += count
 	return total
 
+func get_effective_max_capacity() -> int:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree and tree.root:
+		var pm: Node = tree.root.get_node_or_null("ProgressionManager")
+		if pm != null and bool(pm.get("spore_pouch_unlocked")) and pm.has_method("get_helper_carry_capacity"):
+			return maxi(max_capacity, int(pm.get_helper_carry_capacity()))
+	return max_capacity
+
 func is_full() -> bool:
-	return get_total_count() >= max_capacity
+	return get_total_count() >= get_effective_max_capacity()
 
 func get_remaining_capacity() -> int:
-	return maxi(0, max_capacity - get_total_count())
+	return maxi(0, get_effective_max_capacity() - get_total_count())
 
 func get_first_item_id() -> String:
 	if items.is_empty():

@@ -113,18 +113,14 @@ func test_full_early_questline_reachable_from_zero_without_cheats() -> void:
 	var stone_node: Node2D = _system.get_object_at(Vector2i(20, 20))
 	assert_true(Inventory.is_empty())
 
-	# --- Q0: Intro with Glider (+3 Dandelion Tufts) ---
+	# --- Q0 -> Q1: Intro with Glider (+3 Dandelion Tufts) chains directly into Q1 ---
 	_glider.interact()
 	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_reveal")
 	_box.finish()
 	assert_eq(Inventory.count_item("dandelion_tuft"), 3)
-	assert_eq(QuestManager.get_quest_state("quest_getting_started"), QuestManager.QuestState.UNLOCKED)
-
-	# --- Q1: Getting Started (Bring 10 Dandelion Tufts -> Reward 3 Shrooms) ---
-	_glider.interact()
+	assert_true(QuestManager.is_quest_active("quest_getting_started"))
 	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q1_start")
 	_box.finish()
-	assert_true(QuestManager.is_quest_active("quest_getting_started"))
 
 	var dandelions: Array[Plant] = []
 	for i in range(3):

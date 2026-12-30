@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" format=3]
+
+[ext_resource type="Script" uid="uid://dp6vwcc0nqfdf" path="res://scripts/resources/processor_recipe.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://5vc830whm6f4" path="res://resources/items/dandelion_tuft.tres" id="2_input"]
+[ext_resource type="Resource" path="res://resources/items/dandelion_infusion_tea.tres" id="3_output"]
+
+[resource]
+script = ExtResource("1_script")
+recipe_id = "fab_dandelion_infusion_tea"
+station = "fabricator"
+input_item = ExtResource("2_input")
+input_count = 20
+output_item = ExtResource("3_output")
+output_count = 1
+processing_time = 20.0
+extra_inputs = {
+"acorn": 1,
+"shroom": 1
+}

@@ -274,13 +274,13 @@ func _refresh_events() -> void:
 		events_label.text = ""
 		return
 
+	var lines: PackedStringArray = PackedStringArray()
 	if selected_day_of_month > 0:
 		var cal_info: Dictionary = _get_viewed_calendar_info()
 		var day_num: int = int(cal_info["first_day_number"]) + (selected_day_of_month - 1)
 		var wd: int = (int(cal_info["first_weekday"]) + (selected_day_of_month - 1)) % WEEKDAYS_COUNT
 		var season_name: String = TimeManager.get_season_name(viewed_season)
 		var wd_name: String = TimeManager.get_weekday_name(wd, true)
-		var lines: PackedStringArray = PackedStringArray()
 		if day_num < 1:
 			var ba_default: String = "%s %d, Year %d (%s): Before your arrival."
 			var ba_tpl: String = (
@@ -318,7 +318,6 @@ func _refresh_events() -> void:
 		events_label.text = "\n".join(lines)
 		return
 
-	var lines: PackedStringArray = PackedStringArray()
 	lines.append(SkeinManager.get_ui_text("UI_CALENDAR_UPCOMING_HEADER", "Upcoming Events:") if SkeinManager else "Upcoming Events:")
 	var upcoming: Array[Dictionary] = _filter_calendar_events(
 		TimeManager.get_upcoming_events(UPCOMING_EVENT_LIMIT + 1),

@@ -23,6 +23,10 @@ enum DoorTransit {
 const INTRO_GIFT_FLAG: String = "glider_intro_gift_given"
 const INTRO_GIFT_ITEM_ID: String = "dandelion_tuft"
 const INTRO_GIFT_COUNT: int = 3
+const BIRTHDAY_KEEPSAKE_ID: String = "nurses_thermos"
+const FEEDING_PAUSE_DIALOGUE_PATH: String = "res://resources/dialogues/glider_feeding_pause.tres"
+const RESURRECTION_NOTE_DIALOGUE_PATH: String = "res://resources/dialogues/resurrection_sunday_note.tres"
+const BIRTHDAY_DIALOGUE_PATH: String = "res://resources/dialogues/glider_birthday.tres"
 const SCHEDULE_PHASE_DURATION: float = 45.0
 const DOOR_ARRIVAL_DISTANCE: float = 12.0
 const WAYPOINT_ARRIVAL_DISTANCE: float = 16.0
@@ -194,8 +198,20 @@ func get_schedule_label() -> String:
 	if TimeManager and TimeManager.is_time_active():
 		if TimeManager.is_parents_absence_day():
 			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_AWAY", "Away Today") if SkeinManager else "Away Today"
+		if is_resurrection_sunday():
+			return (
+				SkeinManager.get_ui_text("UI_GLIDER_SCHED_RESURRECTION", "Resurrection Day (Celebratory Note)")
+				if SkeinManager
+				else "Resurrection Day (Celebratory Note)"
+			)
 		if TimeManager.is_sunday():
 			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_SUNDAY", "Unavailable (Sunday)") if SkeinManager else "Unavailable (Sunday)"
+		if TimeManager.is_glider_feeding_pause():
+			return (
+				SkeinManager.get_ui_text("UI_GLIDER_SCHED_FEEDING", "Feeding Elias — Back Soon")
+				if SkeinManager
+				else "Feeding Elias — Back Soon"
+			)
 	match schedule_phase:
 		SchedulePhase.MORNING_MEADOW:
 			return SkeinManager.get_ui_text("UI_GLIDER_SCHED_MORNING", "Morning — Cottage Yard") if SkeinManager else "Morning — Cottage Yard"
@@ -372,10 +388,100 @@ func _get_talk_dialogue() -> DialogueResource:
 		return busy_dialogue
 	return intro_dialogue
 
+func is_resurrection_sunday() -> bool:
+	if TimeManager == null or not TimeManager.is_time_active():
+		return false
+	return (
+		TimeManager.is_spring()
+		and TimeManager.is_sunday()
+		and TimeManager.current_day_of_month >= 8
+		and TimeManager.current_day_of_month <= 14
+	)
+
+
+func is_glider_birthday() -> bool:
+	if TimeManager == null or not TimeManager.is_time_active():
+		return false
+	return TimeManager.is_summer() and TimeManager.current_day_of_month == 15
+
+
+func can_claim_birthday_keepsake() -> bool:
+	return (
+		is_glider_birthday()
+		and ProgressionManager != null
+		and not ProgressionManager.keepsakes_claimed.has("glider")
+	)
+
+
+func claim_birthday_keepsake() -> bool:
+	if not can_claim_birthday_keepsake():
+		return false
+	if Inventory != null and Registries != null:
+		var item: InventoryItem = Registries.get_item(BIRTHDAY_KEEPSAKE_ID)
+		if item != null:
+			if not Inventory.can_add_items({BIRTHDAY_KEEPSAKE_ID: 1}):
+				push_warning("Glider: Inventory full; deferring Nurse's Thermos keepsake.")
+				return false
+			Inventory.add_item(item, 1)
+	if ProgressionManager != null:
+		ProgressionManager.claim_keepsake("glider", BIRTHDAY_KEEPSAKE_ID)
+	var res: DialogueResource = load(BIRTHDAY_DIALOGUE_PATH) as DialogueResource
+	if res and DialogueManager != null and DialogueManager.dialogue_box != null:
+		_start_dialogue(res)
+	return true
+
+
+func try_inspect_resurrection_note() -> bool:
+	if not is_resurrection_sunday():
+		return false
+	var res: DialogueResource = load(RESURRECTION_NOTE_DIALOGUE_PATH) as DialogueResource
+	if res and DialogueManager != null:
+		is_interacting = true
+		_start_dialogue(res)
+		return true
+	return false
+
+
+func _open_actions_menu() -> void:
+	if not can_claim_birthday_keepsake():
+		super._open_actions_menu()
+		return
+	_is_showing_actions = true
+	if DialogueManager and not DialogueManager.dialogue_finished.is_connected(_on_dialogue_finished):
+		DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
+	if DialogueManager == null or DialogueManager.dialogue_box == null:
+		return
+	var s_name: String = intro_dialogue.speaker_name if intro_dialogue else "Glider"
+	var s_portrait: Texture2D = intro_dialogue.portrait if intro_dialogue else null
+	DialogueManager.start_custom(s_name, s_portrait)
+	var display_actions: Array = []
+	for act in actions:
+		if act is NPCAction and act.action_id == "talk" and SkeinManager:
+			var localized_talk: NPCAction = act.duplicate()
+			localized_talk.display_name = SkeinManager.get_ui_text("UI_NPC_TALK_ACTION", act.display_name)
+			display_actions.append(localized_talk)
+		else:
+			display_actions.append(act)
+	var bday_act := NPCAction.new()
+	bday_act.action_id = "birthday_gift"
+	bday_act.display_name = "Birthday Gift"
+	display_actions.append(bday_act)
+	var quest_action: Resource = _get_quest_action()
+	if quest_action:
+		display_actions.append(quest_action)
+	_show_actions_in_box(display_actions)
+
+
 func handle_action(action_id: String) -> void:
+	if action_id == "birthday_gift":
+		if not claim_birthday_keepsake():
+			_close_menu()
+		return
 	if action_id == "talk":
 		reconcile_intro_gift()
 		if _try_play_quest_dialogue():
+			return
+		if _get_offerable_quest() == null and can_claim_birthday_keepsake() and claim_birthday_keepsake():
 			return
 
 		var talk_dialogue: DialogueResource = _get_talk_dialogue()
@@ -388,6 +494,33 @@ func handle_action(action_id: String) -> void:
 
 func interact() -> void:
 	if not is_available_now():
+		if is_resurrection_sunday():
+			try_inspect_resurrection_note()
+		return
+	if TimeManager != null and TimeManager.is_glider_feeding_pause():
+		if is_interacting:
+			return
+		is_interacting = true
+		if state_machine:
+			state_machine.transition_to("talk")
+		interaction_started.emit()
+		var p_node: Node = get_tree().get_first_node_in_group("player")
+		if p_node:
+			_face_target(p_node.global_position)
+		var ui_parent: Node = get_tree().get_first_node_in_group("ui_layer")
+		if ui_parent == null:
+			ui_parent = get_parent()
+		if ui_parent:
+			FloatingText.spawn(
+				ui_parent,
+				global_position + Vector2(0.0, -48.0),
+				"Glider is feeding Elias — back in a few minutes!"
+			)
+		var pause_res: DialogueResource = load(FEEDING_PAUSE_DIALOGUE_PATH) as DialogueResource
+		if pause_res and DialogueManager != null:
+			_start_dialogue(pause_res)
+		else:
+			_end_interaction()
 		return
 	var is_first_interaction: bool = false
 	if intro_dialogue and not DialogueManager.has_shown(intro_dialogue.dialogue_id):
@@ -425,6 +558,11 @@ func interact() -> void:
 			return
 
 		_open_actions_menu()
+
+func _on_dialogue_finished() -> void:
+	if is_interacting and not _is_switching_dialogue:
+		reconcile_intro_gift()
+	super._on_dialogue_finished()
 
 func _on_intro_finished() -> void:
 	reconcile_intro_gift()

@@ -1,11 +1,11 @@
-extends Control
+extends PanelContainer
 
 const BUCEE_PORTRAIT = preload("res://resources/ui/bucee_portrait.tres")
 
-@onready var portrait_rect: TextureRect = $Panel/MarginContainer/VBoxContainer/Header/PortraitFrame/Portrait
-@onready var balance_label: Label = $Panel/MarginContainer/VBoxContainer/Header/TitleBox/BalanceLabel
-@onready var stock_list: VBoxContainer = $Panel/MarginContainer/VBoxContainer/StockScroll/StockList
-@onready var close_button: Button = $Panel/MarginContainer/VBoxContainer/Footer/CloseButton
+@onready var portrait_rect: TextureRect = $MarginContainer/VBoxContainer/Header/PortraitFrame/Portrait
+@onready var balance_label: Label = $MarginContainer/VBoxContainer/Header/TitleBox/BalanceLabel
+@onready var stock_list: VBoxContainer = $MarginContainer/VBoxContainer/StockScroll/StockList
+@onready var close_button: Button = $MarginContainer/VBoxContainer/CloseButton
 
 var current_store: BuceesStore = null
 var is_open: bool = false
@@ -18,7 +18,7 @@ func _ready() -> void:
 	visible = false
 	close_button.pressed.connect(close)
 	if SkeinManager:
-		var title_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/Header/TitleBox/TitleLabel")
+		var title_lbl: Node = get_node_or_null("MarginContainer/VBoxContainer/HeaderPanel/TitleLabel")
 		if title_lbl:
 			SkeinManager.bind_text(title_lbl, "UI_BUCEE_STORE_TITLE", "Bucee's Store")
 		SkeinManager.bind_text(close_button, "UI_COMMON_CLOSE", "Close")
@@ -81,6 +81,7 @@ func _build_offer_row(entry: Dictionary) -> Control:
 	var item_id: String = str(entry["item_id"])
 	var quantity: int = int(entry["quantity"])
 	var cost: int = int(entry["cost"])
+	var category: String = str(entry.get("category", ""))
 	var sold_out: bool = bool(entry.get("sold_out", false))
 
 	var row_panel := PanelContainer.new()
@@ -109,15 +110,49 @@ func _build_offer_row(entry: Dictionary) -> Control:
 		icon_rect.texture = item.icon
 	hbox.add_child(icon_rect)
 
+	var info_box := VBoxContainer.new()
+	info_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info_box.add_theme_constant_override("separation", 2)
+	hbox.add_child(info_box)
+
+	var title_row := HBoxContainer.new()
+	title_row.add_theme_constant_override("separation", 6)
+	info_box.add_child(title_row)
+
 	var label := Label.new()
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var display_name: String = item.display_name if item else item_id.capitalize()
 	label.text = "%s ×%d" % [display_name, quantity]
 	label.add_theme_color_override("font_color", Color(0.29, 0.22, 0.18, 1.0))
-	hbox.add_child(label)
+	label.add_theme_font_size_override("font_size", 12)
+	title_row.add_child(label)
+
+	var badge_text: String = category if not category.is_empty() else (item.category if item else "")
+	if not badge_text.is_empty():
+		var badge := Label.new()
+		badge.text = badge_text
+		badge.add_theme_font_size_override("font_size", 9)
+		badge.add_theme_color_override("font_color", Color(0.99, 0.96, 0.90, 1.0))
+		var badge_style := StyleBoxFlat.new()
+		badge_style.bg_color = _category_badge_color(badge_text)
+		badge_style.set_corner_radius_all(3)
+		badge_style.content_margin_left = 5
+		badge_style.content_margin_right = 5
+		badge_style.content_margin_top = 1
+		badge_style.content_margin_bottom = 1
+		badge.add_theme_stylebox_override("normal", badge_style)
+		title_row.add_child(badge)
+
+	if item and not item.description.is_empty():
+		var desc_lbl := Label.new()
+		desc_lbl.text = item.description
+		desc_lbl.add_theme_font_size_override("font_size", 10)
+		desc_lbl.add_theme_color_override("font_color", Color(0.48, 0.37, 0.28, 1.0))
+		desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		info_box.add_child(desc_lbl)
 
 	var buy_btn := Button.new()
 	buy_btn.custom_minimum_size = Vector2(104, 28)
+	buy_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if sold_out:
 		buy_btn.text = SkeinManager.get_ui_text("UI_BUCEE_STORE_SOLD_OUT", "Sold Out") if SkeinManager else "Sold Out"
 		buy_btn.disabled = true
@@ -132,3 +167,19 @@ func _build_offer_row(entry: Dictionary) -> Control:
 	hbox.add_child(buy_btn)
 
 	return row_panel
+
+
+func _category_badge_color(category: String) -> Color:
+	match category:
+		"Decor":
+			return Color(0.44, 0.56, 0.42, 1.0)
+		"Utility":
+			return Color(0.36, 0.50, 0.62, 1.0)
+		"Rare":
+			return Color(0.62, 0.40, 0.62, 1.0)
+		"Holiday":
+			return Color(0.76, 0.34, 0.28, 1.0)
+		"Milestone":
+			return Color(0.74, 0.52, 0.16, 1.0)
+		_:
+			return Color(0.55, 0.41, 0.30, 1.0)

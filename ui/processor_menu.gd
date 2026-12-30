@@ -29,6 +29,8 @@ var _game_ui: GameUI
 # Recipe selection state
 var selected_recipe: ProcessorRecipe = null
 var _recipe_rows: Dictionary = {}  # ProcessorRecipe -> PanelContainer
+var _title_label: Label = null
+var _fill_button: Button = null
 
 func _ready() -> void:
 	add_to_group("processor_menu")
@@ -41,14 +43,17 @@ func _ready() -> void:
 
 	close_button.pressed.connect(close)
 
+	_title_label = get_node_or_null("Panel/MarginContainer/VBoxContainer/HeaderPanel/TitleLabel") as Label
+
 	if SkeinManager:
-		var title_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/HeaderPanel/TitleLabel")
 		var recipes_lbl: Node = get_node_or_null("Panel/MarginContainer/VBoxContainer/RecipesLabel")
-		if title_lbl:
-			SkeinManager.bind_text(title_lbl, "UI_PROCESSOR_TITLE")
+		if _title_label:
+			SkeinManager.bind_text(_title_label, "UI_PROCESSOR_TITLE")
 		if recipes_lbl:
 			SkeinManager.bind_text(recipes_lbl, "UI_PROCESSOR_RECIPES")
 		SkeinManager.bind_text(close_button, "UI_COMMON_CLOSE")
+
+	_ensure_fill_button()
 
 func _process(_delta: float) -> void:
 	if is_open and is_instance_valid(current_building):
@@ -66,6 +71,7 @@ func open(p_input_inventory: ContainerInventory, p_output_inventory: ContainerIn
 	else:
 		selected_recipe = null
 
+	_update_header_title()
 	_setup_slots()
 	_refresh_recipe_list()
 	_update_processing_area_state()
@@ -157,6 +163,65 @@ func _setup_slots() -> void:
 		slot.enable_insertion = false
 		output_slot_container.add_child(slot)
 
+func _ensure_fill_button() -> void:
+	var footer: HBoxContainer = get_node_or_null("Panel/MarginContainer/VBoxContainer/Footer") as HBoxContainer
+	if footer == null or _fill_button != null:
+		return
+	_fill_button = Button.new()
+	_fill_button.name = "FillFromStorageButton"
+	_fill_button.text = "Fill"
+	_fill_button.pressed.connect(_on_fill_pressed)
+	footer.add_child(_fill_button)
+	footer.move_child(_fill_button, 0)
+
+func _on_fill_pressed() -> void:
+	if not is_instance_valid(current_building):
+		return
+	if current_building.has_method("try_fill_input_from_storage"):
+		var filled: bool = bool(current_building.try_fill_input_from_storage())
+		if filled:
+			_refresh_recipe_list()
+			_update_processing_area_state()
+
+func _update_header_title() -> void:
+	if _title_label == null:
+		return
+	var is_fab: bool = is_instance_valid(current_building) and str(current_building.get("station_type")) == "fabricator"
+	if is_fab:
+		_title_label.text = "Fabricator"
+	elif SkeinManager != null:
+		_title_label.text = SkeinManager.get_ui_text("UI_PROCESSOR_TITLE", "Processor")
+	else:
+		_title_label.text = "Processor"
+
+func _get_item_count(item_id: String) -> int:
+	if item_id.is_empty():
+		return 0
+	if ProgressionManager != null and ProgressionManager.is_stuart_available():
+		return ProgressionManager.get_combined_item_count(item_id)
+	if Inventory != null:
+		return Inventory.count_item(item_id)
+	return 0
+
+func _is_recipe_unlocked(recipe: ProcessorRecipe) -> bool:
+	if is_instance_valid(current_building) and current_building.has_method("is_recipe_unlocked"):
+		return bool(current_building.is_recipe_unlocked(recipe))
+	if not recipe.required_field_note.is_empty():
+		return ProgressionManager != null and ProgressionManager.collected_field_notes.has(recipe.required_field_note)
+	return not recipe.is_locked or Registries.is_recipe_unlocked(recipe.resource_path)
+
+func _can_craft_recipe(recipe: ProcessorRecipe) -> bool:
+	if recipe == null or recipe.input_item == null:
+		return false
+	if _get_item_count(recipe.input_item.id) < recipe.input_count:
+		return false
+	for item_id_variant in recipe.extra_inputs:
+		var item_id: String = str(item_id_variant)
+		var needed: int = int(recipe.extra_inputs[item_id_variant])
+		if needed > 0 and _get_item_count(item_id) < needed:
+			return false
+	return true
+
 func _refresh_recipe_list() -> void:
 	for child in recipe_list.get_children():
 		child.queue_free()
@@ -166,31 +231,27 @@ func _refresh_recipe_list() -> void:
 		return
 
 	# Filter and Sort recipes
-	# 1. Available (Player has ingredients) -> Top
+	# 1. Available (Player + STUART storage has ingredients) -> Top
 	# 2. Unavailable -> Bottom
 	# 3. Locked -> Hidden
 
-	var visible_recipes = []
+	var visible_recipes: Array[ProcessorRecipe] = []
 	for r in current_building.recipes:
-		if not r.is_locked or Registries.is_recipe_unlocked(r.resource_path):
+		if _is_recipe_unlocked(r):
 			visible_recipes.append(r)
 
-	visible_recipes.sort_custom(func(a, b):
-		var a_avail = false
-		if a.input_item:
-			a_avail = Inventory.count_item(a.input_item.id) >= a.input_count
-
-		var b_avail = false
-		if b.input_item:
-			b_avail = Inventory.count_item(b.input_item.id) >= b.input_count
-
-		if a_avail and not b_avail: return true
-		if not a_avail and b_avail: return false
+	visible_recipes.sort_custom(func(a: ProcessorRecipe, b: ProcessorRecipe) -> bool:
+		var a_avail: bool = _can_craft_recipe(a)
+		var b_avail: bool = _can_craft_recipe(b)
+		if a_avail and not b_avail:
+			return true
+		if not a_avail and b_avail:
+			return false
 		return false
 	)
 
 	for recipe in visible_recipes:
-		var row_panel = _create_recipe_row(recipe)
+		var row_panel: PanelContainer = _create_recipe_row(recipe)
 		recipe_list.add_child(row_panel)
 		_recipe_rows[recipe] = row_panel
 
@@ -210,9 +271,14 @@ func _create_recipe_row(recipe: ProcessorRecipe) -> PanelContainer:
 	_apply_recipe_row_style(style, "selected" if recipe == selected_recipe else "normal")
 	row_panel.add_theme_stylebox_override("panel", style)
 
+	var row_vbox := VBoxContainer.new()
+	row_vbox.add_theme_constant_override("separation", 2)
+
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 6)
+
+	var avail: bool = _can_craft_recipe(recipe)
 
 	# Input icon
 	var input_tex := TextureRect.new()
@@ -222,14 +288,8 @@ func _create_recipe_row(recipe: ProcessorRecipe) -> PanelContainer:
 	input_tex.custom_minimum_size = Vector2(24, 24)
 	input_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	input_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-
-	# Check availability
-	var avail = false
-	if recipe.input_item:
-		avail = Inventory.count_item(recipe.input_item.id) >= recipe.input_count
 	if not avail:
 		input_tex.modulate = Color(1, 1, 1, 0.5)
-
 	row.add_child(input_tex)
 
 	# Arrow label
@@ -259,7 +319,35 @@ func _create_recipe_row(recipe: ProcessorRecipe) -> PanelContainer:
 			out_count.modulate = Color(1, 1, 1, 0.5)
 		row.add_child(out_count)
 
-	row_panel.add_child(row)
+	row_vbox.add_child(row)
+
+	# Extra ingredients row (for multi-ingredient recipes)
+	if not recipe.extra_inputs.is_empty():
+		var extras_row := HBoxContainer.new()
+		extras_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		extras_row.add_theme_constant_override("separation", 4)
+		for item_id_variant in recipe.extra_inputs:
+			var extra_id: String = str(item_id_variant)
+			var needed: int = int(recipe.extra_inputs[item_id_variant])
+			var have: int = _get_item_count(extra_id)
+			var extra_item: InventoryItem = Registries.get_item(extra_id) if Registries != null else null
+			var extra_tex := TextureRect.new()
+			if extra_item != null and extra_item.icon != null:
+				extra_tex.texture = extra_item.icon
+			extra_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			extra_tex.custom_minimum_size = Vector2(14, 14)
+			extra_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			extra_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			extra_tex.modulate = Color.WHITE if have >= needed else Color(1, 0.65, 0.65, 0.7)
+			extras_row.add_child(extra_tex)
+			var extra_lbl := Label.new()
+			extra_lbl.text = "%d" % needed
+			extra_lbl.add_theme_font_size_override("font_size", 10)
+			extra_lbl.modulate = Color(0.95, 1.0, 0.9, 1.0) if have >= needed else Color(1.0, 0.65, 0.65, 0.85)
+			extras_row.add_child(extra_lbl)
+		row_vbox.add_child(extras_row)
+
+	row_panel.add_child(row_vbox)
 
 	# Connect click handler
 	row_panel.gui_input.connect(_on_recipe_row_input.bind(recipe, row_panel))
@@ -321,6 +409,13 @@ func _update_processing_area_state() -> void:
 	# Dim or undim the processing area based on recipe selection
 	if processing_container:
 		processing_container.modulate = Color.WHITE if selected_recipe else DIMMED_MODULATE
+	if _fill_button != null:
+		var can_fill: bool = false
+		if selected_recipe != null and selected_recipe.input_item != null:
+			can_fill = _get_item_count(selected_recipe.input_item.id) > 0
+		_fill_button.disabled = not can_fill
+		var stuart_on: bool = ProgressionManager != null and ProgressionManager.is_stuart_available()
+		_fill_button.text = "STUART Fill" if stuart_on else "Fill"
 
 func _input(event: InputEvent) -> void:
 	if not is_open:

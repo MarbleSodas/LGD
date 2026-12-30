@@ -7,22 +7,23 @@
 - **Project:** `LGD` (PackedStringArray("4.7", "GL Compatibility"))
 - **Main Scene:** `res://scenes/start_menu/start_menu.tscn`
 - **Viewport:** `1024x512`
-- **Codebase Scale (excl. `addons/`):** `103` runtime `.gd` scripts, `30` test `.gd` scripts, `46` `.tscn` scenes, `48` data `.tres` resources, `15` Skein flows.
-- **Input Actions:** `ui_cancel`, `toggle_build_menu`, `Up`, `Left`, `Right`, `Down`, `sprint`, `hotbar_1`, `hotbar_2`, `hotbar_3`, `hotbar_4`, `hotbar_5`, `hotbar_6`, `hotbar_7`, `hotbar_8`, `hotbar_9`, `hotbar_0`, `place`, `cancel`, `bulk_modifier`, `toggle_inventory`, `toggle_delete_mode`, `harvest`, `rotate_build`, `toggle_herbarium`
+- **Codebase Scale (excl. `addons/`):** `125` runtime `.gd` scripts, `33` test `.gd` scripts, `72` `.tscn` scenes, `167` data `.tres` resources, `1` Skein flows.
+- **Input Actions:** `ui_cancel`, `toggle_build_menu`, `Up`, `Left`, `Right`, `Down`, `sprint`, `hotbar_1`, `hotbar_2`, `hotbar_3`, `hotbar_4`, `hotbar_5`, `hotbar_6`, `hotbar_7`, `hotbar_8`, `hotbar_9`, `hotbar_0`, `place`, `cancel`, `bulk_modifier`, `toggle_inventory`, `toggle_delete_mode`, `harvest`, `rotate_build`, `toggle_herbarium`, `toggle_map`, `toggle_stuart`, `toggle_wrench_overlay`
 
 ## 2. Autoloads (Global Singletons)
 
 | Singleton | Script | Signals | Public API (Key Methods) |
 |---|---|---|---|
-| `SkeinManager` | `scripts/autoloads/skein_manager.gd` | `reloaded` | `is_loaded() -> bool`, `load_export(path: String = DEFAULT_EXPORT_PATH) -> bool`, `load_export_from_dict(raw: Dictionary, source_label: String = "<memory>") -> bool`, `reload(path: String = "") -> bool`, `has_flow(flow_id_or_name: String) -> bool`, `create_story(flow_id_or_name: String) -> SkeinStory`, `get_character_name(speaker_tech_name: String, fallback: String = "") -> String`, `get_character_portrait(speaker_tech_name: String) -> Texture2D`, `get_ui_text(key: String, fallback: String = "") -> String`, `bind_text(node: Object, key: String, fallback: String = "", property: String = "text") -> void`, `get_tip(tip_id: String, fallback_title: String = "", fallback_body: String = "") -> Dictionary`, `apply_item_overlay(item: InventoryItem) -> void` *(+10 more)* |
+| `SkeinManager` | `scripts/autoloads/skein_manager.gd` | `reloaded` | `is_loaded() -> bool`, `load_export(path: String = DEFAULT_EXPORT_PATH) -> bool`, `load_export_from_dict(raw: Dictionary, source_label: String = "<memory>") -> bool`, `reload(path: String = "") -> bool`, `has_flow(flow_id_or_name: String) -> bool`, `create_story(flow_id_or_name: String) -> SkeinStory`, `get_character_name(speaker_tech_name: String, fallback: String = "") -> String`, `get_character_portrait(speaker_tech_name: String) -> Texture2D`, `get_ui_text(key: String, fallback: String = "") -> String`, `bind_text(node: Object, key: String, fallback: String = "", property: String = "text") -> void`, `get_tip(tip_id: String, fallback_title: String = "", fallback_body: String = "") -> Dictionary`, `get_journal_entry_values(entry_id: String) -> Dictionary` *(+12 more)* |
 | `Registries` | `scripts/autoloads/registries.gd` | `buildable_unlocked(item: BuildableItem)`, `hotbar_changed(slot: int, item: BuildableItem)`, `active_buildable_changed(item: BuildableItem)`, `registries_reset` | `get_item(id: String) -> InventoryItem`, `get_buildable(id: String) -> BuildableItem`, `get_unlocked_items() -> Array[BuildableItem]`, `is_unlocked(id: String) -> bool`, `unlock_item(id: String) -> void`, `assign_to_hotbar(slot: int, item: BuildableItem) -> void`, `unassign_from_hotbar(slot: int) -> void`, `get_hotbar_item(slot: int) -> BuildableItem`, `get_slot_for_item(item: BuildableItem) -> int`, `set_active(item: BuildableItem) -> void`, `clear_active() -> void`, `get_buildable_id_from_cost(item_id: String) -> String` *(+7 more)* |
-| `Inventory` | `scripts/autoloads/inventory.gd` | `inventory_changed(slot: int, item: InventoryItem, count: int)`, `item_added(item: InventoryItem, slot: int, count: int)`, `item_removed(item: InventoryItem, slot: int, count: int)`, `slots_expanded(new_max: int)`, `held_item_changed(item: InventoryItem, count: int)` | `reset() -> void`, `can_add_items(items: Dictionary, consume_first: Dictionary = {}) -> bool`, `add_item(item: InventoryItem, count: int = 1) -> int`, `add_item_quantity(item: InventoryItem, count: int) -> int`, `remove_item(slot: int, count: int = 1) -> Dictionary`, `clear_slot(slot: int) -> Dictionary`, `get_slot(slot: int) -> Variant`, `get_slot_count() -> int`, `get_first_empty_slot() -> int`, `is_full() -> bool`, `is_empty() -> bool`, `expand_slots(additional: int) -> void` *(+17 more)* |
+| `Inventory` | `scripts/autoloads/inventory.gd` | `inventory_changed(slot: int, item: InventoryItem, count: int)`, `item_added(item: InventoryItem, slot: int, count: int)`, `item_removed(item: InventoryItem, slot: int, count: int)`, `slots_expanded(new_max: int)`, `held_item_changed(item: InventoryItem, count: int)` | `reset() -> void`, `can_add_items(items: Dictionary, consume_first: Dictionary = {}) -> bool`, `add_item(item: InventoryItem, count: int = 1) -> int`, `add_item_quantity(item: InventoryItem, count: int) -> int`, `remove_item(slot: int, count: int = 1) -> Dictionary`, `clear_slot(slot: int) -> Dictionary`, `get_slot(slot: int) -> Variant`, `get_slot_count() -> int`, `get_first_empty_slot() -> int`, `is_full() -> bool`, `is_empty() -> bool`, `expand_slots(additional: int) -> void` *(+18 more)* |
 | `GameState` | `scripts/autoloads/game_state.gd` | `world_loaded(world_id: String)`, `world_unloaded`, `flag_changed(flag_name: String, value: bool)` | `set_current_world(world_id: String, world_name: String) -> void`, `clear_current_world() -> void`, `set_flag(flag_name: String, value: bool = true) -> void`, `get_flag(flag_name: String) -> bool`, `has_flag(flag_name: String) -> bool`, `reset_progress() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void` |
 | `SaveManager` | `scripts/autoloads/save_manager.gd` | — | `get_all_worlds() -> Array[Dictionary]`, `touch_last_played(world_id: String) -> bool`, `create_world(world_name: String) -> String`, `delete_world(world_id: String) -> bool`, `save_game(world_id: String) -> bool`, `load_game(world_id: String) -> bool`, `reset_game_state() -> void` |
 | `DialogueManager` | `scripts/autoloads/dialogue_manager.gd` | `dialogue_started`, `dialogue_finished`, `line_started(index: int)`, `choice_selected(choice: DialogueChoice)` | `register_dialogue_box(box: Control) -> void`, `start_dialogue(resource: DialogueResource) -> void`, `start_skein_flow(flow_id_or_name: String, fallback_portrait: Texture2D = null) -> bool`, `start_custom(speaker: String, portrait: Texture2D) -> void`, `close_dialogue() -> void`, `is_active() -> bool`, `has_shown(dialogue_id: String) -> bool`, `mark_shown(dialogue_id: String) -> void`, `reset() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void` |
-| `QuestManager` | `scripts/autoloads/quest_manager.gd` | `quest_unlocked(quest_id)`, `quest_activated(quest_id)`, `quest_started(quest_id)`, `quest_completed(quest_id)`, `quest_updated(quest_id)` | `get_quest_state(quest_id: String) -> int`, `get_quest(quest_id: String) -> QuestResource`, `unlock_quest(quest_id: String) -> void`, `activate_quest(quest_id: String) -> void`, `get_item_progress(item_id: String) -> int`, `get_remaining_required(quest_id: String, item_id: String) -> int`, `register_planting_system(ps: PlantingSystem) -> void`, `unregister_planting_system(ps: PlantingSystem) -> void`, `get_building_progress(buildable_id: String) -> int`, `get_completion_block_reason(quest_id: String) -> String`, `are_requirements_met(quest_id: String) -> bool`, `can_complete_quest(quest_id: String) -> bool` *(+12 more)* |
-| `TimeManager` | `scripts/autoloads/time_manager.gd` | `time_system_unlocked`, `time_state_loaded`, `time_changed(hour: int, minute: int)`, `hour_changed(hour: int)`, `day_started(day_number: int, season: int, day_of_month: int, year: int, weekday: int)`, `season_changed(season: int, year: int)`, `event_triggered(event: Dictionary)` | `is_time_active() -> bool`, `should_advance_time() -> bool`, `unlock_time_system() -> void`, `reconcile_unlock_state() -> void`, `advance_real_seconds(real_seconds: float) -> void`, `advance_game_minutes(game_minutes: float) -> void`, `advance_to_next_day() -> void`, `set_time_of_day(hour: int, minute: int = 0) -> void`, `set_day(day_number: int, emit_signals: bool = true) -> void`, `get_hour() -> int`, `get_minute() -> int`, `get_day_progress() -> float` *(+18 more)* |
-| `HerbariumManager` | `scripts/autoloads/herbarium_manager.gd` | `herbarium_unlocked`, `entry_discovered(entry_id: String, silent: bool)`, `entry_read(entry_id: String)`, `memory_unlocked(memory_id: String)`, `memory_claimed(memory_id: String, reward_slots: int)`, `state_changed` | `register_planting_system(ps: PlantingSystem) -> void`, `unregister_planting_system(ps: PlantingSystem) -> void`, `is_unlocked() -> bool`, `get_entry(entry_id: String) -> Dictionary`, `get_entries_for_tab(tab_id: String) -> Array[Dictionary]`, `search_entries(query: String, tab_filter: String = "") -> Array[Dictionary]`, `is_discovered(entry_id: String) -> bool`, `is_unread(entry_id: String) -> bool`, `get_discovery_count(entry_id: String) -> int`, `get_unread_count(tab_id: String = "") -> int`, `get_tab_progress(tab_id: String) -> Dictionary`, `get_overall_progress() -> Dictionary` *(+15 more)* |
+| `QuestManager` | `scripts/autoloads/quest_manager.gd` | `quest_unlocked(quest_id)`, `quest_activated(quest_id)`, `quest_started(quest_id)`, `quest_completed(quest_id)`, `quest_updated(quest_id)` | `get_quest_state(quest_id: String) -> int`, `get_quest(quest_id: String) -> QuestResource`, `unlock_quest(quest_id: String) -> void`, `activate_quest(quest_id: String) -> void`, `get_item_progress(item_id: String) -> int`, `get_remaining_required(quest_id: String, item_id: String) -> int`, `register_planting_system(ps: PlantingSystem) -> void`, `unregister_planting_system(ps: PlantingSystem) -> void`, `get_building_progress(buildable_id: String) -> int`, `get_completion_block_reason(quest_id: String) -> String`, `are_requirements_met(quest_id: String) -> bool`, `can_complete_quest(quest_id: String) -> bool` *(+13 more)* |
+| `TimeManager` | `scripts/autoloads/time_manager.gd` | `time_system_unlocked`, `time_state_loaded`, `time_changed(hour: int, minute: int)`, `hour_changed(hour: int)`, `day_started(day_number: int, season: int, day_of_month: int, year: int, weekday: int)`, `season_changed(season: int, year: int)`, `event_triggered(event: Dictionary)` | `is_time_active() -> bool`, `unlock_time_system() -> void`, `reconcile_unlock_state() -> void`, `advance_real_seconds(real_seconds: float) -> void`, `advance_game_minutes(game_minutes: float) -> void`, `advance_to_next_day() -> void`, `advance_days(count: int) -> void`, `advance_to_next_season() -> void`, `advance_to_elias_birthday() -> void`, `set_time_of_day(hour: int, minute: int = 0) -> void`, `set_day(day_number: int, emit_signals: bool = true) -> void`, `get_day() -> int` *(+28 more)* |
+| `HerbariumManager` | `scripts/autoloads/herbarium_manager.gd` | `herbarium_unlocked`, `entry_discovered(entry_id: String, silent: bool)`, `entry_read(entry_id: String)`, `memory_unlocked(memory_id: String)`, `memory_claimed(memory_id: String, reward_slots: int)`, `state_changed` | `register_planting_system(ps: PlantingSystem) -> void`, `unregister_planting_system(ps: PlantingSystem) -> void`, `is_unlocked() -> bool`, `get_entry(entry_id: String) -> Dictionary`, `get_entries_for_tab(tab_id: String) -> Array[Dictionary]`, `search_entries(query: String, tab_filter: String = "") -> Array[Dictionary]`, `is_discovered(entry_id: String) -> bool`, `is_unread(entry_id: String) -> bool`, `get_discovery_count(entry_id: String) -> int`, `get_unread_count(tab_id: String = "") -> int`, `get_tab_progress(tab_id: String) -> Dictionary`, `get_overall_progress() -> Dictionary` *(+16 more)* |
+| `ProgressionManager` | `scripts/autoloads/progression_manager.gd` | `progression_changed`, `hydration_changed`, `upgrade_purchased(upgrade_id: String)`, `research_completed(project_id: String)`, `buff_changed`, `elias_progressed`, `note_collected(note_id: String)`, `stuart_changed` | `get_wish_amplifier_multiplier() -> float`, `upgrade_wish_amplifier() -> bool`, `unlock_hot_air_balloon() -> bool`, `get_tinkerer_display_name() -> String`, `is_tinkerer_unlocked() -> bool`, `equip_augment(item_id: String, slot_idx: int = -1) -> bool`, `unequip_augment(slot_idx: int) -> String`, `has_augment(item_id: String) -> bool`, `get_equipped_augments() -> Array[String]`, `activate_tea_buff(item_id: String) -> bool`, `advance_buffs(game_minutes: float) -> void`, `get_player_speed_multiplier() -> float` *(+30 more)* |
 | `TipsManager` | `scripts/autoloads/tips_manager.gd` | `tip_state_changed(tip_id: String, is_seen: bool)` | `is_seen(tip_id: String) -> bool`, `mark_seen(tip_id: String) -> void`, `reset_tips() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void` |
 | `AudioManager` | `scripts/autoloads/audio_manager.gd` | `bus_volume_changed(bus_name: StringName, volume_db: float)` | `play_sfx( stream: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, bus: StringName = BUS_SFX ) -> AudioStreamPlayer`, `play_ui(stream: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0) -> AudioStreamPlayer`, `play_music(stream: AudioStream, volume_db: float = 0.0, restart: bool = true) -> void`, `stop_music() -> void`, `play_ambience(stream: AudioStream, volume_db: float = 0.0, restart: bool = true) -> void`, `stop_ambience() -> void`, `is_music_playing() -> bool`, `is_ambience_playing() -> bool`, `get_bus_index(bus: StringName) -> int`, `set_bus_volume_linear(bus: StringName, linear_volume: float) -> void`, `get_bus_volume_linear(bus: StringName) -> float`, `set_bus_volume_db(bus: StringName, volume_db: float) -> void` *(+2 more)* |
 | `SettingsManager` | `scripts/autoloads/settings_manager.gd` | `settings_changed`, `keybind_changed(action_name: StringName)` | `get_bus_volume(bus_name: StringName) -> float`, `set_bus_volume(bus_name: StringName, linear_volume: float, persist: bool = true) -> void`, `set_window_mode(mode: String, persist: bool = true) -> void`, `set_vsync_enabled(enabled: bool, persist: bool = true) -> void`, `set_text_speed(chars_per_second: float, persist: bool = true) -> void`, `get_action_keycode(action_name: StringName) -> Key`, `get_action_key_label(action_name: StringName) -> String`, `rebind_action(action_name: StringName, physical_keycode: Key, persist: bool = true) -> bool`, `format_action_prompt(action_name: StringName, template: String) -> String`, `apply_all() -> void`, `save_settings() -> Error`, `load_settings() -> Error` *(+1 more)* |
@@ -43,14 +44,17 @@
   - Methods: `set_current_world(world_id: String, world_name: String) -> void`, `clear_current_world() -> void`, `set_flag(flag_name: String, value: bool = true) -> void`, `get_flag(flag_name: String) -> bool`, `has_flag(flag_name: String) -> bool`, `reset_progress() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`
 - `scripts/autoloads/herbarium_manager.gd` — extends `Node`
   - Signals: `herbarium_unlocked`, `entry_discovered(entry_id: String, silent: bool)`, `entry_read(entry_id: String)`, `memory_unlocked(memory_id: String)`, `memory_claimed(memory_id: String, reward_slots: int)`, `state_changed`
-  - Methods: `register_planting_system(ps: PlantingSystem) -> void`, `unregister_planting_system(ps: PlantingSystem) -> void`, `is_unlocked() -> bool`, `get_entry(entry_id: String) -> Dictionary`, `get_entries_for_tab(tab_id: String) -> Array[Dictionary]`, `search_entries(query: String, tab_filter: String = "") -> Array[Dictionary]`, `is_discovered(entry_id: String) -> bool`, `is_unread(entry_id: String) -> bool`, `get_discovery_count(entry_id: String) -> int`, `get_unread_count(tab_id: String = "") -> int`, `get_tab_progress(tab_id: String) -> Dictionary`, `get_overall_progress() -> Dictionary`, `get_entry_title(entry: Dictionary) -> String`, `get_entry_description(entry: Dictionary) -> String`, `get_entry_icon(entry: Dictionary) -> Texture2D`, `get_live_schedule_text(entry_id: String) -> String`, `discover_entry(entry_id: String, silent: bool = false, increment: int = 1) -> bool`, `mark_read(entry_id: String) -> void`, `retroactive_sync(silent: bool = true) -> void`, `get_memory_progress(memory_id: String) -> Dictionary`, `is_memory_unlocked(memory_id: String) -> bool`, `is_memory_claimed(memory_id: String) -> bool`, `can_claim_memory(memory_id: String) -> bool`, `claim_memory(memory_id: String) -> bool`, `reset() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`
+  - Methods: `register_planting_system(ps: PlantingSystem) -> void`, `unregister_planting_system(ps: PlantingSystem) -> void`, `is_unlocked() -> bool`, `get_entry(entry_id: String) -> Dictionary`, `get_entries_for_tab(tab_id: String) -> Array[Dictionary]`, `search_entries(query: String, tab_filter: String = "") -> Array[Dictionary]`, `is_discovered(entry_id: String) -> bool`, `is_unread(entry_id: String) -> bool`, `get_discovery_count(entry_id: String) -> int`, `get_unread_count(tab_id: String = "") -> int`, `get_tab_progress(tab_id: String) -> Dictionary`, `get_overall_progress() -> Dictionary`, `get_entry_title(entry: Dictionary) -> String`, `get_entry_description(entry: Dictionary) -> String`, `get_entry_icon(entry: Dictionary) -> Texture2D`, `get_live_schedule_text(entry_id: String) -> String`, `apply_skein_overlays() -> void`, `discover_entry(entry_id: String, silent: bool = false, increment: int = 1) -> bool`, `mark_read(entry_id: String) -> void`, `retroactive_sync(silent: bool = true) -> void`, `get_memory_progress(memory_id: String) -> Dictionary`, `is_memory_unlocked(memory_id: String) -> bool`, `is_memory_claimed(memory_id: String) -> bool`, `can_claim_memory(memory_id: String) -> bool`, `claim_memory(memory_id: String) -> bool`, `reset() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`
 - `scripts/autoloads/inventory.gd` — extends `Node`
   - Signals: `inventory_changed(slot: int, item: InventoryItem, count: int)`, `item_added(item: InventoryItem, slot: int, count: int)`, `item_removed(item: InventoryItem, slot: int, count: int)`, `slots_expanded(new_max: int)`, `held_item_changed(item: InventoryItem, count: int)`
-  - Methods: `reset() -> void`, `can_add_items(items: Dictionary, consume_first: Dictionary = {}) -> bool`, `add_item(item: InventoryItem, count: int = 1) -> int`, `add_item_quantity(item: InventoryItem, count: int) -> int`, `remove_item(slot: int, count: int = 1) -> Dictionary`, `clear_slot(slot: int) -> Dictionary`, `get_slot(slot: int) -> Variant`, `get_slot_count() -> int`, `get_first_empty_slot() -> int`, `is_full() -> bool`, `is_empty() -> bool`, `expand_slots(additional: int) -> void`, `swap_slots(from_slot: int, to_slot: int) -> void`, `has_item(item_id: String, count: int = 1) -> bool`, `is_holding_item() -> bool`, `get_held_item() -> Dictionary`, `pickup_item(slot: int) -> bool`, `pickup_half(slot: int) -> bool`, `pickup_one(slot: int) -> bool`, `place_item(slot: int) -> bool`, `place_one(slot: int) -> bool`, `return_held_item() -> void`, `clear_held_item_external() -> void`, `set_held_item_external(item: InventoryItem, count: int) -> bool`, `sort_inventory() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`, `count_item(item_id: String) -> int`, `consume_item(item_id: String, count: int = 1) -> bool`
+  - Methods: `reset() -> void`, `can_add_items(items: Dictionary, consume_first: Dictionary = {}) -> bool`, `add_item(item: InventoryItem, count: int = 1) -> int`, `add_item_quantity(item: InventoryItem, count: int) -> int`, `remove_item(slot: int, count: int = 1) -> Dictionary`, `clear_slot(slot: int) -> Dictionary`, `get_slot(slot: int) -> Variant`, `get_slot_count() -> int`, `get_first_empty_slot() -> int`, `is_full() -> bool`, `is_empty() -> bool`, `expand_slots(additional: int) -> void`, `swap_slots(from_slot: int, to_slot: int) -> void`, `has_item(item_id: String, count: int = 1) -> bool`, `is_holding_item() -> bool`, `get_held_item() -> Dictionary`, `pickup_item(slot: int) -> bool`, `pickup_half(slot: int) -> bool`, `pickup_one(slot: int) -> bool`, `place_item(slot: int) -> bool`, `place_one(slot: int) -> bool`, `return_held_item() -> void`, `clear_held_item_external() -> void`, `set_held_item_external(item: InventoryItem, count: int) -> bool`, `sort_inventory() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`, `count_item(item_id: String) -> int`, `get_item_count_map() -> Dictionary`, `consume_item(item_id: String, count: int = 1) -> bool`
+- `scripts/autoloads/progression_manager.gd` — extends `Node`
+  - Signals: `progression_changed`, `hydration_changed`, `upgrade_purchased(upgrade_id: String)`, `research_completed(project_id: String)`, `buff_changed`, `elias_progressed`, `note_collected(note_id: String)`, `stuart_changed`
+  - Methods: `get_wish_amplifier_multiplier() -> float`, `upgrade_wish_amplifier() -> bool`, `unlock_hot_air_balloon() -> bool`, `get_tinkerer_display_name() -> String`, `is_tinkerer_unlocked() -> bool`, `equip_augment(item_id: String, slot_idx: int = -1) -> bool`, `unequip_augment(slot_idx: int) -> String`, `has_augment(item_id: String) -> bool`, `get_equipped_augments() -> Array[String]`, `activate_tea_buff(item_id: String) -> bool`, `advance_buffs(game_minutes: float) -> void`, `get_player_speed_multiplier() -> float`, `get_pickup_radius_multiplier() -> float`, `get_processor_speed_multiplier() -> float`, `get_dandelion_yield_multiplier( is_seedbed: bool = false, tier: int = 0, hydrated: bool = false, fertilized: bool = false, super_nectar: bool = false ) -> float`, `get_helper_speed_multiplier() -> float`, `get_helper_carry_capacity() -> int`, `get_helper_rest_multiplier() -> float`, `register_water_pump(tile: Vector2i) -> void`, `unregister_water_pump(tile: Vector2i) -> void`, `register_aqueduct(tile: Vector2i) -> void`, `unregister_aqueduct(tile: Vector2i) -> void`, `get_water_pumps() -> Array[Vector2i]`, `get_aqueducts() -> Array[Vector2i]`, `is_tile_hydrated(tile: Vector2i) -> bool`, `get_hydrated_tiles() -> Array[Vector2i]`, `set_wrench_overlay_enabled(enabled: bool) -> void`, `get_elias_age_years() -> int`, `add_elias_exp(amount: int) -> void`, `get_elias_chess_elo() -> int`, `collect_field_note(note_id: String) -> bool`, `collect_dads_note(note_id: String) -> bool`, `collect_tide_bottle(bottle_id: String) -> bool`, `claim_keepsake(npc_id: String, item_id: String) -> bool`, `is_stuart_available() -> bool`, `get_linked_containers() -> Array`, `get_combined_item_count(item_id: String) -> int`, `consume_combined_item(item_id: String, count: int) -> bool`, `get_all_stored_item_counts() -> Dictionary`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`, `reset() -> void`
 - `scripts/autoloads/quest_manager.gd` — extends `Node`
   - Signals: `quest_unlocked(quest_id)`, `quest_activated(quest_id)`, `quest_started(quest_id)`, `quest_completed(quest_id)`, `quest_updated(quest_id)`
   - Enums: `QuestState`
-  - Methods: `get_quest_state(quest_id: String) -> int`, `get_quest(quest_id: String) -> QuestResource`, `unlock_quest(quest_id: String) -> void`, `activate_quest(quest_id: String) -> void`, `get_item_progress(item_id: String) -> int`, `get_remaining_required(quest_id: String, item_id: String) -> int`, `register_planting_system(ps: PlantingSystem) -> void`, `unregister_planting_system(ps: PlantingSystem) -> void`, `get_building_progress(buildable_id: String) -> int`, `get_completion_block_reason(quest_id: String) -> String`, `are_requirements_met(quest_id: String) -> bool`, `can_complete_quest(quest_id: String) -> bool`, `check_quest_completion(quest_id: String) -> bool`, `complete_quest(quest_id: String) -> bool`, `is_quest_active(quest_id: String) -> bool`, `is_quest_completed(quest_id: String) -> bool`, `start_quest(quest_id: String) -> void`, `get_active_quests() -> Dictionary`, `get_completed_quests() -> Dictionary`, `get_completed_quest_resources() -> Array[QuestResource]`, `get_primary_active_quest() -> QuestResource`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`, `reset() -> void`
+  - Methods: `get_quest_state(quest_id: String) -> int`, `get_quest(quest_id: String) -> QuestResource`, `unlock_quest(quest_id: String) -> void`, `activate_quest(quest_id: String) -> void`, `get_item_progress(item_id: String) -> int`, `get_remaining_required(quest_id: String, item_id: String) -> int`, `register_planting_system(ps: PlantingSystem) -> void`, `unregister_planting_system(ps: PlantingSystem) -> void`, `get_building_progress(buildable_id: String) -> int`, `get_completion_block_reason(quest_id: String) -> String`, `are_requirements_met(quest_id: String) -> bool`, `can_complete_quest(quest_id: String) -> bool`, `check_quest_completion(quest_id: String) -> bool`, `complete_quest(quest_id: String) -> bool`, `is_quest_active(quest_id: String) -> bool`, `is_quest_completed(quest_id: String) -> bool`, `start_quest(quest_id: String) -> void`, `get_active_quests() -> Dictionary`, `get_completed_quests() -> Dictionary`, `get_active_quest_resources() -> Array[QuestResource]`, `get_completed_quest_resources() -> Array[QuestResource]`, `get_primary_active_quest() -> QuestResource`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`, `reset() -> void`
 - `scripts/autoloads/registries.gd` — extends `Node`
   - Signals: `buildable_unlocked(item: BuildableItem)`, `hotbar_changed(slot: int, item: BuildableItem)`, `active_buildable_changed(item: BuildableItem)`, `registries_reset`
   - Methods: `get_item(id: String) -> InventoryItem`, `get_buildable(id: String) -> BuildableItem`, `get_unlocked_items() -> Array[BuildableItem]`, `is_unlocked(id: String) -> bool`, `unlock_item(id: String) -> void`, `assign_to_hotbar(slot: int, item: BuildableItem) -> void`, `unassign_from_hotbar(slot: int) -> void`, `get_hotbar_item(slot: int) -> BuildableItem`, `get_slot_for_item(item: BuildableItem) -> int`, `set_active(item: BuildableItem) -> void`, `clear_active() -> void`, `get_buildable_id_from_cost(item_id: String) -> String`, `is_buildable_a_plant(id: String) -> bool`, `is_recipe_unlocked(recipe_path: String) -> bool`, `unlock_recipe(recipe_path: String) -> void`, `reconcile_progression() -> void`, `reset() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`
@@ -61,17 +65,19 @@
   - Methods: `get_bus_volume(bus_name: StringName) -> float`, `set_bus_volume(bus_name: StringName, linear_volume: float, persist: bool = true) -> void`, `set_window_mode(mode: String, persist: bool = true) -> void`, `set_vsync_enabled(enabled: bool, persist: bool = true) -> void`, `set_text_speed(chars_per_second: float, persist: bool = true) -> void`, `get_action_keycode(action_name: StringName) -> Key`, `get_action_key_label(action_name: StringName) -> String`, `rebind_action(action_name: StringName, physical_keycode: Key, persist: bool = true) -> bool`, `format_action_prompt(action_name: StringName, template: String) -> String`, `apply_all() -> void`, `save_settings() -> Error`, `load_settings() -> Error`, `reset_to_defaults(persist: bool = true) -> void`
 - `scripts/autoloads/skein_manager.gd` — extends `Node`
   - Signals: `reloaded`
-  - Methods: `is_loaded() -> bool`, `load_export(path: String = DEFAULT_EXPORT_PATH) -> bool`, `load_export_from_dict(raw: Dictionary, source_label: String = "<memory>") -> bool`, `reload(path: String = "") -> bool`, `has_flow(flow_id_or_name: String) -> bool`, `create_story(flow_id_or_name: String) -> SkeinStory`, `get_character_name(speaker_tech_name: String, fallback: String = "") -> String`, `get_character_portrait(speaker_tech_name: String) -> Texture2D`, `get_ui_text(key: String, fallback: String = "") -> String`, `bind_text(node: Object, key: String, fallback: String = "", property: String = "text") -> void`, `get_tip(tip_id: String, fallback_title: String = "", fallback_body: String = "") -> Dictionary`, `apply_item_overlay(item: InventoryItem) -> void`, `apply_buildable_overlay(item: BuildableItem) -> void`, `apply_quest_overlay(quest: QuestResource) -> void`, `reapply_all_overlays() -> void`, `restore_original_overlays() -> void`, `sync_flags_from_game_state() -> void`, `sync_flags_to_game_state() -> void`, `consume_commands() -> Dictionary`, `reset_runtime_state() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`
+  - Methods: `is_loaded() -> bool`, `load_export(path: String = DEFAULT_EXPORT_PATH) -> bool`, `load_export_from_dict(raw: Dictionary, source_label: String = "<memory>") -> bool`, `reload(path: String = "") -> bool`, `has_flow(flow_id_or_name: String) -> bool`, `create_story(flow_id_or_name: String) -> SkeinStory`, `get_character_name(speaker_tech_name: String, fallback: String = "") -> String`, `get_character_portrait(speaker_tech_name: String) -> Texture2D`, `get_ui_text(key: String, fallback: String = "") -> String`, `bind_text(node: Object, key: String, fallback: String = "", property: String = "text") -> void`, `get_tip(tip_id: String, fallback_title: String = "", fallback_body: String = "") -> Dictionary`, `get_journal_entry_values(entry_id: String) -> Dictionary`, `get_calendar_event_values(event_id: String) -> Dictionary`, `apply_item_overlay(item: InventoryItem) -> void`, `apply_buildable_overlay(item: BuildableItem) -> void`, `apply_quest_overlay(quest: QuestResource) -> void`, `reapply_all_overlays() -> void`, `restore_original_overlays() -> void`, `sync_flags_from_game_state() -> void`, `sync_flags_to_game_state() -> void`, `consume_commands() -> Dictionary`, `reset_runtime_state() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`
 - `scripts/autoloads/time_manager.gd` — extends `Node`
   - Signals: `time_system_unlocked`, `time_state_loaded`, `time_changed(hour: int, minute: int)`, `hour_changed(hour: int)`, `day_started(day_number: int, season: int, day_of_month: int, year: int, weekday: int)`, `season_changed(season: int, year: int)`, `event_triggered(event: Dictionary)`
   - Enums: `Season`, `Weekday`
-  - Methods: `is_time_active() -> bool`, `should_advance_time() -> bool`, `unlock_time_system() -> void`, `reconcile_unlock_state() -> void`, `advance_real_seconds(real_seconds: float) -> void`, `advance_game_minutes(game_minutes: float) -> void`, `advance_to_next_day() -> void`, `set_time_of_day(hour: int, minute: int = 0) -> void`, `set_day(day_number: int, emit_signals: bool = true) -> void`, `get_hour() -> int`, `get_minute() -> int`, `get_day_progress() -> float`, `get_formatted_time() -> String`, `get_season_name(season: int = -1) -> String`, `get_weekday_name(weekday: int = -1, short_name: bool = false) -> String`, `get_formatted_date(day_number: int = -1) -> String`, `get_short_date(day_number: int = -1) -> String`, `get_daytime_tint() -> Color`, `get_date_for_day(day_number: int) -> Dictionary`, `is_weekend(day_number: int = -1) -> bool`, `is_holiday(day_number: int = -1) -> bool`, `register_event(event: Dictionary) -> void`, `unregister_event(event_id: String) -> void`, `has_event_triggered(event_id: String, day_number: int = -1) -> bool`, `get_today_events() -> Array[Dictionary]`, `get_events_for_day(day_number: int) -> Array[Dictionary]`, `get_upcoming_events(count: int = 5, max_lookahead_days: int = DAYS_PER_YEAR, from_day: int = -1) -> Array[Dictionary]`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`, `reset() -> void`
+  - Methods: `is_time_active() -> bool`, `unlock_time_system() -> void`, `reconcile_unlock_state() -> void`, `advance_real_seconds(real_seconds: float) -> void`, `advance_game_minutes(game_minutes: float) -> void`, `advance_to_next_day() -> void`, `advance_days(count: int) -> void`, `advance_to_next_season() -> void`, `advance_to_elias_birthday() -> void`, `set_time_of_day(hour: int, minute: int = 0) -> void`, `set_day(day_number: int, emit_signals: bool = true) -> void`, `get_day() -> int`, `get_hour() -> int`, `get_minute() -> int`, `get_formatted_time() -> String`, `get_season_name(season: int = -1) -> String`, `get_weekday_name(weekday: int = -1, short_name: bool = false) -> String`, `get_formatted_date(day_number: int = -1) -> String`, `get_short_date(day_number: int = -1) -> String`, `get_daytime_tint() -> Color`, `get_date_for_day(day_number: int) -> Dictionary`, `is_holiday(day_number: int = -1) -> bool`, `is_sunday(day_number: int = -1) -> bool`, `is_spring(day_number: int = -1) -> bool`, `is_summer(day_number: int = -1) -> bool`, `is_fall(day_number: int = -1) -> bool`, `is_winter(day_number: int = -1) -> bool`, `is_summer_firefly_hours() -> bool`, `is_glider_feeding_pause() -> bool`, `is_parents_absence_day(day_number: int = -1) -> bool`, `is_bucee_holiday_hours(day_number: int = -1) -> bool`, `register_event(event: Dictionary) -> void`, `unregister_event(event_id: String) -> void`, `has_event_triggered(event_id: String, day_number: int = -1) -> bool`, `get_today_events() -> Array[Dictionary]`, `get_events_for_day(day_number: int) -> Array[Dictionary]`, `get_upcoming_events(count: int = 5, max_lookahead_days: int = DAYS_PER_YEAR, from_day: int = -1) -> Array[Dictionary]`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`, `reset() -> void`
 - `scripts/autoloads/tips_manager.gd` — extends `Node`
   - Signals: `tip_state_changed(tip_id: String, is_seen: bool)`
   - Methods: `is_seen(tip_id: String) -> bool`, `mark_seen(tip_id: String) -> void`, `reset_tips() -> void`, `to_save_data() -> Dictionary`, `from_save_data(data: Dictionary) -> void`
 
 ### Core Scripts
 
+- `scripts/data/herbarium_catalog.gd` — **class `HerbariumCatalog`** — extends `RefCounted`
+  - Methods: `static func get_background_discovery_ids() -> Array[String]`, `static func get_entries() -> Array[Dictionary]`
 - `scripts/directional_building.gd` — **class `DirectionalBuilding`** — extends `Node2D`
   - Exports: `is_flipped: bool`
   - Methods: `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_input_tile() -> Vector2i`, `get_output_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_all_tiles() -> Array[Vector2i]`
@@ -92,10 +98,10 @@
   - Enums: `TaskType`
   - Exports: `move_speed: float`
   - Methods: `assign_task(type: TaskType, target: Vector2i, force: bool = false) -> void`, `is_available() -> bool`, `is_resting() -> bool`, `rest() -> void`, `return_home() -> void`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
-- `scripts/storage_building.gd` — **class `StorageBuilding`** — extends `DirectionalBuilding`
-  - Scenes: `scenes/entities/buildables/resources/barrel.tscn`
-  - Exports: `storage_slots: int`
-  - Methods: `get_deposit_tile() -> Vector2i`, `get_harvest_tile() -> Vector2i`, `interact() -> void`, `close_interaction() -> void`, `on_ui_closed() -> void`, `get_container() -> ContainerInventory`, `get_refund_items() -> Dictionary`, `is_harvest_ready() -> bool`, `harvest(max_amount: int = 10) -> Dictionary`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
+- `scripts/storage_building.gd` — **class `StorageBuilding`** — extends `BuildingBase`
+  - Scenes: `scenes/barrel.tscn`, `scenes/entities/buildables/resources/barrel.tscn`
+  - Exports: `storage_slots: int`, `container_title: String`
+  - Methods: `get_menu_node() -> Control`, `get_harvest_inventory() -> ContainerInventory`, `get_container() -> ContainerInventory`, `get_refund_items() -> Dictionary`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
 
 ### Systems
 
@@ -103,6 +109,7 @@
   - Exports: `tile_size: Vector2`, `delete_highlight_color: Color`, `delete_grid_color: Color`, `delete_bulk_color: Color`, `grid_radius: int`
   - Methods: `setup(system: PlantingSystem, _tile_map: TileMapLayer, _overlay: Control, _refund_panel: Control = null) -> void`, `activate() -> void`, `deactivate() -> void`, `update(_delta: float) -> void`, `handle_input(event: InputEvent) -> void`
   - Loads: `res://ui/components/floating_text.tscn`
+- `scripts/systems/hydration_overlay.gd` — **class `HydrationOverlay`** — extends `Node2D`
 - `scripts/systems/interaction_manager.gd` — **class `InteractionManager`** — extends `Node2D`
   - Exports: `tile_size: Vector2`, `interact_highlight_color: Color`, `interact_ready_color: Color`, `interact_building_color: Color`
   - Methods: `setup(system: PlantingSystem, _tile_map: TileMapLayer, _player: CharacterBody2D, _interact_area: Area2D) -> void`, `activate() -> void`, `deactivate() -> void`, `update(delta: float) -> void`, `handle_input(event: InputEvent) -> void`, `is_in_range(target: Node2D) -> bool`, `on_building_closed(building: Node2D) -> void`
@@ -117,48 +124,24 @@
 
 ### Components
 
-- `scripts/components/ContainerComponent.gd` — **class `ContainerComponent`** — extends `Node`
-  - Signals: `slot_changed(slot_index: int, item: InventoryItem, count: int)`
-  - Exports: `slot_count: int`
-  - Methods: `get_container() -> ContainerInventory`, `is_full() -> bool`, `is_empty() -> bool`, `get_slot(index: int) -> Variant`, `add_item(item: InventoryItem, count: int) -> bool`, `remove_item(index: int, count: int) -> void`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
-- `scripts/components/FootprintComponent.gd` — **class `FootprintComponent`** — extends `Node2D`
-  - Exports: `footprint_size: Vector2i`, `supports_flip: bool`, `color: Color`
-  - Methods: `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_input_tile() -> Vector2i`, `get_output_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
-- `scripts/components/GrowthComponent.gd` — **class `GrowthComponent`** — extends `Node`
-  - Signals: `stage_changed(stage_index: int)`, `growth_complete`
-  - Exports: `growth_stages: Array[Dictionary]`
-  - Methods: `get_current_stage() -> int`, `set_growth_stage(stage_index: int) -> void`, `is_fully_grown() -> bool`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
-- `scripts/components/HarvestComponent.gd` — **class `HarvestComponent`** — extends `Node`
-  - Signals: `harvest_ready`, `harvested(item_id: String, amount: int)`
-  - Exports: `harvest_item_id: String`, `harvest_amount: int`, `harvest_time: float`, `regrows: bool`, `container_component: ContainerComponent`
-  - Methods: `is_harvest_ready() -> bool`, `harvest(max_amount: int = 10) -> Dictionary`
-- `scripts/components/ProcessingComponent.gd` — **class `ProcessingComponent`** — extends `Node`
-  - Signals: `selected_recipe_changed(recipe: ProcessorRecipe)`, `processing_started`, `processing_complete(recipe: ProcessorRecipe)`
-  - Enums: `State`
-  - Exports: `recipes: Array[ProcessorRecipe]`, `input_container: ContainerComponent`, `output_container: ContainerComponent`
-  - Methods: `set_selected_recipe(recipe: ProcessorRecipe) -> void`, `get_processing_progress() -> float`, `get_wanted_item_id() -> String`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
-  - Loads: `res://resources/recipes/wood_to_acorn.tres`
-- `scripts/components/SaveableComponent.gd` — **class `SaveableComponent`** — extends `Node`
-  - Exports: `save_version: int`
-  - Methods: `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
 - `scripts/components/State.gd` — **class `State`** — extends `Node`
   - Signals: `transition_requested(from: State, to_state_name: String)`
   - Methods: `enter() -> void`, `exit() -> void`, `update(_delta: float) -> void`, `physics_update(_delta: float) -> void`
 - `scripts/components/StateMachine.gd` — **class `StateMachine`** — extends `Node`
-  - Scenes: `scenes/entities/npcs/npc_base.tscn`, `scenes/entities/npcs/rat_assistant.tscn`
+  - Scenes: `scenes/entities/npcs/npc_base.tscn`, `scenes/entities/npcs/rat_assistant.tscn`, `scenes/entities/npcs/tinkerer.tscn`
   - Exports: `initial_state: State`
-- `scripts/components/sprite_frames_factory.gd` — **class `SpriteFramesFactory`** — extends `RefCounted`
-  - Methods: `static func add_horizontal_strip( library: SpriteFrames, animation_name: StringName, texture: Texture2D, frame_size: Vector2i, frame_count: int, fps: float, loop_mode: SpriteFrames.LoopMode = SpriteFrames.LOOP_LINEAR, frame_durations: Array[float] = [], ) -> void`, `static func create_library() -> SpriteFrames`
+  - Methods: `transition_to(to_state_name: String) -> bool`
 
 ### Resource Classes
 
 - `scripts/resources/buildable_item.gd` — **class `BuildableItem`** — extends `Resource`
   - Enums: `BuildableType`
-  - Exports: `id: String`, `buildable_type: BuildableType`, `display_name: String`, `icon: Texture2D`, `scene: PackedScene`, `preview_texture: Texture2D`, `preview_frame: int`, `preview_hframes: int`, `preview_offset: Vector2`, `placement_offset: Vector2`, `ignore_system_offset: bool`, `footprint_size: Vector2i`, `supports_flip: bool`, `build_costs: Dictionary`, `max_count: int`
+  - Exports: `id: String`, `buildable_type: BuildableType`, `display_name: String`, `icon: Texture2D`, `scene: PackedScene`, `preview_texture: Texture2D`, `preview_frame: int`, `preview_hframes: int`, `preview_offset: Vector2`, `placement_offset: Vector2`, `ignore_system_offset: bool`, `footprint_size: Vector2i`, `supports_flip: bool`, `build_costs: Dictionary`, `max_count: int`, `requires_water_adjacent: bool`, `is_subsurface: bool`
+  - Methods: `static func compute_footprint_offsets(size: Vector2i) -> Array[Vector2i]`, `get_footprint_offsets() -> Array[Vector2i]`
 - `scripts/resources/container_inventory.gd` — **class `ContainerInventory`** — extends `Resource`
   - Signals: `slot_changed(slot_index: int, item: InventoryItem, count: int)`, `item_added(item: InventoryItem, slot: int, count: int)`, `item_removed(item: InventoryItem, slot: int, count: int)`
   - Exports: `slot_count: int`
-  - Methods: `add_item(item: InventoryItem, count: int = 1) -> int`, `add_item_quantity(item: InventoryItem, count: int) -> int`, `remove_item(slot: int, count: int = 1) -> Dictionary`, `get_slot(slot: int) -> Variant`, `set_slot(slot: int, item: InventoryItem, count: int) -> void`, `get_first_empty_slot() -> int`, `is_full() -> bool`, `get_empty_slot_count() -> int`, `get_acceptable_count(item: InventoryItem, count: int) -> int`, `is_empty() -> bool`, `count_item(item_id: String) -> int`, `sort_inventory() -> void`, `to_save_data() -> Array`, `from_save_data(data: Array) -> void`
+  - Methods: `add_item(item: InventoryItem, count: int = 1) -> int`, `add_item_quantity(item: InventoryItem, count: int) -> int`, `get_max_stack_for(item: InventoryItem) -> int`, `harvest_items(max_amount: int = 10) -> Dictionary`, `to_item_counts() -> Dictionary`, `remove_item(slot: int, count: int = 1) -> Dictionary`, `get_slot(slot: int) -> Variant`, `set_slot(slot: int, item: InventoryItem, count: int) -> void`, `get_first_empty_slot() -> int`, `is_full() -> bool`, `get_empty_slot_count() -> int`, `get_acceptable_count(item: InventoryItem, count: int) -> int`, `is_empty() -> bool`, `count_item(item_id: String) -> int`, `sort_inventory() -> void`, `to_save_data() -> Array`, `from_save_data(data: Array) -> void`
 - `scripts/resources/dialogue_choice.gd` — **class `DialogueChoice`** — extends `Resource`
   - Exports: `text: String`, `next_dialogue: Resource`, `set_flag: String`, `required_flag: String`, `required_flag_value: bool`, `hidden_if_flag: String`
 - `scripts/resources/dialogue_entry.gd` — **class `DialogueEntry`** — extends `Resource`
@@ -166,17 +149,17 @@
 - `scripts/resources/dialogue_resource.gd` — **class `DialogueResource`** — extends `Resource`
   - Exports: `dialogue_id: String`, `speaker_name: String`, `portrait: Texture2D`, `entries: Array[DialogueEntry]`
 - `scripts/resources/inventory_item.gd` — **class `InventoryItem`** — extends `Resource`
-  - Exports: `id: String`, `display_name: String`, `icon: Texture2D`, `max_stack: int`, `description: String`, `category: String`
+  - Exports: `id: String`, `display_name: String`, `icon: Texture2D`, `max_stack: int`, `description: String`, `category: String`, `is_agricultural: bool`
 - `scripts/resources/npc_action.gd` — **class `NPCAction`** — extends `Resource`
   - Exports: `action_id: String`, `display_name: String`, `icon: Texture2D`, `requires_flag: String`, `disabled_if_flag: String`
 - `scripts/resources/processor_recipe.gd` — **class `ProcessorRecipe`** — extends `Resource`
-  - Exports: `input_item: InventoryItem`, `input_count: int`, `output_item: InventoryItem`, `output_count: int`, `processing_time: float`, `is_locked: bool`
+  - Exports: `input_item: InventoryItem`, `input_count: int`, `output_item: InventoryItem`, `output_count: int`, `processing_time: float`, `is_locked: bool`, `extra_inputs: Dictionary`, `station: String`, `required_field_note: String`, `recipe_id: String`
 - `scripts/resources/quest_condition.gd` — **class `QuestCondition`** — extends `Resource`
   - Enums: `ConditionType`
   - Exports: `condition_type: ConditionType`, `target_id: String`, `required_count: int`
   - Methods: `is_met() -> bool`
 - `scripts/resources/quest_resource.gd` — **class `QuestResource`** — extends `Resource`
-  - Exports: `id: String`, `sort_order: int`, `title: String`, `description: String`, `required_items: Dictionary`, `required_buildings: Dictionary`, `rewards: Dictionary`, `npc_id: String`, `unlock_conditions: Array[QuestCondition]`, `condition_operator: String`, `start_dialogue_id: String`, `reward_dialogue_id: String`, `unlock_buildables: Array[String]`, `unlock_recipes: Array[String]`, `completion_flags: Array[String]`
+  - Exports: `id: String`, `sort_order: int`, `title: String`, `description: String`, `required_items: Dictionary`, `required_buildings: Dictionary`, `rewards: Dictionary`, `npc_id: String`, `unlock_conditions: Array[QuestCondition]`, `condition_operator: String`, `start_dialogue_id: String`, `reward_dialogue_id: String`, `start_unlock_buildables: Array[String]`, `unlock_buildables: Array[String]`, `unlock_recipes: Array[String]`, `completion_flags: Array[String]`
   - Methods: `are_conditions_met() -> bool`
 
 ### Buildings
@@ -190,11 +173,11 @@
   - Scenes: `scenes/entities/npcs/rat_assistant.tscn`
   - Signals: `inventory_changed`, `full_capacity_reached`
   - Exports: `max_capacity: int`
-  - Methods: `add_item(item_id: String, amount: int) -> void`, `has_item(item_id: String) -> bool`, `remove_item(item_id: String, amount: int) -> void`, `clear() -> void`, `has_items() -> bool`, `is_empty() -> bool`, `get_total_count() -> int`, `is_full() -> bool`, `get_remaining_capacity() -> int`, `get_first_item_id() -> String`
+  - Methods: `add_item(item_id: String, amount: int) -> void`, `has_item(item_id: String) -> bool`, `remove_item(item_id: String, amount: int) -> void`, `clear() -> void`, `has_items() -> bool`, `is_empty() -> bool`, `get_total_count() -> int`, `get_effective_max_capacity() -> int`, `is_full() -> bool`, `get_remaining_capacity() -> int`, `get_first_item_id() -> String`
 - `scripts/rat/rat_visuals.gd` — **class `RatVisuals`** — extends `Node2D`
   - Scenes: `scenes/entities/npcs/rat_assistant.tscn`
   - Exports: `body_sprite: AnimatedSprite2D`, `carry_badge: Node2D`, `held_item_sprite: Sprite2D`, `count_label: Label`, `inventory: RatInventory`, `harvest_particles: CPUParticles2D`
-  - Methods: `update_held_item_visual() -> void`, `set_facing_direction(direction: Vector2) -> void`, `face_target(from_pos: Vector2, target_pos: Vector2) -> void`, `play_idle() -> void`, `play_walk() -> void`, `play_harvest(source: Node = null) -> void`, `set_harvest_source(source: Node) -> void`, `static func extract_source_colors(source: Node) -> PackedColorArray`, `play_deposit() -> void`, `get_current_action() -> String`, `play_harvest_burst(source: Node = null) -> void`, `play_deposit_burst() -> void`, `update_bob(delta: float, is_moving: bool) -> void`, `reset_bob() -> void`, `set_visible_in_world(visible_state: bool) -> void`
+  - Methods: `update_cosmetics() -> void`, `update_held_item_visual() -> void`, `set_facing_direction(direction: Vector2) -> void`, `face_target(from_pos: Vector2, target_pos: Vector2) -> void`, `play_idle() -> void`, `play_walk() -> void`, `play_harvest(source: Node = null) -> void`, `set_harvest_source(source: Node) -> void`, `static func extract_source_colors(source: Node) -> PackedColorArray`, `play_deposit() -> void`, `get_current_action() -> String`, `play_harvest_burst(source: Node = null) -> void`, `play_deposit_burst() -> void`, `update_bob(delta: float, is_moving: bool) -> void`, `reset_bob() -> void`, `set_visible_in_world(visible_state: bool) -> void`
 - `scripts/rat/states/rat_deposit_state.gd` — **class `RatDepositState`** — extends `State`
   - Scenes: `scenes/entities/npcs/rat_assistant.tscn`
   - Exports: `deposit_duration: float`
@@ -226,47 +209,60 @@
   - Scenes: `scenes/entities/npcs/npc_base.tscn`
   - Signals: `interaction_started`, `interaction_ended`
   - Exports: `move_speed: float`, `wander_radius: float`, `intro_dialogue: DialogueResource`, `greeting_dialogue: DialogueResource`, `actions: Array[Resource]`, `quest: QuestResource`, `quest_chain: Array[QuestResource]`, `action_menu_prompt: String`
-  - Methods: `update_animation(direction: Vector2) -> void`, `on_hover_enter() -> void`, `on_hover_exit() -> void`, `interact() -> void`, `handle_action(action_id: String) -> void`, `clamp_position(pos: Vector2) -> Vector2`, `is_position_walkable(pos: Vector2, allow_walkthrough_placed: bool = false) -> bool`, `has_clear_path(from_pos: Vector2, to_pos: Vector2, allow_walkthrough_placed: bool = false) -> bool`, `is_trapped_by_placed_objects() -> bool`, `compute_steered_direction(desired_dir: Vector2, feeler_length: float = FEELER_LENGTH) -> Vector2`, `get_wander_target(avoid_normal: Vector2 = Vector2.ZERO) -> Vector2`
+  - Methods: `update_animation(direction: Vector2) -> void`, `on_hover_enter() -> void`, `on_hover_exit() -> void`, `interact() -> void`, `handle_action(action_id: String) -> void`, `clamp_position(pos: Vector2) -> Vector2`, `set_present( present: bool, collision_shape: CollisionShape2D = null, enable_state_machine: bool = true ) -> void`, `is_position_walkable(pos: Vector2, allow_walkthrough_placed: bool = false) -> bool`, `has_clear_path(from_pos: Vector2, to_pos: Vector2, allow_walkthrough_placed: bool = false) -> bool`, `is_trapped_by_placed_objects() -> bool`, `compute_steered_direction(desired_dir: Vector2, feeler_length: float = FEELER_LENGTH) -> Vector2`, `get_wander_target(avoid_normal: Vector2 = Vector2.ZERO) -> Vector2`
   - Loads: `res://ui/components/interact_prompt.tscn`, `res://ui/components/quest_deposit_panel.tscn`
 - `scripts/npc/states/npc_idle_state.gd` — **class `NPCIdleState`** — extends `State`
-  - Scenes: `scenes/entities/npcs/npc_base.tscn`
+  - Scenes: `scenes/entities/npcs/npc_base.tscn`, `scenes/entities/npcs/tinkerer.tscn`
   - Exports: `min_idle_time: float`, `max_idle_time: float`
   - Methods: `enter() -> void`, `update(delta: float) -> void`
 - `scripts/npc/states/npc_talk_state.gd` — **class `NPCTalkState`** — extends `State`
-  - Scenes: `scenes/entities/npcs/npc_base.tscn`
+  - Scenes: `scenes/entities/npcs/npc_base.tscn`, `scenes/entities/npcs/tinkerer.tscn`
   - Methods: `enter() -> void`
 - `scripts/npc/states/npc_wander_state.gd` — **class `NPCWanderState`** — extends `State`
-  - Scenes: `scenes/entities/npcs/npc_base.tscn`
+  - Scenes: `scenes/entities/npcs/npc_base.tscn`, `scenes/entities/npcs/tinkerer.tscn`
   - Methods: `enter() -> void`, `physics_update(delta: float) -> void`
 - `scripts/npcs/bucee.gd` — extends `NPCBase`
   - Scenes: `scenes/entities/npcs/bucee.tscn`
-  - Methods: `is_arrived() -> bool`, `interact() -> void`, `handle_action(action_id: String) -> void`
+  - Methods: `is_arrived() -> bool`, `is_scheduled_present() -> bool`, `is_available_now() -> bool`, `interact() -> void`, `is_bucee_birthday() -> bool`, `can_claim_birthday_keepsake() -> bool`, `should_play_car_sale_event() -> bool`, `claim_birthday_keepsake() -> bool`, `handle_action(action_id: String) -> void`
 - `scripts/npcs/glider.gd` — extends `NPCBase`
   - Scenes: `scenes/entities/npcs/glider.tscn`
   - Signals: `schedule_phase_changed(phase: int)`, `door_entered_cottage`, `door_exited_cottage`
   - Enums: `SchedulePhase`, `DoorTransit`
   - Exports: `busy_dialogue: DialogueResource`
-  - Methods: `on_cottage_built(cottage: CozyCottage) -> void`, `on_cottage_removed() -> void`, `advance_schedule_phase() -> void`, `set_schedule_phase(new_phase: SchedulePhase) -> void`, `is_scheduled_indoors() -> bool`, `get_schedule_label() -> String`, `begin_walk_to_door_enter(exterior_door_pos: Vector2) -> void`, `begin_walk_to_door_exit(interior_door_pos: Vector2) -> void`, `cancel_door_transit() -> void`, `enter_interior(walk_rect: Rect2, spawn_pos: Vector2) -> void`, `exit_interior(exterior_pos: Vector2) -> void`, `handle_action(action_id: String) -> void`, `interact() -> void`, `reconcile_intro_gift() -> bool`
+  - Methods: `is_available_now() -> bool`, `on_cottage_built(cottage: CozyCottage) -> void`, `on_cottage_removed() -> void`, `advance_schedule_phase() -> void`, `set_schedule_phase(new_phase: SchedulePhase) -> void`, `is_scheduled_indoors() -> bool`, `get_schedule_label() -> String`, `begin_walk_to_door_enter(exterior_door_pos: Vector2) -> void`, `begin_walk_to_door_exit(interior_door_pos: Vector2) -> void`, `cancel_door_transit() -> void`, `enter_interior(walk_rect: Rect2, spawn_pos: Vector2) -> void`, `exit_interior(exterior_pos: Vector2) -> void`, `is_resurrection_sunday() -> bool`, `is_glider_birthday() -> bool`, `can_claim_birthday_keepsake() -> bool`, `claim_birthday_keepsake() -> bool`, `try_inspect_resurrection_note() -> bool`, `handle_action(action_id: String) -> void`, `interact() -> void`, `reconcile_intro_gift() -> bool`
   - Loads: `res://resources/dialogues/glider_busy.tres`
 
 ### Narrative (Skein)
 
 - `scripts/skein/skein_database.gd` — **class `SkeinDatabase`** — extends `RefCounted`
-  - Methods: `load_from_file(path: String) -> bool`, `load_from_json_string(content: String, source_label: String = "<memory>") -> bool`, `load_from_dict(raw: Dictionary, source_label: String = "<dict>") -> bool`, `resolve_flow_id(flow_id_or_name: String) -> String`, `has_flow(flow_id_or_name: String) -> bool`, `get_character(tech_name: String) -> Dictionary`, `get_quest_entity(quest_id: String) -> Dictionary`, `get_item_entity(item_id: String) -> Dictionary`, `get_buildable_entity(buildable_id: String) -> Dictionary`, `get_tip_entity(tip_id: String) -> Dictionary`, `get_all_ui_strings() -> Dictionary`, `get_all_tips() -> Dictionary`
+  - Methods: `load_from_file(path: String) -> bool`, `load_from_json_string(content: String, source_label: String = "<memory>") -> bool`, `load_from_dict(raw: Dictionary, source_label: String = "<dict>") -> bool`, `resolve_flow_id(flow_id_or_name: String) -> String`, `resolve_section(section_name: String) -> Dictionary`, `get_all_sections() -> Dictionary`, `has_flow(flow_id_or_name: String) -> bool`, `get_character(tech_name: String) -> Dictionary`, `get_quest_entity(quest_id: String) -> Dictionary`, `get_item_entity(item_id: String) -> Dictionary`, `get_buildable_entity(buildable_id: String) -> Dictionary`, `get_tip_entity(tip_id: String) -> Dictionary`, `get_journal_entity(entry_id: String) -> Dictionary`, `get_all_journal_entities() -> Dictionary`, `get_calendar_event_entity(event_id: String) -> Dictionary`, `get_all_calendar_event_entities() -> Dictionary`, `get_all_ui_strings() -> Dictionary`, `get_all_tips() -> Dictionary`
 - `scripts/skein/skein_story.gd` — **class `SkeinStory`** — extends `RefCounted`
-  - Methods: `start(node_id: Variant = null) -> Dictionary`, `choose(index: int = 0) -> Dictionary`, `available(node_id: Variant) -> bool`
+  - Methods: `set_start_node_id(node_id: String) -> void`, `start(node_id: Variant = null) -> Dictionary`, `choose(index: int = 0) -> Dictionary`, `available(node_id: Variant) -> bool`
 - `scripts/skein/skein_world.gd` — **class `SkeinWorld`** — extends `RefCounted`
-  - Methods: `static func to_seconds(minutes: float) -> int`, `static func js_round(value: float) -> int`, `static func imul32(a: int, b: int) -> int`, `static func is_number(v: Variant) -> bool`, `static func to_num(v: Variant) -> float`, `static func to_bool(v: Variant) -> bool`, `static func strict_eq(a: Variant, b: Variant) -> bool`, `static func canonical_number(v: Variant) -> Variant`, `static func state_key(p: Dictionary) -> String`, `load_state(saved: Dictionary) -> void`, `get_phase() -> Variant`, `save() -> Dictionary`, `phase_seconds(i: int) -> int`, `get_clock() -> Dictionary`, `pass_minutes(minutes: float) -> void`, `next_random() -> int`, `definition(p: Dictionary) -> Variant`, `read(path: Dictionary, self_name: Variant = null) -> Variant`, `get_var(var_name: String) -> Variant`, `set_var(var_name: String, value: Variant) -> void`, `has_var_def(var_name: String) -> bool`, `count_visit(node_id: String) -> void`, `write(path: Dictionary, value: Variant, self_name: Variant = null) -> void`, `evaluate(e: Dictionary, self_name: Variant = null) -> Variant`, `fill(text: String, vars: Variant = null) -> String`, `format_value(e: Dictionary, v: Variant) -> String`, `check(c: Variant, self_name: Variant = null) -> bool`, `run(effects: Variant, self_name: Variant = null) -> void`, `execute(s: Dictionary, self_name: Variant = null) -> void`, `advance(count: int = 1) -> void`, `advance_to(phase_name: String, stay: bool = false) -> void`
+  - Methods: `static func to_seconds(minutes: float) -> int`, `static func js_round(value: float) -> int`, `static func is_number(v: Variant) -> bool`, `static func to_num(v: Variant) -> float`, `static func to_bool(v: Variant) -> bool`, `static func strict_eq(a: Variant, b: Variant) -> bool`, `static func canonical_number(v: Variant) -> Variant`, `static func state_key(p: Dictionary) -> String`, `load_state(saved: Dictionary) -> void`, `get_phase() -> Variant`, `save() -> Dictionary`, `phase_seconds(i: int) -> int`, `get_clock() -> Dictionary`, `pass_minutes(minutes: float) -> void`, `next_random() -> int`, `definition(p: Dictionary) -> Variant`, `read(path: Dictionary, self_name: Variant = null) -> Variant`, `get_var(var_name: String) -> Variant`, `set_var(var_name: String, value: Variant) -> void`, `has_var_def(var_name: String) -> bool`, `count_visit(node_id: String) -> void`, `write(path: Dictionary, value: Variant, self_name: Variant = null) -> void`, `evaluate(e: Dictionary, self_name: Variant = null) -> Variant`, `fill(text: String, vars: Variant = null) -> String`, `format_value(e: Dictionary, v: Variant) -> String`, `check(c: Variant, self_name: Variant = null) -> bool`, `run(effects: Variant, self_name: Variant = null) -> void`, `execute(s: Dictionary, self_name: Variant = null) -> void`, `advance(count: int = 1) -> void`, `advance_to(phase_name: String, stay: bool = false) -> void`
 
 ### World
 
 - `scripts/world/resource_ring_generator.gd` — **class `ResourceRingGenerator`** — extends `RefCounted`
-  - Methods: `static func generate_ponds(world_seed: int) -> Array[Rect2i]`, `static func generate_rings(world_seed: int, excluded_tiles: Array[Vector2i] = []) -> Dictionary`
+  - Methods: `static func generate_west_stream() -> Array[Vector2i]`, `static func get_field_note_spawns() -> Array[Dictionary]`, `static func get_dads_note_spawns() -> Array[Dictionary]`, `static func get_stethoscope_spawn() -> Vector2i`, `static func get_tide_bottle_spawns() -> Array[Vector2i]`, `static func get_playground_geode_spawns() -> Array[Vector2i]`, `static func generate_ponds(world_seed: int) -> Array[Rect2i]`, `static func generate_rings(world_seed: int, excluded_tiles: Array[Vector2i] = []) -> Dictionary`
 - `scripts/world/world_bounds.gd` — **class `WorldBounds`** — extends `RefCounted`
-  - Methods: `static func set_pond_tiles(tiles: Array[Vector2i]) -> void`, `static func clear_pond_tiles() -> void`, `static func is_pond_tile(tile: Vector2i) -> bool`, `static func is_land_tile(tile: Vector2i) -> bool`, `static func is_water_tile(tile: Vector2i) -> bool`, `static func get_zone_for_tile(tile: Vector2i) -> String`, `static func clamp_land_position(position: Vector2, margin: float = PLAYER_MARGIN) -> Vector2`, `static func clamp_npc_position(position: Vector2) -> Vector2`
+  - Methods: `static func set_pond_tiles(tiles: Array[Vector2i]) -> void`, `static func clear_pond_tiles() -> void`, `static func is_pond_tile(tile: Vector2i) -> bool`, `static func set_stream_tiles(tiles: Array[Vector2i]) -> void`, `static func clear_stream_tiles() -> void`, `static func is_stream_tile(tile: Vector2i) -> bool`, `static func set_playground_unlocked(unlocked: bool) -> void`, `static func is_playground_unlocked() -> bool`, `static func is_bridge_tile(tile: Vector2i) -> bool`, `static func is_playground_tile(tile: Vector2i) -> bool`, `static func get_full_world_rect_tiles() -> Rect2i`, `static func get_full_world_rect_pixels() -> Rect2`, `static func is_land_tile(tile: Vector2i) -> bool`, `static func is_water_tile(tile: Vector2i) -> bool`, `static func is_adjacent_to_water(tile: Vector2i) -> bool`, `static func get_zone_for_tile(tile: Vector2i) -> String`, `static func clamp_land_position(position: Vector2, margin: float = PLAYER_MARGIN) -> Vector2`, `static func clamp_npc_position(position: Vector2) -> Vector2`
 
 ### Scene Scripts
 
+- `scenes/entities/buildables/buildings/bob_harvester.gd` — **class `BobHarvester`** — extends `Node2D`
+  - Scenes: `scenes/entities/buildables/buildings/bob_harvester.tscn`
+  - Signals: `harvested_node(target: Node2D, drops: Dictionary)`
+  - Exports: `is_flipped: bool`
+  - Methods: `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
+- `scenes/entities/buildables/buildings/bucees_store.gd` — **class `BuceesStore`** — extends `Node2D`
+  - Scenes: `scenes/entities/buildables/buildings/bucees_store.tscn`
+  - Signals: `stock_updated`, `purchase_completed(slot_index: int, item_id: String, quantity: int, cost: int)`, `enter_store_requested(store: BuceesStore)`
+  - Methods: `set_placement_data(center_tile: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_current_day() -> int`, `get_world_id() -> String`, `refresh_daily_stock(force: bool = false) -> void`, `static func build_daily_stock(world_id: String, day: int) -> Array[Dictionary]`, `get_stock() -> Array[Dictionary]`, `is_slot_sold_out(slot_index: int) -> bool`, `can_purchase_slot(slot_index: int) -> bool`, `purchase_slot(slot_index: int) -> bool`, `get_door_position() -> Vector2`, `enter_store(source: Node2D = null) -> void`, `open_shop(source: Node2D = null) -> void`, `interact(source: Node2D = null) -> void`, `close_interaction() -> void`, `on_ui_closed() -> void`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
+- `scenes/entities/buildables/buildings/bucees_store_hotspot.gd` — **class `BuceesStoreHotspot`** — extends `Area2D`
+  - Scenes: `scenes/entities/buildables/buildings/bucees_store.tscn`
+  - Exports: `prompt_text: String`
+  - Methods: `on_hover_enter() -> void`, `on_hover_exit() -> void`, `interact() -> void`, `close_interaction() -> void`
 - `scenes/entities/buildables/buildings/cozy_cottage.gd` — **class `CozyCottage`** — extends `Node2D`
   - Scenes: `scenes/entities/buildables/buildings/cozy_cottage.tscn`
   - Signals: `enter_house_requested(cottage: CozyCottage)`, `taskboard_opened(cottage: CozyCottage)`
@@ -276,28 +272,80 @@
   - Scenes: `scenes/entities/buildables/buildings/cozy_cottage.tscn`
   - Exports: `hotspot_type: String`, `prompt_text: String`
   - Methods: `on_hover_enter() -> void`, `on_hover_exit() -> void`, `interact() -> void`, `close_interaction() -> void`
+- `scenes/entities/buildables/buildings/dandelion_seedbed.gd` — **class `DandelionSeedbed`** — extends `Node2D`
+  - Scenes: `scenes/entities/buildables/buildings/dandelion_seedbed.tscn`
+  - Signals: `harvested(item_id: String, amount: int)`, `harvest_ready`
+  - Exports: `is_flipped: bool`
+  - Methods: `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_harvest_tile() -> Vector2i`, `is_hydrated() -> bool`, `is_fertilized() -> bool`, `apply_fertilizer(item_id: String) -> bool`, `is_harvest_ready() -> bool`, `harvest() -> Dictionary`, `interact() -> void`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
+- `scenes/entities/buildables/buildings/dandeloon.gd` — **class `Dandeloon`** — extends `Node2D`
+  - Scenes: `scenes/entities/buildables/buildings/dandeloon.tscn`
+  - Signals: `dandeloon_activated`
+  - Exports: `is_flipped: bool`
+  - Methods: `interact() -> void`, `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
+- `scenes/entities/buildables/buildings/decor_prop.gd` — **class `DecorProp`** — extends `Node2D`
+  - Scenes: `scenes/entities/buildables/buildings/decor_prop.tscn`
+  - Exports: `buildable_id: String`, `is_flipped: bool`
+  - Methods: `interact() -> void`, `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
+- `scenes/entities/buildables/buildings/fabricator_building.gd` — **class `FabricatorBuilding`** — extends `ProcessorBuilding`
+  - Scenes: `scenes/entities/buildables/buildings/fabricator_building.tscn`
+  - Methods: `get_occupied_tiles() -> Array[Vector2i]`
+- `scenes/entities/buildables/buildings/fungal_aqueduct.gd` — **class `FungalAqueduct`** — extends `Node2D`
+  - Scenes: `scenes/entities/buildables/buildings/fungal_aqueduct.tscn`
+  - Exports: `is_flipped: bool`
+  - Methods: `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
 - `scenes/entities/buildables/buildings/mushroom_house.gd` — **class `MushroomHouse`** — extends `Node2D`
   - Scenes: `scenes/entities/buildables/buildings/mushroom_house.tscn`
   - Exports: `rat_scene: PackedScene`
-  - Methods: `interact() -> void`, `on_ui_closed() -> void`, `close_interaction() -> void`, `on_hover_enter() -> void`, `on_hover_exit() -> void`, `set_show_visuals(enabled: bool) -> void`, `assign_next_task(force: bool = false) -> bool`, `are_all_outputs_full() -> bool`, `try_assign_deposit(force: bool = false) -> bool`, `on_rat_idle(_rat: RatAssistant) -> void`, `assign_next_task_nearby(_rat: RatAssistant) -> bool`, `is_tile_in_operating_range(coords: Vector2i) -> bool`, `can_add_source(coords: Vector2i) -> bool`, `can_set_output(coords: Vector2i) -> bool`, `update_hover(coords: Vector2i) -> void`, `clear_hover() -> void`, `is_tile_assigned_to_others(coords: Vector2i) -> bool`, `add_source(coords: Vector2i) -> bool`, `remove_source(coords: Vector2i) -> void`, `toggle_output(coords: Vector2i) -> bool`, `get_source_count() -> int`, `get_output_count() -> int`, `get_output_priority(coords: Vector2i) -> int`, `get_output_info() -> String`, `get_rest_position() -> Vector2`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
+  - Methods: `get_helper_name() -> String`, `set_helper_name(new_name: String) -> void`, `interact() -> void`, `on_ui_closed() -> void`, `close_interaction() -> void`, `on_hover_enter() -> void`, `on_hover_exit() -> void`, `set_show_visuals(enabled: bool) -> void`, `assign_next_task(force: bool = false) -> bool`, `are_all_outputs_full() -> bool`, `try_assign_deposit(force: bool = false) -> bool`, `on_rat_idle(_rat: RatAssistant) -> void`, `assign_next_task_nearby(_rat: RatAssistant) -> bool`, `is_tile_in_operating_range(coords: Vector2i) -> bool`, `can_add_source(coords: Vector2i) -> bool`, `can_set_output(coords: Vector2i) -> bool`, `update_hover(coords: Vector2i) -> void`, `clear_hover() -> void`, `is_tile_assigned_to_others(coords: Vector2i) -> bool`, `add_source(coords: Vector2i) -> bool`, `remove_source(coords: Vector2i) -> void`, `toggle_output(coords: Vector2i) -> bool`, `get_source_count() -> int`, `get_output_count() -> int`, `get_output_priority(coords: Vector2i) -> int`, `get_output_info() -> String`, `get_rest_position() -> Vector2`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
   - Loads: `res://scenes/entities/npcs/rat_assistant.tscn`, `res://assets/sproutlands/fonts/friendlyscribbles.ttf`
-- `scenes/entities/buildables/buildings/processor_building.gd` — **class `ProcessorBuilding`** — extends `DirectionalBuilding`
+- `scenes/entities/buildables/buildings/mycelial_relay.gd` — **class `MycelialRelay`** — extends `Node2D`
+  - Scenes: `scenes/entities/buildables/buildings/mycelial_relay.tscn`
+  - Exports: `is_flipped: bool`
+  - Methods: `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
+- `scenes/entities/buildables/buildings/processor_building.gd` — **class `ProcessorBuilding`** — extends `BuildingBase`
   - Scenes: `scenes/entities/buildables/buildings/processor_building.tscn`
   - Signals: `selected_recipe_changed(recipe: ProcessorRecipe)`
   - Enums: `State`
-  - Exports: `recipes: Array[ProcessorRecipe]`
-  - Methods: `interact() -> void`, `close_interaction() -> void`, `on_ui_closed() -> void`, `get_processing_progress() -> float`, `set_selected_recipe(recipe: ProcessorRecipe) -> void`, `get_wanted_item_id() -> String`, `get_refund_items() -> Dictionary`, `play_process_animation() -> void`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`, `get_deposit_tile() -> Vector2i`, `get_harvest_tile() -> Vector2i`, `get_input_inventory() -> ContainerInventory`, `get_output_inventory() -> ContainerInventory`, `get_preferred_inventory(action_type: String) -> ContainerInventory`, `get_container() -> ContainerInventory`, `is_harvest_ready() -> bool`, `harvest(max_amount: int = 10) -> Dictionary`
+  - Exports: `station_type: String`, `recipes: Array[ProcessorRecipe]`
+  - Methods: `get_menu_node() -> Control`, `get_harvest_inventory() -> ContainerInventory`, `get_processing_progress() -> float`, `set_selected_recipe(recipe: ProcessorRecipe) -> void`, `get_wanted_item_id() -> String`, `is_recipe_unlocked(recipe: ProcessorRecipe) -> bool`, `try_fill_input_from_storage() -> bool`, `get_refund_items() -> Dictionary`, `play_process_animation() -> void`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`, `get_deposit_tile() -> Vector2i`, `get_harvest_tile() -> Vector2i`, `get_input_inventory() -> ContainerInventory`, `get_output_inventory() -> ContainerInventory`, `get_preferred_inventory(action_type: String) -> ContainerInventory`, `get_container() -> ContainerInventory`
   - Loads: `res://resources/recipes/wood_to_acorn.tres`
+- `scenes/entities/buildables/buildings/water_pump.gd` — **class `WaterPump`** — extends `Node2D`
+  - Scenes: `scenes/entities/buildables/buildings/water_pump.tscn`
+  - Exports: `is_flipped: bool`
+  - Methods: `set_placement_data(center: Vector2i, flipped: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`, `get_save_data() -> Dictionary`, `load_save_data(data: Dictionary) -> void`
 - `scenes/entities/buildables/plants/tree.gd` — **class `TreePlant`** — extends `Plant`
   - Scenes: `scenes/entities/buildables/plants/tree.tscn`
   - Methods: `harvest() -> Dictionary`
+- `scenes/entities/buildables/resources/geode_node.gd` — **class `GeodeNode`** — extends `Plant`
+  - Scenes: `scenes/entities/buildables/resources/geode_node.tscn`
+  - Methods: `harvest() -> Dictionary`, `set_placement_data(coords: Vector2i, _flip: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`
+- `scenes/entities/buildables/resources/mossy_granite.gd` — **class `MossyGranite`** — extends `Plant`
+  - Scenes: `scenes/entities/buildables/resources/mossy_granite.tscn`
+  - Methods: `harvest() -> Dictionary`, `set_placement_data(coords: Vector2i, _flip: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`
 - `scenes/entities/buildables/resources/stone_deposit.gd` — **class `StoneDeposit`** — extends `Plant`
   - Scenes: `scenes/entities/buildables/resources/stone_deposit.tscn`
   - Methods: `is_harvest_ready() -> bool`, `harvest() -> Dictionary`, `set_placement_data(coords: Vector2i, _flip: bool) -> void`, `get_center_tile() -> Vector2i`, `get_occupied_tiles() -> Array[Vector2i]`
+- `scenes/entities/npcs/barnaby.gd` — **class `BarnabyNPC`** — extends `NPCBase`
+  - Scenes: `scenes/entities/npcs/barnaby.tscn`
+  - Methods: `is_started() -> bool`, `is_union_complete() -> bool`, `interact() -> void`, `get_cosmetic_mode() -> String`, `cycle_cosmetic_mode() -> String`, `handle_action(action_id: String) -> void`
+  - Loads: `res://assets/placeholders/barnaby_sprite.png`, `res://assets/placeholders/barnaby_portrait.png`
+- `scenes/entities/npcs/elias.gd` — **class `EliasNPC`** — extends `NPCBase`
+  - Scenes: `scenes/entities/npcs/elias.tscn`
+  - Methods: `is_arrived() -> bool`, `get_elias_age() -> int`, `can_claim_birthday_gift() -> bool`, `get_age_stage(age: int) -> int`, `get_sprite_texture_for_age(age: int) -> Texture2D`, `interact() -> void`, `handle_action(action_id: String) -> void`
+  - Loads: `res://assets/placeholders/elias_baby_sprite.png`, `res://assets/placeholders/elias_toddler_sprite.png`, `res://assets/placeholders/elias_kid_sprite.png`, `res://assets/placeholders/elias_chess_sprite.png`, `res://assets/placeholders/elias_portrait.png`
+- `scenes/entities/npcs/tinkerer.gd` — extends `NPCBase`
+  - Scenes: `scenes/entities/npcs/tinkerer.tscn`
+  - Methods: `get_display_name() -> String`, `interact() -> void`, `handle_action(action_id: String) -> void`, `open_workshop() -> void`
+  - Loads: `res://assets/placeholders/tinkerer_portrait.png`, `res://resources/dialogues/tinkerer_intro.tres`, `res://resources/dialogues/tinkerer_greeting.tres`
+- `scenes/entities/world_pickup.gd` — **class `WorldPickup`** — extends `Area2D`
+  - Scenes: `scenes/entities/world_pickup.tscn`
+  - Signals: `picked_up(kind: String, id: String)`
+  - Exports: `pickup_id: String`, `dialogue_id: String`, `item_reward_id: String`, `item_reward_count: int`, `label_text: String`
+  - Methods: `get_prompt_text() -> String`, `interact() -> void`
 - `scenes/player/player.gd` — extends `CharacterBody2D`
   - Scenes: `scenes/player/player.tscn`
   - Exports: `walk_speed: float`, `run_speed: float`
-  - Methods: `get_interact_area() -> Area2D`, `lock_movement() -> void`, `unlock_movement() -> void`, `set_in_interior(inside: bool) -> void`
+  - Methods: `get_interact_area() -> Area2D`, `get_effective_pickup_radius() -> float`, `lock_movement() -> void`, `unlock_movement() -> void`, `set_in_interior(inside: bool) -> void`
 - `scenes/start_menu/delete_confirm_dialog.gd` — extends `Control`
   - Scenes: `scenes/start_menu/delete_confirm_dialog.tscn`
   - Signals: `confirmed`, `cancelled`
@@ -318,19 +366,31 @@
   - Scenes: `scenes/start_menu/world_list_panel.tscn`
   - Methods: `refresh_list() -> void`
   - Loads: `res://scenes/start_menu/world_list_item.tscn`
+- `scenes/world/bucees_store_interior.gd` — **class `BuceesStoreInterior`** — extends `Node2D`
+  - Scenes: `scenes/world/bucees_store_interior.tscn`
+  - Signals: `exit_requested`, `shop_opened`
+  - Methods: `activate(player_node: CharacterBody2D, store: BuceesStore = null) -> void`, `deactivate() -> void`, `get_spawn_position() -> Vector2`, `get_camera_bounds_global() -> Rect2`, `open_shop_counter() -> void`, `request_exit() -> void`
+- `scenes/world/cottage_basement.gd` — **class `CottageBasement`** — extends `Node2D`
+  - Scenes: `scenes/world/cottage_basement.tscn`
+  - Signals: `exit_requested`, `workshop_opened`
+  - Methods: `activate(player_node: CharacterBody2D) -> void`, `deactivate() -> void`, `get_spawn_position() -> Vector2`, `get_door_entry_position() -> Vector2`, `get_camera_bounds_global() -> Rect2`, `open_workshop() -> void`, `request_exit() -> void`
 - `scenes/world/cottage_interior.gd` — **class `CottageInterior`** — extends `Node2D`
   - Scenes: `scenes/world/cottage_interior.tscn`
   - Signals: `exit_requested`, `bed_saved(success: bool)`, `calendar_opened`, `basement_requested`
-  - Methods: `activate(player_node: CharacterBody2D) -> void`, `deactivate() -> void`, `get_spawn_position() -> Vector2`, `get_door_entry_position() -> Vector2`, `get_glider_spawn_position() -> Vector2`, `get_glider_walk_rect_global() -> Rect2`, `get_camera_bounds_global() -> Rect2`, `save_at_bed() -> bool`, `open_calendar() -> void`, `request_basement() -> void`, `request_exit() -> void`
+  - Methods: `activate(player_node: CharacterBody2D) -> void`, `deactivate() -> void`, `get_spawn_position() -> Vector2`, `get_door_entry_position() -> Vector2`, `get_glider_spawn_position() -> Vector2`, `get_glider_walk_rect_global() -> Rect2`, `get_camera_bounds_global() -> Rect2`, `open_bed_menu() -> void`, `save_at_bed() -> bool`, `open_calendar() -> void`, `request_basement() -> void`, `request_exit() -> void`
   - Loads: `res://ui/components/floating_text.tscn`
 - `scenes/world/world.gd` — extends `Node2D`
   - Scenes: `scenes/world/world.tscn`
   - Exports: `starter_trees: Array[Vector2i]`, `starter_mushrooms: Array[Vector2i]`, `starter_stone_deposits: Array[Vector2i]`
-  - Methods: `enter_cottage(cottage: CozyCottage) -> void`, `exit_cottage() -> void`, `get_player_save_position() -> Vector2`
-  - Loads: `res://resources/buildables/tree.tres`, `res://resources/buildables/mushroom_plant.tres`, `res://resources/buildables/stone_deposit.tres`, `res://resources/dialogues/intro_awakening.tres`, `res://assets/world/WaterTile.png`, `res://assets/world/Grass_0.png`, `res://scripts/world/resource_ring_generator.gd`, `res://scenes/world/cottage_interior.tscn`
+  - Methods: `enter_cottage(cottage: CozyCottage) -> void`, `exit_cottage() -> void`, `enter_cottage_basement() -> void`, `exit_cottage_basement() -> void`, `enter_bucees_store(store: BuceesStore) -> void`, `exit_bucees_store() -> void`, `get_player_save_position() -> Vector2`, `trigger_dandeloon_ending() -> void`, `save_and_quit() -> void`, `save_and_return_to_menu() -> void`
+  - Loads: `res://resources/buildables/tree.tres`, `res://resources/buildables/mushroom_plant.tres`, `res://resources/buildables/stone_deposit.tres`, `res://resources/dialogues/intro_awakening.tres`, `res://assets/world/WaterTile.png`, `res://assets/world/Grass_0.png`, `res://scripts/world/resource_ring_generator.gd`, `res://scenes/world/cottage_interior.tscn`, `res://scenes/world/bucees_store_interior.tscn`, `res://scenes/world/cottage_basement.tscn`, `res://scenes/entities/npcs/elias.tscn`, `res://scenes/entities/npcs/barnaby.tscn`, `res://scenes/entities/world_pickup.tscn`, `res://scripts/systems/hydration_overlay.gd`
 
 ### UI Scripts
 
+- `ui/bucees_store_menu.gd` — extends `PanelContainer`
+  - Scenes: `ui/bucees_store_menu.tscn`
+  - Methods: `open(store: BuceesStore) -> void`, `close() -> void`
+  - Loads: `res://resources/ui/bucee_portrait.tres`
 - `ui/components/action_button.gd` — extends `Button`
   - Scenes: `ui/components/action_button.tscn`
 - `ui/components/build_menu.gd` — extends `Control`
@@ -357,10 +417,18 @@
   - Scenes: `ui/components/clock_hud.tscn`
   - Signals: `layout_changed`
   - Methods: `refresh() -> void`, `get_notification_anchor_y(gap: float = NOTIFICATION_GAP) -> float`, `show_event_toast(title: String, description: String = "") -> void`
+- `ui/components/companion_chess_panel.gd` — **class `CompanionChessPanel`** — extends `PanelContainer`
+  - Scenes: `ui/components/companion_chess_panel.tscn`
+  - Signals: `panel_closed`, `match_finished(result: String, elo: int)`
+  - Methods: `open() -> void`, `close() -> void`, `start_new_game() -> void`, `reset_board() -> void`, `get_game_status() -> String`, `get_current_elo() -> int`, `static func is_white_piece(piece: String) -> bool`, `static func is_black_piece(piece: String) -> bool`, `get_legal_moves_for_square(sq: int, b: Array[String] = [], for_white: int = -1) -> Array[int]`, `is_in_check(is_white: bool, b: Array[String] = []) -> bool`, `make_move(from_sq: int, to_sq: int) -> bool`, `resign_match() -> void`, `evaluate_board(b: Array[String] = []) -> float`, `choose_ai_move(elo: int = -1) -> Dictionary`
 - `ui/components/container_panel.gd` — extends `Control`
   - Scenes: `ui/components/container_panel.tscn`
   - Methods: `open(container: ContainerInventory, title: String = "Container", building: Node2D = null) -> void`, `close() -> void`
   - Loads: `res://ui/components/inventory_slot.tscn`
+- `ui/components/dandeloon_ending_panel.gd` — **class `DandeloonEndingPanel`** — extends `PanelContainer`
+  - Scenes: `ui/components/dandeloon_ending_panel.tscn`
+  - Signals: `panel_closed`
+  - Methods: `open() -> void`, `close() -> void`
 - `ui/components/delete_mode_overlay.gd` — **class `DeleteModeOverlay`** — extends `Control`
   - Scenes: `ui/components/delete_mode_overlay.tscn`
   - Methods: `show_overlay() -> void`, `hide_overlay() -> void`
@@ -369,10 +437,11 @@
   - Signals: `line_displayed`, `line_started(index: int)`, `dialogue_completed`, `action_selected(action_id: String)`, `choice_selected(choice: DialogueChoice)`, `skein_advance_requested`, `skein_choice_selected(index: int)`
   - Methods: `show_actions(actions: Array, prompt_text: String = "") -> void`, `open(dialogue: DialogueResource, animate: bool = true) -> void`, `close() -> void`, `advance() -> void`, `show_skein_beat( beat: Dictionary, speaker_name: String, portrait_tex: Texture2D, beat_index: int, animate: bool = false ) -> void`, `open_custom(name_text: String, portrait_texture: Texture2D) -> void`
   - Loads: `res://ui/components/action_button.tscn`
-- `ui/components/floating_text.gd` — extends `HBoxContainer`
+- `ui/components/floating_text.gd` — **class `FloatingText`** — extends `HBoxContainer`
   - Scenes: `ui/components/floating_text.tscn`
   - Exports: `float_speed: float`, `fade_duration: float`
-  - Methods: `set_content(text_content: String, icon_texture: Texture2D = null) -> void`, `set_text_content(content: String) -> void`
+  - Methods: `static func spawn( parent: Node, world_pos: Vector2, text_content: String, icon_texture: Texture2D = null ) -> FloatingText`, `set_content(text_content: String, icon_texture: Texture2D = null) -> void`, `set_text_content(content: String) -> void`
+  - Loads: `res://ui/components/floating_text.tscn`
 - `ui/components/harvest_progress_bar.gd` — extends `ProgressBar`
   - Scenes: `ui/components/harvest_progress_bar.tscn`
   - Methods: `update_progress(current_time: float, max_time: float) -> void`
@@ -399,10 +468,14 @@
   - Exports: `slot_index: int`, `enable_insertion: bool`
   - Methods: `set_selected(selected: bool) -> void`, `set_item(item_texture: Texture2D, count: int = 0) -> void`, `set_ghost_item(ghost_texture: Texture2D) -> void`
   - Loads: `res://ui/resources/atlas/inventory/slot_normal.tres`, `res://ui/resources/atlas/inventory/slot_selected.tres`, `res://ui/resources/atlas/inventory/slot_hover.tres`
+- `ui/components/protection_battler_panel.gd` — **class `ProtectionBattlerPanel`** — extends `PanelContainer`
+  - Scenes: `ui/components/protection_battler_panel.tscn`
+  - Signals: `panel_closed`, `battle_finished(victory: bool, exp_gained: int)`
+  - Methods: `open() -> void`, `close() -> void`, `static func get_enemy_pool_for_age(age: int) -> Array[Dictionary]`, `static func get_elias_assist_chance(age: int, level: int) -> float`, `static func get_elias_assist_damage(age: int, level: int) -> int`, `get_current_age() -> int`, `get_current_level() -> int`, `start_battle(enemy_index: int = -1) -> void`, `perform_player_action(action_id: String, force_elias_roll: float = -1.0) -> Dictionary`
 - `ui/components/quest_deposit_panel.gd` — extends `PanelContainer`
   - Scenes: `ui/components/quest_deposit_panel.tscn`
   - Signals: `quest_submitted(quest_id: String)`, `panel_closed`
-  - Methods: `setup(quest: QuestResource) -> void`, `close() -> void`, `notify_completion_failed(message: String = "Could not complete the quest.") -> void`
+  - Methods: `setup(quest: QuestResource) -> void`, `close() -> void`, `notify_completion_failed(message: String = "") -> void`
   - Loads: `res://ui/components/quest_requirement_row.tscn`
 - `ui/components/quest_requirement_row.gd` — extends `PanelContainer`
   - Scenes: `ui/components/quest_requirement_row.tscn`
@@ -411,13 +484,29 @@
   - Scenes: `ui/components/settings_panel.tscn`
   - Signals: `closed`
   - Methods: `open(initial_tab: int = TAB_AUDIO) -> void`, `close() -> void`, `is_listening_for_key() -> bool`
+- `ui/components/stuart_storage_panel.gd` — **class `StuartStoragePanel`** — extends `PanelContainer`
+  - Scenes: `ui/components/stuart_storage_panel.tscn`
+  - Signals: `panel_closed`
+  - Methods: `open() -> void`, `close() -> void`, `refresh() -> void`
 - `ui/components/taskboard_panel.gd` — **class `TaskboardPanel`** — extends `PanelContainer`
   - Scenes: `ui/components/taskboard_panel.tscn`
   - Signals: `panel_closed`
   - Methods: `open(cottage: CozyCottage = null) -> void`, `close() -> void`, `refresh() -> void`
+- `ui/components/tinkerer_workshop_panel.gd` — **class `TinkererWorkshopPanel`** — extends `PanelContainer`
+  - Scenes: `ui/components/tinkerer_workshop_panel.tscn`
+  - Signals: `panel_closed`
+  - Methods: `open() -> void`, `close() -> void`, `refresh() -> void`
+  - Loads: `res://assets/placeholders/tinkerer_portrait.png`
 - `ui/components/tip_icon.gd` — extends `TextureButton`
   - Scenes: `ui/components/tip_icon.tscn`
   - Exports: `tip_id: String`, `tip_text: String`, `normal_texture: Texture2D`, `new_texture: Texture2D`
+- `ui/components/waymark_hud.gd` — **class `WaymarkHUD`** — extends `Control`
+  - Scenes: `ui/components/waymark_hud.tscn`
+  - Methods: `set_waymark(world_pos: Vector2, label: String = "Waymark") -> void`, `clear_waymark() -> void`, `is_waymark_active() -> bool`
+- `ui/components/world_map_panel.gd` — **class `WorldMapPanel`** — extends `Control`
+  - Scenes: `ui/components/world_map_panel.tscn`
+  - Signals: `panel_opened`, `panel_closed`, `fast_travel_requested(world_pos: Vector2)`, `waymark_changed(active: bool, world_pos: Vector2, label: String)`
+  - Methods: `toggle() -> void`, `open() -> void`, `close() -> void`, `reveal_around(world_pos: Vector2, radius_tiles: int = REVEAL_RADIUS_TILES) -> void`, `set_waymark(world_pos: Vector2, label: String = "Waymark") -> void`, `clear_waymark() -> void`, `set_ponds(pond_rects: Array[Rect2i]) -> void`
 - `ui/game_ui.gd` — **class `GameUI`** — extends `CanvasLayer`
   - Scenes: `ui/ui.tscn`
   - Methods: `handle_cancel_request() -> bool`, `close_topmost() -> bool`, `set_modal_presentation(active: bool, transition_duration: float = 0.1) -> void`
@@ -445,26 +534,45 @@
 
 | Scene | Root | Script(s) | Sub-scenes | Signal Connections |
 |---|---|---|---|---|
+| `scenes/barrel.tscn` | `Barrel` (Sprite2D) | `scripts/storage_building.gd` | — | — |
+| `scenes/entities/buildables/buildings/bob_harvester.tscn` | `BobHarvester` (Node2D) | `scenes/entities/buildables/buildings/bob_harvester.gd` | — | — |
+| `scenes/entities/buildables/buildings/bucees_store.tscn` | `BuceesStore` (Node2D) | `scenes/entities/buildables/buildings/bucees_store.gd`, ShopInteractArea: `scenes/entities/buildables/buildings/bucees_store_hotspot.gd` | ShopInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn` | — |
 | `scenes/entities/buildables/buildings/cozy_cottage.tscn` | `CozyCottage` (Node2D) | `scenes/entities/buildables/buildings/cozy_cottage.gd`, DoorInteractArea: `scenes/entities/buildables/buildings/cozy_cottage_hotspot.gd`, TaskboardInteractArea: `scenes/entities/buildables/buildings/cozy_cottage_hotspot.gd` | DoorInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, TaskboardInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn` | — |
+| `scenes/entities/buildables/buildings/dandelion_seedbed.tscn` | `DandelionSeedbed` (Node2D) | `scenes/entities/buildables/buildings/dandelion_seedbed.gd` | — | — |
+| `scenes/entities/buildables/buildings/dandeloon.tscn` | `Dandeloon` (Node2D) | `scenes/entities/buildables/buildings/dandeloon.gd` | — | — |
+| `scenes/entities/buildables/buildings/decor_prop.tscn` | `DecorProp` (Node2D) | `scenes/entities/buildables/buildings/decor_prop.gd` | — | — |
+| `scenes/entities/buildables/buildings/fabricator_building.tscn` | `FabricatorBuilding` (Node2D) | `scenes/entities/buildables/buildings/fabricator_building.gd` | — | — |
+| `scenes/entities/buildables/buildings/fungal_aqueduct.tscn` | `FungalAqueduct` (Node2D) | `scenes/entities/buildables/buildings/fungal_aqueduct.gd` | — | — |
 | `scenes/entities/buildables/buildings/mushroom_house.tscn` | `MushroomHouse` (Node2D) | `scenes/entities/buildables/buildings/mushroom_house.gd` | — | — |
+| `scenes/entities/buildables/buildings/mycelial_relay.tscn` | `MycelialRelay` (Node2D) | `scenes/entities/buildables/buildings/mycelial_relay.gd` | — | — |
 | `scenes/entities/buildables/buildings/processor_building.tscn` | `ProcessorBuilding` (Node2D) | `scenes/entities/buildables/buildings/processor_building.gd` | — | — |
+| `scenes/entities/buildables/buildings/water_pump.tscn` | `WaterPump` (Node2D) | `scenes/entities/buildables/buildings/water_pump.gd` | — | — |
 | `scenes/entities/buildables/plants/dandelion.tscn` | `Dandelion` (Sprite2D) | `scripts/plant.gd` | — | — |
 | `scenes/entities/buildables/plants/mushroom_plant.tscn` | `MushroomPlant` (Sprite2D) | `scripts/plant.gd` | — | — |
 | `scenes/entities/buildables/plants/tree.tscn` | `Tree` (Sprite2D) | `scenes/entities/buildables/plants/tree.gd` | — | — |
 | `scenes/entities/buildables/resources/barrel.tscn` | `Barrel` (Sprite2D) | `scripts/storage_building.gd` | — | — |
+| `scenes/entities/buildables/resources/geode_node.tscn` | `GeodeNode` (Sprite2D) | `scenes/entities/buildables/resources/geode_node.gd` | — | — |
+| `scenes/entities/buildables/resources/mossy_granite.tscn` | `MossyGranite` (Sprite2D) | `scenes/entities/buildables/resources/mossy_granite.gd` | — | — |
 | `scenes/entities/buildables/resources/stone_deposit.tscn` | `StoneDeposit` (Sprite2D) | `scenes/entities/buildables/resources/stone_deposit.gd` | — | — |
+| `scenes/entities/npcs/barnaby.tscn` | `Barnaby` (instance(res://scenes/entities/npcs/npc_base.tscn)) | `scenes/entities/npcs/barnaby.gd` | — | — |
 | `scenes/entities/npcs/bucee.tscn` | `Bucee` (instance(res://scenes/entities/npcs/npc_base.tscn)) | `scripts/npcs/bucee.gd` | — | — |
+| `scenes/entities/npcs/elias.tscn` | `Elias` (instance(res://scenes/entities/npcs/npc_base.tscn)) | `scenes/entities/npcs/elias.gd` | — | — |
 | `scenes/entities/npcs/glider.tscn` | `Glider` (instance(res://scenes/entities/npcs/npc_base.tscn)) | `scripts/npcs/glider.gd` | — | — |
 | `scenes/entities/npcs/npc_base.tscn` | `NPCBase` (CharacterBody2D) | `scripts/npc/npc_base.gd`, StateMachine: `scripts/components/StateMachine.gd`, Idle: `scripts/npc/states/npc_idle_state.gd`, Wander: `scripts/npc/states/npc_wander_state.gd`, Talk: `scripts/npc/states/npc_talk_state.gd` | — | — |
 | `scenes/entities/npcs/rat_assistant.tscn` | `RatAssistant` (CharacterBody2D) | `scripts/rat_assistant.gd`, Visuals: `scripts/rat/rat_visuals.gd`, Inventory: `scripts/rat/rat_inventory.gd`, StateMachine: `scripts/components/StateMachine.gd`, Idle: `scripts/rat/states/rat_idle_state.gd`, Move: `scripts/rat/states/rat_move_to_source_state.gd`, Harvest: `scripts/rat/states/rat_harvest_state.gd`, Deposit: `scripts/rat/states/rat_deposit_state.gd`, ReturnHome: `scripts/rat/states/rat_return_home_state.gd`, Rest: `scripts/rat/states/rat_rest_state.gd` | — | — |
+| `scenes/entities/npcs/tinkerer.tscn` | `Tinkerer` (CharacterBody2D) | `scenes/entities/npcs/tinkerer.gd`, StateMachine: `scripts/components/StateMachine.gd`, Idle: `scripts/npc/states/npc_idle_state.gd`, Wander: `scripts/npc/states/npc_wander_state.gd`, Talk: `scripts/npc/states/npc_talk_state.gd` | — | — |
+| `scenes/entities/world_pickup.tscn` | `WorldPickup` (Area2D) | `scenes/entities/world_pickup.gd` | — | — |
 | `scenes/player/player.tscn` | `Hana` (CharacterBody2D) | `scenes/player/player.gd` | — | — |
 | `scenes/start_menu/delete_confirm_dialog.tscn` | `DeleteConfirmDialog` (Control) | `scenes/start_menu/delete_confirm_dialog.gd` | — | — |
 | `scenes/start_menu/new_world_dialog.tscn` | `NewWorldDialog` (Control) | `scenes/start_menu/new_world_dialog.gd` | — | — |
 | `scenes/start_menu/start_menu.tscn` | `StartMenu` (Control) | `scenes/start_menu/start_menu.gd`, MeadowBackdrop: `scenes/start_menu/start_menu_backdrop.gd` | WorldListPanel → `scenes/start_menu/world_list_panel.tscn`, SettingsPanel → `ui/components/settings_panel.tscn` | — |
 | `scenes/start_menu/world_list_item.tscn` | `WorldListItem` (Control) | `scenes/start_menu/world_list_item.gd` | — | — |
 | `scenes/start_menu/world_list_panel.tscn` | `WorldListPanel` (CanvasLayer) | `scenes/start_menu/world_list_panel.gd` | Control/NewWorldDialog → `scenes/start_menu/new_world_dialog.tscn`, Control/DeleteConfirmDialog → `scenes/start_menu/delete_confirm_dialog.tscn` | — |
-| `scenes/world/cottage_interior.tscn` | `CottageInterior` (Node2D) | `scenes/world/cottage_interior.gd` | BedInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, CalendarInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, BasementHatchInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, ExitInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn` | — |
+| `scenes/world/bucees_store_interior.tscn` | `BuceesStoreInterior` (Node2D) | `scenes/world/bucees_store_interior.gd` | ExitInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, YSortRoot/CounterInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn` | — |
+| `scenes/world/cottage_basement.tscn` | `CottageBasement` (Node2D) | `scenes/world/cottage_basement.gd` | ExitInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, YSortRoot/WorkbenchInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, YSortRoot/Tinkerer → `scenes/entities/npcs/tinkerer.tscn` | — |
+| `scenes/world/cottage_interior.tscn` | `CottageInterior` (Node2D) | `scenes/world/cottage_interior.gd` | CalendarInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, BasementHatchInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, ExitInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn`, YSortRoot/BedInteractArea/InteractPrompt → `ui/components/interact_prompt.tscn` | — |
 | `scenes/world/world.tscn` | `World` (Node2D) | `scenes/world/world.gd`, PlantingSystem: `scripts/planting_system.gd` | YSortRoot/Hana → `scenes/player/player.tscn`, YSortRoot/Glider → `scenes/entities/npcs/glider.tscn`, YSortRoot/Bucee → `scenes/entities/npcs/bucee.tscn`, UI → `ui/ui.tscn` | — |
+| `ui/bucees_store_menu.tscn` | `BuceesStoreMenu` (PanelContainer) | `ui/bucees_store_menu.gd` | — | — |
 | `ui/components/action_button.tscn` | `ActionButton` (Button) | `ui/components/action_button.gd` | — | — |
 | `ui/components/build_menu.tscn` | `BuildMenu` (Control) | `ui/components/build_menu.gd` | Panel/MarginContainer/VBoxContainer/HeaderPanel/HBoxContainer/TipIcon → `ui/components/tip_icon.tscn` | — |
 | `ui/components/build_menu_category.tscn` | `BuildMenuCategory` (VBoxContainer) | `ui/components/build_menu_category.gd` | — | — |
@@ -472,7 +580,9 @@
 | `ui/components/bulk_cost_panel.tscn` | `BulkCostPanel` (PanelContainer) | `ui/components/bulk_cost_panel.gd` | — | — |
 | `ui/components/calendar_panel.tscn` | `CalendarPanel` (PanelContainer) | `ui/components/calendar_panel.gd` | — | — |
 | `ui/components/clock_hud.tscn` | `ClockHUD` (Control) | `ui/components/clock_hud.gd` | — | — |
+| `ui/components/companion_chess_panel.tscn` | `CompanionChessPanel` (PanelContainer) | `ui/components/companion_chess_panel.gd` | — | — |
 | `ui/components/container_panel.tscn` | `ContainerPanel` (Control) | `ui/components/container_panel.gd` | — | — |
+| `ui/components/dandeloon_ending_panel.tscn` | `DandeloonEndingPanel` (PanelContainer) | `ui/components/dandeloon_ending_panel.gd` | — | — |
 | `ui/components/delete_mode_overlay.tscn` | `DeleteModeOverlay` (Control) | `ui/components/delete_mode_overlay.gd` | — | — |
 | `ui/components/dialogue_box.tscn` | `DialogueBox` (Control) | `ui/components/dialogue_box.gd` | — | — |
 | `ui/components/floating_text.tscn` | `FloatingText` (HBoxContainer) | `ui/components/floating_text.gd` | — | — |
@@ -482,15 +592,20 @@
 | `ui/components/interact_prompt.tscn` | `InteractPrompt` (Control) | `ui/components/interact_prompt.gd` | — | — |
 | `ui/components/inventory_panel.tscn` | `InventoryPanel` (Control) | `ui/components/inventory_panel.gd` | — | — |
 | `ui/components/inventory_slot.tscn` | `InventorySlot` (NinePatchRect) | `ui/components/inventory_slot.gd` | — | — |
+| `ui/components/protection_battler_panel.tscn` | `ProtectionBattlerPanel` (PanelContainer) | `ui/components/protection_battler_panel.gd` | — | — |
 | `ui/components/quest_deposit_panel.tscn` | `QuestDepositPanel` (PanelContainer) | `ui/components/quest_deposit_panel.gd` | — | — |
 | `ui/components/quest_requirement_row.tscn` | `QuestRequirementRow` (PanelContainer) | `ui/components/quest_requirement_row.gd` | — | — |
 | `ui/components/settings_panel.tscn` | `SettingsPanel` (Control) | `ui/components/settings_panel.gd` | — | — |
+| `ui/components/stuart_storage_panel.tscn` | `StuartStoragePanel` (PanelContainer) | `ui/components/stuart_storage_panel.gd` | — | — |
 | `ui/components/taskboard_panel.tscn` | `TaskboardPanel` (PanelContainer) | `ui/components/taskboard_panel.gd` | — | — |
+| `ui/components/tinkerer_workshop_panel.tscn` | `TinkererWorkshopPanel` (PanelContainer) | `ui/components/tinkerer_workshop_panel.gd` | — | — |
 | `ui/components/tip_icon.tscn` | `TipIcon` (TextureButton) | `ui/components/tip_icon.gd` | — | — |
+| `ui/components/waymark_hud.tscn` | `WaymarkHUD` (Control) | `ui/components/waymark_hud.gd` | — | — |
+| `ui/components/world_map_panel.tscn` | `WorldMapPanel` (Control) | `ui/components/world_map_panel.gd` | — | — |
 | `ui/pause_menu.tscn` | `PauseMenu` (Control) | `ui/pause_menu.gd` | SettingsPanel → `ui/components/settings_panel.tscn` | — |
 | `ui/processor_menu.tscn` | `ProcessorMenu` (Control) | `ui/processor_menu.gd` | — | — |
 | `ui/rat_manager_panel.tscn` | `RatManagerPanel` (Control) | `ui/rat_manager_panel.gd` | — | — |
-| `ui/ui.tscn` | `UI` (CanvasLayer) | `ui/game_ui.gd`, Hotbar: `ui/hotbar.gd` | Hotbar/HBoxContainer/Slot0 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot1 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot2 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot3 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot4 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot5 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot6 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot7 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot8 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot9 → `ui/components/hotbar_slot.tscn`, ClockHUD → `ui/components/clock_hud.tscn`, BuildMenu → `ui/components/build_menu.tscn`, BulkCostPanel → `ui/components/bulk_cost_panel.tscn`, RefundPanel → `ui/components/bulk_cost_panel.tscn`, DeleteModeOverlay → `ui/components/delete_mode_overlay.tscn`, InventoryPanel → `ui/components/inventory_panel.tscn`, ContainerPanel → `ui/components/container_panel.tscn`, ProcessorMenu → `ui/processor_menu.tscn`, PauseMenu → `ui/pause_menu.tscn`, RatManagerPanel → `ui/rat_manager_panel.tscn`, TaskboardPanel → `ui/components/taskboard_panel.tscn`, CalendarPanel → `ui/components/calendar_panel.tscn`, HerbariumPanel → `ui/components/herbarium_panel.tscn`, DialogueBox → `ui/components/dialogue_box.tscn` | — |
+| `ui/ui.tscn` | `UI` (CanvasLayer) | `ui/game_ui.gd`, Hotbar: `ui/hotbar.gd` | Hotbar/HBoxContainer/Slot0 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot1 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot2 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot3 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot4 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot5 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot6 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot7 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot8 → `ui/components/hotbar_slot.tscn`, Hotbar/HBoxContainer/Slot9 → `ui/components/hotbar_slot.tscn`, ClockHUD → `ui/components/clock_hud.tscn`, WaymarkHUD → `ui/components/waymark_hud.tscn`, BuildMenu → `ui/components/build_menu.tscn`, BulkCostPanel → `ui/components/bulk_cost_panel.tscn`, RefundPanel → `ui/components/bulk_cost_panel.tscn`, DeleteModeOverlay → `ui/components/delete_mode_overlay.tscn`, InventoryPanel → `ui/components/inventory_panel.tscn`, ContainerPanel → `ui/components/container_panel.tscn`, ProcessorMenu → `ui/processor_menu.tscn`, BuceesStoreMenu → `ui/bucees_store_menu.tscn`, PauseMenu → `ui/pause_menu.tscn`, RatManagerPanel → `ui/rat_manager_panel.tscn`, TaskboardPanel → `ui/components/taskboard_panel.tscn`, CalendarPanel → `ui/components/calendar_panel.tscn`, HerbariumPanel → `ui/components/herbarium_panel.tscn`, TinkererWorkshopPanel → `ui/components/tinkerer_workshop_panel.tscn`, StuartStoragePanel → `ui/components/stuart_storage_panel.tscn`, ProtectionBattlerPanel → `ui/components/protection_battler_panel.tscn`, CompanionChessPanel → `ui/components/companion_chess_panel.tscn`, DandeloonEndingPanel → `ui/components/dandeloon_ending_panel.tscn`, WorldMapPanel → `ui/components/world_map_panel.tscn`, DialogueBox → `ui/components/dialogue_box.tscn` | — |
 
 ## 5. Data Resources (`resources/`) & Narrative
 
@@ -504,23 +619,59 @@
 ### `resources/buildables/`
 
 - `resources/buildables/barrel.tres` (`BuildableItem`) — id=`barrel`, display_name=`Storage Barrel`, scene=`res://scenes/entities/buildables/resources/barrel.tscn`
+- `resources/buildables/bob_harvester.tres` (`BuildableItem`) — id=`bob_harvester`, display_name=`BOB Harvester`, scene=`res://scenes/entities/buildables/buildings/bob_harvester.tscn`
+- `resources/buildables/bucees_store.tres` (`BuildableItem`) — id=`bucees_store`, display_name=`Bucee's Store`, scene=`res://scenes/entities/buildables/buildings/bucees_store.tscn`
 - `resources/buildables/cozy_cottage.tres` (`BuildableItem`) — id=`cozy_cottage`, display_name=`Cozy Cottage`, scene=`res://scenes/entities/buildables/buildings/cozy_cottage.tscn`
 - `resources/buildables/dandelion.tres` (`BuildableItem`) — id=`dandelion`, display_name=`Dandelion`, scene=`res://scenes/entities/buildables/plants/dandelion.tscn`
+- `resources/buildables/dandelion_seedbed.tres` (`BuildableItem`) — id=`dandelion_seedbed`, display_name=`Dandelion Seedbed`, scene=`res://scenes/entities/buildables/buildings/dandelion_seedbed.tscn`
+- `resources/buildables/dandeloon.tres` (`BuildableItem`) — id=`dandeloon`, display_name=`Dandeloon`, scene=`res://scenes/entities/buildables/buildings/dandeloon.tscn`
+- `resources/buildables/developer_duck.tres` (`BuildableItem`) — id=`developer_duck`, display_name=`Developer Duck`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
+- `resources/buildables/fabricator.tres` (`BuildableItem`) — id=`fabricator`, display_name=`Fabricator`, scene=`res://scenes/entities/buildables/buildings/fabricator_building.tscn`
+- `resources/buildables/flower_barrel.tres` (`BuildableItem`) — id=`flower_barrel`, display_name=`Flower Barrel`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
+- `resources/buildables/fungal_aqueduct.tres` (`BuildableItem`) — id=`fungal_aqueduct`, display_name=`Fungal Aqueduct`, scene=`res://scenes/entities/buildables/buildings/fungal_aqueduct.tscn`
+- `resources/buildables/geode_node.tres` (`BuildableItem`) — id=`geode_node`, display_name=`Geode Node`, scene=`res://scenes/entities/buildables/resources/geode_node.tscn`
+- `resources/buildables/mossy_granite.tres` (`BuildableItem`) — id=`mossy_granite`, display_name=`Mossy Granite`, scene=`res://scenes/entities/buildables/resources/mossy_granite.tscn`
 - `resources/buildables/mushroom_house.tres` (`BuildableItem`) — id=`mushroom_house`, display_name=`Mushroom House`, scene=`res://scenes/entities/buildables/buildings/mushroom_house.tscn`
 - `resources/buildables/mushroom_plant.tres` (`BuildableItem`) — id=`mushroom_plant`, display_name=`Mushroom`, scene=`res://scenes/entities/buildables/plants/mushroom_plant.tscn`
+- `resources/buildables/mushroom_stool.tres` (`BuildableItem`) — id=`mushroom_stool`, display_name=`Mushroom Stool`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
+- `resources/buildables/mycelial_relay.tres` (`BuildableItem`) — id=`mycelial_relay`, display_name=`Mycelial Relay`, scene=`res://scenes/entities/buildables/buildings/mycelial_relay.tscn`
+- `resources/buildables/park_bench.tres` (`BuildableItem`) — id=`park_bench`, display_name=`Park Bench`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
 - `resources/buildables/processor.tres` (`BuildableItem`) — id=`processor`, display_name=`Processor`, scene=`res://scenes/entities/buildables/buildings/processor_building.tscn`
+- `resources/buildables/restful_cushion.tres` (`BuildableItem`) — id=`restful_cushion`, display_name=`Restful Cushion`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
+- `resources/buildables/stepping_stones.tres` (`BuildableItem`) — id=`stepping_stones`, display_name=`Stepping Stones`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
 - `resources/buildables/stone_deposit.tres` (`BuildableItem`) — id=`stone_deposit`, display_name=`Stone Deposit`, scene=`res://scenes/entities/buildables/resources/stone_deposit.tscn`
 - `resources/buildables/tree.tres` (`BuildableItem`) — id=`tree`, display_name=`Tree`, scene=`res://scenes/entities/buildables/plants/tree.tscn`
+- `resources/buildables/water_pump.tres` (`BuildableItem`) — id=`water_pump`, display_name=`Water Pump`, scene=`res://scenes/entities/buildables/buildings/water_pump.tscn`
+- `resources/buildables/welcome_crib.tres` (`BuildableItem`) — id=`welcome_crib`, display_name=`Welcome Crib`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
+- `resources/buildables/wish_lantern.tres` (`BuildableItem`) — id=`wish_lantern`, display_name=`Wish Lantern`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
+- `resources/buildables/wooden_chess_set.tres` (`BuildableItem`) — id=`wooden_chess_set`, display_name=`Wooden Chess Set`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
+- `resources/buildables/wooden_fence.tres` (`BuildableItem`) — id=`wooden_fence`, display_name=`Wooden Fence`, scene=`res://scenes/entities/buildables/buildings/decor_prop.tscn`
 
 ### `resources/dialogues/`
 
+- `resources/dialogues/barnaby_complete.tres` (`DialogueResource`) — dialogue_id=`barnaby_complete`
+- `resources/dialogues/barnaby_intro.tres` (`DialogueResource`) — dialogue_id=`barnaby_intro`
+- `resources/dialogues/big_sister_prep_complete.tres` (`DialogueResource`) — dialogue_id=`big_sister_prep_complete`
+- `resources/dialogues/bucee_birthday.tres` (`DialogueResource`) — dialogue_id=`bucee_birthday`
+- `resources/dialogues/bucee_car_sale_event.tres` (`DialogueResource`) — dialogue_id=`bucee_car_sale_event`
 - `resources/dialogues/bucee_greeting.tres` (`DialogueResource`) — dialogue_id=`bucee_greeting`
 - `resources/dialogues/bucee_intro.tres` (`DialogueResource`) — dialogue_id=`bucee_intro`
 - `resources/dialogues/bucee_store_complete.tres` (`DialogueResource`) — dialogue_id=`bucee_store_complete`
 - `resources/dialogues/bucee_store_start.tres` (`DialogueResource`) — dialogue_id=`bucee_store_start`
+- `resources/dialogues/dads_note_found.tres` (`DialogueResource`) — dialogue_id=`dads_note_found`
+- `resources/dialogues/dandeloon_ending.tres` (`DialogueResource`) — dialogue_id=`dandeloon_ending`
+- `resources/dialogues/elias_arrival_cutscene.tres` (`DialogueResource`) — dialogue_id=`elias_arrival_cutscene`
+- `resources/dialogues/elias_birthday.tres` (`DialogueResource`) — dialogue_id=`elias_birthday`
+- `resources/dialogues/elias_chess_intro.tres` (`DialogueResource`) — dialogue_id=`elias_chess_intro`
+- `resources/dialogues/elias_greeting_baby.tres` (`DialogueResource`) — dialogue_id=`elias_greeting_baby`
+- `resources/dialogues/elias_greeting_kid.tres` (`DialogueResource`) — dialogue_id=`elias_greeting_kid`
+- `resources/dialogues/fabricator_complete.tres` (`DialogueResource`) — dialogue_id=`fabricator_complete`
+- `resources/dialogues/fabricator_start.tres` (`DialogueResource`) — dialogue_id=`fabricator_start`
+- `resources/dialogues/glider_birthday.tres` (`DialogueResource`) — dialogue_id=`glider_birthday`
 - `resources/dialogues/glider_busy.tres` (`DialogueResource`) — dialogue_id=`glider_busy`
 - `resources/dialogues/glider_cottage_complete.tres` (`DialogueResource`) — dialogue_id=`glider_cottage_complete`
 - `resources/dialogues/glider_cottage_start.tres` (`DialogueResource`) — dialogue_id=`glider_cottage_start`
+- `resources/dialogues/glider_feeding_pause.tres` (`DialogueResource`) — dialogue_id=`glider_feeding_pause`
 - `resources/dialogues/glider_q1_complete.tres` (`DialogueResource`) — dialogue_id=`glider_q1_complete`
 - `resources/dialogues/glider_q1_start.tres` (`DialogueResource`) — dialogue_id=`glider_q1_start`
 - `resources/dialogues/glider_q2_complete.tres` (`DialogueResource`) — dialogue_id=`glider_q2_complete`
@@ -531,15 +682,69 @@
 - `resources/dialogues/glider_q4_start.tres` (`DialogueResource`) — dialogue_id=`glider_q4_start`
 - `resources/dialogues/glider_reveal.tres` (`DialogueResource`) — dialogue_id=`glider_reveal`
 - `resources/dialogues/intro_awakening.tres` (`DialogueResource`) — dialogue_id=`intro_awakening`
+- `resources/dialogues/lanterns_complete.tres` (`DialogueResource`) — dialogue_id=`lanterns_complete`
+- `resources/dialogues/lanterns_start.tres` (`DialogueResource`) — dialogue_id=`lanterns_start`
+- `resources/dialogues/missing_sunday_complete.tres` (`DialogueResource`) — dialogue_id=`missing_sunday_complete`
+- `resources/dialogues/missing_sunday_start.tres` (`DialogueResource`) — dialogue_id=`missing_sunday_start`
+- `resources/dialogues/mycelial_complete.tres` (`DialogueResource`) — dialogue_id=`mycelial_complete`
+- `resources/dialogues/mycelial_start.tres` (`DialogueResource`) — dialogue_id=`mycelial_start`
+- `resources/dialogues/out_beyond_complete.tres` (`DialogueResource`) — dialogue_id=`out_beyond_complete`
+- `resources/dialogues/out_beyond_start.tres` (`DialogueResource`) — dialogue_id=`out_beyond_start`
+- `resources/dialogues/parents_absence_note.tres` (`DialogueResource`) — dialogue_id=`parents_absence_note`
+- `resources/dialogues/plumbing_complete.tres` (`DialogueResource`) — dialogue_id=`plumbing_complete`
+- `resources/dialogues/plumbing_start.tres` (`DialogueResource`) — dialogue_id=`plumbing_start`
+- `resources/dialogues/resurrection_sunday_note.tres` (`DialogueResource`) — dialogue_id=`resurrection_sunday_note`
+- `resources/dialogues/roots_deeper_complete.tres` (`DialogueResource`) — dialogue_id=`roots_deeper_complete`
+- `resources/dialogues/roots_deeper_start.tres` (`DialogueResource`) — dialogue_id=`roots_deeper_start`
 - `resources/dialogues/simple_greeting.tres` (`DialogueResource`) — dialogue_id=`glider_greeting`
+- `resources/dialogues/tide_bottle_found.tres` (`DialogueResource`) — dialogue_id=`tide_bottle_found`
+- `resources/dialogues/tinkerer_bob_unlocked.tres` (`DialogueResource`) — dialogue_id=`tinkerer_bob_unlocked`
+- `resources/dialogues/tinkerer_greeting.tres` (`DialogueResource`) — dialogue_id=`tinkerer_greeting`
+- `resources/dialogues/tinkerer_hatch_day10.tres` (`DialogueResource`) — dialogue_id=`tinkerer_hatch_day10`
+- `resources/dialogues/tinkerer_hatch_day1_2.tres` (`DialogueResource`) — dialogue_id=`tinkerer_hatch_day1_2`
+- `resources/dialogues/tinkerer_hatch_day3_6.tres` (`DialogueResource`) — dialogue_id=`tinkerer_hatch_day3_6`
+- `resources/dialogues/tinkerer_hatch_day7_9.tres` (`DialogueResource`) — dialogue_id=`tinkerer_hatch_day7_9`
+- `resources/dialogues/tinkerer_intro.tres` (`DialogueResource`) — dialogue_id=`tinkerer_intro`
+- `resources/dialogues/tinkerer_kevin_reveal.tres` (`DialogueResource`) — dialogue_id=`tinkerer_kevin_reveal`
+- `resources/dialogues/tinkerer_stuart_unlocked.tres` (`DialogueResource`) — dialogue_id=`tinkerer_stuart_unlocked`
 
 ### `resources/items/`
 
 - `resources/items/acorn.tres` (`InventoryItem`) — id=`acorn`, display_name=`Acorn`, category=`Material`
+- `resources/items/bicycle.tres` (`InventoryItem`) — id=`bicycle`, display_name=`Bicycle`, category=`Augment`
+- `resources/items/bob_unit.tres` (`InventoryItem`) — id=`bob_unit`, display_name=`BOB Unit`, category=`Tool`
+- `resources/items/chamomile_dandelion_tea.tres` (`InventoryItem`) — id=`chamomile_dandelion_tea`, display_name=`Chamomile-Dandelion Tea`, category=`Consumable`
+- `resources/items/dandelion_fiber.tres` (`InventoryItem`) — id=`dandelion_fiber`, display_name=`Dandelion Fiber`, category=`Material`
+- `resources/items/dandelion_infusion_tea.tres` (`InventoryItem`) — id=`dandelion_infusion_tea`, display_name=`Dandelion Infusion Tea`, category=`Consumable`
 - `resources/items/dandelion_tuft.tres` (`InventoryItem`) — id=`dandelion_tuft`, display_name=`Dandelion Tuft`, category=`Material`
+- `resources/items/developer_duck.tres` (`InventoryItem`) — id=`developer_duck`, display_name=`Developer Duck`, category=`Augment`
+- `resources/items/echo_petals.tres` (`InventoryItem`) — id=`echo_petals`, display_name=`Echo Petals`, category=`Material`
+- `resources/items/flower_barrel.tres` (`InventoryItem`) — id=`flower_barrel`, display_name=`Flower Barrel`, category=`Decor`
+- `resources/items/metal_parts.tres` (`InventoryItem`) — id=`metal_parts`, display_name=`Metal Parts`, category=`Material`
+- `resources/items/mouse_hat.tres` (`InventoryItem`) — id=`mouse_hat`, display_name=`Mouse Hat`, category=`Decor`
+- `resources/items/mouse_scarf.tres` (`InventoryItem`) — id=`mouse_scarf`, display_name=`Mouse Scarf`, category=`Decor`
+- `resources/items/mushroom_stool.tres` (`InventoryItem`) — id=`mushroom_stool`, display_name=`Mushroom Stool`, category=`Decor`
+- `resources/items/mycelial_relay.tres` (`InventoryItem`) — id=`mycelial_relay`, display_name=`Mycelial Relay`, category=`Material`
+- `resources/items/nurses_thermos.tres` (`InventoryItem`) — id=`nurses_thermos`, display_name=`Nurse's Thermos`, category=`Augment`
+- `resources/items/paper_crown.tres` (`InventoryItem`) — id=`paper_crown`, display_name=`Paper Crown`, category=`Augment`
+- `resources/items/park_bench.tres` (`InventoryItem`) — id=`park_bench`, display_name=`Park Bench`, category=`Decor`
+- `resources/items/refactor_patch.tres` (`InventoryItem`) — id=`refactor_patch`, display_name=`Refactor Patch`, category=`Augment`
+- `resources/items/restful_cushion.tres` (`InventoryItem`) — id=`restful_cushion`, display_name=`Restful Cushion`, category=`Decor`
+- `resources/items/scrap_ore.tres` (`InventoryItem`) — id=`scrap_ore`, display_name=`Scrap Ore`, category=`Material`
 - `resources/items/shroom.tres` (`InventoryItem`) — id=`shroom`, display_name=`Shroom`, category=`Consumable`
+- `resources/items/stepping_stones.tres` (`InventoryItem`) — id=`stepping_stones`, display_name=`Stepping Stones`, category=`Decor`
+- `resources/items/stethoscope_charm.tres` (`InventoryItem`) — id=`stethoscope_charm`, display_name=`Stethoscope Charm`, category=`Misc`
 - `resources/items/stone.tres` (`InventoryItem`) — id=`stone`, display_name=`Stone`, category=`Material`
+- `resources/items/super_wish_nectar.tres` (`InventoryItem`) — id=`super_wish_nectar`, display_name=`Super Wish Nectar`, category=`Consumable`
+- `resources/items/welcome_crib.tres` (`InventoryItem`) — id=`welcome_crib`, display_name=`Welcome Crib`, category=`Decor`
+- `resources/items/willow_wrench.tres` (`InventoryItem`) — id=`willow_wrench`, display_name=`Willow Wrench`, category=`Tool`
+- `resources/items/wish_block.tres` (`InventoryItem`) — id=`wish_block`, display_name=`Wish Block`, category=`Material`
+- `resources/items/wish_fertilizer.tres` (`InventoryItem`) — id=`wish_fertilizer`, display_name=`Wish Fertilizer`, category=`Consumable`
+- `resources/items/wish_lantern.tres` (`InventoryItem`) — id=`wish_lantern`, display_name=`Wish Lantern`, category=`Decor`
+- `resources/items/wish_shard.tres` (`InventoryItem`) — id=`wish_shard`, display_name=`Wish Shard`, category=`Material`
 - `resources/items/wood.tres` (`InventoryItem`) — id=`wood`, display_name=`Wood`, category=`Material`
+- `resources/items/wooden_chess_set.tres` (`InventoryItem`) — id=`wooden_chess_set`, display_name=`Wooden Chess Set`, category=`Decor`
+- `resources/items/wooden_fence.tres` (`InventoryItem`) — id=`wooden_fence`, display_name=`Wooden Fence`, category=`Decor`
 
 ### `resources/npc_actions/`
 
@@ -548,15 +753,44 @@
 
 ### `resources/quests/`
 
+- `resources/quests/quest_big_sister_prep.tres` (`QuestResource`) — id=`quest_big_sister_prep`, title=`Big Sister Prep`
 - `resources/quests/quest_bucees_store.tres` (`QuestResource`) — id=`quest_bucees_store`, title=`Setting Up Shop`
+- `resources/quests/quest_construct_dandeloon.tres` (`QuestResource`) — id=`quest_construct_dandeloon`, title=`Constructing the Dandeloon`
+- `resources/quests/quest_dads_devlog.tres` (`QuestResource`) — id=`quest_dads_devlog`, title=`Dad's Devlog`
 - `resources/quests/quest_getting_started.tres` (`QuestResource`) — id=`quest_getting_started`, title=`Getting Started`
+- `resources/quests/quest_lanterns_on_shore.tres` (`QuestResource`) — id=`quest_lanterns_on_shore`, title=`Lanterns on the Shore`
+- `resources/quests/quest_missing_sunday.tres` (`QuestResource`) — id=`quest_missing_sunday`, title=`The Missing Sunday`
+- `resources/quests/quest_mouse_union.tres` (`QuestResource`) — id=`quest_mouse_union`, title=`The Mouse Union`
 - `resources/quests/quest_mushroom_cottage.tres` (`QuestResource`) — id=`quest_mushroom_cottage`, title=`The Mushroom Cottage`
+- `resources/quests/quest_mycelial_web.tres` (`QuestResource`) — id=`quest_mycelial_web`, title=`The Mycelial Web`
+- `resources/quests/quest_out_beyond_stream.tres` (`QuestResource`) — id=`quest_out_beyond_stream`, title=`Out Beyond the Stream`
+- `resources/quests/quest_plumbing_the_dream.tres` (`QuestResource`) — id=`quest_plumbing_the_dream`, title=`Plumbing the Dream`
+- `resources/quests/quest_roots_run_deeper.tres` (`QuestResource`) — id=`quest_roots_run_deeper`, title=`Roots Run Deeper`
 - `resources/quests/quest_shrooms_and_helpers.tres` (`QuestResource`) — id=`quest_shrooms_and_helpers`, title=`Shrooms & Helper Mouse Huts`
+- `resources/quests/quest_the_fabricator.tres` (`QuestResource`) — id=`quest_the_fabricator`, title=`The Fabricator`
 - `resources/quests/quest_the_processor.tres` (`QuestResource`) — id=`quest_the_processor`, title=`The Processor`
+- `resources/quests/quest_the_tinkerer.tres` (`QuestResource`) — id=`quest_the_tinkerer`, title=`The Tinkerer Below`
 - `resources/quests/quest_trees_and_acorns.tres` (`QuestResource`) — id=`quest_trees_and_acorns`, title=`Trees & Acorns`
 
 ### `resources/recipes/`
 
+- `resources/recipes/alt_fertilizer_rich.tres` (`ProcessorRecipe`)
+- `resources/recipes/alt_fiber_bulk.tres` (`ProcessorRecipe`)
+- `resources/recipes/alt_metal_efficient.tres` (`ProcessorRecipe`)
+- `resources/recipes/dandelion_fiber.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_bob_unit.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_chamomile_dandelion_tea.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_dandelion_infusion_tea.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_metal_parts.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_mycelial_relay.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_restful_cushion.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_super_wish_nectar.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_welcome_crib.tres` (`ProcessorRecipe`)
+- `resources/recipes/fab_willow_wrench.tres` (`ProcessorRecipe`)
+- `resources/recipes/metal_parts.tres` (`ProcessorRecipe`)
+- `resources/recipes/super_wish_nectar.tres` (`ProcessorRecipe`)
+- `resources/recipes/wish_block.tres` (`ProcessorRecipe`)
+- `resources/recipes/wish_fertilizer.tres` (`ProcessorRecipe`)
 - `resources/recipes/wood_to_acorn.tres` (`ProcessorRecipe`)
 
 ### `resources/tilesets/`
@@ -571,26 +805,12 @@
 
 ### Narrative Flows (`narrative/lgd.skein/flows/`)
 
-- `glider-busy.4b4aa6.json` — glider_busy
-- `glider-cottage-complete.65b13a.json` — glider_cottage_complete
-- `glider-cottage-start.6c3acb.json` — glider_cottage_start
-- `glider-greeting.5c204c.json` — glider_greeting
-- `glider-q1-complete.d0b710.json` — glider_q1_complete
-- `glider-q1-start.f348c9.json` — glider_q1_start
-- `glider-q2-complete.3a0072.json` — glider_q2_complete
-- `glider-q2-start.f8269b.json` — glider_q2_start
-- `glider-q3-complete.f77dec.json` — glider_q3_complete
-- `glider-q3-start.8ac45e.json` — glider_q3_start
-- `glider-q4-complete.0db574.json` — glider_q4_complete
-- `glider-q4-start.341813.json` — glider_q4_start
-- `glider-reveal.6d9a39.json` — glider_reveal
-- `intro-awakening.16dac8.json` — intro_awakening
-- `lgd-arc-overview.a0ccce.json` — lgd_arc_overview
+- `lgd-master-script.727454.json` — lgd_master_script
 
 ## 6. Tests & Tooling
 
 - **Test runner:** GUT (`.gutconfig.json` -> `res://test/unit`)
 - **Linter:** `.gdlintrc`
-- **Unit tests (30):** `test/helpers/world_fixture.gd`, `test/unit/test_audio.gd`, `test/unit/test_bucee_npc.gd`, `test/unit/test_buildings.gd`, `test/unit/test_components.gd`, `test/unit/test_debug_overlay.gd`, `test/unit/test_deletion_refunds.gd`, `test/unit/test_dialogue_manager.gd`, `test/unit/test_early_questline_e2e.gd`, `test/unit/test_game_state.gd`, `test/unit/test_glider.gd`, `test/unit/test_growth_component.gd`, `test/unit/test_herbarium.gd`, `test/unit/test_inventory.gd`, `test/unit/test_managers.gd`, `test/unit/test_planting_system.gd`, `test/unit/test_quest_manager_flow.gd`, `test/unit/test_quests.gd`, `test/unit/test_rat_assistant.gd`, `test/unit/test_registries.gd`, `test/unit/test_registries_progression.gd`, `test/unit/test_resources.gd`, `test/unit/test_save_manager.gd`, `test/unit/test_settings_and_start_menu.gd`, `test/unit/test_skein_integration.gd`, `test/unit/test_skein_runtime.gd`, `test/unit/test_time_manager.gd`, `test/unit/test_tips_manager.gd`, `test/unit/test_world_bounds.gd`, `test/unit/test_ysort_and_occlusion.gd`
-- **Docs:** `docs/ART_GENERATION_WORKFLOW.md`, `docs/ART_STYLE_GUIDE.md`, `docs/COZY_PIXEL_WORKFLOW.md`, `docs/GDD.md`, `docs/LOCAL_SPRITE_PIPELINE.md`, `docs/VIDEO_MOTION_REFERENCE_WORKFLOW.md`, `docs/prompts/vera_walk_sheet_prompt.md`
-- **Python Tools:** `tools/art_contract/contract.py`, `tools/art_contract/oklab.py`, `tools/art_contract/palette.py`, `tools/art_contract/tests/test_art_contract.py`, `tools/art_contract/validate_lgd_art.py`, `tools/bootstrap_skein.py`, `tools/generate_project_index.py`, `tools/sprite_pipeline/build_animation.py`, `tools/sprite_pipeline/extract_palette.py`, `tools/sprite_pipeline/generate_sprite.py`, `tools/sprite_pipeline/postprocess_sprite.py`, `tools/sprite_pipeline/prepare_vace_motion_guide.py`, `tools/sprite_pipeline/productionize_character_animation.py`, `tools/sprite_pipeline/style_profile.py`, `tools/sprite_pipeline/validate_animation.py`, `tools/sprite_pipeline/validate_sprite.py`, `tools/validate_skein.py`
+- **Unit tests (33):** `test/helpers/world_fixture.gd`, `test/unit/test_audio.gd`, `test/unit/test_bucee_npc.gd`, `test/unit/test_bucees_store.gd`, `test/unit/test_buildings.gd`, `test/unit/test_components.gd`, `test/unit/test_debug_overlay.gd`, `test/unit/test_deletion_refunds.gd`, `test/unit/test_dialogue_manager.gd`, `test/unit/test_early_questline_e2e.gd`, `test/unit/test_elias_and_minigames.gd`, `test/unit/test_game_state.gd`, `test/unit/test_glider.gd`, `test/unit/test_herbarium.gd`, `test/unit/test_inventory.gd`, `test/unit/test_managers.gd`, `test/unit/test_planting_system.gd`, `test/unit/test_quest_manager_flow.gd`, `test/unit/test_quests.gd`, `test/unit/test_rat_assistant.gd`, `test/unit/test_registries.gd`, `test/unit/test_registries_progression.gd`, `test/unit/test_resources.gd`, `test/unit/test_save_manager.gd`, `test/unit/test_settings_and_start_menu.gd`, `test/unit/test_side_arcs_and_world.gd`, `test/unit/test_skein_integration.gd`, `test/unit/test_skein_runtime.gd`, `test/unit/test_time_manager.gd`, `test/unit/test_tinkerer_and_progression.gd`, `test/unit/test_tips_manager.gd`, `test/unit/test_world_bounds.gd`, `test/unit/test_ysort_and_occlusion.gd`
+- **Docs:** `docs/ART_GENERATION_WORKFLOW.md`, `docs/ART_STYLE_GUIDE.md`, `docs/COZY_PIXEL_WORKFLOW.md`, `docs/GDD.md`, `docs/LOCAL_SPRITE_PIPELINE.md`, `docs/SD35_LORA_WORKFLOW.md`, `docs/VIDEO_MOTION_REFERENCE_WORKFLOW.md`, `docs/prompts/vera_walk_sheet_prompt.md`
+- **Python Tools:** `tools/art_contract/contract.py`, `tools/art_contract/oklab.py`, `tools/art_contract/palette.py`, `tools/art_contract/tests/test_art_contract.py`, `tools/art_contract/validate_lgd_art.py`, `tools/bootstrap_skein.py`, `tools/generate_placeholder_assets.py`, `tools/generate_project_index.py`, `tools/sd35_pipeline/generate_sd35_asset.py`, `tools/sd35_pipeline/prepare_lora_dataset.py`, `tools/sd35_pipeline/split_sd35_for_kohya.py`, `tools/sd35_pipeline/tests/test_sd35_pipeline.py`, `tools/skein_sync.py`, `tools/skein_text_editor.py`, `tools/sprite_pipeline/build_animation.py`, `tools/sprite_pipeline/extract_palette.py`, `tools/sprite_pipeline/generate_sprite.py`, `tools/sprite_pipeline/postprocess_sprite.py`, `tools/sprite_pipeline/prepare_vace_motion_guide.py`, `tools/sprite_pipeline/productionize_character_animation.py`, `tools/sprite_pipeline/style_profile.py`, `tools/sprite_pipeline/validate_animation.py`, `tools/sprite_pipeline/validate_sprite.py`, `tools/validate_skein.py`

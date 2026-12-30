@@ -11,6 +11,9 @@ signal interaction_ended
 @export var actions: Array[Resource] = [] # NPCAction resources
 @export var quest: QuestResource
 @export var quest_chain: Array[QuestResource] = []
+## If true, finishing intro_dialogue automatically activates and starts the
+## first unlocked quest offered by this NPC.
+@export var auto_chain_intro_to_quest: bool = false
 @export var action_menu_prompt: String = "What would you like to do?"
 
 var interact_prompt_scene = preload("res://ui/components/interact_prompt.tscn")
@@ -37,6 +40,7 @@ var is_hovered: bool = false
 var _is_showing_actions: bool = false
 var _is_switching_dialogue: bool = false
 var _show_menu_after_dialogue: bool = false
+var _chain_next_quest_after_dialogue: bool = false
 var _quest_panel: Control = null
 var _obstacle_shape: CircleShape2D = null
 var _obstacle_query: PhysicsShapeQueryParameters2D = null
@@ -119,7 +123,7 @@ func interact() -> void:
 		use_intro = false
 
 	if use_intro and intro_dialogue:
-		_start_dialogue(intro_dialogue)
+		_start_dialogue(intro_dialogue, false, auto_chain_intro_to_quest)
 	else:
 		_open_actions_menu()
 
@@ -179,12 +183,17 @@ func _get_quest_action() -> Resource:
 
 	return null
 
-func _start_dialogue(dialogue: DialogueResource, show_menu_after: bool = false) -> void:
+func _start_dialogue(
+	dialogue: DialogueResource,
+	show_menu_after: bool = false,
+	chain_next_quest: bool = false
+) -> void:
 	if not DialogueManager.dialogue_finished.is_connected(_on_dialogue_finished):
 		DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 
 	_is_showing_actions = false
 	_show_menu_after_dialogue = show_menu_after
+	_chain_next_quest_after_dialogue = chain_next_quest
 
 	if DialogueManager.is_active():
 		_is_switching_dialogue = true
@@ -208,6 +217,11 @@ func _face_target(target_pos: Vector2) -> void:
 
 func _on_dialogue_finished() -> void:
 	if not is_interacting or _is_switching_dialogue: return
+
+	if _chain_next_quest_after_dialogue:
+		_chain_next_quest_after_dialogue = false
+		if _try_play_quest_dialogue():
+			return
 
 	if _show_menu_after_dialogue:
 		_show_menu_after_dialogue = false
@@ -359,14 +373,17 @@ func _on_quest_submitted(quest_id: String) -> void:
 	_close_quest_panel()
 	_resume_interaction_for_dialogue()
 
+	var should_chain: bool = completed_quest != null and completed_quest.auto_chain_next_quest
 	if completed_quest and completed_quest.reward_dialogue_id != "":
 		var res: DialogueResource = _load_dialogue_by_id(completed_quest.reward_dialogue_id)
 		if res:
-			_start_dialogue(res)
-		else:
-			_end_interaction()
-	else:
-		_end_interaction()
+			_start_dialogue(res, false, should_chain)
+			return
+
+	if should_chain and _try_play_quest_dialogue():
+		return
+
+	_end_interaction()
 
 func _on_quest_panel_closed() -> void:
 	if is_instance_valid(_quest_panel):
@@ -388,6 +405,7 @@ func _resume_interaction_for_dialogue() -> void:
 	is_interacting = true
 	_is_showing_actions = false
 	_show_menu_after_dialogue = false
+	_chain_next_quest_after_dialogue = false
 	if interact_prompt:
 		interact_prompt.hide_prompt()
 	if state_machine and state_machine.current_state:
@@ -396,6 +414,7 @@ func _resume_interaction_for_dialogue() -> void:
 func _end_interaction() -> void:
 	is_interacting = false
 	_is_showing_actions = false
+	_chain_next_quest_after_dialogue = false
 	if DialogueManager.dialogue_finished.is_connected(_on_dialogue_finished):
 		DialogueManager.dialogue_finished.disconnect(_on_dialogue_finished)
 	interaction_ended.emit()

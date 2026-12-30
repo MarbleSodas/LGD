@@ -17,6 +17,8 @@ enum TaskType { NONE, HARVEST, DEPOSIT }
 
 ## Movement speed in pixels/second
 @export var move_speed: float = 80.0
+var base_move_speed: float = 80.0
+var helper_name: String = ""
 
 ## Components
 @onready var state_machine: StateMachine = $StateMachine
@@ -35,7 +37,56 @@ var target_position: Vector2 = Vector2.ZERO
 var target_container: Node2D = null # Cached reference to target object
 
 func _ready() -> void:
-	pass
+	base_move_speed = move_speed
+	_sync_progression_stats()
+	if ProgressionManager != null:
+		if not ProgressionManager.progression_changed.is_connected(_sync_progression_stats):
+			ProgressionManager.progression_changed.connect(_sync_progression_stats)
+		if not ProgressionManager.buff_changed.is_connected(_sync_progression_stats):
+			ProgressionManager.buff_changed.connect(_sync_progression_stats)
+	if TimeManager != null and not TimeManager.season_changed.is_connected(_on_season_changed):
+		TimeManager.season_changed.connect(_on_season_changed)
+
+
+func _on_season_changed(_season: int, _year: int) -> void:
+	_sync_progression_stats()
+
+
+func _sync_progression_stats() -> void:
+	var speed_mult: float = ProgressionManager.get_helper_speed_multiplier() if ProgressionManager != null else 1.0
+	move_speed = base_move_speed * speed_mult
+	if inventory != null and inventory.has_method("get_effective_max_capacity"):
+		inventory.max_capacity = inventory.get_effective_max_capacity()
+	if visuals != null and visuals.has_method("update_cosmetics"):
+		visuals.update_cosmetics()
+	if home_building != null and home_building.has_method("get_helper_name"):
+		helper_name = str(home_building.get_helper_name())
+
+
+func _physics_process(_delta: float) -> void:
+	if ProgressionManager == null:
+		return
+	var target_speed: float = base_move_speed * ProgressionManager.get_helper_speed_multiplier()
+	if not is_equal_approx(move_speed, target_speed):
+		move_speed = target_speed
+	# Gently auto-fertilize a DandelionSeedbed we are visiting if unlocked.
+	if ProgressionManager.auto_fertilize_unlocked and target_container is DandelionSeedbed:
+		var bed: DandelionSeedbed = target_container as DandelionSeedbed
+		if not bed.is_fertilized() and global_position.distance_squared_to(bed.global_position) <= 48.0 * 48.0:
+			_try_auto_fertilize_bed(bed)
+
+
+func _try_auto_fertilize_bed(bed: DandelionSeedbed) -> void:
+	if bed == null or bed.is_fertilized():
+		return
+	var consumed: bool = false
+	if ProgressionManager != null and ProgressionManager.is_stuart_available():
+		if ProgressionManager.get_combined_item_count("wish_fertilizer") > 0:
+			consumed = ProgressionManager.consume_combined_item("wish_fertilizer", 1)
+	elif Inventory != null and Inventory.count_item("wish_fertilizer") > 0:
+		consumed = Inventory.consume_item("wish_fertilizer", 1)
+	if consumed:
+		bed.apply_fertilizer("wish_fertilizer")
 
 # ------------------------------------------------------------------------------
 # Public API

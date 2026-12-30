@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/components/world_map_panel.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.945, 0.898, 0.796, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.451, 0.318, 0.231, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_canvas_border"]
+bg_color = Color(0.29, 0.215, 0.18, 1)
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+
+[node name="WorldMapPanel" type="Control" groups=["world_map_panel"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="MapFrame" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -228.0
+offset_right = 360.0
+offset_bottom = 228.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="VBox" type="VBoxContainer" parent="MapFrame"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="MapFrame/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="MapFrame/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.29, 0.215, 0.18, 1)
+theme_override_font_sizes/font_size = 15
+text = "ISLAND MAP"
+
+[node name="StatusLabel" type="Label" parent="MapFrame/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.451, 0.318, 0.231, 1)
+theme_override_font_sizes/font_size = 10
+text = "Right-click to place Waymark"
+
+[node name="ClearWaymarkButton" type="Button" parent="MapFrame/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Clear Pin"
+
+[node name="CloseButton" type="Button" parent="MapFrame/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="CanvasBorder" type="PanelContainer" parent="MapFrame/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_canvas_border")
+
+[node name="MapCanvas" type="Control" parent="MapFrame/VBox/CanvasBorder"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(680, 344)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="MapFrame/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BalloonHintLabel" type="Label" parent="MapFrame/VBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.502, 0.369, 0.259, 1)
+theme_override_font_sizes/font_size = 11
+text = "Hot Air Balloon fast-travel unlocks via The Tinkerer."
+
+[node name="TravelBox" type="HBoxContainer" parent="MapFrame/VBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6

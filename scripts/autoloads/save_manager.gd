@@ -150,6 +150,7 @@ func save_game(world_id: String) -> bool:
 		"quests": QuestManager.to_save_data(),
 		"time": TimeManager.to_save_data() if TimeManager else {},
 		"herbarium": HerbariumManager.to_save_data() if HerbariumManager else {},
+		"progression": ProgressionManager.to_save_data() if ProgressionManager else {},
 		"player": {},
 		"ui_state": {}
 	}
@@ -236,6 +237,10 @@ func reset_game_state() -> void:
 	if HerbariumManager:
 		HerbariumManager.reset()
 
+	# 9. Reset Progression
+	if ProgressionManager:
+		ProgressionManager.reset()
+
 func _apply_save_data(data: Dictionary) -> void:
 	# Reset everything first to ensure clean state
 	reset_game_state()
@@ -312,6 +317,12 @@ func _apply_save_data(data: Dictionary) -> void:
 			HerbariumManager.from_save_data(herbarium_data)
 		elif HerbariumManager.is_unlocked():
 			HerbariumManager.retroactive_sync(true)
+
+	# Apply Progression (meta upgrades, augments, hydration graph, Elias, notes, map fog)
+	if ProgressionManager:
+		var progression_data: Variant = data.get("progression", {})
+		if progression_data is Dictionary and not progression_data.is_empty():
+			ProgressionManager.from_save_data(progression_data)
 
 	# Quest progression can unlock recipes; reconcile after quests are restored.
 	Registries.reconcile_progression()

@@ -30,7 +30,7 @@ The inhabitants of this dream world reflect her real-world family and helpers:
 - **Glider** — Represents Vera's mother (a nurse in real life), serving as her primary early-game guide and quest giver.
 - **Bucee** — Represents Vera's father (a software engineer in real life), appearing as a beaver who runs **Bucee's Store** and leaves concise developer-style **Dad's Notes** across the island.
 - **Elias** — Vera's younger brother, born in the real world after she enters her coma, who arrives on **Fall 30, Year 1 (Day 47)** as the game's first human NPC.
-- **The Tinkerer** — The resident tinkerer working in the **Cottage Basement**, responsible for player and **Mouse Helper** upgrades. Known only as **the Tinkerer** until he researches the **Hot Air Balloon** for Vera, when his name (**Kevin**) is revealed.
+- **The Tinkerer** — Bucee's late father-in-law (Glider's father / Vera's maternal grandfather), who passed away before Vera was born. A gentle ghost working in the **Cottage Basement** who never got to meet Vera alive, responsible for player and **Mouse Helper** upgrades. Unlocks on **Day 11** (after Year 1 Day 10), preceded by one warm folded note left in the **Mushroom Cottage** inviting Vera down in a couple of days. Known only as **the Tinkerer** until he researches the **Hot Air Balloon** for Vera, when his name (**Kevin**) is revealed.
 
 ## 1.2 Core Cozy Accessibility Pillars
 
@@ -85,7 +85,7 @@ The core world is a **1,000-tile radius** circular island surrounded by ocean, w
 
 ## 1.6 Time, Calendar & Save Systems
 
-- **Daytime Cycle:** Each in-game day spans **20 minutes** of real time and is **always daytime** (**6:00 AM – 6:00 PM**, 100 real seconds per in-game hour), with subtle warm lighting shifts from morning to midday to golden afternoon—never turning dark or night.
+- **Daytime Cycle:** Each in-game day spans **10 minutes** of real time and is **always daytime** (**6:00 AM – 6:00 PM**, 50 real seconds per in-game hour), with subtle warm lighting shifts from morning to midday to golden afternoon—never turning dark or night.
 - **Seasons & Weekdays:** A **122-day year** divided into **Winter (31 days)**, **Spring (30 days)**, **Summer (31 days)**, and **Fall (30 days)**. Weekdays follow the standard 7-day order (**Mon → Tue → Wed → Thu → Fri → Sat → Sun**), rolling continuously across seasons and advancing by +3 weekdays each year. Year 1 starts on **Summer 15 (Monday, Day 1 — Glider's Birthday)**, placing **Fall 30 (Friday, Day 47)** as **Elias's** arrival.
 - **In-Game Calendar:** Physical calendar object inside the **Mushroom Cottage** displaying NPC birthdays (**Glider** Summer 15, **Bucee** Spring 17, plus **Elias** Fall 30 added after arrival) and seasonal holidays:
   - **Winter:** **Christmas Day** (Winter 25), **New Year's Day** (Winter 31).
@@ -96,7 +96,7 @@ The core world is a **1,000-tile radius** circular island surrounded by ocean, w
 
 ## 1.7 User Interface (UI) Architecture
 
-- **Herbarium:** Interactive physical field book that auto-logs newly discovered plants, minerals, crafted items, and keepsakes with cross-linked recipes and text search. Completing chapters grants permanent inventory slots, blueprints, and **Pressed Memory Entries**.
+- **Herbarium:** Interactive physical field book organized into three tabs — **Field Notes**, **People**, and **Memories** — with text search and cross-links. **Field Notes** are physical notes found in the world that unlock convenience buildables and alternate/more efficient recipes (such as **STUART**, **BOB**, and improved **Processor** recipes). **People** tracks NPC profiles, schedules, and keepsakes. Completing milestones unlocks **Pressed Memory Entries** that grant permanent inventory slots and blueprints.
 - **Inventory System:** Expandable right-side slide-out drawer starting with **20 base slots** plus dedicated **Augment Slots**.
 - **Build Menu & Hotbar:** Expandable left-side panel with fast search bar, plus a bottom `1–0` numeric hotbar for rapid field use.
 - **Map & Navigation (`M`):** Displays the 1,000-tile main island and 700-tile eastern **Elias's Playground** under Fog of War, with custom and objective waymarks rendered on the HUD border.
@@ -130,7 +130,8 @@ The core world is a **1,000-tile radius** circular island surrounded by ocean, w
 - **Companion Chess (Age 6):** Starts around **400 ELO**, scales with matches and age (peak growth around age 12), capping around **1600 ELO**.
 
 ### The Tinkerer (Kevin — Name Revealed Later)
-- Resident tinkerer located in the **Cottage Basement** (accessed via an interior door in the **Mushroom Cottage**, 6 steps down).
+- **Bucee's** late father-in-law (**Glider's** father / **Vera's** maternal grandfather), who passed away before Vera was born. A gentle, slightly translucent ghost who never got to meet Vera alive, now tinkering in the **Cottage Basement** (accessed via an interior door in the **Mushroom Cottage**, 6 steps down).
+- **Basement Buildup & Unlock:** Locked Days 1–10. After the **Mushroom Cottage** is built, one single warm folded note rests inside, gently inviting Vera to come down to the basement in a couple of days. Unlocks on **Day 11** (after Year 1 Day 10).
 - **Name Reveal:** Referred to solely as **the Tinkerer** until he researches the **Hot Air Balloon** for Vera, at which point his name (**Kevin**) is revealed.
 - Responsible for player and **Mouse Helper** upgrades (efficiency upgrades, **Spore-Pouch Logistics**, player augments, and workshop improvements).
 - **Research Projects:**
@@ -142,11 +143,11 @@ The core world is a **1,000-tile radius** circular island surrounded by ocean, w
 
 | Character | Location | Base Days & Hours | Schedule Modifiers & Event Exceptions |
 |---|---|---|---|
-| **Vera** | **Mushroom Cottage** (spawn) | Always active (Player) | Always-daytime cycle runs 20 real-world minutes (6:00 AM – 6:00 PM). |
+| **Vera** | **Mushroom Cottage** (spawn) | Always active (Player) | Always-daytime cycle runs 10 real-world minutes (6:00 AM – 6:00 PM). |
 | **Glider** | **Mushroom Cottage** | Mon – Sat: 6:00 AM – 6:00 PM | Unavailable on Sundays. Absent **Fall 29 (Day 46)**. During **Elias's** Year 1 (122 days), takes 30-min non-interactable feeding pauses every 2–3 in-game hours. |
 | **Bucee** | **Bucee's Store** *(1 day post-Arc 1)* | Weekdays: 2:00 PM – 6:00 PM<br>Weekends / Holidays / Birthday: 7:00 AM – 5:00 PM | Car Sale (`max(Day 10, arrival + 5)`): Weekday hours shift to **3:00 PM – 6:00 PM**; **Bicycle** added to store. Absent **Fall 29 (Day 46)**. |
 | **Elias** | **Elias's Playground** *(Fall 30 / Day 47+)* | Daily: All Day | Unlocks at 6:00 AM on **Fall 30, Year 1 (Day 47)**. Hosts **Turn-Based Protection Battler** (Fall 30 / Day 47) and **Companion Chess** (Age 6). |
-| **The Tinkerer** *(**Kevin** post-Hot Air Balloon)* | **Cottage Basement** | Always in workshop *(TBD)* | Accessed via the interior basement door (6 steps down) inside the **Mushroom Cottage**. Name (**Kevin**) is revealed only after he researches the **Hot Air Balloon**. |
+| **The Tinkerer** *(**Kevin** post-Hot Air Balloon)* | **Cottage Basement** | Always in workshop *(Day 11+)* | Gentle ghost (Glider's father / Vera's late grandfather). Locked Days 1–10 behind one warm folded note in the **Mushroom Cottage**. Name (**Kevin**) is revealed only after he researches the **Hot Air Balloon**. |
 
 ## 2.3 NPC Birthdays & Permanent Keepsake Buffs
 
@@ -214,13 +215,18 @@ The core world is a **1,000-tile radius** circular island surrounded by ocean, w
 | **Basic Transmute** | Processor | 1 Raw Material | 1 Refined Material | Variable | 1-to-1 resource conversion. |
 | **Dandelion Fiber** | Processor | 10 Dandelion Tufts | 1 Dandelion Fiber | 5s | Thread for hydration, tools, and helper gear. |
 | **Metal Parts** | Processor or Fabricator | 2 Scrap Ore, 1 Wood | 1 Metal Part | 10s | Structural metal for **Willow Wrench** and **Dandeloon**. |
-| **Wish Fertilizer** *(Tier I)* | Processor | 50 Dandelion Tufts, 2 Shrooms | 3 Wish Fertilizer | 10s | Triples **Dandelion Seedbed** yield for 1 day (20 min). |
-| **Super Wish Nectar** *(Tier II)* | Processor / Fabricator | *(Uses Wish Shards + Wish Fertilizer)* | Super Wish Nectar | TBD | Instant crop maturity + max yield for 2 days (40 min). |
+| **Wish Fertilizer** *(Tier I)* | Processor | 50 Dandelion Tufts, 2 Shrooms | 3 Wish Fertilizer | 10s | Triples **Dandelion Seedbed** yield for 1 day (10 min). |
+| **Super Wish Nectar** *(Tier II)* | Processor / Fabricator | *(Uses Wish Shards + Wish Fertilizer)* | Super Wish Nectar | TBD | Instant crop maturity + max yield for 2 days (20 min). |
 | **Wish Block** | Processor | 1,000 Dandelion Tufts | 1 Wish Block | 15s | Compressed **Dandelion Tufts** for storage and framing. |
-| **Dandelion Infusion Tea** | Fabricator | 20 Dandelion Tufts, 1 Shroom, 1 Acorn | 1 Dandelion Infusion Tea | 20s | +50% speed and 2× manual pickup radius for 1 day (20 min). |
+| **Dandelion Infusion Tea** | Fabricator | 20 Dandelion Tufts, 1 Shroom, 1 Acorn | 1 Dandelion Infusion Tea | 20s | +50% speed and 2× manual pickup radius for 1 day (10 min). |
 | **Willow Wrench** | Fabricator | 15 Wood, 5 Dandelion Fiber, 2 Metal Parts | 1 Willow Wrench | 30s | Hotbar pipe-laying tool & subsurface overlay toggle (non-stackable). |
 
-## 3.6 Herbarium Progression & Memory Entries
+## 3.6 Herbarium Tabs, Field Notes & Memory Entries
+
+The **Herbarium** is streamlined into three tabs:
+- **Field Notes:** Physical notes discovered in the world and collected into the Herbarium. Reading/collecting a Field Note unlocks convenience buildables, alternate recipes, or efficiency upgrades — for example, the **STUART** field note, the **BOB** field note, and **Processor** recipe notes (alternate ingredients or improved efficiency).
+- **People:** Profiles, live schedules, birthdays, and keepsakes for characters Vera meets (**Glider**, **Bucee**, **the Tinkerer / Kevin**, **Elias**, **Barnaby**).
+- **Memories (Pressed Memory Entries):** Story chapters unlocked as Vera progresses through the world, granting permanent inventory slots and blueprints.
 
 | # | Memory Entry | Chapter Theme | Rewards | Memory Echo |
 |---|---|---|---|---|
@@ -233,7 +239,7 @@ The core world is a **1,000-tile radius** circular island surrounded by ocean, w
 | **7** | *A Tiny Moon in a Snowglobe* | Shoreline Echoes | +2 Inventory Slots, **Wish Lantern** decor | Fuzzy ultrasound photo beside the bed (adapts to baby footprint post-Fall 30 / Day 47). |
 | **8** | *Little Fingers* | Elias's Playground | +2 Inventory Slots, +10% Sibling EXP | A tiny warm hand wrapping around Vera's thumb. |
 | **9** | *Checkmate, Big Sis* | Growing Up (Chess Age 6+) | +2 Inventory Slots, **Wooden Chess Set** decor | Wooden chess pieces clacking on a tray table. |
-| **10** | *A Field of Golden Wishes* | Master Herbarium / Dandeloon | Golden Herbarium Cover & Ending Keepsake | Morning sun through curtains as Vera's eyes flutter open. |
+| **10** | *A Field of Golden Wishes* | Master Herbarium / Dandeloon | Golden Herbarium Cover & Ending Keepsake | Quiet twilight-gold light across a still room; Mom and Dad holding hands in peace as they finally let Vera go. |
 
 ## 3.7 Calendar Rhythms & Bucee's Store Rotations
 

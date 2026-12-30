@@ -28,7 +28,12 @@ extends Resource
 @export_enum("AND", "OR") var condition_operator: String = "AND"
 @export var start_dialogue_id: String = ""
 @export var reward_dialogue_id: String = ""
+## If true, finishing this quest's reward dialogue automatically activates and
+## starts the next unlocked quest offered by the same NPC.
+@export var auto_chain_next_quest: bool = false
 
+## Buildable IDs unlocked when this quest is activated (or completed).
+@export var start_unlock_buildables: Array[String] = []
 ## Buildable IDs unlocked when this quest is completed.
 @export var unlock_buildables: Array[String] = []
 ## Full res:// paths of processor recipes unlocked when this quest is completed.

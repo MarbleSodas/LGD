@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3]
+
+[ext_resource type="Script" uid="uid://buyenlpcejuxh" path="res://scripts/resources/inventory_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/refactor_patch.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = "refactor_patch"
+display_name = "Refactor Patch"
+icon = ExtResource("2_icon")
+max_stack = 1
+description = "Bucee's neat stitched patch (+15% Processor speed)."
+category = "Augment"

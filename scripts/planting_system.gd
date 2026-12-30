@@ -120,7 +120,19 @@ func _scan_existing_objects() -> void:
 	if not ysort_root or not tile_map: return
 	
 	for child in ysort_root.get_children():
-		if child.has_meta("buildable_id") or child is Plant or child is StorageBuilding:
+		if (
+			child.has_meta("buildable_id")
+			or child is Plant
+			or child is StorageBuilding
+			or child is FabricatorBuilding
+			or child is DandelionSeedbed
+			or child is WaterPump
+			or child is FungalAqueduct
+			or child is MycelialRelay
+			or child is BobHarvester
+			or child is Dandeloon
+			or child is DecorProp
+		):
 			var coords: Vector2i = tile_map.local_to_map(child.global_position)
 			register_object(coords, child)
 
@@ -206,6 +218,15 @@ func notify_buildable_placed(buildable_id: String, coords: Vector2i) -> void:
 	if _is_loading or buildable_id.is_empty():
 		return
 	buildable_placed.emit(buildable_id, coords)
+	if buildable_id == "mushroom_house":
+		_check_mouse_union_flag()
+
+
+func _check_mouse_union_flag() -> void:
+	if GameState == null or GameState.get_flag("mouse_union_started"):
+		return
+	if count_buildables("mushroom_house") >= 5:
+		GameState.set_flag("mouse_union_started", true)
 
 ## Remove an object from a coordinate
 func remove_object(coords: Vector2i) -> bool:
@@ -494,3 +515,4 @@ func from_save_data(data: Dictionary) -> void:
 			
 		register_object(coords, instance)
 	_is_loading = false
+	_check_mouse_union_flag()

@@ -86,8 +86,8 @@ func test_completing_main_arc_unlocks_time_and_reveals_clock() -> void:
 func test_daytime_cycle_advances_and_rolls_over_at_6pm() -> void:
 	TimeManager.unlock_time_system()
 
-	# 100 real seconds = 1 in-game hour (60 in-game minutes).
-	TimeManager.advance_real_seconds(100.0)
+	# 50 real seconds = 1 in-game hour (60 in-game minutes).
+	TimeManager.advance_real_seconds(50.0)
 	assert_eq(TimeManager.get_hour(), 7)
 	assert_eq(TimeManager.get_minute(), 0)
 	assert_eq(TimeManager.get_formatted_time(), "7:00 AM")

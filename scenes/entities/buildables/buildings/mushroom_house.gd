@@ -41,7 +41,9 @@ var hover_coords: Vector2i = Vector2i.MAX
 var hover_valid: bool = false
 
 var rat_instance: RatAssistant = null
+var helper_name: String = ""
 var _work_timer: float = 0.0
+var _auto_fertilize_timer: float = 0.0
 
 # -- Visuals --
 var _visuals_overlay: Node2D
@@ -71,17 +73,79 @@ func _ready() -> void:
 		tile_map = planting_system.tile_map
 
 	# Spawn rat if not exists
+	_load_helper_name_from_progression()
 	_spawn_rat()
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(rat_instance): return
 
-	# Periodically check for work if rat is idle
+	# Periodically auto-fertilize nearby Dandelion Seedbeds when unlocked.
+	if ProgressionManager != null and ProgressionManager.auto_fertilize_unlocked:
+		_auto_fertilize_timer += delta
+		if _auto_fertilize_timer >= 3.0:
+			_auto_fertilize_timer = 0.0
+			_try_auto_fertilize_seedbeds()
+
+	# Periodically check for work if rat is idle or resting.
+	# Resting helpers recover faster with Mouse Union / tea bonuses.
 	if rat_instance.is_available():
-		_work_timer += delta
+		var rate: float = 1.0
+		if rat_instance.is_resting() and ProgressionManager != null:
+			rate = maxf(0.1, ProgressionManager.get_helper_rest_multiplier())
+		_work_timer += delta * rate
 		if _work_timer >= CHECK_INTERVAL:
 			_work_timer = 0.0
 			var _result: bool = assign_next_task()
+
+func _get_house_tile_key() -> String:
+	var tile := Vector2i(int(round(global_position.x / 32.0)), int(round(global_position.y / 32.0)))
+	if tile_map != null:
+		tile = tile_map.local_to_map(global_position)
+	return "%d,%d" % [tile.x, tile.y]
+
+func get_helper_name() -> String:
+	_load_helper_name_from_progression()
+	return helper_name
+
+func set_helper_name(new_name: String) -> void:
+	helper_name = new_name.strip_edges()
+	if ProgressionManager != null:
+		var key: String = _get_house_tile_key()
+		if helper_name.is_empty():
+			ProgressionManager.helper_names.erase(key)
+		else:
+			ProgressionManager.helper_names[key] = helper_name
+		ProgressionManager.progression_changed.emit()
+	if is_instance_valid(rat_instance):
+		rat_instance.helper_name = helper_name
+
+func _load_helper_name_from_progression() -> void:
+	if ProgressionManager == null:
+		return
+	var key: String = _get_house_tile_key()
+	if ProgressionManager.helper_names.has(key):
+		helper_name = str(ProgressionManager.helper_names[key])
+
+func _try_auto_fertilize_seedbeds() -> void:
+	if ProgressionManager == null or not ProgressionManager.auto_fertilize_unlocked:
+		return
+	for node in get_tree().get_nodes_in_group("dandelion_seedbed"):
+		if not is_instance_valid(node) or not (node is DandelionSeedbed):
+			continue
+		var bed: DandelionSeedbed = node as DandelionSeedbed
+		if bed.is_fertilized():
+			continue
+		if not is_tile_in_operating_range(bed.center_tile):
+			continue
+		var consumed: bool = false
+		if ProgressionManager.is_stuart_available():
+			if ProgressionManager.get_combined_item_count("wish_fertilizer") > 0:
+				consumed = ProgressionManager.consume_combined_item("wish_fertilizer", 1)
+		elif Inventory != null and Inventory.count_item("wish_fertilizer") > 0:
+			consumed = Inventory.consume_item("wish_fertilizer", 1)
+		if consumed:
+			bed.apply_fertilizer("wish_fertilizer")
+			break
 
 func _spawn_rat() -> void:
 	if rat_instance: return
@@ -595,7 +659,8 @@ func get_save_data() -> Dictionary:
 
 	var data: Dictionary = {
 		"sources": [],
-		"outputs": output_data
+		"outputs": output_data,
+		"helper_name": helper_name,
 	}
 
 	if has_meta("no_refund"):
@@ -624,6 +689,11 @@ func load_save_data(data: Dictionary) -> void:
 		set_meta("no_refund", true)
 	else:
 		remove_meta("no_refund")
+
+	if data.has("helper_name"):
+		set_helper_name(str(data["helper_name"]))
+	else:
+		_load_helper_name_from_progression()
 
 	if data.has("rat") and rat_instance:
 		rat_instance.load_save_data(data["rat"])

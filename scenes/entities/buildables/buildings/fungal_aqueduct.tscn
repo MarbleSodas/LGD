@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/buildables/buildings/fungal_aqueduct.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/fungal_aqueduct_sprite.png" id="2_texture"]
+
+[node name="FungalAqueduct" type="Node2D"]
+z_index = -1
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.85, 0.95, 0.98, 0.28)
+texture = ExtResource("2_texture")
+offset = Vector2(0, -14)

@@ -184,7 +184,7 @@ func _update_missing_resources_display(pos: Vector2) -> void:
 	var missing_items: Array[Dictionary] = []
 	for material_id in item.build_costs:
 		var required: int = item.build_costs[material_id]
-		var current: int = Inventory.count_item(material_id)
+		var current: int = _get_material_count(material_id)
 		if current < required:
 			missing_items.append({
 				"id": material_id,
@@ -276,6 +276,8 @@ func _check_can_place(tile_coords: Vector2i, _world_pos: Vector2) -> bool:
 	if item and planting_system and not planting_system.can_place_more(item, 1):
 		return false
 
+	var is_subsurface: bool = item != null and item.is_subsurface
+	var requires_water: bool = item != null and item.requires_water_adjacent
 	var offsets = _get_footprint_offsets(item)
 
 	for offset in offsets:
@@ -286,12 +288,16 @@ func _check_can_place(tile_coords: Vector2i, _world_pos: Vector2) -> bool:
 		if not WorldBounds.is_land_tile(check_coords):
 			return false
 
-		# Check 1: Tile occupied?
+		# Check 0.5: Water-adjacent requirement (e.g., Water Pump).
+		if requires_water and not WorldBounds.is_adjacent_to_water(check_coords):
+			return false
+
+		# Check 1: Tile occupied? (Subsurface still prevents duplicate aqueduct on same tile.)
 		if planting_system.is_tile_occupied(check_coords):
 			return false
 
-		# Check 2: Overlaps player?
-		if _overlaps_player(check_pos):
+		# Check 2: Overlaps player? (Subsurface conduits do not block movement.)
+		if not is_subsurface and _overlaps_player(check_pos):
 			return false
 
 	# Check 3: Can afford?
@@ -315,6 +321,18 @@ func _overlaps_player(tile_center: Vector2) -> bool:
 
 	return player_rect.intersects(tile_rect)
 
+func _get_material_count(material_id: String) -> int:
+	if ProgressionManager != null and ProgressionManager.is_stuart_available():
+		return ProgressionManager.get_combined_item_count(material_id)
+	return Inventory.count_item(material_id)
+
+
+func _consume_material(material_id: String, count: int) -> bool:
+	if ProgressionManager != null and ProgressionManager.is_stuart_available():
+		return ProgressionManager.consume_combined_item(material_id, count)
+	return Inventory.consume_item(material_id, count)
+
+
 func _can_afford_placement(count: int) -> bool:
 	var item: BuildableItem = Registries.active_buildable
 	if not item or item.build_costs.is_empty():
@@ -322,7 +340,7 @@ func _can_afford_placement(count: int) -> bool:
 
 	for material_id in item.build_costs:
 		var required: int = item.build_costs[material_id] * count
-		if Inventory.count_item(material_id) < required:
+		if _get_material_count(material_id) < required:
 			return false
 	return true
 
@@ -333,7 +351,7 @@ func _consume_materials(count: int) -> bool:
 
 	for material_id in item.build_costs:
 		var required: int = item.build_costs[material_id] * count
-		if not Inventory.consume_item(material_id, required):
+		if not _consume_material(material_id, required):
 			return false
 	return true
 
@@ -438,11 +456,16 @@ func _place_bulk() -> void:
 	var tiles_to_place: Array[Vector2i] = []
 
 	# Validate all
+	var active_item: BuildableItem = Registries.active_buildable
+	var is_subsurface: bool = active_item != null and active_item.is_subsurface
+	var requires_water: bool = active_item != null and active_item.requires_water_adjacent
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			var coords: Vector2i = Vector2i(x, y)
 			var world_pos: Vector2 = tile_map.map_to_local(coords)
-			if WorldBounds.is_land_tile(coords) and not planting_system.is_tile_occupied(coords) and not _overlaps_player(world_pos):
+			var water_ok: bool = not requires_water or WorldBounds.is_adjacent_to_water(coords)
+			var player_ok: bool = is_subsurface or not _overlaps_player(world_pos)
+			if WorldBounds.is_land_tile(coords) and water_ok and not planting_system.is_tile_occupied(coords) and player_ok:
 				tiles_to_place.append(coords)
 
 	# Cost & limit check
@@ -498,13 +521,18 @@ func _draw_bulk_selection() -> void:
 	# Check validity for color
 	var all_valid: bool = true
 	var count: int = 0
+	var active_item: BuildableItem = Registries.active_buildable
+	var is_subsurface: bool = active_item != null and active_item.is_subsurface
+	var requires_water: bool = active_item != null and active_item.requires_water_adjacent
 
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			count += 1
 			var coords: Vector2i = Vector2i(x, y)
 			var w_pos: Vector2 = tile_map.map_to_local(coords)
-			if not WorldBounds.is_land_tile(coords) or planting_system.is_tile_occupied(coords) or _overlaps_player(w_pos):
+			var water_ok: bool = not requires_water or WorldBounds.is_adjacent_to_water(coords)
+			var player_ok: bool = is_subsurface or not _overlaps_player(w_pos)
+			if not WorldBounds.is_land_tile(coords) or not water_ok or planting_system.is_tile_occupied(coords) or not player_ok:
 				all_valid = false
 				break
 

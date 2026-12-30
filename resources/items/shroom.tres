@@ -10,3 +10,4 @@ display_name = "Shroom"
 icon = ExtResource("2_icon")
 description = "A fresh mushroom."
 category = "Consumable"
+is_agricultural = true

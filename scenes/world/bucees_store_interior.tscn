@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/bucees_store_interior.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/BuceesStoreInterior.png" id="2_room_tex"]
+[ext_resource type="PackedScene" uid="uid://b8x72j6q5c2k" path="res://ui/components/interact_prompt.tscn" id="3_prompt"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/bucees_store/StoreCounter.png" id="4_counter_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/bucees_store/StoreDisplayTable.png" id="5_display_table_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/bucees_store/StoreBarrelBasket.png" id="6_barrel_basket_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/bucees_store/StorePlantLeft.png" id="7_plant_left_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/bucees_store/StorePlantFlowers.png" id="8_plant_flowers_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/bucees_store/StoreLantern.png" id="9_lantern_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/buildings/bucees_store/StoreCrateToolbox.png" id="10_crate_toolbox_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(640, 182)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
+size = Vector2(640, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_side"]
+size = Vector2(18, 416)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter_col"]
+size = Vector2(160, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left_shelf_col"]
+size = Vector2(96, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right_shelf_col"]
+size = Vector2(92, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_workbench_col"]
+size = Vector2(96, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_display_table_col"]
+size = Vector2(98, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barrel_basket_col"]
+size = Vector2(68, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plant_left_col"]
+size = Vector2(28, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plant_flowers_col"]
+size = Vector2(26, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lantern_col"]
+size = Vector2(18, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate_toolbox_col"]
+size = Vector2(46, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter_area"]
+size = Vector2(168, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_area"]
+size = Vector2(92, 32)
+
+[node name="BuceesStoreInterior" type="Node2D"]
+visible = false
+script = ExtResource("1_script")
+
+[node name="DarkBackdrop" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -1000.0
+offset_top = -700.0
+offset_right = 1000.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.227451, 0.168627, 0.141176, 1)
+
+[node name="RoomSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-320, -208)
+texture = ExtResource("2_room_tex")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -117)
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 198)
+shape = SubResource("RectangleShape2D_wall_bottom")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-311, 0)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(311, 0)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="CounterCollision" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_counter_col")
+
+[node name="LeftShelfCollision" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-245, -18)
+shape = SubResource("RectangleShape2D_left_shelf_col")
+
+[node name="RightShelfCollision" type="CollisionShape2D" parent="Walls"]
+position = Vector2(126, -18)
+shape = SubResource("RectangleShape2D_right_shelf_col")
+
+[node name="WorkbenchCollision" type="CollisionShape2D" parent="Walls"]
+position = Vector2(246, -18)
+shape = SubResource("RectangleShape2D_workbench_col")
+
+[node name="ExitInteractArea" type="Area2D" parent="."]
+position = Vector2(0, 174)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitInteractArea"]
+shape = SubResource("RectangleShape2D_exit_area")
+
+[node name="InteractPrompt" parent="ExitInteractArea" instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -28.0
+offset_bottom = -28.0
+
+[node name="YSortRoot" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CounterInteractArea" type="Area2D" parent="YSortRoot"]
+position = Vector2(0, 20)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CounterSprite" type="Sprite2D" parent="YSortRoot/CounterInteractArea"]
+texture_filter = 1
+position = Vector2(0, -33)
+texture = ExtResource("4_counter_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/CounterInteractArea"]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_counter_area")
+
+[node name="InteractPrompt" parent="YSortRoot/CounterInteractArea" instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -80.0
+offset_bottom = -80.0
+
+[node name="DisplayTable" type="StaticBody2D" parent="YSortRoot"]
+position = Vector2(-187, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/DisplayTable"]
+texture_filter = 1
+position = Vector2(-52, -72)
+texture = ExtResource("5_display_table_tex")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/DisplayTable"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_display_table_col")
+
+[node name="BarrelBasket" type="StaticBody2D" parent="YSortRoot"]
+position = Vector2(-268, 152)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BarrelBasket"]
+texture_filter = 1
+position = Vector2(-37, -65)
+texture = ExtResource("6_barrel_basket_tex")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BarrelBasket"]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_barrel_basket_col")
+
+[node name="PlantLeft" type="StaticBody2D" parent="YSortRoot"]
+position = Vector2(-284, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/PlantLeft"]
+texture_filter = 1
+position = Vector2(-20, -35)
+texture = ExtResource("7_plant_left_tex")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/PlantLeft"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_plant_left_col")
+
+[node name="PlantFlowers" type="StaticBody2D" parent="YSortRoot"]
+position = Vector2(-218, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/PlantFlowers"]
+texture_filter = 1
+position = Vector2(-16, -35)
+texture = ExtResource("8_plant_flowers_tex")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/PlantFlowers"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_plant_flowers_col")
+
+[node name="Lantern" type="StaticBody2D" parent="YSortRoot"]
+position = Vector2(242, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/Lantern"]
+texture_filter = 1
+position = Vector2(-10, -39)
+texture = ExtResource("9_lantern_tex")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/Lantern"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_lantern_col")
+
+[node name="CrateToolbox" type="StaticBody2D" parent="YSortRoot"]
+position = Vector2(282, 178)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/CrateToolbox"]
+texture_filter = 1
+position = Vector2(-24, -87)
+texture = ExtResource("10_crate_toolbox_tex")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/CrateToolbox"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_crate_toolbox_col")

@@ -21,4 +21,5 @@ npc_id = "glider"
 unlock_conditions = Array[ExtResource("1_cond")]([SubResource("QuestCondition_q2_complete")])
 start_dialogue_id = "glider_q3_start"
 reward_dialogue_id = "glider_q3_complete"
+auto_chain_next_quest = true
 unlock_buildables = Array[String](["cozy_cottage"])

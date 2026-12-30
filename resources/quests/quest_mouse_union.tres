@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestResource" format=3]
+
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="Cond_1"]
+script = ExtResource("1_cond")
+condition_type = 5
+target_id = "mushroom_house"
+required_count = 5
+
+[resource]
+script = ExtResource("2_quest")
+id = "quest_mouse_union"
+sort_order = 150
+title = "The Mouse Union"
+description = "Meet Barnaby and place 2 Mushroom Stools so Mouse Helpers have cozy break spots."
+required_buildings = {
+"mushroom_stool": 2
+}
+rewards = {
+"mouse_hat": 2,
+"mouse_scarf": 2
+}
+npc_id = "barnaby"
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("Cond_1")])
+start_dialogue_id = "barnaby_intro"
+reward_dialogue_id = "barnaby_complete"
+start_unlock_buildables = Array[String](["mushroom_stool"])
+completion_flags = Array[String](["mouse_union_complete"])

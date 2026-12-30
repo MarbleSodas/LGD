@@ -10,6 +10,13 @@ extends CanvasLayer
 @onready var calendar_panel: Control = get_node_or_null("CalendarPanel") as Control
 @onready var herbarium_panel: Control = get_node_or_null("HerbariumPanel") as Control
 @onready var bucees_store_menu: Control = get_node_or_null("BuceesStoreMenu") as Control
+@onready var tinkerer_workshop_panel: Control = get_node_or_null("TinkererWorkshopPanel") as Control
+@onready var stuart_storage_panel: Control = get_node_or_null("StuartStoragePanel") as Control
+@onready var protection_battler_panel: Control = get_node_or_null("ProtectionBattlerPanel") as Control
+@onready var companion_chess_panel: Control = get_node_or_null("CompanionChessPanel") as Control
+@onready var dandeloon_ending_panel: Control = get_node_or_null("DandeloonEndingPanel") as Control
+@onready var world_map_panel: Control = get_node_or_null("WorldMapPanel") as Control
+@onready var waymark_hud: Control = get_node_or_null("WaymarkHUD") as Control
 @onready var pause_menu: Control = $PauseMenu
 @onready var dimming_layer: ColorRect = $DimmingLayer
 
@@ -40,6 +47,30 @@ func close_topmost() -> bool:
 	var quest_panel: Node = get_tree().get_first_node_in_group("quest_panel")
 	if quest_panel and quest_panel.get("is_open") == true and quest_panel.has_method("close"):
 		quest_panel.call("close")
+		return true
+
+	if _is_open(dandeloon_ending_panel):
+		dandeloon_ending_panel.call("close")
+		return true
+
+	if _is_open(companion_chess_panel):
+		companion_chess_panel.call("close")
+		return true
+
+	if _is_open(protection_battler_panel):
+		protection_battler_panel.call("close")
+		return true
+
+	if _is_open(tinkerer_workshop_panel):
+		tinkerer_workshop_panel.call("close")
+		return true
+
+	if _is_open(stuart_storage_panel):
+		stuart_storage_panel.call("close")
+		return true
+
+	if _is_open(world_map_panel):
+		world_map_panel.call("close")
 		return true
 
 	if _is_open(herbarium_panel):

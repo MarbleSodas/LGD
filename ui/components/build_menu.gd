@@ -5,11 +5,13 @@ const PANEL_WIDTH: float = 220.0
 
 const CATEGORY_ORDER: Array[BuildableItem.BuildableType] = [
 	BuildableItem.BuildableType.PLANT,
-	BuildableItem.BuildableType.BUILDING
+	BuildableItem.BuildableType.BUILDING,
+	BuildableItem.BuildableType.DECOR
 ]
 const CATEGORY_NAMES: Dictionary = {
 	BuildableItem.BuildableType.PLANT: "Plants",
-	BuildableItem.BuildableType.BUILDING: "Buildings"
+	BuildableItem.BuildableType.BUILDING: "Buildings",
+	BuildableItem.BuildableType.DECOR: "Decor"
 }
 
 @onready var panel: NinePatchRect = $Panel
@@ -120,7 +122,14 @@ func _populate_items() -> void:
 		_filter_items(search_bar.text)
 
 func _add_item_slot(item: BuildableItem) -> void:
+	if item == null:
+		return
 	var category = _get_or_create_category(item.buildable_type)
+	if "items_container" in category and category.items_container:
+		for existing in category.items_container.get_children():
+			var existing_item: BuildableItem = existing.get("buildable_item") as BuildableItem
+			if existing_item != null and existing_item.id == item.id:
+				return
 	var slot = BuildMenuSlotScene.instantiate()
 	slot.setup(item)
 	slot.clicked.connect(_on_item_clicked)
@@ -135,7 +144,7 @@ func _get_or_create_category(type: BuildableItem.BuildableType) -> Node:
 	# Create new category
 	var category = BuildMenuCategoryScene.instantiate()
 	item_list.add_child(category)
-	category.setup(type, CATEGORY_NAMES[type])
+	category.setup(type, String(CATEGORY_NAMES.get(type, "Other")))
 	category.toggled.connect(_on_category_toggled.bind(type))
 
 	# Apply saved state (default to expanded if no saved state)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" format=3]
+
+[ext_resource type="Script" uid="uid://dp6vwcc0nqfdf" path="res://scripts/resources/processor_recipe.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cynl1dh0ugdt" path="res://resources/items/wood.tres" id="2_input"]
+[ext_resource type="Resource" path="res://resources/items/willow_wrench.tres" id="3_output"]
+
+[resource]
+script = ExtResource("1_script")
+recipe_id = "fab_willow_wrench"
+station = "fabricator"
+input_item = ExtResource("2_input")
+input_count = 15
+output_item = ExtResource("3_output")
+output_count = 1
+processing_time = 30.0
+extra_inputs = {
+"dandelion_fiber": 5,
+"metal_parts": 2
+}

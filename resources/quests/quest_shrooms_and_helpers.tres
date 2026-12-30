@@ -24,4 +24,5 @@ npc_id = "glider"
 unlock_conditions = Array[ExtResource("1_cond")]([SubResource("QuestCondition_q1_complete")])
 start_dialogue_id = "glider_q2_start"
 reward_dialogue_id = "glider_q2_complete"
+auto_chain_next_quest = true
 completion_flags = Array[String](["helpers_unlocked"])

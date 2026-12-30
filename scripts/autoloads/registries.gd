@@ -35,7 +35,27 @@ var active_buildable: BuildableItem = null :
 var _unlock_rules: Dictionary = {
 	"shroom": ["mushroom_plant", "mushroom_house"],
 	"acorn": ["tree"],
-	"wood": ["barrel"]
+	"wood": ["barrel"],
+	"dandelion_fiber": ["fabricator"],
+	"scrap_ore": ["water_pump", "fungal_aqueduct"],
+	"wish_shard": ["mycelial_relay"],
+}
+
+# Unlock rules: Key = GameState Flag Name, Value = List of Buildable IDs to unlock
+var _flag_unlock_rules: Dictionary = {
+	"dandelion_seedbed_unlocked": ["dandelion_seedbed"],
+	"bob_unlocked": ["bob_harvester"],
+	"mycelial_network_unlocked": ["dandeloon"],
+	"wish_lantern_unlocked": ["wish_lantern"],
+	"wooden_chess_set_unlocked": ["wooden_chess_set"],
+	"bucees_store_built": [
+		"mushroom_stool",
+		"wooden_fence",
+		"stepping_stones",
+		"flower_barrel",
+		"park_bench",
+	],
+	"elias_arrived": ["welcome_crib", "restful_cushion"],
 }
 
 # Preferred hotbar slots for auto-assignment
@@ -46,7 +66,10 @@ var _preferred_hotbar_slots: Dictionary = {
 	"mushroom_house": 3,
 	"barrel": 4,
 	"cozy_cottage": 5,
-	"processor": 6
+	"processor": 6,
+	"bucees_store": 7,
+	"fabricator": 8,
+	"dandelion_seedbed": 9,
 }
 
 func _ready() -> void:
@@ -210,14 +233,55 @@ func unlock_recipe(recipe_path: String) -> void:
 		# We could emit a signal here if needed, e.g. recipe_unlocked
 
 func _connect_progression_signals() -> void:
+	if GameState and not GameState.flag_changed.is_connected(_on_flag_changed):
+		GameState.flag_changed.connect(_on_flag_changed)
+
 	if QuestManager == null:
 		push_warning("Registries: QuestManager is unavailable; recipe progression is disabled.")
+		_check_flag_unlocks()
 		return
 
+	if not QuestManager.quest_activated.is_connected(_on_quest_activated):
+		QuestManager.quest_activated.connect(_on_quest_activated)
 	if not QuestManager.quest_completed.is_connected(_on_quest_completed):
 		QuestManager.quest_completed.connect(_on_quest_completed)
 
 	reconcile_progression()
+
+
+func _on_flag_changed(flag_name: String, value: bool) -> void:
+	if value:
+		_check_unlocks_for_flag(flag_name)
+
+
+func _check_unlocks_for_flag(flag_name: String) -> void:
+	if not _flag_unlock_rules.has(flag_name):
+		return
+	var to_unlock: Array = _flag_unlock_rules[flag_name]
+	for buildable_id_var in to_unlock:
+		var buildable_id: String = str(buildable_id_var)
+		if _buildable_items.has(buildable_id) and not is_unlocked(buildable_id):
+			unlock_item(buildable_id)
+
+
+func _check_flag_unlocks() -> void:
+	if GameState != null:
+		for flag_name in _flag_unlock_rules:
+			if GameState.get_flag(flag_name):
+				_check_unlocks_for_flag(flag_name)
+	if ProgressionManager != null:
+		if ProgressionManager.bob_unlocked:
+			_check_unlocks_for_flag("bob_unlocked")
+		if ProgressionManager.mycelial_network_unlocked:
+			_check_unlocks_for_flag("mycelial_network_unlocked")
+
+func _on_quest_activated(quest_id: String) -> void:
+	if QuestManager == null:
+		return
+	var quest: QuestResource = QuestManager.get_quest(quest_id)
+	if quest == null:
+		return
+	_apply_quest_start_unlocks(quest)
 
 func _on_quest_completed(quest_id: String) -> void:
 	if QuestManager == null:
@@ -227,7 +291,13 @@ func _on_quest_completed(quest_id: String) -> void:
 		return
 	_apply_quest_unlocks(quest)
 
+func _apply_quest_start_unlocks(quest: QuestResource) -> void:
+	for buildable_id in quest.start_unlock_buildables:
+		if not buildable_id.is_empty():
+			unlock_item(buildable_id)
+
 func _apply_quest_unlocks(quest: QuestResource) -> void:
+	_apply_quest_start_unlocks(quest)
 	for buildable_id in quest.unlock_buildables:
 		if not buildable_id.is_empty():
 			unlock_item(buildable_id)
@@ -237,10 +307,12 @@ func _apply_quest_unlocks(quest: QuestResource) -> void:
 
 ## Repairs progression for load orders where quests are restored after the registry state.
 func reconcile_progression() -> void:
-	if QuestManager == null:
-		return
-	for quest in QuestManager.get_completed_quest_resources():
-		_apply_quest_unlocks(quest)
+	if QuestManager != null:
+		for quest in QuestManager.get_active_quest_resources():
+			_apply_quest_start_unlocks(quest)
+		for quest in QuestManager.get_completed_quest_resources():
+			_apply_quest_unlocks(quest)
+	_check_flag_unlocks()
 
 # ------------------------------------------------------------------------------
 # Unlock Logic
@@ -292,6 +364,7 @@ func reset() -> void:
 	# so order of reset matters in SaveManager)
 	if Inventory:
 		_check_all_unlocks()
+	_check_flag_unlocks()
 	
 	# Notify listeners that things might have changed (e.g. hotbar)
 	for i in range(HOTBAR_SIZE):
@@ -340,7 +413,8 @@ func from_save_data(data: Dictionary) -> void:
 				_hotbar[slot] = _buildable_items[item_id]
 				hotbar_changed.emit(slot, _buildable_items[item_id])
 
-	# 3. Robustness check: Ensure all items currently in inventory trigger their unlocks
+	# 3. Robustness check: Ensure all items currently in inventory & flags trigger their unlocks
 	# This handles cases where save data might be partial or from an older version
 	if Inventory:
 		_check_all_unlocks()
+	_check_flag_unlocks()

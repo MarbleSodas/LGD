@@ -56,7 +56,115 @@ const RING_SPECS: Array[Dictionary] = [
 		"min_node_spacing": 4,
 		"footprint_half_x": 1,
 	},
+	# Mid-Game Exploration Ring (90–165 tile radius): mossy granite outcrops
+	{
+		"id": "mossy_granite",
+		"min_r": 94,
+		"max_r": 162,
+		"clusters": 8,
+		"nodes_min": 2,
+		"nodes_max": 4,
+		"cluster_radius": 10,
+		"min_cluster_spacing": 38,
+		"min_node_spacing": 4,
+		"footprint_half_x": 1,
+	},
+	# Outer Wilderness Ring (165–230 tile radius): crystalline geode clusters
+	{
+		"id": "geode_node",
+		"min_r": 168,
+		"max_r": 228,
+		"clusters": 8,
+		"nodes_min": 2,
+		"nodes_max": 4,
+		"cluster_radius": 11,
+		"min_cluster_spacing": 42,
+		"min_node_spacing": 4,
+		"footprint_half_x": 1,
+	},
 ]
+
+static func generate_west_stream() -> Array[Vector2i]:
+	var tiles: Array[Vector2i] = []
+	for y in range(-22, 33):
+		var cx: int = int(round(-14.0 + sin(float(y) * 0.14) * 2.5))
+		tiles.append(Vector2i(cx, y))
+		tiles.append(Vector2i(cx + 1, y))
+	return tiles
+
+static func get_field_note_spawns() -> Array[Dictionary]:
+	return [
+		{
+			"id": "note_bob",
+			"tile": Vector2i(178, -52),
+			"label": "Blueprint: BOB",
+			"dialogue_id": "",
+		},
+		{
+			"id": "note_stuart",
+			"tile": Vector2i(22, -16),
+			"label": "Blueprint: STUART",
+			"dialogue_id": "",
+		},
+		{
+			"id": "note_proc_fiber_bulk",
+			"tile": Vector2i(-26, 8),
+			"label": "Braided Fiber Shortcut",
+			"dialogue_id": "",
+		},
+		{
+			"id": "note_proc_metal_efficient",
+			"tile": Vector2i(-118, 28),
+			"label": "Hot-Press Scrap Smelting",
+			"dialogue_id": "",
+		},
+		{
+			"id": "note_proc_fertilizer_rich",
+			"tile": Vector2i(68, -22),
+			"label": "Mycelial Compost Ratio",
+			"dialogue_id": "",
+		},
+	]
+
+static func get_dads_note_spawns() -> Array[Dictionary]:
+	return [
+		{"id": "dads_note_01", "tile": Vector2i(-24, -18), "label": "Dad's Note #1", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_02", "tile": Vector2i(36, 18), "label": "Dad's Note #2", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_03", "tile": Vector2i(12, -52), "label": "Dad's Note #3", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_04", "tile": Vector2i(-64, 42), "label": "Dad's Note #4", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_05", "tile": Vector2i(98, -36), "label": "Dad's Note #5", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_06", "tile": Vector2i(-106, -48), "label": "Dad's Note #6", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_07", "tile": Vector2i(44, 118), "label": "Dad's Note #7", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_08", "tile": Vector2i(-152, 92), "label": "Dad's Note #8", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_09", "tile": Vector2i(142, 134), "label": "Dad's Note #9", "dialogue_id": "dads_note_found"},
+		{"id": "dads_note_10", "tile": Vector2i(-28, -192), "label": "Dad's Note #10", "dialogue_id": "dads_note_found"},
+	]
+
+static func get_stethoscope_spawn() -> Vector2i:
+	return Vector2i(-20, -4)
+
+static func get_tide_bottle_spawns() -> Array[Vector2i]:
+	return [
+		Vector2i(230, -14),
+		Vector2i(164, 162),
+		Vector2i(-12, 232),
+		Vector2i(-168, 158),
+		Vector2i(-231, 6),
+		Vector2i(158, -166),
+	]
+
+static func get_playground_geode_spawns() -> Array[Vector2i]:
+	var center: Vector2i = WorldBounds.PLAYGROUND_CENTER_TILE
+	return [
+		center + Vector2i(-28, -22),
+		center + Vector2i(24, -30),
+		center + Vector2i(42, -8),
+		center + Vector2i(36, 26),
+		center + Vector2i(6, 44),
+		center + Vector2i(-32, 30),
+		center + Vector2i(-14, -46),
+		center + Vector2i(18, 12),
+	]
 
 static func generate_ponds(world_seed: int) -> Array[Rect2i]:
 	var rng := RandomNumberGenerator.new()
@@ -81,7 +189,7 @@ static func generate_ponds(world_seed: int) -> Array[Rect2i]:
 			var w: int = rng.randi_range(3, 4)
 			var h: int = rng.randi_range(3, 4)
 			var center := Vector2i(int(round(cos(theta) * r)), int(round(sin(theta) * r)))
-			var rect := Rect2i(center.x - w / 2, center.y - h / 2, w, h)
+			var rect := Rect2i(center.x - int(w / 2.0), center.y - int(h / 2.0), w, h)
 
 			if rect.intersects(HUB_CLEAR_RECT.grow(2)):
 				continue
@@ -117,18 +225,23 @@ static func generate_rings(world_seed: int, excluded_tiles: Array[Vector2i] = []
 
 	var result: Dictionary = {
 		"stone_deposit": [] as Array[Vector2i],
+		"mossy_granite": [] as Array[Vector2i],
+		"geode_node": [] as Array[Vector2i],
 	}
 
 	var occupied: Dictionary = {}
 	for tile in excluded_tiles:
 		occupied[tile] = true
 
-	var all_cluster_centers: Array[Vector2i] = []
+	var centers_by_id: Dictionary = {}
 	var all_placed_nodes: Array[Vector2i] = []
 	var max_coastal_r_sq: int = (WorldBounds.LAND_RADIUS_TILES - 6) * (WorldBounds.LAND_RADIUS_TILES - 6)
 
 	for spec in RING_SPECS:
 		var item_id: String = spec["id"]
+		if not centers_by_id.has(item_id):
+			centers_by_id[item_id] = [] as Array[Vector2i]
+		var type_centers: Array[Vector2i] = centers_by_id[item_id]
 		var min_r: float = float(spec["min_r"])
 		var max_r: float = float(spec["max_r"])
 		var target_clusters: int = int(spec["clusters"])
@@ -151,14 +264,14 @@ static func generate_rings(world_seed: int, excluded_tiles: Array[Vector2i] = []
 			var theta: float = rng.randf_range(0.0, TAU)
 			var center := Vector2i(int(round(cos(theta) * r)), int(round(sin(theta) * r)))
 
-			if not _is_center_spaced(center, all_cluster_centers, min_cluster_spacing_sq):
+			if not _is_center_spaced(center, type_centers, min_cluster_spacing_sq):
 				continue
 			if not _is_candidate_valid(center, half_x, occupied, all_placed_nodes, min_node_spacing_sq):
 				continue
 
 			# Commit cluster center anchor node
 			_mark_occupied(center, half_x, occupied)
-			all_cluster_centers.append(center)
+			type_centers.append(center)
 			all_placed_nodes.append(center)
 			result[item_id].append(center)
 			clusters_placed += 1

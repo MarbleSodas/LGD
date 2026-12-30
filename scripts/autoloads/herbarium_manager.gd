@@ -10,16 +10,12 @@ signal memory_unlocked(memory_id: String)
 signal memory_claimed(memory_id: String, reward_slots: int)
 signal state_changed
 
-const TAB_FLORA: String = "flora"
-const TAB_MATERIALS: String = "materials"
-const TAB_STRUCTURES: String = "structures"
+const TAB_NOTES: String = "notes"
 const TAB_PEOPLE: String = "people"
 const TAB_MEMORIES: String = "memories"
 
 const TAB_ORDER: Array[String] = [
-	TAB_FLORA,
-	TAB_MATERIALS,
-	TAB_STRUCTURES,
+	TAB_NOTES,
 	TAB_PEOPLE,
 	TAB_MEMORIES,
 ]
@@ -39,6 +35,8 @@ const FLAG_DISCOVERY_MAP: Dictionary = {
 
 ## Master catalog: entry_id -> Dictionary
 var _entries: Dictionary = {}
+## Silently tracked discovery IDs (flora/materials/structures) for Memory unlocks
+var _background_ids: Dictionary = {}
 ## Original catalog text snapshots before Skein overlay: entry_id -> Dictionary
 var _base_entry_texts: Dictionary = {}
 ## Ordered entry IDs per tab: tab_id -> Array[String]
@@ -73,6 +71,8 @@ func _connect_signals() -> void:
 		Registries.buildable_unlocked.connect(_on_buildable_unlocked)
 	if GameState and not GameState.flag_changed.is_connected(_on_flag_changed):
 		GameState.flag_changed.connect(_on_flag_changed)
+	if ProgressionManager and not ProgressionManager.note_collected.is_connected(_on_note_collected):
+		ProgressionManager.note_collected.connect(_on_note_collected)
 	if DialogueManager and not DialogueManager.dialogue_finished.is_connected(_on_dialogue_finished):
 		DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 
@@ -149,12 +149,14 @@ func search_entries(query: String, tab_filter: String = "") -> Array[Dictionary]
 
 
 func is_discovered(entry_id: String) -> bool:
-	if not _entries.has(entry_id):
-		return false
-	var entry: Dictionary = _entries[entry_id]
-	if String(entry.get("tab", "")) == TAB_MEMORIES:
-		return is_memory_unlocked(entry_id)
-	return _discovered.has(entry_id)
+	if _entries.has(entry_id):
+		var entry: Dictionary = _entries[entry_id]
+		if String(entry.get("tab", "")) == TAB_MEMORIES:
+			return is_memory_unlocked(entry_id)
+		return _discovered.has(entry_id)
+	if _background_ids.has(entry_id):
+		return _discovered.has(entry_id)
+	return false
 
 
 func is_unread(entry_id: String) -> bool:
@@ -199,7 +201,7 @@ func get_tab_progress(tab_id: String) -> Dictionary:
 func get_overall_progress() -> Dictionary:
 	var discovered_count: int = 0
 	var total_count: int = 0
-	for tab_id in [TAB_FLORA, TAB_MATERIALS, TAB_STRUCTURES, TAB_PEOPLE]:
+	for tab_id in [TAB_NOTES, TAB_PEOPLE]:
 		var p: Dictionary = get_tab_progress(tab_id)
 		discovered_count += int(p["discovered"])
 		total_count += int(p["total"])
@@ -324,23 +326,37 @@ func _on_skein_reloaded() -> void:
 # ------------------------------------------------------------------------------
 
 func discover_entry(entry_id: String, silent: bool = false, increment: int = 1) -> bool:
-	if not _entries.has(entry_id):
-		return false
-	if String(_entries[entry_id].get("tab", "")) == TAB_MEMORIES:
+	if _entries.has(entry_id):
+		if String(_entries[entry_id].get("tab", "")) == TAB_MEMORIES:
+			return false
+
+		var is_new: bool = not _discovered.has(entry_id)
+		if is_new:
+			_discovered[entry_id] = {
+				"read": false,
+				"count": maxi(1, increment),
+			}
+			entry_discovered.emit(entry_id, silent)
+			_check_memory_unlocks(silent)
+			state_changed.emit()
+			return true
+
+		_discovered[entry_id]["count"] = int(_discovered[entry_id].get("count", 1)) + maxi(0, increment)
 		return false
 
-	var is_new: bool = not _discovered.has(entry_id)
-	if is_new:
-		_discovered[entry_id] = {
-			"read": false,
-			"count": maxi(1, increment),
-		}
-		entry_discovered.emit(entry_id, silent)
-		_check_memory_unlocks(silent)
-		state_changed.emit()
-		return true
+	if _background_ids.has(entry_id):
+		var is_new_bg: bool = not _discovered.has(entry_id)
+		if is_new_bg:
+			_discovered[entry_id] = {
+				"read": true,
+				"count": maxi(1, increment),
+			}
+			_check_memory_unlocks(silent)
+			state_changed.emit()
+			return true
+		_discovered[entry_id]["count"] = int(_discovered[entry_id].get("count", 1)) + maxi(0, increment)
+		return false
 
-	_discovered[entry_id]["count"] = int(_discovered[entry_id].get("count", 1)) + maxi(0, increment)
 	return false
 
 
@@ -443,12 +459,41 @@ func claim_memory(memory_id: String) -> bool:
 	_claimed_memories[memory_id] = true
 	if reward_slots > 0 and Inventory:
 		Inventory.expand_slots(reward_slots)
+	var reward_buildable: String = String(entry.get("reward_buildable", ""))
+	if not reward_buildable.is_empty() and Registries:
+		Registries.unlock_item(reward_buildable)
 	var reward_flag: String = String(entry.get("reward_flag", ""))
-	if not reward_flag.is_empty() and GameState:
-		GameState.set_flag(reward_flag, true)
+	if not reward_flag.is_empty():
+		if GameState:
+			GameState.set_flag(reward_flag, true)
+		_sync_progression_flag(reward_flag)
 	memory_claimed.emit(memory_id, reward_slots)
 	state_changed.emit()
 	return true
+
+
+func _sync_progression_flag(flag_name: String) -> void:
+	if ProgressionManager == null:
+		return
+	var changed: bool = false
+	match flag_name:
+		"auto_fertilize_unlocked":
+			if not ProgressionManager.auto_fertilize_unlocked:
+				ProgressionManager.auto_fertilize_unlocked = true
+				changed = true
+		"spore_pouch_unlocked":
+			if not ProgressionManager.spore_pouch_unlocked:
+				ProgressionManager.spore_pouch_unlocked = true
+				changed = true
+		"mycelial_network_unlocked":
+			if not ProgressionManager.mycelial_network_unlocked:
+				ProgressionManager.mycelial_network_unlocked = true
+				ProgressionManager.stuart_changed.emit()
+				changed = true
+		_:
+			pass
+	if changed:
+		ProgressionManager.progression_changed.emit()
 
 
 # ------------------------------------------------------------------------------
@@ -479,9 +524,20 @@ func _on_dialogue_finished() -> void:
 		discover_entry("npc_glider", not is_unlocked())
 
 
+func _on_note_collected(note_id: String) -> void:
+	var silent: bool = not is_unlocked()
+	if _entries.has(note_id):
+		discover_entry(note_id, silent)
+	elif note_id.begins_with("dads_note"):
+		discover_entry("note_dads_devlog", silent)
+	elif note_id.begins_with("tide_bottle"):
+		discover_entry("note_tide_echoes", silent)
+
+
 func _on_flag_changed(flag_name: String, value: bool) -> void:
 	if not value:
 		return
+	_sync_progression_flag(flag_name)
 	if flag_name == UNLOCK_FLAG and not _was_unlocked:
 		_was_unlocked = true
 		retroactive_sync(true)
@@ -530,6 +586,20 @@ func _discover_for_item_id(item_id: String, silent: bool, count: int = 1) -> voi
 		"acorn":
 			discover_entry("mat_acorn", silent, count)
 			discover_entry("flora_tree", silent, 1)
+		"dandelion_fiber":
+			discover_entry("mat_dandelion_fiber", silent, count)
+		"metal_parts":
+			discover_entry("mat_metal_parts", silent, count)
+		"wish_fertilizer":
+			discover_entry("mat_wish_fertilizer", silent, count)
+		"wish_block":
+			discover_entry("mat_wish_block", silent, count)
+		"dandelion_infusion_tea":
+			discover_entry("mat_infusion_tea", silent, count)
+		"echo_petals":
+			discover_entry("flora_echo_petals", silent, count)
+		"willow_wrench":
+			discover_entry("struct_willow_wrench", silent, count)
 		_:
 			pass
 
@@ -551,8 +621,18 @@ func _discover_for_buildable_id(buildable_id: String, silent: bool) -> void:
 			discover_entry("struct_mushroom_cottage", silent)
 		"processor":
 			discover_entry("struct_processor", silent)
+		"bucees_store":
+			discover_entry("struct_bucees_store", silent)
 		"stone_deposit":
 			discover_entry("mat_stone", silent)
+		"fabricator":
+			discover_entry("struct_fabricator", silent)
+		"dandelion_seedbed":
+			discover_entry("struct_dandelion_seedbed", silent)
+		"water_pump":
+			discover_entry("struct_water_pump", silent)
+		"dandeloon":
+			discover_entry("struct_dandeloon", silent)
 		_:
 			pass
 
@@ -586,9 +666,9 @@ func from_save_data(data: Dictionary) -> void:
 	if disc is Dictionary:
 		for eid_v in disc.keys():
 			var eid: String = String(eid_v)
-			if _entries.has(eid) and disc[eid_v] is Dictionary:
+			if (_entries.has(eid) or _background_ids.has(eid)) and disc[eid_v] is Dictionary:
 				_discovered[eid] = {
-					"read": bool(disc[eid_v].get("read", false)),
+					"read": true if _background_ids.has(eid) else bool(disc[eid_v].get("read", false)),
 					"count": maxi(1, int(disc[eid_v].get("count", 1))),
 				}
 
@@ -614,7 +694,7 @@ func from_save_data(data: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------------------
-# Catalog Definition (All 5 Tabs)
+# Catalog Definition (All 3 Tabs + Silent Background Milestones)
 # ------------------------------------------------------------------------------
 
 func _register(entry: Dictionary) -> void:
@@ -628,9 +708,13 @@ func _register(entry: Dictionary) -> void:
 
 func _build_catalog() -> void:
 	_entries.clear()
+	_background_ids.clear()
 	_tab_entries.clear()
 	for t in TAB_ORDER:
 		_tab_entries[t] = []
+
+	for bg_id in HerbariumCatalog.get_background_discovery_ids():
+		_background_ids[bg_id] = true
 
 	for entry in HerbariumCatalog.get_entries():
 		_register(entry)

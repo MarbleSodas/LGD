@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dnknegv62q817" path="res://scenes/entities/npcs/npc_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scenes/entities/npcs/elias.gd" id="2_script"]
+[ext_resource type="Resource" path="res://resources/dialogues/elias_greeting_baby.tres" id="3_greeting"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_elias"]
+radius = 9.0
+height = 20.0
+
+[node name="Elias" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+move_speed = 48.0
+wander_radius = 96.0
+greeting_dialogue = ExtResource("3_greeting")
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -10)
+shape = SubResource("CapsuleShape2D_elias")
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -24)
+
+[node name="NavigationAgent2D" parent="." index="2"]
+path_desired_distance = 15.0
+target_desired_distance = 15.0

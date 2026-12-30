@@ -73,6 +73,7 @@ func test_buildable_sprites_anchor_base_at_origin_inside_tile() -> void:
 		"mushroom_house",
 		"processor",
 		"cozy_cottage",
+		"bucees_store",
 		"stone_deposit",
 		"tree",
 		"mushroom_plant",

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestResource" format=3]
+
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="Cond_1"]
+script = ExtResource("1_cond")
+condition_type = 1
+target_id = "quest_bucees_store"
+
+[resource]
+script = ExtResource("2_quest")
+id = "quest_the_fabricator"
+sort_order = 70
+title = "The Fabricator"
+description = "Build a Fabricator to craft teas, tools, and advanced meadow gear (100 Wood, 20 Stone, 600 Dandelion Tufts, 20 Acorns)."
+required_buildings = {
+"fabricator": 1
+}
+npc_id = "bucee"
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("Cond_1")])
+start_dialogue_id = "fabricator_start"
+reward_dialogue_id = "fabricator_complete"
+start_unlock_buildables = Array[String](["fabricator"])
+completion_flags = Array[String](["fabricator_built"])

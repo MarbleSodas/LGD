@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/npcs/tinkerer.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/tinkerer_sprite.png" id="2_sprite"]
+[ext_resource type="Script" uid="uid://btv7456g47lm" path="res://scripts/components/StateMachine.gd" id="3_fsm"]
+[ext_resource type="Script" uid="uid://cn3wecwgfokyl" path="res://scripts/npc/states/npc_idle_state.gd" id="4_idle"]
+[ext_resource type="Script" uid="uid://dv7y5pbx8ski6" path="res://scripts/npc/states/npc_wander_state.gd" id="5_wander"]
+[ext_resource type="Script" uid="uid://dskpybnemfwbr" path="res://scripts/npc/states/npc_talk_state.gd" id="6_talk"]
+[ext_resource type="Resource" path="res://resources/dialogues/tinkerer_intro.tres" id="7_intro"]
+[ext_resource type="Resource" path="res://resources/dialogues/tinkerer_greeting.tres" id="8_greeting"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tinkerer"]
+radius = 12.0
+height = 36.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tinkerer"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"idle_left",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"idle_right",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wander"]
+radius = 12.0
+
+[node name="Tinkerer" type="CharacterBody2D" groups=["interactable", "tinkerer"]]
+collision_layer = 2
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_script")
+move_speed = 40.0
+wander_radius = 0.0
+intro_dialogue = ExtResource("7_intro")
+greeting_dialogue = ExtResource("8_greeting")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("CapsuleShape2D_tinkerer")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -24)
+sprite_frames = SubResource("SpriteFrames_tinkerer")
+animation = &"idle_down"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 10.0
+avoidance_enabled = false
+radius = 12.0
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_fsm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_idle")
+
+[node name="Wander" type="Node" parent="StateMachine"]
+script = ExtResource("5_wander")
+
+[node name="Talk" type="Node" parent="StateMachine"]
+script = ExtResource("6_talk")
+
+[node name="WanderArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WanderArea"]
+shape = SubResource("CircleShape2D_wander")

@@ -12,7 +12,9 @@ var container: ContainerInventory
 
 func _ready() -> void:
 	super._ready()
+	add_to_group("storage_barrel")
 	container = ContainerInventory.new(storage_slots)
+	container.wish_crate_enabled = true
 
 
 func get_menu_node() -> Control:

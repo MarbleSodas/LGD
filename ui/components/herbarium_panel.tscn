@@ -153,16 +153,16 @@ script = ExtResource("2_script")
 unique_name_in_owner = true
 visible = false
 texture_filter = 1
-custom_minimum_size = Vector2(822, 424)
+custom_minimum_size = Vector2(838, 424)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -392.0
+offset_left = -400.0
 offset_top = -212.0
-offset_right = 430.0
+offset_right = 438.0
 offset_bottom = 212.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -474,7 +474,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_flip_page")
 
 [node name="BookmarkMargin" type="MarginContainer" parent="BookSpread" unique_id=1928375147]
-custom_minimum_size = Vector2(104, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_constants/margin_top = 24
 

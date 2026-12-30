@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3]
+
+[ext_resource type="Script" uid="uid://buyenlpcejuxh" path="res://scripts/resources/inventory_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/welcome_crib.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = "welcome_crib"
+display_name = "Welcome Crib"
+icon = ExtResource("2_icon")
+max_stack = 10
+description = "A cozy wooden crib waiting for someone very small."
+category = "Decor"

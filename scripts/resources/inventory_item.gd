@@ -17,4 +17,7 @@ extends Resource
 @export var description: String = ""
 
 ## Item category for sorting/filtering (future)
-@export_enum("Material", "Tool", "Consumable", "Misc") var category: String = "Misc"
+@export_enum("Material", "Tool", "Consumable", "Decor", "Augment", "Misc") var category: String = "Misc"
+
+## True if item counts as agricultural cargo (Wish Crate / high stacking)
+@export var is_agricultural: bool = false

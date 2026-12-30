@@ -9,6 +9,9 @@ signal item_added(item: InventoryItem, slot: int, count: int)
 signal item_removed(item: InventoryItem, slot: int, count: int)
 
 @export var slot_count: int = 30
+## When true, agricultural items stack up to ProgressionManager.WISH_CRATE_STACK_LIMIT
+## once the Wish Crate upgrade is unlocked.
+var wish_crate_enabled: bool = false
 var _slots: Array = []
 
 func _init(p_slot_count: int = 30) -> void:
@@ -38,15 +41,32 @@ func add_item_quantity(item: InventoryItem, count: int) -> int:
 	var result: Dictionary = _insert_item(item, count)
 	return int(result["added"])
 
+func _get_progression_manager() -> Node:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree and tree.root:
+		return tree.root.get_node_or_null("ProgressionManager")
+	return null
+
+func get_max_stack_for(item: InventoryItem) -> int:
+	if item == null:
+		return 0
+	if wish_crate_enabled and item.is_agricultural:
+		var pm: Node = _get_progression_manager()
+		if pm != null and bool(pm.get("wish_crate_unlocked")):
+			var limit: int = int(pm.get("WISH_CRATE_STACK_LIMIT"))
+			return maxi(item.max_stack, limit)
+	return item.max_stack
+
 func _insert_item(item: InventoryItem, count: int) -> Dictionary:
 	var remaining: int = count
 	var total_added: int = 0
 	var last_slot: int = -1
+	var max_stack: int = get_max_stack_for(item)
 
-	if item.max_stack > 1:
+	if max_stack > 1:
 		for i in range(slot_count):
 			if _slots[i] != null and _slots[i].item.id == item.id:
-				var space: int = item.max_stack - _slots[i].count
+				var space: int = max_stack - _slots[i].count
 				if space > 0:
 					var to_add: int = mini(remaining, space)
 					_slots[i].count += to_add
@@ -62,7 +82,7 @@ func _insert_item(item: InventoryItem, count: int) -> Dictionary:
 		var empty_slot: int = get_first_empty_slot()
 		if empty_slot == -1:
 			break
-		var to_add: int = mini(remaining, item.max_stack)
+		var to_add: int = mini(remaining, max_stack)
 		_slots[empty_slot] = { "item": item, "count": to_add }
 		remaining -= to_add
 		total_added += to_add
@@ -171,13 +191,14 @@ func get_acceptable_count(item: InventoryItem, count: int) -> int:
 	if item == null or count <= 0:
 		return 0
 
+	var max_stack: int = get_max_stack_for(item)
 	var capacity: int = 0
 	for i in range(slot_count):
 		var slot = _slots[i]
 		if slot != null and slot.item.id == item.id:
-			capacity += maxi(0, item.max_stack - int(slot.count))
+			capacity += maxi(0, max_stack - int(slot.count))
 
-	capacity += get_empty_slot_count() * item.max_stack
+	capacity += get_empty_slot_count() * max_stack
 	return mini(count, capacity)
 
 func is_empty() -> bool:
@@ -194,7 +215,7 @@ func count_item(item_id: String) -> int:
 	return total
 
 # Category order for sorting (mirrors InventoryItem's exported values)
-const CATEGORY_ORDER: Array[String] = ["Material", "Tool", "Consumable", "Misc"]
+const CATEGORY_ORDER: Array[String] = ["Material", "Tool", "Consumable", "Decor", "Augment", "Misc"]
 
 func sort_inventory() -> void:
 	# 1. Consolidate stacks
@@ -204,9 +225,10 @@ func sort_inventory() -> void:
 		
 		# Try to merge with existing items in consolidated list
 		var merged: bool = false
+		var max_stack: int = get_max_stack_for(slot.item)
 		for existing in consolidated:
 			if existing.item.id == slot.item.id:
-				var space: int = existing.item.max_stack - existing.count
+				var space: int = max_stack - existing.count
 				if space > 0:
 					var transfer: int = min(slot.count, space)
 					existing.count += transfer

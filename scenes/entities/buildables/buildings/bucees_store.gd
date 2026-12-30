@@ -8,57 +8,101 @@ extends Node2D
 
 signal stock_updated
 signal purchase_completed(slot_index: int, item_id: String, quantity: int, cost: int)
+signal enter_store_requested(store: BuceesStore)
 
 const GROUP_NAME: String = "bucees_store"
 const CURRENCY_ITEM_ID: String = "dandelion_tuft"
 const STOCK_SLOT_COUNT: int = 6
+const FOOTPRINT_SIZE: Vector2i = Vector2i(6, 2)
+const DOOR_LOCAL_OFFSET: Vector2 = Vector2(32.0, -22.0)
 
-# Weighted daily offer pools matching LGD's currently registered items.
-const OFFER_POOLS: Array = [
-	# Slot 0: Core timber
-	[
-		{"item_id": "wood", "quantity": 15, "cost": 45},
-		{"item_id": "wood", "quantity": 25, "cost": 70},
-		{"item_id": "wood", "quantity": 40, "cost": 110},
-	],
-	# Slot 1: Masonry stone
-	[
-		{"item_id": "stone", "quantity": 10, "cost": 50},
-		{"item_id": "stone", "quantity": 20, "cost": 95},
-		{"item_id": "stone", "quantity": 30, "cost": 135},
-	],
-	# Slot 2: Forest mushrooms
-	[
-		{"item_id": "shroom", "quantity": 10, "cost": 60},
-		{"item_id": "shroom", "quantity": 20, "cost": 110},
-		{"item_id": "shroom", "quantity": 35, "cost": 180},
-	],
-	# Slot 3: Tree acorns
-	[
-		{"item_id": "acorn", "quantity": 5, "cost": 40},
-		{"item_id": "acorn", "quantity": 10, "cost": 75},
-		{"item_id": "acorn", "quantity": 15, "cost": 105},
-	],
-	# Slot 4: Bulk supply bundle
-	[
-		{"item_id": "wood", "quantity": 50, "cost": 130},
-		{"item_id": "stone", "quantity": 35, "cost": 150},
-		{"item_id": "shroom", "quantity": 30, "cost": 150},
-	],
-	# Slot 5: Daily special
-	[
-		{"item_id": "acorn", "quantity": 20, "cost": 130},
-		{"item_id": "wood", "quantity": 60, "cost": 145},
-		{"item_id": "stone", "quantity": 40, "cost": 165},
-		{"item_id": "shroom", "quantity": 45, "cost": 200},
-	],
+# GDD §3.7 deterministic 6-slot daily stock pools:
+#   Slot 0-1: Materials & Utility
+#   Slot 2-3: Cozy Decor
+#   Slot 4:   Rare / Seasonal (Holiday guaranteed themed item)
+#   Slot 5:   Milestone / Permanent (Bicycle after Car Sale if unowned)
+const MATERIAL_UTILITY_POOL: Array = [
+	{"item_id": "wood", "quantity": 20, "cost": 55, "category": "Material"},
+	{"item_id": "wood", "quantity": 35, "cost": 95, "category": "Material"},
+	{"item_id": "stone", "quantity": 15, "cost": 65, "category": "Material"},
+	{"item_id": "stone", "quantity": 25, "cost": 105, "category": "Material"},
+	{"item_id": "shroom", "quantity": 15, "cost": 75, "category": "Material"},
+	{"item_id": "acorn", "quantity": 10, "cost": 65, "category": "Material"},
+	{"item_id": "wish_fertilizer", "quantity": 3, "cost": 180, "category": "Utility"},
+	{"item_id": "dandelion_fiber", "quantity": 10, "cost": 140, "category": "Utility"},
 ]
 
+const CORE_MATERIAL_POOL: Array = [
+	{"item_id": "wood", "quantity": 20, "cost": 55, "category": "Material"},
+	{"item_id": "stone", "quantity": 15, "cost": 65, "category": "Material"},
+	{"item_id": "shroom", "quantity": 15, "cost": 75, "category": "Material"},
+	{"item_id": "acorn", "quantity": 10, "cost": 65, "category": "Material"},
+]
+
+const DECOR_POOL: Array = [
+	{"item_id": "wish_lantern", "quantity": 1, "cost": 160, "category": "Decor"},
+	{"item_id": "mushroom_stool", "quantity": 1, "cost": 140, "category": "Decor"},
+	{"item_id": "wooden_fence", "quantity": 4, "cost": 120, "category": "Decor"},
+	{"item_id": "stepping_stones", "quantity": 4, "cost": 110, "category": "Decor"},
+	{"item_id": "flower_barrel", "quantity": 1, "cost": 190, "category": "Decor"},
+	{"item_id": "park_bench", "quantity": 1, "cost": 260, "category": "Decor"},
+]
+
+const RARE_SEASONAL_POOL: Array = [
+	{"item_id": "mouse_hat", "quantity": 1, "cost": 450, "category": "Rare"},
+	{"item_id": "mouse_scarf", "quantity": 1, "cost": 450, "category": "Rare"},
+	{"item_id": "echo_petals", "quantity": 3, "cost": 380, "category": "Rare"},
+	{"item_id": "wish_shard", "quantity": 2, "cost": 500, "category": "Rare"},
+]
+
+const HOLIDAY_THEMED_POOL: Array = [
+	{"item_id": "wish_lantern", "quantity": 2, "cost": 220, "category": "Holiday"},
+	{"item_id": "echo_petals", "quantity": 5, "cost": 420, "category": "Holiday"},
+	{"item_id": "mouse_hat", "quantity": 1, "cost": 360, "category": "Holiday"},
+	{"item_id": "wish_shard", "quantity": 3, "cost": 540, "category": "Holiday"},
+]
+
+const MILESTONE_FALLBACK_POOL: Array = [
+	{"item_id": "park_bench", "quantity": 1, "cost": 240, "category": "Decor"},
+	{"item_id": "flower_barrel", "quantity": 1, "cost": 180, "category": "Decor"},
+	{"item_id": "wish_lantern", "quantity": 2, "cost": 260, "category": "Decor"},
+	{"item_id": "dandelion_fiber", "quantity": 20, "cost": 240, "category": "Utility"},
+]
+
+const BICYCLE_OFFER: Dictionary = {
+	"item_id": "bicycle",
+	"quantity": 1,
+	"cost": 1500,
+	"category": "Milestone",
+}
+
 var is_interacting: bool = false
+var _center_tile: Vector2i = Vector2i.ZERO
+var _flipped: bool = false
+var _active_hotspot: Node2D = null
 var _stock_day: int = -1
 var _stock_world_id: String = ""
 var _daily_stock: Array[Dictionary] = []
 var _purchased_slots: Array[bool] = []
+
+@onready var sprite: Sprite2D = get_node_or_null("Sprite2D") as Sprite2D
+@onready var shop_area: BuceesStoreHotspot = get_node_or_null("ShopInteractArea") as BuceesStoreHotspot
+
+
+func set_placement_data(center_tile: Vector2i, flipped: bool) -> void:
+	_center_tile = center_tile
+	_flipped = flipped
+
+
+func get_center_tile() -> Vector2i:
+	return _center_tile
+
+
+func get_occupied_tiles() -> Array[Vector2i]:
+	var tiles: Array[Vector2i] = []
+	for offset: Vector2i in BuildableItem.compute_footprint_offsets(FOOTPRINT_SIZE):
+		tiles.append(_center_tile + offset)
+	return tiles
 
 
 func _ready() -> void:
@@ -104,16 +148,54 @@ static func build_daily_stock(world_id: String, day: int) -> Array[Dictionary]:
 	var seed_str: String = "%s::day_%d" % [world_id, day]
 	rng.seed = int(seed_str.hash())
 	var offers: Array[Dictionary] = []
-	for slot_idx in range(STOCK_SLOT_COUNT):
-		var pool: Array = OFFER_POOLS[slot_idx % OFFER_POOLS.size()]
-		var pick: Dictionary = pool[rng.randi() % pool.size()]
-		offers.append({
-			"slot_index": slot_idx,
-			"item_id": str(pick["item_id"]),
-			"quantity": int(pick["quantity"]),
-			"cost": int(pick["cost"]),
-		})
+
+	# Slot 0: Core Material (always available early)
+	offers.append(_make_offer(0, CORE_MATERIAL_POOL[rng.randi() % CORE_MATERIAL_POOL.size()]))
+
+	# Slot 1: Material / Utility
+	offers.append(_make_offer(1, MATERIAL_UTILITY_POOL[rng.randi() % MATERIAL_UTILITY_POOL.size()]))
+
+	# Slot 2 & 3: Cozy Decor (pick two distinct entries)
+	var decor_idx_a: int = rng.randi() % DECOR_POOL.size()
+	var decor_idx_b: int = (decor_idx_a + 1 + (rng.randi() % (DECOR_POOL.size() - 1))) % DECOR_POOL.size()
+	offers.append(_make_offer(2, DECOR_POOL[decor_idx_a]))
+	offers.append(_make_offer(3, DECOR_POOL[decor_idx_b]))
+
+	# Slot 4: Rare / Seasonal (guaranteed holiday-themed offer on Holidays)
+	var is_hol: bool = TimeManager != null and TimeManager.is_holiday(day)
+	if is_hol:
+		offers.append(_make_offer(4, HOLIDAY_THEMED_POOL[rng.randi() % HOLIDAY_THEMED_POOL.size()]))
+	else:
+		offers.append(_make_offer(4, RARE_SEASONAL_POOL[rng.randi() % RARE_SEASONAL_POOL.size()]))
+
+	# Slot 5: Milestone / Permanent (Bicycle after Car Sale if unowned)
+	var car_sold: bool = GameState != null and GameState.get_flag("bucee_car_sold")
+	var owns_bike: bool = _player_owns_item("bicycle")
+	if car_sold and not owns_bike:
+		offers.append(_make_offer(5, BICYCLE_OFFER))
+	else:
+		var pick: Dictionary = MILESTONE_FALLBACK_POOL[rng.randi() % MILESTONE_FALLBACK_POOL.size()]
+		offers.append(_make_offer(5, pick))
+
 	return offers
+
+
+static func _make_offer(slot_idx: int, pick: Dictionary) -> Dictionary:
+	return {
+		"slot_index": slot_idx,
+		"item_id": str(pick["item_id"]),
+		"quantity": int(pick["quantity"]),
+		"cost": int(pick["cost"]),
+		"category": str(pick.get("category", "Material")),
+	}
+
+
+static func _player_owns_item(item_id: String) -> bool:
+	if ProgressionManager != null:
+		return ProgressionManager.get_combined_item_count(item_id) > 0
+	if Inventory != null:
+		return Inventory.count_item(item_id) > 0
+	return false
 
 
 func get_stock() -> Array[Dictionary]:
@@ -182,14 +264,36 @@ func purchase_slot(slot_index: int) -> bool:
 	return true
 
 
-func interact() -> void:
+func get_door_position() -> Vector2:
+	return global_position + DOOR_LOCAL_OFFSET
+
+
+func enter_store(source: Node2D = null) -> void:
+	enter_store_requested.emit(self)
+	_active_hotspot = source
+	on_ui_closed()
+	if is_inside_tree():
+		var world: Node = get_tree().current_scene
+		if world and world.has_method("enter_bucees_store"):
+			world.call("enter_bucees_store", self)
+			return
+	open_shop(source)
+
+
+func open_shop(source: Node2D = null) -> void:
 	is_interacting = true
+	_active_hotspot = source
 	var menu: Node = get_tree().get_first_node_in_group("bucees_store_menu")
 	if menu and menu.has_method("open"):
 		menu.open(self)
 	else:
 		is_interacting = false
+		_active_hotspot = null
 		push_warning("BuceesStore: bucees_store_menu was not found.")
+
+
+func interact(source: Node2D = null) -> void:
+	open_shop(source)
 
 
 func close_interaction() -> void:
@@ -197,22 +301,28 @@ func close_interaction() -> void:
 	if menu and menu.get("is_open") == true and menu.get("current_store") == self:
 		menu.close()
 	else:
-		is_interacting = false
+		on_ui_closed()
 
 
 func on_ui_closed() -> void:
 	is_interacting = false
+	var target: Node2D = _active_hotspot if is_instance_valid(_active_hotspot) else self
+	_active_hotspot = null
 	var planting_system: Node = get_tree().get_first_node_in_group("planting_system")
 	if not planting_system:
 		var current_scene: Node = get_tree().current_scene
 		if current_scene:
 			planting_system = current_scene.get_node_or_null("PlantingSystem")
 	if planting_system and planting_system.interaction_manager:
-		planting_system.interaction_manager.on_building_closed(self)
+		planting_system.interaction_manager.on_building_closed(target)
+		if target != self:
+			planting_system.interaction_manager.on_building_closed(self)
 
 
 func get_save_data() -> Dictionary:
 	return {
+		"center_tile_x": _center_tile.x,
+		"center_tile_y": _center_tile.y,
 		"stock_day": _stock_day,
 		"stock_world_id": _stock_world_id,
 		"purchased_slots": _purchased_slots.duplicate(),
@@ -220,6 +330,8 @@ func get_save_data() -> Dictionary:
 
 
 func load_save_data(data: Dictionary) -> void:
+	if data.has("center_tile_x") and data.has("center_tile_y"):
+		_center_tile = Vector2i(int(data["center_tile_x"]), int(data["center_tile_y"]))
 	var saved_day: int = int(data.get("stock_day", -1))
 	var saved_world: String = str(data.get("stock_world_id", ""))
 	refresh_daily_stock(true)

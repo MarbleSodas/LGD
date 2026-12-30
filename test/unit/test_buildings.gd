@@ -233,8 +233,16 @@ func test_cottage_interior_bed_save_calendar_and_exit() -> void:
 	assert_signal_emitted_with_parameters(interior, "bed_saved", [true])
 	assert_true(FileAccess.file_exists(SaveManager.SAVE_DIR + test_world_id + "/" + SaveManager.SAVE_FILE))
 
-	# Basement hatch emits basement_requested.
+	# Basement hatch stays sealed on Days 1-10 and emits basement_requested on Day 11+.
 	assert_not_null(interior.basement_area)
+	TimeManager.unlock_time_system()
+	for locked_day in [1, 5, 10]:
+		GameState.set_flag("tinkerer_unlocked", false)
+		TimeManager.set_day(locked_day)
+		interior.request_basement()
+		assert_signal_not_emitted(interior, "basement_requested")
+	TimeManager.set_day(11)
+	assert_true(ProgressionManager.is_tinkerer_unlocked())
 	interior.request_basement()
 	assert_signal_emitted(interior, "basement_requested")
 
@@ -409,13 +417,30 @@ func _spawn_processor() -> ProcessorBuilding:
 	return building
 
 
+func _get_basic_unlocked_recipe(processor: ProcessorBuilding) -> ProcessorRecipe:
+	for r in processor.recipes:
+		if r != null and processor.is_recipe_unlocked(r) and r.extra_inputs.is_empty():
+			if r.resource_path.ends_with("wood_to_acorn.tres"):
+				return r
+	for r in processor.recipes:
+		if r != null and processor.is_recipe_unlocked(r) and r.extra_inputs.is_empty():
+			return r
+	return processor.recipes[0]
+
+
 func test_processor_ready_loads_recipes_and_inventories() -> void:
 	var processor: ProcessorBuilding = await _spawn_processor()
 	assert_not_null(processor.input_inventory)
 	assert_not_null(processor.output_inventory)
 	assert_eq(processor.input_inventory.slot_count, 1)
 	assert_eq(processor.output_inventory.slot_count, 1)
-	assert_eq(processor.recipes.size(), 1)
+	assert_gt(processor.recipes.size(), 0)
+	var has_wood_to_acorn: bool = false
+	for r in processor.recipes:
+		if r != null and r.resource_path.ends_with("wood_to_acorn.tres"):
+			has_wood_to_acorn = true
+			break
+	assert_true(has_wood_to_acorn, "Processor must include wood_to_acorn.tres")
 	assert_eq(processor.current_state, ProcessorBuilding.State.IDLE)
 	assert_null(processor.selected_recipe)
 	assert_eq(processor.get_wanted_item_id(), "")
@@ -433,7 +458,7 @@ func test_processor_ready_loads_recipes_and_inventories() -> void:
 
 func test_processor_selected_recipe_processes_to_output() -> void:
 	var processor: ProcessorBuilding = await _spawn_processor()
-	var recipe: ProcessorRecipe = processor.recipes[0]
+	var recipe: ProcessorRecipe = _get_basic_unlocked_recipe(processor)
 	watch_signals(processor)
 	processor.set_selected_recipe(recipe)
 	assert_eq(processor.selected_recipe, recipe)
@@ -464,7 +489,7 @@ func test_processor_selected_recipe_processes_to_output() -> void:
 
 func test_processor_wrong_input_does_not_start() -> void:
 	var processor: ProcessorBuilding = await _spawn_processor()
-	var recipe: ProcessorRecipe = processor.recipes[0]
+	var recipe: ProcessorRecipe = _get_basic_unlocked_recipe(processor)
 	processor.set_selected_recipe(recipe)
 	processor.input_inventory.add_item(Registries.get_item("stone"), 1)
 	assert_eq(processor.current_state, ProcessorBuilding.State.IDLE)
@@ -472,7 +497,7 @@ func test_processor_wrong_input_does_not_start() -> void:
 
 func test_processor_waits_for_output_and_resumes() -> void:
 	var processor: ProcessorBuilding = await _spawn_processor()
-	var recipe: ProcessorRecipe = processor.recipes[0]
+	var recipe: ProcessorRecipe = _get_basic_unlocked_recipe(processor)
 	processor.set_selected_recipe(recipe)
 	# Start processing first (empty output accepts the output item).
 	processor.input_inventory.add_item(recipe.input_item, recipe.input_count)
@@ -492,7 +517,7 @@ func test_processor_waits_for_output_and_resumes() -> void:
 
 func test_processor_cancels_when_input_removed_mid_process() -> void:
 	var processor: ProcessorBuilding = await _spawn_processor()
-	var recipe: ProcessorRecipe = processor.recipes[0]
+	var recipe: ProcessorRecipe = _get_basic_unlocked_recipe(processor)
 	processor.set_selected_recipe(recipe)
 	processor.input_inventory.add_item(recipe.input_item, recipe.input_count)
 	assert_eq(processor.current_state, ProcessorBuilding.State.PROCESSING)
@@ -590,7 +615,7 @@ func test_building_menus_close_also_closes_inventory() -> void:
 
 func test_processor_save_load_roundtrip_and_return_items() -> void:
 	var processor: ProcessorBuilding = await _spawn_processor()
-	var recipe: ProcessorRecipe = processor.recipes[0]
+	var recipe: ProcessorRecipe = _get_basic_unlocked_recipe(processor)
 	processor.set_placement_data(Vector2i(3, 3), true)
 	processor.set_selected_recipe(recipe)
 	processor.input_inventory.add_item(recipe.input_item, recipe.input_count)

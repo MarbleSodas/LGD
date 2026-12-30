@@ -283,6 +283,13 @@ func get_active_quests() -> Dictionary:
 func get_completed_quests() -> Dictionary:
 	return completed_quests
 
+func get_active_quest_resources() -> Array[QuestResource]:
+	var result: Array[QuestResource] = []
+	for quest_id in _quest_states:
+		if _quest_states[quest_id] == QuestState.ACTIVE and _all_quests.has(quest_id):
+			result.append(_all_quests[quest_id])
+	return result
+
 func get_completed_quest_resources() -> Array[QuestResource]:
 	var result: Array[QuestResource] = []
 	for quest_id in _quest_states:

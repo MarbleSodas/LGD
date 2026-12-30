@@ -1,3 +1,4 @@
+# gdlint: disable=max-public-methods
 extends Node
 
 ## Manages the canonical 122-day calendar, daytime clock (6:00 AM - 6:00 PM),
@@ -42,8 +43,8 @@ const START_MINUTE_OF_DAY: float = 360.0
 const END_MINUTE_OF_DAY: float = 1080.0
 const MINUTES_PER_DAY: float = 720.0
 
-## 20 real-world minutes per in-game day (100 real seconds per in-game hour).
-const DAY_DURATION_SECONDS: float = 1200.0
+## 10 real-world minutes per in-game day (50 real seconds per in-game hour).
+const DAY_DURATION_SECONDS: float = 600.0
 const GAME_MINUTES_PER_REAL_SECOND: float = MINUTES_PER_DAY / DAY_DURATION_SECONDS
 
 const DAYS_PER_YEAR: int = 122
@@ -61,6 +62,7 @@ const START_DAY_OF_MONTH: int = 15
 const START_WEEKDAY: int = Weekday.MONDAY
 
 ## Canonical Year 1 milestone day numbers (1-indexed).
+const TINKERER_UNLOCK_DAY: int = 11 # After Year 1 Day 10, at 6:00 AM
 const PRE_ABSENCE_WINDOW_START_DAY: int = 43 # Fall 26, Year 1 (days leading up to Fall 29)
 const PARENTS_ABSENCE_DAY: int = 46 # Fall 29, Year 1
 const ELIAS_ARRIVAL_DAY: int = 47 # Fall 30, Year 1
@@ -164,7 +166,7 @@ func reconcile_unlock_state() -> void:
 	_reconcile_milestone_flags()
 
 
-## Advances time by real-world seconds (respecting the 20-minute day cycle).
+## Advances time by real-world seconds (respecting the 10-minute day cycle).
 func advance_real_seconds(real_seconds: float) -> void:
 	if not is_unlocked or real_seconds <= 0.0:
 		return
@@ -184,6 +186,8 @@ func advance_game_minutes(game_minutes: float) -> void:
 			_rollover_to_next_day()
 		else:
 			minutes_of_day += remaining
+			if ProgressionManager != null:
+				ProgressionManager.advance_buffs(remaining)
 			remaining = 0.0
 			_emit_time_signals_if_changed()
 
@@ -193,6 +197,33 @@ func advance_to_next_day() -> void:
 	if not is_unlocked:
 		return
 	_rollover_to_next_day()
+
+
+## Advances forward by `count` days (Dream Ahead).
+func advance_days(count: int) -> void:
+	if not is_unlocked or count <= 0:
+		return
+	for _i in range(count):
+		_rollover_to_next_day()
+
+
+## Advances to Day 1 of the next season at 6:00 AM.
+func advance_to_next_season() -> void:
+	if not is_unlocked:
+		return
+	var days_remaining: int = SEASON_LENGTHS[current_season] - current_day_of_month + 1
+	advance_days(maxi(1, days_remaining))
+
+
+## Advances to the next Elias's birthday (Fall 30; Day 47 in Year 1).
+func advance_to_elias_birthday() -> void:
+	if not is_unlocked:
+		return
+	if current_day < ELIAS_ARRIVAL_DAY:
+		advance_days(ELIAS_ARRIVAL_DAY - current_day)
+		return
+	var offset: int = DAYS_PER_YEAR - ((current_day - ELIAS_ARRIVAL_DAY) % DAYS_PER_YEAR)
+	advance_days(offset)
 
 
 ## Sets the current time within the active day (clamped to 6:00 AM - 5:59 PM).
@@ -229,6 +260,10 @@ func set_day(day_number: int, emit_signals: bool = true) -> void:
 		if is_unlocked:
 			_trigger_events_for_current_day()
 			_reconcile_milestone_flags()
+
+
+func get_day() -> int:
+	return current_day
 
 
 func get_hour() -> int:
@@ -353,6 +388,44 @@ func is_holiday(day_number: int = -1) -> bool:
 func is_sunday(day_number: int = -1) -> bool:
 	var info: Dictionary = get_date_for_day(current_day if day_number < 1 else day_number)
 	return int(info["weekday"]) == Weekday.SUNDAY
+
+
+func is_spring(day_number: int = -1) -> bool:
+	var info: Dictionary = get_date_for_day(current_day if day_number < 1 else day_number)
+	return int(info["season"]) == Season.SPRING
+
+
+func is_summer(day_number: int = -1) -> bool:
+	var info: Dictionary = get_date_for_day(current_day if day_number < 1 else day_number)
+	return int(info["season"]) == Season.SUMMER
+
+
+func is_fall(day_number: int = -1) -> bool:
+	var info: Dictionary = get_date_for_day(current_day if day_number < 1 else day_number)
+	return int(info["season"]) == Season.FALL
+
+
+func is_winter(day_number: int = -1) -> bool:
+	var info: Dictionary = get_date_for_day(current_day if day_number < 1 else day_number)
+	return int(info["season"]) == Season.WINTER
+
+
+func is_summer_firefly_hours() -> bool:
+	var hour: int = get_hour()
+	return is_summer() and hour >= 15 and hour < 18
+
+
+## Active during Elias's Year 1 (Days 47..168 inclusive) during Glider's 30-min feeding pauses.
+func is_glider_feeding_pause() -> bool:
+	if current_day < ELIAS_ARRIVAL_DAY or current_day > ELIAS_ARRIVAL_DAY + DAYS_PER_YEAR - 1:
+		return false
+	var m: float = minutes_of_day
+	return (
+		(m >= 510.0 and m < 540.0) # 8:30 - 9:00 AM
+		or (m >= 660.0 and m < 690.0) # 11:00 - 11:30 AM
+		or (m >= 810.0 and m < 840.0) # 1:30 - 2:00 PM
+		or (m >= 960.0 and m < 990.0) # 4:00 - 4:30 PM
+	)
 
 
 func is_parents_absence_day(day_number: int = -1) -> bool:
@@ -571,6 +644,15 @@ func _get_all_event_definitions() -> Array[Dictionary]:
 		},
 		# Canonical Year 1 Story Milestones
 		{
+			"id": "tinkerer_unlock",
+			"title": "The Tinkerer Arrives",
+			"description": "A curious visitor sets up a workshop beneath the Mushroom Cottage.",
+			"category": "milestone",
+			"rule": "day",
+			"day_number": TINKERER_UNLOCK_DAY,
+			"hidden_until_day": true,
+		},
+		{
 			"id": "parents_absence",
 			"title": "A Quiet Day",
 			"description": "Glider and Bucee are away today preparing for something special.",
@@ -670,6 +752,7 @@ func _does_event_match_date(event_def: Dictionary, info: Dictionary) -> bool:
 # ------------------------------------------------------------------------------
 
 func _rollover_to_next_day() -> void:
+	var elapsed_minutes: float = maxf(0.0, END_MINUTE_OF_DAY - minutes_of_day)
 	var prev_season: int = current_season
 	current_day += 1
 	var info: Dictionary = get_date_for_day(current_day)
@@ -680,6 +763,8 @@ func _rollover_to_next_day() -> void:
 	minutes_of_day = START_MINUTE_OF_DAY
 	_last_emitted_hour = START_HOUR
 	_last_emitted_minute = 0
+	if ProgressionManager != null and elapsed_minutes > 0.0:
+		ProgressionManager.advance_buffs(elapsed_minutes)
 	time_state_loaded.emit()
 
 	if current_season != prev_season:
@@ -721,6 +806,9 @@ func _apply_event_side_effects(event_id: String) -> void:
 	if GameState == null:
 		return
 	match event_id:
+		"tinkerer_unlock":
+			if not GameState.get_flag("tinkerer_unlocked"):
+				GameState.set_flag("tinkerer_unlocked", true)
 		"bucee_arrival":
 			if not GameState.get_flag("bucee_arrived"):
 				GameState.set_flag("bucee_arrived", true)
@@ -737,6 +825,8 @@ func _apply_event_side_effects(event_id: String) -> void:
 func _reconcile_milestone_flags() -> void:
 	if not is_unlocked or GameState == null:
 		return
+	if current_day >= TINKERER_UNLOCK_DAY:
+		_apply_event_side_effects("tinkerer_unlock")
 	if bucee_arrival_day > 0 and current_day >= bucee_arrival_day:
 		_apply_event_side_effects("bucee_arrival")
 	if bucee_car_sale_day > 0 and current_day >= bucee_car_sale_day:

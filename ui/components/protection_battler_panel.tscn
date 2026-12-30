@@ -1,0 +1,208 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/components/protection_battler_panel.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/elias_portrait.png" id="3_elias"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.521569, 0.368627, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.380392, 0.266667, 0.203922, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.97, 0.94, 0.87, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.65, 0.52, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+
+[node name="ProtectionBattlerPanel" type="PanelContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(480, 380)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -190.0
+offset_right = 240.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderPanel" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="TitleLabel" type="Label" parent="Margin/VBox/HeaderPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.984314, 0.941176, 1)
+theme_override_font_sizes/font_size = 14
+text = "Turn-Based Protection Battler"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyCard" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="EnemyVBox" type="VBoxContainer" parent="Margin/VBox/EnemyCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EnemyNameLabel" type="Label" parent="Margin/VBox/EnemyCard/EnemyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.24, 0.16, 1)
+theme_override_font_sizes/font_size = 13
+text = "Runaway Diaper"
+
+[node name="EnemyHPBar" type="ProgressBar" parent="Margin/VBox/EnemyCard/EnemyVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+value = 28.0
+show_percentage = false
+
+[node name="EnemyHPLabel" type="Label" parent="Margin/VBox/EnemyCard/EnemyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.26, 0.2, 1)
+theme_override_font_sizes/font_size = 11
+text = "HP: 28 / 28"
+
+[node name="PartyCard" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="PartyHBox" type="HBoxContainer" parent="Margin/VBox/PartyCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Portrait" type="TextureRect" parent="Margin/VBox/PartyCard/PartyHBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("3_elias")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PartyVBox" type="VBoxContainer" parent="Margin/VBox/PartyCard/PartyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="PartyStatusLabel" type="Label" parent="Margin/VBox/PartyCard/PartyHBox/PartyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.2, 0.15, 1)
+theme_override_font_sizes/font_size = 11
+text = "Vera & Elias · Lv.1"
+
+[node name="PartyHPBar" type="ProgressBar" parent="Margin/VBox/PartyCard/PartyHBox/PartyVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+max_value = 50.0
+value = 50.0
+show_percentage = false
+
+[node name="PartyHPLabel" type="Label" parent="Margin/VBox/PartyCard/PartyHBox/PartyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.26, 0.2, 1)
+theme_override_font_sizes/font_size = 11
+text = "HP: 50 / 50"
+
+[node name="LogLabel" type="RichTextLabel" parent="Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.29, 0.21, 0.18, 1)
+theme_override_font_sizes/normal_font_size = 11
+text = "Protect Elias!"
+
+[node name="SummaryLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.48, 0.22, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="ActionGrid" type="GridContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="WishPulseButton" type="Button" parent="Margin/VBox/ActionGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Wish Pulse"
+
+[node name="ShieldButton" type="Button" parent="Margin/VBox/ActionGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shield"
+
+[node name="ComfortButton" type="Button" parent="Margin/VBox/ActionGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Comfort"
+
+[node name="TeaSipButton" type="Button" parent="Margin/VBox/ActionGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tea Sip"
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PlayAgainButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Play Again"
+
+[node name="CloseButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Close"

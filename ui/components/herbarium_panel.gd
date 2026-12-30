@@ -8,9 +8,7 @@ signal panel_opened
 signal panel_closed
 
 const TAB_DEFS: Array[Dictionary] = [
-	{"id": "flora", "ui_key": "UI_HERBARIUM_TAB_FLORA", "fallback": "Flora", "color": Color(0.357, 0.478, 0.329, 1.0)},
-	{"id": "materials", "ui_key": "UI_HERBARIUM_TAB_MATERIALS", "fallback": "Materials", "color": Color(0.651, 0.451, 0.243, 1.0)},
-	{"id": "structures", "ui_key": "UI_HERBARIUM_TAB_STRUCTURES", "fallback": "Structures", "color": Color(0.486, 0.322, 0.239, 1.0)},
+	{"id": "notes", "ui_key": "UI_HERBARIUM_TAB_NOTES", "fallback": "Field Notes", "color": Color(0.357, 0.478, 0.329, 1.0)},
 	{"id": "people", "ui_key": "UI_HERBARIUM_TAB_PEOPLE", "fallback": "People", "color": Color(0.620, 0.345, 0.384, 1.0)},
 	{"id": "memories", "ui_key": "UI_HERBARIUM_TAB_MEMORIES", "fallback": "Memories", "color": Color(0.710, 0.537, 0.196, 1.0)},
 ]
@@ -49,7 +47,7 @@ const DEFAULT_TOAST_TOP_OFFSET: float = 14.0
 const DEFAULT_TOAST_MIN_HEIGHT: float = 40.0
 
 var is_open: bool = false
-var _current_tab: String = "flora"
+var _current_tab: String = "notes"
 var _selected_entry_id: String = ""
 var _history: Array[String] = []
 var _tab_buttons: Dictionary = {} # tab_id -> Button
@@ -59,12 +57,15 @@ var _toast_tween: Tween = null
 var _flip_tween: Tween = null
 var _toast_queue: Array[Dictionary] = []
 var _toast_showing: bool = false
+var _default_cover_style: StyleBox = null
 
 
 func _ready() -> void:
 	add_to_group("herbarium_panel")
 	book_spread.visible = false
 	discovery_toast.visible = false
+	if book_frame:
+		_default_cover_style = book_frame.get_theme_stylebox("panel")
 
 	close_button.pressed.connect(close)
 	back_button.pressed.connect(_on_back_pressed)
@@ -87,6 +88,9 @@ func _ready() -> void:
 		HerbariumManager.entry_discovered.connect(_on_entry_discovered)
 		HerbariumManager.memory_unlocked.connect(_on_memory_unlocked)
 		HerbariumManager.state_changed.connect(_on_state_changed)
+	if GameState and not GameState.flag_changed.is_connected(_on_flag_changed):
+		GameState.flag_changed.connect(_on_flag_changed)
+	_apply_cover_style()
 
 
 func _exit_tree() -> void:
@@ -105,6 +109,8 @@ func _exit_tree() -> void:
 			HerbariumManager.memory_unlocked.disconnect(_on_memory_unlocked)
 		if HerbariumManager.state_changed.is_connected(_on_state_changed):
 			HerbariumManager.state_changed.disconnect(_on_state_changed)
+	if GameState and GameState.flag_changed.is_connected(_on_flag_changed):
+		GameState.flag_changed.disconnect(_on_flag_changed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -243,10 +249,44 @@ func select_entry(entry_id: String, push_history: bool = false) -> void:
 func refresh() -> void:
 	if not HerbariumManager:
 		return
+	_apply_cover_style()
 	_refresh_bookmark_tabs()
 	_refresh_entry_list()
 	_refresh_detail_pane()
 	_refresh_footer()
+
+
+func _has_golden_cover() -> bool:
+	return GameState != null and GameState.get_flag("golden_herbarium_cover")
+
+
+func _apply_cover_style() -> void:
+	if not book_frame:
+		return
+	if _has_golden_cover():
+		var gold_cover := StyleBoxFlat.new()
+		gold_cover.bg_color = Color(0.36, 0.24, 0.12, 1.0)
+		gold_cover.border_width_left = 4
+		gold_cover.border_width_top = 4
+		gold_cover.border_width_right = 4
+		gold_cover.border_width_bottom = 5
+		gold_cover.border_color = Color(0.92, 0.75, 0.28, 1.0)
+		gold_cover.corner_radius_top_left = 5
+		gold_cover.corner_radius_top_right = 5
+		gold_cover.corner_radius_bottom_right = 5
+		gold_cover.corner_radius_bottom_left = 5
+		gold_cover.content_margin_left = 8.0
+		gold_cover.content_margin_top = 7.0
+		gold_cover.content_margin_right = 8.0
+		gold_cover.content_margin_bottom = 9.0
+		book_frame.add_theme_stylebox_override("panel", gold_cover)
+		if title_label:
+			title_label.add_theme_color_override("font_color", Color(0.76, 0.56, 0.12, 1.0))
+	else:
+		if _default_cover_style != null:
+			book_frame.add_theme_stylebox_override("panel", _default_cover_style)
+		if title_label:
+			title_label.remove_theme_color_override("font_color")
 
 
 func _make_bookmark_style(base_color: Color, active: bool) -> StyleBoxFlat:
@@ -304,7 +344,7 @@ func _refresh_bookmark_tabs() -> void:
 		var unread: int = HerbariumManager.get_unread_count(tab_id)
 		var is_active: bool = (tab_id == _current_tab)
 		btn.text = "%s •" % label if unread > 0 else label
-		btn.custom_minimum_size = Vector2(102.0 if is_active else 86.0, 34.0)
+		btn.custom_minimum_size = Vector2(118.0 if is_active else 104.0, 34.0)
 		btn.set_pressed_no_signal(is_active)
 		if is_active and chapter_header_label:
 			var ch_tpl: String = SkeinManager.get_ui_text("UI_HERBARIUM_CHAPTER_HEADER", "%s — Field Notes") if SkeinManager else "%s — Field Notes"
@@ -334,8 +374,17 @@ func _refresh_entry_list() -> void:
 		tab_progress_label.text = pr_tpl % [int(prog["discovered"]), int(prog["total"])]
 
 	if entries.is_empty():
+		_selected_entry_id = ""
 		var empty_lbl: Label = Label.new()
-		empty_lbl.text = SkeinManager.get_ui_text("UI_HERBARIUM_NO_MATCHES", "No matching entries yet.") if SkeinManager else "No matching entries yet."
+		if query.strip_edges().is_empty():
+			if _current_tab == HerbariumManager.TAB_MEMORIES:
+				empty_lbl.text = SkeinManager.get_ui_text("UI_HERBARIUM_NO_MEMORIES", "No memories yet.") if SkeinManager else "No memories yet."
+			elif _current_tab == HerbariumManager.TAB_PEOPLE:
+				empty_lbl.text = "No people recorded yet."
+			else:
+				empty_lbl.text = SkeinManager.get_ui_text("UI_HERBARIUM_NO_NOTES", "No field notes yet.") if SkeinManager else "No field notes yet."
+		else:
+			empty_lbl.text = SkeinManager.get_ui_text("UI_HERBARIUM_NO_MATCHES", "No matching entries yet.") if SkeinManager else "No matching entries yet."
 		empty_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		entry_list_vbox.add_child(empty_lbl)
 		return
@@ -383,14 +432,19 @@ func _refresh_detail_pane() -> void:
 	if _selected_entry_id.is_empty():
 		detail_icon.texture = null
 		specimen_frame.visible = false
-		detail_title_label.text = SkeinManager.get_ui_text("UI_HERBARIUM_SELECT_TITLE", "Select an Entry") if SkeinManager else "Select an Entry"
-		detail_subtitle_label.text = ""
-		var select_desc: String = "Turn to any pressed page on the left to read its notes."
-		detail_desc_label.text = (
-			SkeinManager.get_ui_text("UI_HERBARIUM_SELECT_DESC", select_desc)
-			if SkeinManager
-			else select_desc
-		)
+		if _current_tab == HerbariumManager.TAB_MEMORIES and HerbariumManager.get_entries_for_tab(HerbariumManager.TAB_MEMORIES).is_empty():
+			detail_title_label.text = "No Memories Yet"
+			detail_subtitle_label.text = ""
+			detail_desc_label.text = "Memories are cleared and ready to draft."
+		else:
+			detail_title_label.text = SkeinManager.get_ui_text("UI_HERBARIUM_SELECT_TITLE", "Select an Entry") if SkeinManager else "Select an Entry"
+			detail_subtitle_label.text = ""
+			var select_desc: String = "Turn to any pressed page on the left to read its notes."
+			detail_desc_label.text = (
+				SkeinManager.get_ui_text("UI_HERBARIUM_SELECT_DESC", select_desc)
+				if SkeinManager
+				else select_desc
+			)
 		detail_source_header.visible = false
 		detail_source_label.text = ""
 		return
@@ -417,6 +471,9 @@ func _refresh_detail_pane() -> void:
 		elif is_memory:
 			detail_source_header.text = SkeinManager.get_ui_text("UI_HERBARIUM_HEADER_REWARD", "Chapter Reward:") if SkeinManager else "Chapter Reward:"
 			detail_source_label.text = String(entry.get("source", ""))
+		elif tab_id == HerbariumManager.TAB_NOTES:
+			detail_source_header.text = "Status: Unlocked"
+			detail_source_label.text = String(entry.get("source", ""))
 		else:
 			detail_source_header.text = SkeinManager.get_ui_text("UI_HERBARIUM_HEADER_SOURCE", "Where Found / Uses:") if SkeinManager else "Where Found / Uses:"
 			detail_source_label.text = String(entry.get("source", ""))
@@ -436,8 +493,13 @@ func _refresh_detail_pane() -> void:
 			else hint_default
 		)
 		detail_desc_label.text = String(entry.get("hint", fallback_hint))
-		detail_source_header.visible = false
-		detail_source_label.text = ""
+		if tab_id == HerbariumManager.TAB_NOTES:
+			detail_source_header.visible = true
+			detail_source_header.text = "Status:"
+			detail_source_label.text = "Found in the world"
+		else:
+			detail_source_header.visible = false
+			detail_source_label.text = ""
 
 	if is_memory:
 		memory_reward_box.visible = true
@@ -490,6 +552,8 @@ func _refresh_footer() -> void:
 		int(mem_prog["total"]),
 		key_label,
 	]
+	if _has_golden_cover():
+		footer_label.text += "  •  Golden Herbarium Cover"
 
 
 func _enqueue_toast(message: String, is_memory: bool = false) -> void:
@@ -609,6 +673,13 @@ func _on_memory_unlocked(memory_id: String) -> void:
 func _on_state_changed() -> void:
 	if is_open:
 		refresh()
+
+
+func _on_flag_changed(flag_name: String, _value: bool) -> void:
+	if flag_name == "golden_herbarium_cover":
+		_apply_cover_style()
+		if is_open:
+			_refresh_footer()
 
 
 func _on_search_changed(_new_text: String) -> void:

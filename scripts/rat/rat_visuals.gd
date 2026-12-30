@@ -33,6 +33,8 @@ var _has_carried_items: bool = false
 var _world_visible: bool = true
 var _pop_tween: Tween = null
 var _harvest_palette_gradient: Gradient = null
+var _cosmetic_overlay: Node2D = null
+var _cosmetic_mode: String = "none"
 
 func _ready() -> void:
 	if inventory:
@@ -52,8 +54,56 @@ func _ready() -> void:
 		harvest_particles.emitting = false
 		_apply_harvest_palette(PackedColorArray([COLOR_HARVEST_GOLD, COLOR_HARVEST_MEADOW]))
 
+	_setup_cosmetic_overlay()
 	update_held_item_visual()
+	update_cosmetics()
 	play_idle()
+
+
+func _setup_cosmetic_overlay() -> void:
+	_cosmetic_overlay = Node2D.new()
+	_cosmetic_overlay.name = "CosmeticOverlay"
+	_cosmetic_overlay.z_index = 2
+	add_child(_cosmetic_overlay)
+	_cosmetic_overlay.draw.connect(_draw_cosmetics)
+	if ProgressionManager != null and not ProgressionManager.progression_changed.is_connected(update_cosmetics):
+		ProgressionManager.progression_changed.connect(update_cosmetics)
+	if TimeManager != null and not TimeManager.season_changed.is_connected(_on_cosmetic_season_changed):
+		TimeManager.season_changed.connect(_on_cosmetic_season_changed)
+
+
+func _on_cosmetic_season_changed(_season: int, _year: int) -> void:
+	update_cosmetics()
+
+
+func update_cosmetics() -> void:
+	var mode: String = "none"
+	if ProgressionManager != null:
+		mode = str(ProgressionManager.mouse_cosmetic_mode)
+	if mode == "none" and TimeManager != null and TimeManager.is_fall():
+		mode = "fall_leaf"
+	_cosmetic_mode = mode
+	if _cosmetic_overlay != null:
+		_cosmetic_overlay.visible = _world_visible and _cosmetic_mode != "none"
+		_cosmetic_overlay.queue_redraw()
+
+
+func _draw_cosmetics() -> void:
+	if _cosmetic_overlay == null or _cosmetic_mode == "none":
+		return
+	var bob_y: float = _bob_offset
+	if _cosmetic_mode == "hat" or _cosmetic_mode == "both":
+		# Cozy straw/mushroom cap hat.
+		_cosmetic_overlay.draw_rect(Rect2(Vector2(-8.0, -23.0 + bob_y), Vector2(16.0, 3.0)), Color(0.95, 0.80, 0.45, 0.96), true)
+		_cosmetic_overlay.draw_rect(Rect2(Vector2(-5.0, -27.0 + bob_y), Vector2(10.0, 4.0)), Color(0.84, 0.38, 0.30, 0.96), true)
+	elif _cosmetic_mode == "fall_leaf":
+		# Tiny autumn leaf hat during Fall!
+		_cosmetic_overlay.draw_circle(Vector2(0.0, -24.0 + bob_y), 4.0, Color(0.92, 0.48, 0.22, 0.95))
+		_cosmetic_overlay.draw_line(Vector2(0.0, -28.0 + bob_y), Vector2(2.0, -30.0 + bob_y), Color(0.42, 0.28, 0.16, 1.0), 1.5)
+	if _cosmetic_mode == "scarf" or _cosmetic_mode == "both":
+		# Cozy scarf accent around neck.
+		_cosmetic_overlay.draw_rect(Rect2(Vector2(-6.0, -10.0 + bob_y), Vector2(12.0, 3.0)), Color(0.86, 0.32, 0.32, 0.94), true)
+		_cosmetic_overlay.draw_rect(Rect2(Vector2(3.0, -8.0 + bob_y), Vector2(3.0, 5.0)), Color(0.76, 0.26, 0.26, 0.94), true)
 
 func _process(delta: float) -> void:
 	if carry_badge and _has_carried_items and _world_visible:
@@ -383,6 +433,8 @@ func update_bob(delta: float, is_moving: bool) -> void:
 			held_item_sprite.position.y = _base_item_pos_y + _bob_offset
 		if count_label:
 			count_label.position.y = _base_label_pos_y + _bob_offset
+	if _cosmetic_overlay != null and _cosmetic_overlay.visible:
+		_cosmetic_overlay.queue_redraw()
 
 func reset_bob() -> void:
 	_bob_timer = 0.0
@@ -411,3 +463,5 @@ func set_visible_in_world(visible_state: bool) -> void:
 		harvest_particles.visible = visible_state
 		if not visible_state:
 			harvest_particles.emitting = false
+	if _cosmetic_overlay != null:
+		_cosmetic_overlay.visible = visible_state and _cosmetic_mode != "none"

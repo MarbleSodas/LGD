@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3]
+
+[ext_resource type="Script" uid="uid://buyenlpcejuxh" path="res://scripts/resources/inventory_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/flower_barrel.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = "flower_barrel"
+display_name = "Flower Barrel"
+icon = ExtResource("2_icon")
+max_stack = 50
+description = "A small barrel overflowing with cheerful dandelions."
+category = "Decor"

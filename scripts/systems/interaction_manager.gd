@@ -70,9 +70,10 @@ func update(delta: float) -> void:
 	# 3. Auto-Harvest (Hold Key)
 	if Input.is_action_pressed("harvest") and not is_harvesting:
 		if hovered_object and _is_in_range(hovered_object):
-			# Only auto-harvest plants (not chests)
+			# Only auto-harvest plants (not chests); seedbeds auto-harvest only when ready.
 			if hovered_object.has_method("harvest"):
-				_interact_with(hovered_object)
+				if not (hovered_object is DandelionSeedbed) or hovered_object.is_harvest_ready():
+					_interact_with(hovered_object)
 
 func _draw() -> void:
 	if hovered_object:
@@ -120,12 +121,12 @@ func _update_hover() -> void:
 		queue_redraw()
 		return
 
-	# Priority 2: In-range mouse-hovered tile object (excluding CozyCottage, whose
-	# door and taskboard use proximity prompts instead of tile highlights).
+	# Priority 2: In-range mouse-hovered tile object (excluding buildings whose
+	# doors/counters use proximity prompts instead of tile highlights).
 	var tile_coords: Vector2i = tile_map.local_to_map(mouse_pos)
 	var tile_center: Vector2 = tile_map.map_to_local(tile_coords)
 	var tile_obj: Node2D = planting_system.get_object_at(tile_coords)
-	if tile_obj is CozyCottage:
+	if tile_obj is CozyCottage or tile_obj is BuceesStore:
 		tile_obj = null
 
 	if tile_obj and _is_in_range(tile_obj):
@@ -174,7 +175,7 @@ func _get_closest_proximity_hotspot() -> Node2D:
 
 	var interact_pos: Vector2 = interact_area.global_position
 	var best: Node2D = null
-	var best_dist: float = INTERACT_RANGE
+	var best_dist: float = _get_effective_interact_range()
 	for node in get_tree().get_nodes_in_group(CozyCottageHotspot.GROUP_PROXIMITY_HOTSPOTS):
 		if not (node is Node2D) or not is_instance_valid(node) or node.is_queued_for_deletion():
 			continue
@@ -198,7 +199,7 @@ func _get_entity_under_mouse(pos: Vector2) -> Node2D:
 	var results = space_state.intersect_point(query)
 	for result in results:
 		var collider = result.collider
-		if collider is CozyCottageHotspot:
+		if collider is CozyCottageHotspot or collider.is_in_group(CozyCottageHotspot.GROUP_PROXIMITY_HOTSPOTS):
 			continue
 		if collider.has_method("interact") and not collider.has_method("harvest"): # Distinguish from plants if needed
 			return collider
@@ -208,11 +209,19 @@ func _get_entity_under_mouse(pos: Vector2) -> Node2D:
 func is_in_range(target: Node2D) -> bool:
 	return _is_in_range(target)
 
+func _get_effective_interact_range() -> float:
+	var mult: float = (
+		ProgressionManager.get_pickup_radius_multiplier()
+		if ProgressionManager != null
+		else 1.0
+	)
+	return INTERACT_RANGE * mult
+
 func _is_in_range(target: Node2D) -> bool:
 	if not is_instance_valid(target) or not interact_area: return false
 
-	# Simple distance check based on InteractArea radius (approx 36 + buffer)
-	var max_dist: float = INTERACT_RANGE
+	# Simple distance check scaled by pickup radius multiplier
+	var max_dist: float = _get_effective_interact_range()
 
 	# Check distance to ANY occupied tile for multi-tile objects
 	if target.has_method("get_occupied_tiles"):
@@ -236,9 +245,30 @@ func _is_in_range(target: Node2D) -> bool:
 func _interact_with(target: Node2D) -> void:
 	if is_harvesting: return
 
-	# Case 1: Building / NPC (Immediate Interaction)
+	# Case 0: Dandelion Seedbed (fertilize when growing, harvest when ready)
+	if target is DandelionSeedbed:
+		var seedbed: DandelionSeedbed = target as DandelionSeedbed
+		if seedbed.is_harvest_ready():
+			_start_harvest(seedbed)
+		else:
+			var had_super: bool = seedbed.super_nectar_minutes_left > 0.0
+			var had_fert: bool = seedbed.fertilizer_minutes_left > 0.0
+			seedbed.interact()
+			if not had_super and seedbed.super_nectar_minutes_left > 0.0:
+				_spawn_text(seedbed.global_position, "Super Nectar Applied!")
+			elif not had_fert and seedbed.fertilizer_minutes_left > 0.0:
+				_spawn_text(seedbed.global_position, "Fertilized!")
+		return
+
+	# Case 1: Building / NPC / Pickup / Prop (Immediate Interaction)
 	if target.has_method("interact"):
-		if not (target is NPCBase):
+		var is_instant_entity: bool = (
+			target is NPCBase
+			or target is WorldPickup
+			or target is Dandeloon
+			or target is DecorProp
+		)
+		if not is_instant_entity:
 			current_interacting_building = target
 		target.interact()
 		return
@@ -290,13 +320,34 @@ func _complete_harvest() -> void:
 	var drops = target.harvest()
 	if drops.is_empty(): return
 
-	# Give Item
+	# Give Item(s)
 	if Inventory and Registries:
 		var item = Registries.get_item(drops.get("item_id", ""))
 		var amount = drops.get("amount", 1)
 		if item:
 			Inventory.add_item(item, amount)
 			_spawn_text(target.global_position, "+%d" % amount, item.icon)
+
+		var extra_items: Variant = drops.get("extra_items", [])
+		if extra_items is Array:
+			var extra_idx: int = 0
+			for extra_var in extra_items:
+				if not (extra_var is Dictionary):
+					continue
+				var extra_dict: Dictionary = extra_var
+				var extra_id: String = str(extra_dict.get("item_id", ""))
+				var extra_amt: int = int(extra_dict.get("amount", 0))
+				if extra_id.is_empty() or extra_amt <= 0:
+					continue
+				var extra_item: InventoryItem = Registries.get_item(extra_id)
+				if extra_item:
+					Inventory.add_item(extra_item, extra_amt)
+					extra_idx += 1
+					_spawn_text(
+						target.global_position + Vector2(0.0, -16.0 * float(extra_idx)),
+						"+%d" % extra_amt,
+						extra_item.icon
+					)
 
 	# Check if destroyed
 	if not is_instance_valid(target) or target.is_queued_for_deletion():
@@ -340,7 +391,12 @@ func on_building_closed(building: Node2D) -> void:
 
 func _draw_interaction_highlight() -> void:
 	if not is_instance_valid(hovered_object): return
-	if hovered_object is CozyCottage or hovered_object is CozyCottageHotspot:
+	if (
+		hovered_object is CozyCottage
+		or hovered_object is BuceesStore
+		or hovered_object is CozyCottageHotspot
+		or hovered_object.is_in_group(CozyCottageHotspot.GROUP_PROXIMITY_HOTSPOTS)
+	):
 		return
 
 	var in_range = _is_in_range(hovered_object)

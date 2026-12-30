@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/placeholders/geode_node_sprite.png" id="1_texture"]
+[ext_resource type="Script" path="res://scenes/entities/buildables/resources/geode_node.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_geode"]
+size = Vector2(54, 22)
+
+[node name="GeodeNode" type="Sprite2D"]
+texture = ExtResource("1_texture")
+offset = Vector2(0, -18)
+script = ExtResource("2_script")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_geode")

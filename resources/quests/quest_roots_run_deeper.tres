@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestResource" format=3]
+
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="Cond_1"]
+script = ExtResource("1_cond")
+condition_type = 1
+target_id = "quest_out_beyond_stream"
+
+[resource]
+script = ExtResource("2_quest")
+id = "quest_roots_run_deeper"
+sort_order = 90
+title = "Roots Run Deeper"
+description = "Tend 4 Dandelion Seedbeds and prepare Dandelion Fiber and Wish Fertilizer."
+required_items = {
+"dandelion_fiber": 3,
+"wish_fertilizer": 3
+}
+required_buildings = {
+"dandelion_seedbed": 4
+}
+npc_id = "glider"
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("Cond_1")])
+start_dialogue_id = "roots_deeper_start"
+reward_dialogue_id = "roots_deeper_complete"
+completion_flags = Array[String](["auto_fertilize_unlocked"])

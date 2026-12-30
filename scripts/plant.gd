@@ -95,12 +95,21 @@ func harvest() -> Dictionary:
 	if not is_harvest_ready() and not harvest_item_id.is_empty():
 		return {}
 
+	var amount: int = harvest_amount
+	if harvest_item_id == "dandelion_tuft" and ProgressionManager != null:
+		var mult: float = ProgressionManager.get_dandelion_yield_multiplier(false, 0, false, false, false)
+		amount = maxi(1, int(ceilf(float(amount) * mult)))
+	elif harvest_item_id == "acorn" and TimeManager != null and TimeManager.is_fall():
+		amount *= 2
+
 	var result: Dictionary = {
 		"item_id": harvest_item_id,
-		"amount": harvest_amount
+		"amount": amount
 	}
+	if harvest_item_id == "wood" and TimeManager != null and TimeManager.is_fall():
+		result["extra_items"] = [{"item_id": "acorn", "amount": 2}]
 
-	harvested.emit(harvest_item_id, harvest_amount)
+	harvested.emit(harvest_item_id, amount)
 
 	if regrows:
 		_apply_stage(0)

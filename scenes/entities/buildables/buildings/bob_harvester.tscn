@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/buildables/buildings/bob_harvester.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/bob_harvester_sprite.png" id="2_texture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bob"]
+size = Vector2(46, 26)
+
+[node name="BobHarvester" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+offset = Vector2(0, -28)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_bob")

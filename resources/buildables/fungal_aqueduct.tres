@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildableItem" format=3]
+
+[ext_resource type="Script" uid="uid://et1spe8kco4n" path="res://scripts/resources/buildable_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/fungal_aqueduct_sprite.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/entities/buildables/buildings/fungal_aqueduct.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_script")
+id = "fungal_aqueduct"
+buildable_type = 1
+display_name = "Fungal Aqueduct"
+icon = ExtResource("2_icon")
+scene = ExtResource("3_scene")
+preview_texture = ExtResource("2_icon")
+placement_offset = Vector2(0, 14)
+build_costs = {
+"dandelion_fiber": 2
+}
+is_subsurface = true

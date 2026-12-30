@@ -17,6 +17,13 @@
 [ext_resource type="PackedScene" path="res://ui/components/herbarium_panel.tscn" id="16_herbarium_panel"]
 [ext_resource type="PackedScene" path="res://ui/components/clock_hud.tscn" id="17_clock_hud"]
 [ext_resource type="PackedScene" path="res://ui/bucees_store_menu.tscn" id="18_bucees_store_menu"]
+[ext_resource type="PackedScene" path="res://ui/components/tinkerer_workshop_panel.tscn" id="19_tinkerer_workshop"]
+[ext_resource type="PackedScene" path="res://ui/components/stuart_storage_panel.tscn" id="20_stuart_storage"]
+[ext_resource type="PackedScene" path="res://ui/components/protection_battler_panel.tscn" id="21_protection_battler"]
+[ext_resource type="PackedScene" path="res://ui/components/companion_chess_panel.tscn" id="22_companion_chess"]
+[ext_resource type="PackedScene" path="res://ui/components/dandeloon_ending_panel.tscn" id="23_dandeloon_ending"]
+[ext_resource type="PackedScene" path="res://ui/components/world_map_panel.tscn" id="24_world_map"]
+[ext_resource type="PackedScene" path="res://ui/components/waymark_hud.tscn" id="25_waymark_hud"]
 
 [node name="UI" type="CanvasLayer" unique_id=2083994405 groups=["ui_layer"]]
 script = ExtResource("1_game_ui")
@@ -91,6 +98,8 @@ slot_index = 9
 
 [node name="ClockHUD" parent="." unique_id=1928375350 instance=ExtResource("17_clock_hud")]
 
+[node name="WaymarkHUD" parent="." instance=ExtResource("25_waymark_hud")]
+
 [node name="BuildMenu" parent="." unique_id=2036580674 instance=ExtResource("4_build_menu")]
 
 [node name="BulkCostPanel" parent="." unique_id=1697470907 instance=ExtResource("7_bulk_cost")]
@@ -122,6 +131,23 @@ visible = false
 visible = false
 
 [node name="HerbariumPanel" parent="." unique_id=1928375199 instance=ExtResource("16_herbarium_panel")]
+
+[node name="TinkererWorkshopPanel" parent="." instance=ExtResource("19_tinkerer_workshop")]
+visible = false
+
+[node name="StuartStoragePanel" parent="." instance=ExtResource("20_stuart_storage")]
+visible = false
+
+[node name="ProtectionBattlerPanel" parent="." instance=ExtResource("21_protection_battler")]
+visible = false
+
+[node name="CompanionChessPanel" parent="." instance=ExtResource("22_companion_chess")]
+visible = false
+
+[node name="DandeloonEndingPanel" parent="." instance=ExtResource("23_dandeloon_ending")]
+visible = false
+
+[node name="WorldMapPanel" parent="." instance=ExtResource("24_world_map")]
 
 [node name="IntroFadeOverlay" type="ColorRect" parent="." unique_id=1505207549]
 visible = false

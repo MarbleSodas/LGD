@@ -11,3 +11,4 @@ icon = ExtResource("2_icon")
 max_stack = 800
 description = "A soft tuft from a dandelion."
 category = "Material"
+is_agricultural = true

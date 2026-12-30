@@ -1,0 +1,453 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/cottage_basement.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npcs/tinkerer.tscn" id="2_tinkerer"]
+[ext_resource type="PackedScene" uid="uid://b8x72j6q5c2k" path="res://ui/components/interact_prompt.tscn" id="3_prompt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(640, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
+size = Vector2(640, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_side"]
+size = Vector2(20, 416)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_workbench_col"]
+size = Vector2(180, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_workbench_area"]
+size = Vector2(204, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_area"]
+size = Vector2(110, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate_col"]
+size = Vector2(56, 36)
+
+[node name="CottageBasement" type="Node2D"]
+visible = false
+script = ExtResource("1_script")
+
+[node name="DarkBackdrop" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -1000.0
+offset_top = -700.0
+offset_right = 1000.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.145098, 0.113725, 0.0980392, 1)
+
+[node name="RoomVisuals" type="Node2D" parent="."]
+z_index = -5
+
+[node name="OuterFrame" type="ColorRect" parent="RoomVisuals"]
+offset_left = -320.0
+offset_top = -208.0
+offset_right = 320.0
+offset_bottom = 208.0
+mouse_filter = 2
+color = Color(0.262745, 0.184314, 0.141176, 1)
+
+[node name="StoneFloor" type="ColorRect" parent="RoomVisuals"]
+offset_left = -300.0
+offset_top = -84.0
+offset_right = 300.0
+offset_bottom = 188.0
+mouse_filter = 2
+color = Color(0.415686, 0.360784, 0.313725, 1)
+
+[node name="FloorSlabA" type="ColorRect" parent="RoomVisuals"]
+offset_left = -284.0
+offset_top = -68.0
+offset_right = -170.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.462745, 0.403922, 0.352941, 1)
+
+[node name="FloorSlabB" type="ColorRect" parent="RoomVisuals"]
+offset_left = -156.0
+offset_top = -54.0
+offset_right = -12.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.443137, 0.388235, 0.337255, 1)
+
+[node name="FloorSlabC" type="ColorRect" parent="RoomVisuals"]
+offset_left = 10.0
+offset_top = -66.0
+offset_right = 188.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.466667, 0.407843, 0.352941, 1)
+
+[node name="FloorSlabD" type="ColorRect" parent="RoomVisuals"]
+offset_left = 202.0
+offset_top = -42.0
+offset_right = 286.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(0.447059, 0.392157, 0.341176, 1)
+
+[node name="FloorSlabE" type="ColorRect" parent="RoomVisuals"]
+offset_left = -270.0
+offset_top = 48.0
+offset_right = -112.0
+offset_bottom = 148.0
+mouse_filter = 2
+color = Color(0.454902, 0.396078, 0.345098, 1)
+
+[node name="FloorSlabF" type="ColorRect" parent="RoomVisuals"]
+offset_left = 96.0
+offset_top = 56.0
+offset_right = 272.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.454902, 0.396078, 0.345098, 1)
+
+[node name="WoodWallBack" type="ColorRect" parent="RoomVisuals"]
+offset_left = -300.0
+offset_top = -196.0
+offset_right = 300.0
+offset_bottom = -84.0
+mouse_filter = 2
+color = Color(0.407843, 0.282353, 0.203922, 1)
+
+[node name="WallTrimTop" type="ColorRect" parent="RoomVisuals"]
+offset_left = -300.0
+offset_top = -196.0
+offset_right = 300.0
+offset_bottom = -182.0
+mouse_filter = 2
+color = Color(0.282353, 0.192157, 0.137255, 1)
+
+[node name="WallTrimBottom" type="ColorRect" parent="RoomVisuals"]
+offset_left = -300.0
+offset_top = -96.0
+offset_right = 300.0
+offset_bottom = -82.0
+mouse_filter = 2
+color = Color(0.282353, 0.192157, 0.137255, 1)
+
+[node name="WallBeam1" type="ColorRect" parent="RoomVisuals"]
+offset_left = -220.0
+offset_top = -196.0
+offset_right = -204.0
+offset_bottom = -84.0
+mouse_filter = 2
+color = Color(0.313725, 0.215686, 0.156863, 1)
+
+[node name="WallBeam2" type="ColorRect" parent="RoomVisuals"]
+offset_left = -8.0
+offset_top = -196.0
+offset_right = 8.0
+offset_bottom = -84.0
+mouse_filter = 2
+color = Color(0.313725, 0.215686, 0.156863, 1)
+
+[node name="WallBeam3" type="ColorRect" parent="RoomVisuals"]
+offset_left = 204.0
+offset_top = -196.0
+offset_right = 220.0
+offset_bottom = -84.0
+mouse_filter = 2
+color = Color(0.313725, 0.215686, 0.156863, 1)
+
+[node name="BlueprintBoard" type="ColorRect" parent="RoomVisuals"]
+offset_left = -150.0
+offset_top = -174.0
+offset_right = -44.0
+offset_bottom = -114.0
+mouse_filter = 2
+color = Color(0.239216, 0.352941, 0.454902, 1)
+
+[node name="BlueprintSketch1" type="ColorRect" parent="RoomVisuals"]
+offset_left = -140.0
+offset_top = -164.0
+offset_right = -82.0
+offset_bottom = -158.0
+mouse_filter = 2
+color = Color(0.878431, 0.933333, 0.976471, 0.8)
+
+[node name="BlueprintSketch2" type="ColorRect" parent="RoomVisuals"]
+offset_left = -132.0
+offset_top = -148.0
+offset_right = -62.0
+offset_bottom = -144.0
+mouse_filter = 2
+color = Color(0.878431, 0.933333, 0.976471, 0.65)
+
+[node name="BlueprintSketch3" type="ColorRect" parent="RoomVisuals"]
+offset_left = -140.0
+offset_top = -136.0
+offset_right = -98.0
+offset_bottom = -124.0
+mouse_filter = 2
+color = Color(0.956863, 0.854902, 0.568627, 0.7)
+
+[node name="ShelfRight" type="ColorRect" parent="RoomVisuals"]
+offset_left = 48.0
+offset_top = -158.0
+offset_right = 178.0
+offset_bottom = -148.0
+mouse_filter = 2
+color = Color(0.564706, 0.396078, 0.258824, 1)
+
+[node name="JarGold" type="ColorRect" parent="RoomVisuals"]
+offset_left = 64.0
+offset_top = -174.0
+offset_right = 78.0
+offset_bottom = -158.0
+mouse_filter = 2
+color = Color(0.92549, 0.764706, 0.341176, 1)
+
+[node name="JarTeal" type="ColorRect" parent="RoomVisuals"]
+offset_left = 90.0
+offset_top = -172.0
+offset_right = 104.0
+offset_bottom = -158.0
+mouse_filter = 2
+color = Color(0.427451, 0.690196, 0.643137, 1)
+
+[node name="JarAmber" type="ColorRect" parent="RoomVisuals"]
+offset_left = 116.0
+offset_top = -176.0
+offset_right = 132.0
+offset_bottom = -158.0
+mouse_filter = 2
+color = Color(0.870588, 0.545098, 0.278431, 1)
+
+[node name="RugBorder" type="ColorRect" parent="RoomVisuals"]
+offset_left = -132.0
+offset_top = -2.0
+offset_right = 132.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.52549, 0.282353, 0.223529, 1)
+
+[node name="RugCenter" type="ColorRect" parent="RoomVisuals"]
+offset_left = -120.0
+offset_top = 8.0
+offset_right = 120.0
+offset_bottom = 86.0
+mouse_filter = 2
+color = Color(0.686275, 0.423529, 0.298039, 1)
+
+[node name="StairsFrame" type="ColorRect" parent="RoomVisuals"]
+offset_left = -52.0
+offset_top = 126.0
+offset_right = 52.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(0.239216, 0.168627, 0.12549, 1)
+
+[node name="Step1" type="ColorRect" parent="RoomVisuals"]
+offset_left = -46.0
+offset_top = 128.0
+offset_right = 46.0
+offset_bottom = 138.0
+mouse_filter = 2
+color = Color(0.568627, 0.407843, 0.270588, 1)
+
+[node name="Step2" type="ColorRect" parent="RoomVisuals"]
+offset_left = -46.0
+offset_top = 140.0
+offset_right = 46.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.619608, 0.45098, 0.301961, 1)
+
+[node name="Step3" type="ColorRect" parent="RoomVisuals"]
+offset_left = -46.0
+offset_top = 152.0
+offset_right = 46.0
+offset_bottom = 162.0
+mouse_filter = 2
+color = Color(0.666667, 0.494118, 0.333333, 1)
+
+[node name="Step4" type="ColorRect" parent="RoomVisuals"]
+offset_left = -46.0
+offset_top = 164.0
+offset_right = 46.0
+offset_bottom = 174.0
+mouse_filter = 2
+color = Color(0.713725, 0.537255, 0.368627, 1)
+
+[node name="Step5" type="ColorRect" parent="RoomVisuals"]
+offset_left = -46.0
+offset_top = 176.0
+offset_right = 46.0
+offset_bottom = 186.0
+mouse_filter = 2
+color = Color(0.760784, 0.584314, 0.407843, 1)
+
+[node name="Step6" type="ColorRect" parent="RoomVisuals"]
+offset_left = -46.0
+offset_top = 188.0
+offset_right = 46.0
+offset_bottom = 198.0
+mouse_filter = 2
+color = Color(0.847059, 0.690196, 0.490196, 1)
+
+[node name="LanternLeftWall" type="ColorRect" parent="RoomVisuals"]
+offset_left = -256.0
+offset_top = -148.0
+offset_right = -240.0
+offset_bottom = -124.0
+mouse_filter = 2
+color = Color(0.996078, 0.827451, 0.415686, 1)
+
+[node name="LanternRightWall" type="ColorRect" parent="RoomVisuals"]
+offset_left = 240.0
+offset_top = -148.0
+offset_right = 256.0
+offset_bottom = -124.0
+mouse_filter = 2
+color = Color(0.996078, 0.827451, 0.415686, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -144)
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 198)
+shape = SubResource("RectangleShape2D_wall_bottom")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-310, 0)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(310, 0)
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="WorkbenchCollision" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-10, -48)
+shape = SubResource("RectangleShape2D_workbench_col")
+
+[node name="PartsCrateCollision" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-232, -46)
+shape = SubResource("RectangleShape2D_crate_col")
+
+[node name="ExitInteractArea" type="Area2D" parent="."]
+position = Vector2(0, 162)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitInteractArea"]
+shape = SubResource("RectangleShape2D_exit_area")
+
+[node name="InteractPrompt" parent="ExitInteractArea" instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -36.0
+offset_bottom = -36.0
+
+[node name="YSortRoot" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="WorkbenchInteractArea" type="Area2D" parent="YSortRoot"]
+position = Vector2(-10, -42)
+collision_layer = 2
+collision_mask = 0
+
+[node name="WorkbenchVisual" type="Node2D" parent="YSortRoot/WorkbenchInteractArea"]
+
+[node name="TableLegsLeft" type="ColorRect" parent="YSortRoot/WorkbenchInteractArea/WorkbenchVisual"]
+offset_left = -84.0
+offset_top = -8.0
+offset_right = -70.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.321569, 0.219608, 0.14902, 1)
+
+[node name="TableLegsRight" type="ColorRect" parent="YSortRoot/WorkbenchInteractArea/WorkbenchVisual"]
+offset_left = 70.0
+offset_top = -8.0
+offset_right = 84.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.321569, 0.219608, 0.14902, 1)
+
+[node name="TableTop" type="ColorRect" parent="YSortRoot/WorkbenchInteractArea/WorkbenchVisual"]
+offset_left = -90.0
+offset_top = -32.0
+offset_right = 90.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.654902, 0.454902, 0.290196, 1)
+
+[node name="TableEdge" type="ColorRect" parent="YSortRoot/WorkbenchInteractArea/WorkbenchVisual"]
+offset_left = -90.0
+offset_top = 0.0
+offset_right = 90.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.494118, 0.333333, 0.207843, 1)
+
+[node name="PaperPlan" type="ColorRect" parent="YSortRoot/WorkbenchInteractArea/WorkbenchVisual"]
+offset_left = -64.0
+offset_top = -26.0
+offset_right = -8.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0.976471, 0.941176, 0.858824, 1)
+
+[node name="DeskLantern" type="ColorRect" parent="YSortRoot/WorkbenchInteractArea/WorkbenchVisual"]
+offset_left = 54.0
+offset_top = -42.0
+offset_right = 70.0
+offset_bottom = -18.0
+mouse_filter = 2
+color = Color(1, 0.858824, 0.458824, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/WorkbenchInteractArea"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_workbench_area")
+
+[node name="InteractPrompt" parent="YSortRoot/WorkbenchInteractArea" instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -62.0
+offset_bottom = -62.0
+
+[node name="PartsCrate" type="Node2D" parent="YSortRoot"]
+position = Vector2(-232, -40)
+
+[node name="CrateBody" type="ColorRect" parent="YSortRoot/PartsCrate"]
+offset_left = -28.0
+offset_top = -26.0
+offset_right = 28.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.576471, 0.403922, 0.266667, 1)
+
+[node name="CrateBand" type="ColorRect" parent="YSortRoot/PartsCrate"]
+offset_left = -28.0
+offset_top = -12.0
+offset_right = 28.0
+offset_bottom = -6.0
+mouse_filter = 2
+color = Color(0.364706, 0.258824, 0.184314, 1)
+
+[node name="Tinkerer" parent="YSortRoot" instance=ExtResource("2_tinkerer")]
+position = Vector2(138, 12)
+
+[node name="LightingLayer" type="Node2D" parent="."]
+z_index = 15
+
+[node name="LanternGlowLeft" type="ColorRect" parent="LightingLayer"]
+offset_left = -308.0
+offset_top = -196.0
+offset_right = -140.0
+offset_bottom = -42.0
+mouse_filter = 2
+color = Color(1, 0.780392, 0.352941, 0.14)
+
+[node name="LanternGlowRight" type="ColorRect" parent="LightingLayer"]
+offset_left = 140.0
+offset_top = -196.0
+offset_right = 308.0
+offset_bottom = -42.0
+mouse_filter = 2
+color = Color(1, 0.780392, 0.352941, 0.13)

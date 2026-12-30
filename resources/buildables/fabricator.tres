@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BuildableItem" format=3]
+
+[ext_resource type="Script" uid="uid://et1spe8kco4n" path="res://scripts/resources/buildable_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/fabricator_sprite.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/entities/buildables/buildings/fabricator_building.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_script")
+id = "fabricator"
+buildable_type = 1
+display_name = "Fabricator"
+icon = ExtResource("2_icon")
+scene = ExtResource("3_scene")
+preview_texture = ExtResource("2_icon")
+placement_offset = Vector2(0, 14)
+footprint_size = Vector2i(3, 2)
+build_costs = {
+"acorn": 20,
+"dandelion_tuft": 600,
+"stone": 20,
+"wood": 100
+}

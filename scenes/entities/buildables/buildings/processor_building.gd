@@ -9,8 +9,13 @@ extends BuildingBase
 
 signal selected_recipe_changed(recipe: ProcessorRecipe)
 
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var layers: Node2D = $Layers
+const RECIPES_DIR: String = "res://resources/recipes/"
+
+@onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer") as AnimationPlayer
+@onready var layers: Node2D = get_node_or_null("Layers") as Node2D
+
+## Crafting station identifier ("processor" or "fabricator").
+@export var station_type: String = "processor"
 
 # --- State ---
 enum State { IDLE, PROCESSING, WAITING_OUTPUT }
@@ -64,7 +69,7 @@ func _setup_timer() -> void:
 
 func _process(_delta: float) -> void:
 	# Keep animation looping only while actively processing
-	if current_state == State.PROCESSING:
+	if current_state == State.PROCESSING and animation_player != null:
 		if not animation_player.is_playing() or animation_player.current_animation != "Processing_Animation":
 			play_process_animation()
 
@@ -108,18 +113,123 @@ func get_wanted_item_id() -> String:
 # --- Recipe Logic ---
 
 func _load_recipes() -> void:
-	# TODO: Dynamic loading. For now, we expect them to be exported or hardcoded.
-	if recipes.is_empty():
-		# Fallback: Try to load wood_to_acorn if not set
+	var loaded_paths: Dictionary = {}
+	for existing in recipes:
+		if existing != null and not existing.resource_path.is_empty():
+			loaded_paths[existing.resource_path] = true
+
+	var dir: DirAccess = DirAccess.open(RECIPES_DIR)
+	if dir != null:
+		var candidate_paths: Array[String] = []
+		dir.list_dir_begin()
+		var file_name: String = dir.get_next()
+		while not file_name.is_empty():
+			if not dir.current_is_dir() and (file_name.ends_with(".tres") or file_name.ends_with(".remap")):
+				var clean_name: String = file_name.replace(".remap", "")
+				candidate_paths.append(RECIPES_DIR + clean_name)
+			file_name = dir.get_next()
+		dir.list_dir_end()
+		candidate_paths.sort()
+
+		for load_path in candidate_paths:
+			if loaded_paths.has(load_path):
+				continue
+			var recipe: ProcessorRecipe = load(load_path) as ProcessorRecipe
+			if recipe == null:
+				continue
+			var recipe_station: String = recipe.station if not recipe.station.is_empty() else "processor"
+			if recipe_station == station_type:
+				recipes.append(recipe)
+				loaded_paths[load_path] = true
+	elif recipes.is_empty() and station_type == "processor":
 		if ResourceLoader.exists("res://resources/recipes/wood_to_acorn.tres"):
 			recipes.append(load("res://resources/recipes/wood_to_acorn.tres"))
+
+func is_recipe_unlocked(recipe: ProcessorRecipe) -> bool:
+	if recipe == null:
+		return false
+	if not recipe.required_field_note.is_empty():
+		return ProgressionManager != null and ProgressionManager.collected_field_notes.has(recipe.required_field_note)
+	if recipe.is_locked:
+		return Registries != null and Registries.is_recipe_unlocked(recipe.resource_path)
+	return true
+
+func _get_available_item_count(item_id: String) -> int:
+	if item_id.is_empty():
+		return 0
+	if ProgressionManager != null and ProgressionManager.is_stuart_available():
+		return ProgressionManager.get_combined_item_count(item_id)
+	if Inventory != null:
+		return Inventory.count_item(item_id)
+	return 0
+
+func _consume_available_item(item_id: String, count: int) -> bool:
+	if count <= 0:
+		return true
+	if ProgressionManager != null and ProgressionManager.is_stuart_available():
+		return ProgressionManager.consume_combined_item(item_id, count)
+	if Inventory != null:
+		return Inventory.consume_item(item_id, count)
+	return false
+
+func _has_extra_inputs(recipe: ProcessorRecipe) -> bool:
+	if recipe == null or recipe.extra_inputs.is_empty():
+		return true
+	for item_id_variant in recipe.extra_inputs:
+		var item_id: String = str(item_id_variant)
+		var needed: int = int(recipe.extra_inputs[item_id_variant])
+		if needed > 0 and _get_available_item_count(item_id) < needed:
+			return false
+	return true
+
+func _consume_extra_inputs(recipe: ProcessorRecipe) -> bool:
+	if recipe == null or recipe.extra_inputs.is_empty():
+		return true
+	if not _has_extra_inputs(recipe):
+		return false
+	for item_id_variant in recipe.extra_inputs:
+		var item_id: String = str(item_id_variant)
+		var needed: int = int(recipe.extra_inputs[item_id_variant])
+		if needed > 0 and not _consume_available_item(item_id, needed):
+			return false
+	return true
+
+## Pulls required main input items for the selected recipe from STUART/Inventory into the input slot.
+func try_fill_input_from_storage() -> bool:
+	if selected_recipe == null or selected_recipe.input_item == null:
+		return false
+	if not is_recipe_unlocked(selected_recipe):
+		return false
+	var target_item: InventoryItem = selected_recipe.input_item
+	var current_slot: Variant = input_inventory.get_slot(0)
+	if current_slot != null and current_slot.item != target_item:
+		return false
+	var currently_held: int = int(current_slot.count) if current_slot != null else 0
+	var needed: int = selected_recipe.input_count - currently_held
+	if needed <= 0:
+		return true
+	var available: int = _get_available_item_count(target_item.id)
+	var space: int = input_inventory.get_acceptable_count(target_item, needed)
+	var take: int = mini(needed, mini(available, space))
+	if take <= 0:
+		return false
+	if not _consume_available_item(target_item.id, take):
+		return false
+	input_inventory.add_item_quantity(target_item, take)
+	return true
+
+func _get_effective_duration(recipe: ProcessorRecipe) -> float:
+	var speed_mult: float = 1.0
+	if ProgressionManager != null:
+		speed_mult = maxf(0.1, ProgressionManager.get_processor_speed_multiplier())
+	return maxf(0.1, recipe.processing_time / speed_mult)
 
 func _check_recipe() -> void:
 	if current_state != State.IDLE:
 		return
 
 	# Must have a selected recipe to process
-	if selected_recipe == null:
+	if selected_recipe == null or not is_recipe_unlocked(selected_recipe):
 		return
 
 	# 1. Check Input
@@ -130,14 +240,14 @@ func _check_recipe() -> void:
 	var item = input_slot.item
 	var count = input_slot.count
 
-	# 2. Check if input matches selected recipe and output has room
+	# 2. Check if input matches selected recipe, extra inputs exist, and output has room
 	if item == selected_recipe.input_item and count >= selected_recipe.input_count:
-		if _can_output(selected_recipe):
+		if _has_extra_inputs(selected_recipe) and _can_output(selected_recipe):
 			_start_processing(selected_recipe)
 
 func _find_recipe_for(item: InventoryItem, count: int) -> ProcessorRecipe:
 	for r in recipes:
-		if r.input_item == item and count >= r.input_count:
+		if r.input_item == item and count >= r.input_count and is_recipe_unlocked(r):
 			return r
 	return null
 
@@ -149,14 +259,14 @@ func _can_output(recipe: ProcessorRecipe) -> bool:
 	if slot.item != recipe.output_item:
 		return false # Wrong item
 
-	if slot.count + recipe.output_count > slot.item.max_stack:
+	if slot.count + recipe.output_count > output_inventory.get_max_stack_for(slot.item):
 		return false # Full
 
 	return true
 
 func _start_processing(recipe: ProcessorRecipe) -> void:
 	current_recipe = recipe
-	process_duration = recipe.processing_time
+	process_duration = _get_effective_duration(recipe)
 	current_state = State.PROCESSING
 
 	# Start timer (input stays in slot - we consume on completion)
@@ -174,10 +284,13 @@ func _try_complete_processing() -> void:
 		_reset_to_idle()
 		return
 
-	# 1. Verify input still exists (player might have removed it)
+	# 1. Verify input and extra inputs still exist (player might have removed them)
 	var input_slot = input_inventory.get_slot(0)
 	if input_slot == null or input_slot.item != current_recipe.input_item or input_slot.count < current_recipe.input_count:
 		# Input was removed - cancel gracefully
+		_reset_to_idle()
+		return
+	if not _has_extra_inputs(current_recipe):
 		_reset_to_idle()
 		return
 
@@ -185,14 +298,16 @@ func _try_complete_processing() -> void:
 	if not _can_output(current_recipe):
 		current_state = State.WAITING_OUTPUT
 		# Stop the processing animation while waiting for output space
-		animation_player.play("RESET")
+		if animation_player != null and animation_player.has_animation("RESET"):
+			animation_player.play("RESET")
 		return
 
-	# 3. Success! Consume input and produce output
+	# 3. Success! Consume inputs and produce output
 	var recipe = current_recipe
 	_is_updating_inventory = true
 	_reset_to_idle()
 	input_inventory.remove_item(0, recipe.input_count)
+	_consume_extra_inputs(recipe)
 	output_inventory.add_item(recipe.output_item, recipe.output_count)
 	_is_updating_inventory = false
 
@@ -202,8 +317,10 @@ func _try_complete_processing() -> void:
 func _reset_to_idle() -> void:
 	current_state = State.IDLE
 	current_recipe = null
-	process_timer.stop()
-	animation_player.play("RESET")
+	if process_timer != null:
+		process_timer.stop()
+	if animation_player != null and animation_player.has_animation("RESET"):
+		animation_player.play("RESET")
 
 ## Aggregates stored input and output items for safe refund on deletion.
 func get_refund_items() -> Dictionary:
@@ -250,7 +367,7 @@ func _is_current_recipe_valid() -> bool:
 # --- Visuals ---
 
 func play_process_animation() -> void:
-	if animation_player.has_animation("Processing_Animation"):
+	if animation_player != null and animation_player.has_animation("Processing_Animation"):
 		animation_player.play("Processing_Animation")
 
 func get_save_data() -> Dictionary:
@@ -293,7 +410,7 @@ func load_save_data(data: Dictionary) -> void:
 	if recipe_id != "":
 		current_recipe = _get_recipe_by_id(recipe_id)
 		if current_recipe:
-			process_duration = current_recipe.processing_time
+			process_duration = _get_effective_duration(current_recipe)
 
 	# Resume processing if we were mid-process
 	if current_state == State.PROCESSING and current_recipe:
@@ -303,7 +420,8 @@ func load_save_data(data: Dictionary) -> void:
 		process_timer.start(time_left)
 		play_process_animation()
 	elif current_state == State.WAITING_OUTPUT:
-		animation_player.play("RESET")
+		if animation_player != null and animation_player.has_animation("RESET"):
+			animation_player.play("RESET")
 		# Try completing in case output is now available
 		call_deferred("_try_complete_processing")
 

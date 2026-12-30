@@ -1,7 +1,7 @@
 class_name BuildableItem
 extends Resource
 
-enum BuildableType { PLANT, BUILDING }
+enum BuildableType { PLANT, BUILDING, DECOR }
 
 ## Unique identifier for the item (e.g., "dandelion")
 @export var id: String = ""
@@ -46,6 +46,12 @@ enum BuildableType { PLANT, BUILDING }
 
 ## Maximum number of instances allowed in the world (0 = unlimited)
 @export var max_count: int = 0
+
+## If true, placement requires adjacency to a water tile (e.g., Water Pump)
+@export var requires_water_adjacent: bool = false
+
+## If true, object sits underground (e.g., Fungal Aqueduct)
+@export var is_subsurface: bool = false
 
 
 ## Standard footprint centering: center tile is at (floor(w/2), floor(h/2)).

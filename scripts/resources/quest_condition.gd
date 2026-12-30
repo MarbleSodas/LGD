@@ -5,7 +5,9 @@ enum ConditionType {
 	HAS_ITEM,
 	QUEST_COMPLETED,
 	DIALOGUE_SEEN,
-	HAS_FLAG
+	HAS_FLAG,
+	DAY_AT_LEAST,
+	BUILDING_COUNT
 }
 
 @export var condition_type: ConditionType
@@ -22,4 +24,8 @@ func is_met() -> bool:
 			return DialogueManager.has_shown(target_id)
 		ConditionType.HAS_FLAG:
 			return GameState.get_flag(target_id)
+		ConditionType.DAY_AT_LEAST:
+			return TimeManager != null and TimeManager.current_day >= required_count
+		ConditionType.BUILDING_COUNT:
+			return QuestManager != null and QuestManager.get_building_progress(target_id) >= required_count
 	return false

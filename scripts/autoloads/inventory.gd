@@ -21,7 +21,7 @@ signal slots_expanded(new_max: int)
 signal held_item_changed(item: InventoryItem, count: int)
 
 const DEFAULT_SLOTS: int = 20
-const CATEGORY_ORDER: Array[String] = ["Material", "Tool", "Consumable", "Misc"]
+const CATEGORY_ORDER: Array[String] = ["Material", "Tool", "Consumable", "Decor", "Augment", "Misc"]
 
 ## Array of slot data: each element is {item: InventoryItem, count: int} or null
 var _slots: Array = []
@@ -636,6 +636,16 @@ func count_item(item_id: String) -> int:
 		if slot_data != null and slot_data.item.id == item_id:
 			total += slot_data.count
 	return total
+
+
+## Returns a map of item_id -> total count across all inventory slots.
+func get_item_count_map() -> Dictionary:
+	var counts: Dictionary = {}
+	for slot_data in _slots:
+		if slot_data != null and slot_data.item != null and int(slot_data.count) > 0:
+			var item_id: String = slot_data.item.id
+			counts[item_id] = int(counts.get(item_id, 0)) + int(slot_data.count)
+	return counts
 
 ## Remove a quantity of an item by ID across all slots.
 ## Returns true if successful.

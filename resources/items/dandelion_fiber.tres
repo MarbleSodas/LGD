@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3]
+
+[ext_resource type="Script" uid="uid://buyenlpcejuxh" path="res://scripts/resources/inventory_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/dandelion_fiber.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = "dandelion_fiber"
+display_name = "Dandelion Fiber"
+icon = ExtResource("2_icon")
+max_stack = 400
+description = "Braided threads spun from Dandelion Tufts."
+category = "Material"
+is_agricultural = true

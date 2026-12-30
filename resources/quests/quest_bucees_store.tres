@@ -26,4 +26,5 @@ npc_id = "bucee"
 unlock_conditions = Array[ExtResource("1_cond")]([SubResource("QuestCondition_processor_complete"), SubResource("QuestCondition_bucee_arrived")])
 start_dialogue_id = "bucee_store_start"
 reward_dialogue_id = "bucee_store_complete"
+start_unlock_buildables = Array[String](["bucees_store"])
 completion_flags = Array[String](["bucees_store_built"])

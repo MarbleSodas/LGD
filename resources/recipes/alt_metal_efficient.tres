@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ProcessorRecipe" format=3]
+
+[ext_resource type="Script" uid="uid://dp6vwcc0nqfdf" path="res://scripts/resources/processor_recipe.gd" id="1_script"]
+[ext_resource type="Resource" path="res://resources/items/scrap_ore.tres" id="2_input"]
+[ext_resource type="Resource" path="res://resources/items/metal_parts.tres" id="3_output"]
+
+[resource]
+script = ExtResource("1_script")
+recipe_id = "alt_metal_efficient"
+station = "processor"
+input_item = ExtResource("2_input")
+input_count = 1
+output_item = ExtResource("3_output")
+output_count = 1
+processing_time = 8.0
+extra_inputs = {
+"wood": 1
+}
+is_locked = true
+required_field_note = "note_proc_metal_efficient"

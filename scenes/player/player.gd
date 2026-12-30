@@ -31,8 +31,14 @@ func _physics_process(_delta: float) -> void:
 	# Normalize for consistent diagonal speed
 	var direction := input_dir.normalized()
 
-	# Determine speed (shift to run)
-	var speed := run_speed if Input.is_action_pressed("sprint") else walk_speed
+	# Determine speed (shift to run), scaled by ProgressionManager augments/buffs
+	var base_speed: float = run_speed if Input.is_action_pressed("sprint") else walk_speed
+	var speed_mult: float = (
+		ProgressionManager.get_player_speed_multiplier()
+		if ProgressionManager != null
+		else 1.0
+	)
+	var speed: float = base_speed * speed_mult
 
 	# Apply velocity
 	velocity = direction * speed
@@ -61,6 +67,21 @@ func _update_animation(direction: Vector2) -> void:
 
 func get_interact_area() -> Area2D:
 	return $InteractArea
+
+
+func get_effective_pickup_radius() -> float:
+	var base_radius: float = 64.0
+	var area: Area2D = get_node_or_null("InteractArea") as Area2D
+	if area != null:
+		var shape_node: CollisionShape2D = area.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if shape_node != null and shape_node.shape is CircleShape2D:
+			base_radius = (shape_node.shape as CircleShape2D).radius
+	var mult: float = (
+		ProgressionManager.get_pickup_radius_multiplier()
+		if ProgressionManager != null
+		else 1.0
+	)
+	return base_radius * mult
 
 func lock_movement() -> void:
 	movement_enabled = false

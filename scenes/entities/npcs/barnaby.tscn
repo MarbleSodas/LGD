@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dnknegv62q817" path="res://scenes/entities/npcs/npc_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scenes/entities/npcs/barnaby.gd" id="2_script"]
+[ext_resource type="Resource" path="res://resources/dialogues/barnaby_intro.tres" id="3_intro"]
+[ext_resource type="Resource" path="res://resources/dialogues/barnaby_complete.tres" id="4_greeting"]
+[ext_resource type="Resource" path="res://resources/quests/quest_mouse_union.tres" id="5_quest"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_barnaby"]
+radius = 9.0
+height = 22.0
+
+[node name="Barnaby" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+move_speed = 44.0
+wander_radius = 96.0
+intro_dialogue = ExtResource("3_intro")
+greeting_dialogue = ExtResource("4_greeting")
+quest_chain = Array[Resource]([ExtResource("5_quest")])
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -10)
+shape = SubResource("CapsuleShape2D_barnaby")
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(0, -24)
+
+[node name="NavigationAgent2D" parent="." index="2"]
+path_desired_distance = 15.0
+target_desired_distance = 15.0

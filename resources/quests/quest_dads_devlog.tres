@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestResource" format=3]
+
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="Cond_1"]
+script = ExtResource("1_cond")
+condition_type = 1
+target_id = "quest_the_fabricator"
+
+[resource]
+script = ExtResource("2_quest")
+id = "quest_dads_devlog"
+sort_order = 130
+title = "Dad's Devlog"
+description = "Brew a warm cup of Dandelion Infusion Tea and check in with Bucee about the hidden notes."
+required_items = {
+"dandelion_infusion_tea": 1
+}
+rewards = {
+"developer_duck": 1
+}
+npc_id = "bucee"
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("Cond_1")])
+start_dialogue_id = "dads_note_found"
+reward_dialogue_id = "bucee_greeting"
+completion_flags = Array[String](["dads_devlog_complete"])

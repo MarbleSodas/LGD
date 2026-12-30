@@ -24,6 +24,7 @@ intro_dialogue = ExtResource("4_intro")
 greeting_dialogue = ExtResource("6_greeting")
 actions = Array[Resource]([ExtResource("5_action")])
 quest_chain = Array[Resource]([ExtResource("7_q1"), ExtResource("8_q2"), ExtResource("9_q3"), ExtResource("10_q4_cottage"), ExtResource("11_q5")])
+auto_chain_intro_to_quest = true
 
 [node name="CollisionShape2D" parent="." index="0"]
 position = Vector2(0, -10)

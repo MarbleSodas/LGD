@@ -16,6 +16,35 @@ func after_each() -> void:
 		_panel.queue_free()
 		_panel = null
 		await get_tree().process_frame
+	HerbariumManager._build_catalog()
+	HerbariumManager.apply_skein_overlays()
+	HerbariumManager.reset()
+
+
+func _register_mock_memory(mem_id: String = "mock_mem_01") -> void:
+	HerbariumManager._entries[mem_id] = {
+		"id": mem_id,
+		"tab": HerbariumManager.TAB_MEMORIES,
+		"title": "Mock Pressed Memory",
+		"subtitle": "Test Memory",
+		"description": "Temporary test memory entry.",
+		"hint": "Discover test items.",
+		"source": "Test",
+		"required_entries": [
+			"flora_dandelion",
+			"flora_shroom",
+			"flora_tree",
+			"struct_mushroom_cottage",
+		],
+		"required_flags": [],
+		"reward_slots": 2,
+		"reward_label": "+2 Inventory Slots",
+		"links": [],
+	}
+	var tab_list: Array = HerbariumManager._tab_entries.get(HerbariumManager.TAB_MEMORIES, [])
+	if not tab_list.has(mem_id):
+		tab_list.append(mem_id)
+		HerbariumManager._tab_entries[HerbariumManager.TAB_MEMORIES] = tab_list
 
 
 func test_keybinds_assign_j_to_herbarium_and_quest_tracker_removed() -> void:
@@ -39,31 +68,44 @@ func test_herbarium_starts_locked_and_unlocks_via_flag_with_retroactive_sync() -
 	assert_true(HerbariumManager.is_discovered("flora_shroom"))
 
 
-func test_all_five_tabs_exist_and_panel_respects_unlock_gating() -> void:
+func test_all_three_tabs_exist_and_panel_respects_unlock_gating() -> void:
 	_panel = HERBARIUM_PANEL_SCENE.instantiate() as HerbariumPanel
 	add_child(_panel)
 	await get_tree().process_frame
 
-	assert_eq(HerbariumManager.TAB_ORDER.size(), 5)
-	for tab_id in HerbariumManager.TAB_ORDER:
-		assert_gt(HerbariumManager.get_entries_for_tab(tab_id).size(), 0, "Tab %s must have entries" % tab_id)
+	assert_eq(HerbariumManager.TAB_ORDER.size(), 3)
+	assert_eq(HerbariumManager.TAB_ORDER, [
+		HerbariumManager.TAB_NOTES,
+		HerbariumManager.TAB_PEOPLE,
+		HerbariumManager.TAB_MEMORIES,
+	])
+	assert_eq(HerbariumManager.get_entries_for_tab(HerbariumManager.TAB_NOTES).size(), 7)
+	assert_gt(HerbariumManager.get_entries_for_tab(HerbariumManager.TAB_PEOPLE).size(), 0)
+	assert_eq(HerbariumManager.get_entries_for_tab(HerbariumManager.TAB_MEMORIES).size(), 0)
 
 	# Locked: open() does nothing
 	_panel.open()
 	assert_false(_panel.is_open)
 	assert_false(_panel.book_spread.visible)
-	assert_eq(_panel.tabs_vbox.get_child_count(), 5, "All 5 side bookmark tabs must be built")
+	assert_eq(_panel.tabs_vbox.get_child_count(), 3, "All 3 side bookmark tabs must be built")
 
-	# Unlock and open
+	# Unlock and open; verify empty Memories tab renders cleanly.
 	GameState.set_flag("herbarium_unlocked", true)
 	_panel.open()
 	assert_true(_panel.is_open)
 	assert_true(_panel.book_spread.visible)
+	_panel.select_tab(HerbariumManager.TAB_MEMORIES, false)
+	await get_tree().process_frame
+	assert_gt(_panel.entry_list_vbox.get_child_count(), 0)
+	var mem_empty_lbl: Label = _panel.entry_list_vbox.get_child(0) as Label
+	assert_not_null(mem_empty_lbl)
+	assert_string_contains(mem_empty_lbl.text, "No memories yet.")
 	_panel.close()
 	assert_false(_panel.is_open)
 
 
 func test_memory_unlock_emits_notification_once_and_shows_toast() -> void:
+	_register_mock_memory("mock_mem_01")
 	_panel = HERBARIUM_PANEL_SCENE.instantiate() as HerbariumPanel
 	add_child(_panel)
 	await get_tree().process_frame
@@ -73,12 +115,13 @@ func test_memory_unlock_emits_notification_once_and_shows_toast() -> void:
 	HerbariumManager.discover_entry("flora_dandelion", false)
 	HerbariumManager.discover_entry("flora_shroom", false)
 	HerbariumManager.discover_entry("flora_tree", false)
+	assert_signal_not_emitted(HerbariumManager, "entry_discovered")
 	assert_signal_not_emitted(HerbariumManager, "memory_unlocked")
 
 	HerbariumManager.discover_entry("struct_mushroom_cottage", false)
-	assert_signal_emitted_with_parameters(HerbariumManager, "memory_unlocked", ["mem_01"])
+	assert_signal_emitted_with_parameters(HerbariumManager, "memory_unlocked", ["mock_mem_01"])
 	assert_true(_panel.discovery_toast.visible)
-	# Discovering another entry must not re-emit mem_01
+	# Discovering another entry must not re-emit mock_mem_01
 	HerbariumManager.discover_entry("mat_wood", false)
 	assert_eq(get_signal_emit_count(HerbariumManager, "memory_unlocked"), 1)
 
@@ -115,6 +158,7 @@ func test_discovery_toast_stacks_below_visible_clock_hud_without_overlap() -> vo
 
 
 func test_memory_chapter_claim_expands_inventory_slots_once() -> void:
+	_register_mock_memory("mock_mem_01")
 	var base_slots: int = Inventory.get_slot_count()
 	GameState.set_flag("herbarium_unlocked", true)
 	HerbariumManager.discover_entry("flora_dandelion", true)
@@ -122,23 +166,28 @@ func test_memory_chapter_claim_expands_inventory_slots_once() -> void:
 	HerbariumManager.discover_entry("flora_tree", true)
 	HerbariumManager.discover_entry("struct_mushroom_cottage", true)
 
-	assert_true(HerbariumManager.is_memory_unlocked("mem_01"))
-	assert_true(HerbariumManager.can_claim_memory("mem_01"))
-	assert_true(HerbariumManager.claim_memory("mem_01"))
-	assert_eq(Inventory.get_slot_count(), base_slots + 2, "Chapter 1 must grant +2 Inventory Slots")
-	assert_false(HerbariumManager.claim_memory("mem_01"), "Cannot claim same chapter twice")
+	assert_true(HerbariumManager.is_memory_unlocked("mock_mem_01"))
+	assert_true(HerbariumManager.can_claim_memory("mock_mem_01"))
+	assert_true(HerbariumManager.claim_memory("mock_mem_01"))
+	assert_eq(Inventory.get_slot_count(), base_slots + 2, "Mock memory must grant +2 Inventory Slots")
+	assert_false(HerbariumManager.claim_memory("mock_mem_01"), "Cannot claim same chapter twice")
 
 
 func test_herbarium_save_and_load_roundtrip() -> void:
 	GameState.set_flag("herbarium_unlocked", true)
+	HerbariumManager.discover_entry("npc_glider", true)
+	assert_true(HerbariumManager.is_unread("npc_glider"))
+	HerbariumManager.mark_read("npc_glider")
 	HerbariumManager.discover_entry("mat_wood", true)
-	HerbariumManager.mark_read("mat_wood")
 	var saved: Dictionary = HerbariumManager.to_save_data()
 
 	HerbariumManager.reset()
+	assert_false(HerbariumManager.is_discovered("npc_glider"))
 	assert_false(HerbariumManager.is_discovered("mat_wood"))
 
 	HerbariumManager.from_save_data(saved)
+	assert_true(HerbariumManager.is_discovered("npc_glider"))
+	assert_false(HerbariumManager.is_unread("npc_glider"))
 	assert_true(HerbariumManager.is_discovered("mat_wood"))
 	assert_false(HerbariumManager.is_unread("mat_wood"))
 

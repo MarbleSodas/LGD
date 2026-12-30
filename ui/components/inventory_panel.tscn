@@ -86,6 +86,31 @@ theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 4
 
+[node name="AugmentsSection" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AugmentsHeader" type="Label" parent="Panel/MarginContainer/VBoxContainer/AugmentsSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.451, 0.318, 0.231, 1)
+theme_override_font_sizes/font_size = 11
+text = "AUGMENTS & TEA"
+
+[node name="AugmentGrid" type="GridContainer" parent="Panel/MarginContainer/VBoxContainer/AugmentsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+columns = 6
+
+[node name="TeaBuffLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer/AugmentsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.48, 0.26, 1)
+theme_override_font_sizes/font_size = 10
+text = "No active tea buff"
+autowrap_mode = 3
+
 [node name="Footer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=787938704]
 layout_mode = 2
 alignment = 2

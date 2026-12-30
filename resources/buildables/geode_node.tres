@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildableItem" format=3]
+
+[ext_resource type="Script" uid="uid://et1spe8kco4n" path="res://scripts/resources/buildable_item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/geode_node_sprite.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/entities/buildables/resources/geode_node.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_script")
+id = "geode_node"
+buildable_type = 0
+display_name = "Geode Node"
+icon = ExtResource("2_icon")
+scene = ExtResource("3_scene")
+preview_texture = ExtResource("2_icon")
+placement_offset = Vector2(0, 14)
+footprint_size = Vector2i(2, 1)

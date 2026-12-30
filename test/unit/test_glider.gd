@@ -99,25 +99,83 @@ func test_glider_ready_sets_home_position_and_prompt() -> void:
 	assert_false(_glider.interact_prompt.visible)
 
 
-func test_intro_interaction_gives_three_tufts_once_and_unlocks_q1() -> void:
+func test_intro_interaction_gives_three_tufts_once_and_chains_into_q1() -> void:
 	_glider.interact()
 	assert_true(_glider.is_interacting)
 	assert_true(DialogueManager.is_active())
 	assert_eq(_box.opened_resources[0].dialogue_id, "glider_reveal")
+	# Finishing intro grants 3 tufts, activates Q1, and chains directly into glider_q1_start.
 	_box.finish()
-	assert_false(DialogueManager.is_active())
-	assert_false(_glider.is_interacting)
 	assert_eq(Inventory.count_item("dandelion_tuft"), 3)
 	assert_true(GameState.get_flag("glider_intro_gift_given"))
 	# Calling reconcile_intro_gift again must never duplicate tufts.
 	assert_true(_glider.reconcile_intro_gift())
 	assert_eq(Inventory.count_item("dandelion_tuft"), 3)
-	# Q1 is now unlocked; next talk activates Q1 and shows glider_q1_start.
-	assert_eq(QuestManager.get_quest_state("quest_getting_started"), QuestManager.QuestState.UNLOCKED)
-	_glider.interact()
-	assert_eq(_box.opened_resources[1].dialogue_id, "glider_q1_start")
 	assert_true(QuestManager.is_quest_active("quest_getting_started"))
+	assert_true(_glider.is_interacting)
+	assert_true(DialogueManager.is_active())
+	assert_eq(_box.opened_resources[1].dialogue_id, "glider_q1_start")
 	_box.finish()
+	assert_false(DialogueManager.is_active())
+	assert_false(_glider.is_interacting)
+
+
+func test_arc1_quest_submissions_chain_seamlessly_into_next_quest() -> void:
+	# Start with intro already done and Q1 active.
+	DialogueManager.mark_shown("glider_reveal")
+	GameState.set_flag("glider_intro_gift_given", true)
+	QuestManager.unlock_quest("quest_getting_started")
+	QuestManager.activate_quest("quest_getting_started")
+
+	# Q1 -> Q2
+	Inventory.add_item(Registries.get_item("dandelion_tuft"), 10)
+	_glider._on_quest_submitted("quest_getting_started")
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q1_complete")
+	_box.finish()
+	assert_true(QuestManager.is_quest_active("quest_shrooms_and_helpers"))
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q2_start")
+	assert_true(_glider.is_interacting)
+	_box.finish()
+	assert_false(_glider.is_interacting)
+
+	# Q2 -> Q3
+	assert_true(_system.plant_item_at(Vector2i(14, 10), "mushroom_house"))
+	_glider._on_quest_submitted("quest_shrooms_and_helpers")
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q2_complete")
+	_box.finish()
+	assert_true(QuestManager.is_quest_active("quest_trees_and_acorns"))
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q3_start")
+	_box.finish()
+	assert_false(_glider.is_interacting)
+
+	# Q3 -> Q4 (Mushroom Cottage)
+	assert_true(_system.plant_item_at(Vector2i(16, 10), "barrel"))
+	_glider._on_quest_submitted("quest_trees_and_acorns")
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q3_complete")
+	_box.finish()
+	assert_true(QuestManager.is_quest_active("quest_mushroom_cottage"))
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_cottage_start")
+	_box.finish()
+	assert_false(_glider.is_interacting)
+
+	# Q4 -> Q5 (The Processor)
+	assert_true(_system.plant_item_at(Vector2i(10, 14), "cozy_cottage"))
+	_glider._on_quest_submitted("quest_mushroom_cottage")
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_cottage_complete")
+	_box.finish()
+	assert_true(QuestManager.is_quest_active("quest_the_processor"))
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q4_start")
+	_box.finish()
+	assert_false(_glider.is_interacting)
+
+	# Q5 completes Arc 1 and does not chain into another Glider quest.
+	assert_true(_system.plant_item_at(Vector2i(18, 10), "processor"))
+	_glider._on_quest_submitted("quest_the_processor")
+	assert_eq(_box.opened_resources[-1].dialogue_id, "glider_q4_complete")
+	var count_before_finish: int = _box.opened_resources.size()
+	_box.finish()
+	assert_eq(_box.opened_resources.size(), count_before_finish)
+	assert_false(_glider.is_interacting)
 
 
 func test_mid_intro_save_reload_reconciles_three_tufts() -> void:

@@ -1,3 +1,4 @@
+# gdlint: disable=max-file-lines
 @tool
 extends Node2D
 
@@ -9,10 +10,24 @@ const WATER_TILE_TEXTURE = preload("res://assets/world/WaterTile.png")
 const GRASS_TILE_TEXTURE = preload("res://assets/world/Grass_0.png")
 const ResourceRingGeneratorScript = preload("res://scripts/world/resource_ring_generator.gd")
 const COTTAGE_INTERIOR_SCENE = preload("res://scenes/world/cottage_interior.tscn")
+const BUCEES_STORE_INTERIOR_SCENE = preload("res://scenes/world/bucees_store_interior.tscn")
+const COTTAGE_BASEMENT_SCENE = preload("res://scenes/world/cottage_basement.tscn")
+const ELIAS_SCENE = preload("res://scenes/entities/npcs/elias.tscn")
+const BARNABY_SCENE = preload("res://scenes/entities/npcs/barnaby.tscn")
+const WORLD_PICKUP_SCENE = preload("res://scenes/entities/world_pickup.tscn")
+const HydrationOverlayScript = preload("res://scripts/systems/hydration_overlay.gd")
+const PARENTS_ABSENCE_DIALOGUE_PATH: String = "res://resources/dialogues/parents_absence_note.tres"
+const ELIAS_ARRIVAL_DIALOGUE_PATH: String = "res://resources/dialogues/elias_arrival_cutscene.tres"
+const ELIAS_SPAWN_POS: Vector2 = Vector2(295.0 * 32.0 - 128.0, 0.0)
+const BARNABY_SPAWN_POS: Vector2 = Vector2(14.0 * 32.0, 9.0 * 32.0)
+const FIREFLY_PETAL_TILES: Array[Vector2i] = [
+	Vector2i(-10, -2),
+	Vector2i(-19, 10),
+	Vector2i(-10, 14),
+]
 const COTTAGE_FADE_DURATION: float = 0.22
 const COTTAGE_FADE_COLOR: Color = Color(0.14, 0.10, 0.08, 1.0)
 
-const AUTO_SAVE_INTERVAL: float = 60.0
 const SCENE_START_MENU: String = "res://scenes/start_menu/start_menu.tscn"
 const CIRCULAR_LAND_SHADER_CODE: String = """
 shader_type canvas_item;
@@ -57,16 +72,26 @@ void fragment() {
 
 var _pond_rects: Array[Rect2i] = []
 var _pond_cells: Array[Vector2i] = []
+var _stream_cells: Array[Vector2i] = []
 
 @onready var ui_layer: GameUI = $UI
 @onready var ysort_root: Node2D = get_node_or_null("YSortRoot") as Node2D
 @onready var player: CharacterBody2D = get_node_or_null("YSortRoot/Hana") as CharacterBody2D
 @onready var glider: Node = get_node_or_null("YSortRoot/Glider")
 
-var auto_save_timer: Timer
 var is_inside_cottage: bool = false
 var cottage_interior: CottageInterior = null
 var _active_cottage: CozyCottage = null
+var is_inside_store: bool = false
+var bucees_store_interior: BuceesStoreInterior = null
+var _active_store: BuceesStore = null
+var is_inside_basement: bool = false
+var cottage_basement: CottageBasement = null
+var _hydration_overlay: HydrationOverlay = null
+var _elias_npc: Node2D = null
+var _barnaby_npc: Node2D = null
+var _pickups_root: Node2D = null
+var _last_firefly_active: bool = false
 var _exterior_return_pos: Vector2 = Vector2.ZERO
 var _is_cottage_transitioning: bool = false
 var _transition_fade_layer: CanvasLayer = null
@@ -97,17 +122,16 @@ func _ready() -> void:
 	if is_new_world:
 		call_deferred("_spawn_starter_resources")
 		call_deferred("_play_intro")
-
-	# Setup auto-save
-	auto_save_timer = Timer.new()
-	auto_save_timer.wait_time = AUTO_SAVE_INTERVAL
-	auto_save_timer.autostart = true
-	auto_save_timer.timeout.connect(_on_auto_save)
-	add_child(auto_save_timer)
+	else:
+		call_deferred("_ensure_world_resource_rings")
 
 	# Connect quit notification
 	get_tree().set_auto_accept_quit(false)
+	_sync_playground_state(false)
 	_setup_world_environment()
+	_setup_hydration_overlay()
+	_setup_story_npcs()
+	_connect_ui_panels()
 
 	if glider and glider.has_signal("schedule_phase_changed"):
 		if not glider.schedule_phase_changed.is_connected(_on_glider_schedule_changed):
@@ -126,8 +150,17 @@ func _ready() -> void:
 			TimeManager.time_changed.connect(_on_time_changed)
 		if not TimeManager.time_system_unlocked.is_connected(_on_time_system_unlocked):
 			TimeManager.time_system_unlocked.connect(_on_time_system_unlocked)
+		if not TimeManager.event_triggered.is_connected(_on_calendar_event_triggered):
+			TimeManager.event_triggered.connect(_on_calendar_event_triggered)
+	if GameState and not GameState.flag_changed.is_connected(_on_flag_changed):
+		GameState.flag_changed.connect(_on_flag_changed)
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system and not planting_system.buildable_placed.is_connected(_on_buildable_placed):
+		planting_system.buildable_placed.connect(_on_buildable_placed)
 	_setup_daytime_lighting()
 	_setup_player_occlusion_fader()
+	call_deferred("_sync_world_pickups")
+	call_deferred("_check_mouse_union_flag")
 
 func _setup_world_environment() -> void:
 	_create_backdrop("WaterBackdrop", WATER_TILE_TEXTURE, WorldBounds.WORLD_RECT_PIXELS, -100)
@@ -196,6 +229,17 @@ func _dress_home_meadow() -> void:
 				pond_lookup[cell] = true
 	ground.set_cells_terrain_connect(_pond_cells, 0, 2, false)
 	WorldBounds.set_pond_tiles(_pond_cells)
+
+	# West Stream flowing west of Sanctuary
+	_stream_cells = ResourceRingGeneratorScript.generate_west_stream()
+	for stream_cell in _stream_cells:
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				var surround: Vector2i = stream_cell + Vector2i(dx, dy)
+				if ground.get_cell_source_id(surround) == -1:
+					ground.set_cell(surround, 0, Vector2i(0, 0))
+	ground.set_cells_terrain_connect(_stream_cells, 0, 2, false)
+	WorldBounds.set_stream_tiles(_stream_cells)
 
 	if decals != null:
 		# Subtle pebble/stone ground decals around each stone deposit in the starter stone ring
@@ -296,10 +340,11 @@ func _apply_camera_limits() -> void:
 	var camera := player.get_node_or_null("Camera2D") as Camera2D
 	if camera == null:
 		return
-	camera.limit_left = int(WorldBounds.WORLD_RECT_PIXELS.position.x)
-	camera.limit_top = int(WorldBounds.WORLD_RECT_PIXELS.position.y)
-	camera.limit_right = int(WorldBounds.WORLD_RECT_PIXELS.end.x)
-	camera.limit_bottom = int(WorldBounds.WORLD_RECT_PIXELS.end.y)
+	var bounds: Rect2 = WorldBounds.get_full_world_rect_pixels()
+	camera.limit_left = int(bounds.position.x)
+	camera.limit_top = int(bounds.position.y)
+	camera.limit_right = int(bounds.end.x)
+	camera.limit_bottom = int(bounds.end.y)
 
 func _clamp_player_to_land() -> void:
 	if player != null and is_instance_valid(player):
@@ -311,6 +356,8 @@ func _clamp_player_to_land() -> void:
 # ------------------------------------------------------------------------------
 
 const COTTAGE_INTERIOR_WORLD_OFFSET: Vector2 = Vector2(20000.0, 20000.0)
+const BUCEES_STORE_INTERIOR_WORLD_OFFSET: Vector2 = Vector2(24000.0, 20000.0)
+const COTTAGE_BASEMENT_WORLD_OFFSET: Vector2 = Vector2(28000.0, 20000.0)
 
 
 func _ensure_cottage_interior() -> CottageInterior:
@@ -323,19 +370,147 @@ func _ensure_cottage_interior() -> CottageInterior:
 	add_child(cottage_interior)
 	if not cottage_interior.exit_requested.is_connected(exit_cottage):
 		cottage_interior.exit_requested.connect(exit_cottage)
+	if not cottage_interior.basement_requested.is_connected(enter_cottage_basement):
+		cottage_interior.basement_requested.connect(enter_cottage_basement)
 	return cottage_interior
 
 
+func _ensure_cottage_basement() -> CottageBasement:
+	if is_instance_valid(cottage_basement):
+		return cottage_basement
+	cottage_basement = COTTAGE_BASEMENT_SCENE.instantiate() as CottageBasement
+	cottage_basement.name = "CottageBasement"
+	cottage_basement.position = COTTAGE_BASEMENT_WORLD_OFFSET
+	cottage_basement.visible = false
+	add_child(cottage_basement)
+	if not cottage_basement.exit_requested.is_connected(exit_cottage_basement):
+		cottage_basement.exit_requested.connect(exit_cottage_basement)
+	return cottage_basement
+
+
+func _ensure_bucees_store_interior() -> BuceesStoreInterior:
+	if is_instance_valid(bucees_store_interior):
+		return bucees_store_interior
+	bucees_store_interior = BUCEES_STORE_INTERIOR_SCENE.instantiate() as BuceesStoreInterior
+	bucees_store_interior.name = "BuceesStoreInterior"
+	bucees_store_interior.position = BUCEES_STORE_INTERIOR_WORLD_OFFSET
+	bucees_store_interior.visible = false
+	add_child(bucees_store_interior)
+	if not bucees_store_interior.exit_requested.is_connected(exit_bucees_store):
+		bucees_store_interior.exit_requested.connect(exit_bucees_store)
+	return bucees_store_interior
+
+
 func enter_cottage(cottage: CozyCottage) -> void:
-	if is_inside_cottage or _is_cottage_transitioning or player == null or not is_instance_valid(player):
+	if (
+		is_inside_cottage
+		or is_inside_store
+		or is_inside_basement
+		or _is_cottage_transitioning
+		or player == null
+		or not is_instance_valid(player)
+	):
 		return
 	_run_cottage_transition(_perform_enter_cottage.bind(cottage))
 
 
 func exit_cottage() -> void:
-	if not is_inside_cottage or _is_cottage_transitioning:
+	if not is_inside_cottage or is_inside_basement or _is_cottage_transitioning:
 		return
 	_run_cottage_transition(_perform_exit_cottage)
+
+
+func enter_cottage_basement() -> void:
+	if (
+		is_inside_basement
+		or not is_inside_cottage
+		or _is_cottage_transitioning
+		or player == null
+		or not is_instance_valid(player)
+	):
+		return
+	if ProgressionManager != null and not ProgressionManager.is_tinkerer_unlocked():
+		return
+	_run_cottage_transition(_perform_enter_cottage_basement)
+
+
+func exit_cottage_basement() -> void:
+	if not is_inside_basement or _is_cottage_transitioning:
+		return
+	_run_cottage_transition(_perform_exit_cottage_basement)
+
+
+func enter_bucees_store(store: BuceesStore) -> void:
+	if (
+		is_inside_cottage
+		or is_inside_store
+		or is_inside_basement
+		or _is_cottage_transitioning
+		or player == null
+		or not is_instance_valid(player)
+	):
+		return
+	_run_cottage_transition(_perform_enter_bucees_store.bind(store))
+
+
+func exit_bucees_store() -> void:
+	if not is_inside_store or _is_cottage_transitioning:
+		return
+	_run_cottage_transition(_perform_exit_bucees_store)
+
+
+func _perform_enter_bucees_store(store: BuceesStore) -> void:
+	if player == null or not is_instance_valid(player) or not is_instance_valid(store):
+		return
+
+	var interior: BuceesStoreInterior = _ensure_bucees_store_interior()
+	_active_store = store
+	_exterior_return_pos = store.get_door_position() + Vector2(0.0, 36.0)
+	is_inside_store = true
+
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system:
+		Registries.clear_active()
+		planting_system.set_mode(PlantingSystem.Mode.NONE)
+		planting_system.set_process(false)
+		planting_system.set_process_input(false)
+
+	_set_exterior_visible(false)
+
+	if player.get_parent() != interior.ysort_root:
+		player.reparent(interior.ysort_root, false)
+	if player.has_method("set_in_interior"):
+		player.set_in_interior(true)
+	player.global_position = interior.get_spawn_position()
+
+	interior.activate(player, store)
+	_apply_interior_camera_bounds(interior.get_camera_bounds_global())
+	_snap_camera_to_player()
+	_update_daytime_lighting()
+
+
+func _perform_exit_bucees_store() -> void:
+	is_inside_store = false
+	if is_instance_valid(bucees_store_interior):
+		bucees_store_interior.deactivate()
+
+	if player != null and is_instance_valid(player):
+		if ysort_root and player.get_parent() != ysort_root:
+			player.reparent(ysort_root, false)
+		if player.has_method("set_in_interior"):
+			player.set_in_interior(false)
+		player.global_position = _exterior_return_pos
+
+	_set_exterior_visible(true)
+
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system:
+		planting_system.set_process(true)
+		planting_system.set_process_input(true)
+
+	_apply_camera_limits()
+	_snap_camera_to_player()
+	_update_daytime_lighting()
 
 
 func _perform_enter_cottage(cottage: CozyCottage) -> void:
@@ -388,6 +563,54 @@ func _perform_exit_cottage() -> void:
 		planting_system.set_process_input(true)
 
 	_apply_camera_limits()
+	_snap_camera_to_player()
+	_update_daytime_lighting()
+
+
+func _perform_enter_cottage_basement() -> void:
+	if player == null or not is_instance_valid(player):
+		return
+
+	var basement: CottageBasement = _ensure_cottage_basement()
+	if is_instance_valid(cottage_interior):
+		cottage_interior.deactivate()
+
+	_set_exterior_visible(false)
+	is_inside_basement = true
+
+	if player.get_parent() != basement.ysort_root:
+		player.reparent(basement.ysort_root, false)
+	if player.has_method("set_in_interior"):
+		player.set_in_interior(true)
+	player.global_position = basement.get_spawn_position()
+
+	basement.activate(player)
+	_apply_interior_camera_bounds(basement.get_camera_bounds_global())
+	_snap_camera_to_player()
+	_update_daytime_lighting()
+
+
+func _perform_exit_cottage_basement() -> void:
+	is_inside_basement = false
+	if is_instance_valid(cottage_basement):
+		cottage_basement.deactivate()
+
+	var interior: CottageInterior = _ensure_cottage_interior()
+	is_inside_cottage = true
+	_set_exterior_visible(false)
+
+	if player != null and is_instance_valid(player):
+		if player.get_parent() != interior.ysort_root:
+			player.reparent(interior.ysort_root, false)
+		if player.has_method("set_in_interior"):
+			player.set_in_interior(true)
+		var return_pos: Vector2 = interior.get_spawn_position()
+		if is_instance_valid(interior.basement_area):
+			return_pos = interior.basement_area.global_position + Vector2(0.0, 28.0)
+		player.global_position = return_pos
+
+	interior.activate(player)
+	_apply_interior_camera_limits(interior)
 	_snap_camera_to_player()
 	_update_daytime_lighting()
 
@@ -468,7 +691,7 @@ func _snap_camera_to_player() -> void:
 
 
 func get_player_save_position() -> Vector2:
-	if is_inside_cottage:
+	if is_inside_cottage or is_inside_store or is_inside_basement:
 		return _exterior_return_pos
 	if player != null and is_instance_valid(player):
 		return player.global_position
@@ -483,12 +706,16 @@ func _set_exterior_visible(shown: bool) -> void:
 
 
 func _apply_interior_camera_limits(interior: CottageInterior) -> void:
+	_apply_interior_camera_bounds(interior.get_camera_bounds_global())
+
+
+func _apply_interior_camera_bounds(room_bounds: Rect2) -> void:
 	if player == null:
 		return
 	var camera := player.get_node_or_null("Camera2D") as Camera2D
 	if camera == null:
 		return
-	var bounds: Rect2 = interior.get_camera_bounds_global().grow(128.0)
+	var bounds: Rect2 = room_bounds.grow(128.0)
 	camera.limit_left = int(bounds.position.x)
 	camera.limit_top = int(bounds.position.y)
 	camera.limit_right = int(bounds.end.x)
@@ -583,11 +810,59 @@ func _spawn_starter_resources() -> void:
 		for dx in range(-1, 2):
 			excluded.append(tile_coords + Vector2i(dx, 0))
 
-	# Spawn randomized concentric stone deposit rings across Sanctuary, Mid-Game, and Outer Wilderness
+	# Spawn randomized concentric stone deposit, mossy granite, and geode rings
 	var world_seed: int = _get_world_seed()
 	var generated: Dictionary = ResourceRingGeneratorScript.generate_rings(world_seed, excluded)
-	for tile_coords in generated["stone_deposit"]:
-		planting_system.plant_item_at(tile_coords, "stone_deposit")
+	for ring_key in ["stone_deposit", "mossy_granite", "geode_node"]:
+		for tile_coords in generated.get(ring_key, []):
+			planting_system.plant_item_at(tile_coords, ring_key)
+
+
+func _ensure_world_resource_rings() -> void:
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system == null:
+		return
+	var need_granite: bool = planting_system.count_buildables("mossy_granite") == 0
+	var need_geode: bool = planting_system.count_buildables("geode_node") == 0
+	if need_granite or need_geode:
+		var excluded: Array[Vector2i] = _build_excluded_tiles()
+		var generated: Dictionary = ResourceRingGeneratorScript.generate_rings(_get_world_seed(), excluded)
+		if need_granite:
+			for tile_coords in generated.get("mossy_granite", []):
+				planting_system.plant_item_at(tile_coords, "mossy_granite")
+		if need_geode:
+			for tile_coords in generated.get("geode_node", []):
+				planting_system.plant_item_at(tile_coords, "geode_node")
+	if WorldBounds.is_playground_unlocked():
+		_ensure_playground_geodes()
+
+
+func _build_excluded_tiles() -> Array[Vector2i]:
+	var excluded: Array[Vector2i] = []
+	for pond_rect in _pond_rects:
+		var padded: Rect2i = pond_rect.grow(1)
+		for y in range(padded.position.y, padded.end.y):
+			for x in range(padded.position.x, padded.end.x):
+				excluded.append(Vector2i(x, y))
+	for stream_cell in _stream_cells:
+		excluded.append(stream_cell)
+	for tile_coords in starter_trees:
+		excluded.append(tile_coords)
+	for tile_coords in starter_mushrooms:
+		excluded.append(tile_coords)
+	for tile_coords in starter_stone_deposits:
+		for dx in range(-1, 2):
+			excluded.append(tile_coords + Vector2i(dx, 0))
+	return excluded
+
+
+func _ensure_playground_geodes() -> void:
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system == null or not WorldBounds.is_playground_unlocked():
+		return
+	for tile_coords in ResourceRingGeneratorScript.get_playground_geode_spawns():
+		if not planting_system.is_tile_occupied(tile_coords):
+			planting_system.plant_item_at(tile_coords, "geode_node")
 
 func _play_intro() -> void:
 	if not ui_layer:
@@ -637,10 +912,302 @@ func _input(event: InputEvent) -> void:
 		if ui_layer and ui_layer.handle_cancel_request():
 			get_viewport().set_input_as_handled()
 
-func _on_auto_save() -> void:
-	if GameState.current_world_id != "":
-		SaveManager.save_game(GameState.current_world_id)
-		print("Auto-saved world")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_echo():
+		return
+	if DialogueManager and DialogueManager.is_active():
+		return
+	var focus_owner: Control = get_viewport().gui_get_focus_owner()
+	if focus_owner is LineEdit or focus_owner is TextEdit:
+		return
+
+	if event.is_action_pressed("toggle_stuart"):
+		var stuart: Node = get_tree().get_first_node_in_group("stuart_storage_panel")
+		if stuart == null and ui_layer:
+			stuart = ui_layer.get_node_or_null("StuartStoragePanel")
+		if stuart != null:
+			if stuart.get("is_open") == true and stuart.has_method("close"):
+				stuart.call("close")
+			elif stuart.has_method("open"):
+				stuart.call("open")
+			get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("toggle_wrench_overlay"):
+		if ProgressionManager != null:
+			var next_state: bool = not ProgressionManager.wrench_overlay_enabled
+			ProgressionManager.set_wrench_overlay_enabled(next_state)
+			_show_toast("Willow Wrench Overlay: %s" % ("ON" if next_state else "OFF"))
+			get_viewport().set_input_as_handled()
+
+
+func _setup_hydration_overlay() -> void:
+	if is_instance_valid(_hydration_overlay):
+		return
+	_hydration_overlay = HydrationOverlayScript.new()
+	_hydration_overlay.name = "HydrationOverlay"
+	var ground: TileMapLayer = get_node_or_null("TileMapLayer") as TileMapLayer
+	if ground != null:
+		_hydration_overlay.tile_map = ground
+	add_child(_hydration_overlay)
+
+
+func _setup_story_npcs() -> void:
+	if ysort_root == null:
+		return
+	if not is_instance_valid(_elias_npc):
+		_elias_npc = ysort_root.get_node_or_null("Elias") as Node2D
+	if not is_instance_valid(_elias_npc):
+		_elias_npc = ELIAS_SCENE.instantiate() as Node2D
+		_elias_npc.name = "Elias"
+		_elias_npc.position = ELIAS_SPAWN_POS
+		ysort_root.add_child(_elias_npc)
+
+	if not is_instance_valid(_barnaby_npc):
+		_barnaby_npc = ysort_root.get_node_or_null("Barnaby") as Node2D
+	if not is_instance_valid(_barnaby_npc):
+		_barnaby_npc = BARNABY_SCENE.instantiate() as Node2D
+		_barnaby_npc.name = "Barnaby"
+		_barnaby_npc.position = BARNABY_SPAWN_POS
+		ysort_root.add_child(_barnaby_npc)
+
+
+func _connect_ui_panels() -> void:
+	var map_panel: Node = get_tree().get_first_node_in_group("world_map_panel")
+	if map_panel == null and ui_layer:
+		map_panel = ui_layer.get_node_or_null("WorldMapPanel")
+	if map_panel != null:
+		if map_panel.has_signal("fast_travel_requested") and not map_panel.is_connected("fast_travel_requested", _on_fast_travel_requested):
+			map_panel.connect("fast_travel_requested", _on_fast_travel_requested)
+		if map_panel.has_method("set_ponds") and not _pond_rects.is_empty():
+			map_panel.call("set_ponds", _pond_rects)
+
+
+func _on_fast_travel_requested(world_pos: Vector2) -> void:
+	if (
+		is_inside_cottage
+		or is_inside_store
+		or is_inside_basement
+		or _is_cottage_transitioning
+		or player == null
+		or not is_instance_valid(player)
+	):
+		return
+	if ProgressionManager == null or not ProgressionManager.hot_air_balloon_unlocked:
+		return
+	var target: Vector2 = WorldBounds.clamp_land_position(world_pos)
+	_run_cottage_transition(func() -> void:
+		if player != null and is_instance_valid(player):
+			player.global_position = target
+			_snap_camera_to_player()
+	)
+
+
+func trigger_dandeloon_ending() -> void:
+	var panel: Node = get_tree().get_first_node_in_group("dandeloon_ending_panel")
+	if panel == null and ui_layer:
+		panel = ui_layer.get_node_or_null("DandeloonEndingPanel")
+	if panel != null and panel.has_method("open"):
+		panel.call("open")
+
+
+func _sync_playground_state(spawn_geodes: bool = true) -> void:
+	var unlocked: bool = GameState != null and GameState.get_flag("elias_arrived")
+	WorldBounds.set_playground_unlocked(unlocked)
+	_apply_camera_limits()
+	if unlocked and spawn_geodes:
+		_ensure_playground_geodes()
+
+
+func _ensure_pickups_root() -> Node2D:
+	if is_instance_valid(_pickups_root):
+		return _pickups_root
+	var parent_node: Node = ysort_root if ysort_root != null else self
+	_pickups_root = parent_node.get_node_or_null("WorldPickups") as Node2D
+	if _pickups_root == null:
+		_pickups_root = Node2D.new()
+		_pickups_root.name = "WorldPickups"
+		parent_node.add_child(_pickups_root)
+	return _pickups_root
+
+
+func _sync_world_pickups() -> void:
+	var root: Node2D = _ensure_pickups_root()
+	var existing: Dictionary = {}
+	for child in root.get_children():
+		if is_instance_valid(child) and not child.is_queued_for_deletion():
+			existing[child.name] = child
+
+	var tile_sz: float = float(WorldBounds.TILE_SIZE)
+
+	# 1. Field Notes
+	for spec in ResourceRingGeneratorScript.get_field_note_spawns():
+		var nid: String = String(spec["id"])
+		var node_name: String = "Pickup_" + nid
+		if existing.has(node_name):
+			continue
+		if ProgressionManager != null and ProgressionManager.collected_field_notes.has(nid):
+			continue
+		_spawn_pickup(
+			root, node_name, "field_note", nid,
+			Vector2(spec["tile"] as Vector2i) * tile_sz,
+			String(spec.get("label", "Field Note")),
+			String(spec.get("dialogue_id", ""))
+		)
+
+	# 2. Dad's Notes (revealed when dads_notes_unlocked)
+	if GameState != null and GameState.get_flag("dads_notes_unlocked"):
+		for spec in ResourceRingGeneratorScript.get_dads_note_spawns():
+			var did: String = String(spec["id"])
+			var node_name: String = "Pickup_" + did
+			if existing.has(node_name):
+				continue
+			if ProgressionManager != null and ProgressionManager.collected_dads_notes.has(did):
+				continue
+			_spawn_pickup(
+				root, node_name, "dads_note", did,
+				Vector2(spec["tile"] as Vector2i) * tile_sz,
+				String(spec.get("label", "Dad's Note")),
+				String(spec.get("dialogue_id", "dads_note_found"))
+			)
+
+	# 3. Sunday West Stream Stethoscope Charm
+	var steth_name: String = "Pickup_stethoscope_charm"
+	var steth_owned: bool = (
+		(GameState != null and GameState.get_flag("stethoscope_found"))
+		or (Inventory != null and Inventory.has_item("stethoscope_charm"))
+	)
+	var show_steth: bool = (
+		TimeManager != null
+		and TimeManager.is_sunday()
+		and GameState != null
+		and GameState.get_flag("bucees_store_built")
+		and not steth_owned
+	)
+	if show_steth and not existing.has(steth_name):
+		var steth_tile: Vector2i = ResourceRingGeneratorScript.get_stethoscope_spawn()
+		_spawn_pickup(
+			root, steth_name, "stethoscope", "stethoscope_charm",
+			Vector2(steth_tile) * tile_sz,
+			"Stethoscope Charm",
+			"",
+			"stethoscope_charm"
+		)
+	elif not show_steth and existing.has(steth_name):
+		(existing[steth_name] as Node).queue_free()
+
+	# 4. Summer Firefly Echo Petals (up to 3 during Summer firefly hours)
+	var firefly_now: bool = TimeManager != null and TimeManager.is_summer_firefly_hours()
+	_last_firefly_active = firefly_now
+	for i in range(FIREFLY_PETAL_TILES.size()):
+		var petal_id: String = "echo_petal_summer_%d" % i
+		var petal_name: String = "Pickup_" + petal_id
+		if firefly_now:
+			if existing.has(petal_name):
+				continue
+			if GameState != null and GameState.get_flag("pickup_collected_" + petal_id):
+				continue
+			_spawn_pickup(
+				root, petal_name, "echo_petal", petal_id,
+				Vector2(FIREFLY_PETAL_TILES[i]) * tile_sz,
+				"Echo Petals",
+				"",
+				"echo_petals"
+			)
+		elif existing.has(petal_name):
+			(existing[petal_name] as Node).queue_free()
+
+	# 5. Shore Tide Bottle (max 1 active at a time)
+	var has_active_bottle: bool = false
+	for key in existing.keys():
+		if String(key).begins_with("Pickup_tide_bottle_"):
+			has_active_bottle = true
+			break
+	if not has_active_bottle:
+		var bottle_spawns: Array[Vector2i] = ResourceRingGeneratorScript.get_tide_bottle_spawns()
+		for i in range(bottle_spawns.size()):
+			var bid: String = "tide_bottle_%02d" % (i + 1)
+			if ProgressionManager != null and ProgressionManager.collected_tide_bottles.has(bid):
+				continue
+			_spawn_pickup(
+				root, "Pickup_" + bid, "tide_bottle", bid,
+				Vector2(bottle_spawns[i]) * tile_sz,
+				"Message in the Tide",
+				"tide_bottle_found"
+			)
+			break
+
+
+func _spawn_pickup(
+	parent_node: Node2D,
+	node_name: String,
+	kind: String,
+	pickup_id: String,
+	world_pos: Vector2,
+	label_text: String,
+	dialogue_id: String = "",
+	reward_id: String = ""
+) -> void:
+	var pickup: WorldPickup = WORLD_PICKUP_SCENE.instantiate() as WorldPickup
+	if pickup == null:
+		return
+	pickup.name = node_name
+	pickup.pickup_kind = kind
+	pickup.pickup_id = pickup_id
+	pickup.label_text = label_text
+	pickup.dialogue_id = dialogue_id
+	pickup.item_reward_id = reward_id
+	pickup.position = world_pos
+	parent_node.add_child(pickup)
+
+
+func _play_dialogue_by_path(path: String) -> void:
+	if not ResourceLoader.exists(path) or DialogueManager == null or DialogueManager.is_active():
+		return
+	var res: DialogueResource = load(path) as DialogueResource
+	if res != null:
+		DialogueManager.start_dialogue(res)
+
+
+func _show_toast(message: String) -> void:
+	if player != null and is_instance_valid(player):
+		var target_parent: Node = ui_layer if ui_layer != null else self
+		FloatingText.spawn(target_parent, get_viewport().get_visible_rect().size * Vector2(0.5, 0.22), message)
+
+
+func _on_calendar_event_triggered(ev: Dictionary) -> void:
+	var event_id: String = String(ev.get("id", ""))
+	match event_id:
+		"parents_absence":
+			_play_dialogue_by_path(PARENTS_ABSENCE_DIALOGUE_PATH)
+		"elias_arrival":
+			_sync_playground_state(true)
+			_play_dialogue_by_path(ELIAS_ARRIVAL_DIALOGUE_PATH)
+		"bucee_car_sale":
+			_show_toast("Bucee sold his car and bought a bike!")
+		"tinkerer_unlock":
+			_show_toast("The Cottage Basement hatch unlatched! (Day 11)")
+		_:
+			pass
+
+
+func _on_flag_changed(flag_name: String, _value: bool) -> void:
+	if flag_name == "elias_arrived":
+		_sync_playground_state(true)
+	if flag_name in ["dads_notes_unlocked", "bucees_store_built", "elias_arrived"]:
+		_sync_world_pickups()
+
+
+func _on_buildable_placed(buildable_id: String, _coords: Vector2i) -> void:
+	if buildable_id == "mushroom_house":
+		_check_mouse_union_flag()
+
+
+func _check_mouse_union_flag() -> void:
+	if GameState == null or GameState.get_flag("mouse_union_started"):
+		return
+	var planting_system: PlantingSystem = get_node_or_null("PlantingSystem") as PlantingSystem
+	if planting_system != null and planting_system.count_buildables("mushroom_house") >= 5:
+		GameState.set_flag("mouse_union_started", true)
 
 
 func _setup_daytime_lighting() -> void:
@@ -664,7 +1231,7 @@ func _setup_player_occlusion_fader() -> void:
 func _update_daytime_lighting() -> void:
 	if not is_instance_valid(_daytime_modulate):
 		return
-	if is_inside_cottage or not TimeManager or not TimeManager.is_time_active():
+	if is_inside_cottage or is_inside_store or is_inside_basement or not TimeManager or not TimeManager.is_time_active():
 		_daytime_modulate.color = Color.WHITE
 	else:
 		_daytime_modulate.color = TimeManager.get_daytime_tint()
@@ -672,13 +1239,18 @@ func _update_daytime_lighting() -> void:
 
 func _on_day_started(_day: int, _season: int, _dom: int, _year: int, _weekday: int) -> void:
 	_update_daytime_lighting()
-	if GameState.current_world_id != "":
+	_sync_playground_state(true)
+	_sync_world_pickups()
+	if TimeManager and TimeManager.is_time_active() and GameState.current_world_id != "":
 		SaveManager.save_game(GameState.current_world_id)
 		print("Daily 6:00 AM auto-save completed")
 
 
 func _on_time_changed(_hour: int, _minute: int) -> void:
 	_update_daytime_lighting()
+	var firefly_now: bool = TimeManager != null and TimeManager.is_summer_firefly_hours()
+	if firefly_now != _last_firefly_active:
+		_sync_world_pickups()
 
 
 func _on_time_system_unlocked() -> void:

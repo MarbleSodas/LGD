@@ -2,22 +2,43 @@
 
 [ext_resource type="Script" path="res://scenes/entities/buildables/buildings/bucees_store.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/objects/buildings/BuceesStore.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://b8x72j6q5c2k" path="res://ui/components/interact_prompt.tscn" id="3_prompt"]
+[ext_resource type="Script" path="res://scenes/entities/buildables/buildings/bucees_store_hotspot.gd" id="4_hotspot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_store"]
-size = Vector2(108, 46)
+size = Vector2(168, 60)
 
-[node name="BuceesStore" type="Node2D" groups=["interactable", "bucees_store"]]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shop"]
+size = Vector2(44, 48)
+
+[node name="BuceesStore" type="Node2D" groups=["bucees_store"]]
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(0, -32)
+position = Vector2(-96, -144)
 texture = ExtResource("2_tex")
+centered = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(0, -8)
+position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_store")
+
+[node name="ShopInteractArea" type="Area2D" parent="."]
+position = Vector2(32, -22)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_hotspot")
+prompt_text = "[E] Enter Store"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShopInteractArea"]
+shape = SubResource("RectangleShape2D_shop")
+
+[node name="InteractPrompt" parent="ShopInteractArea" instance=ExtResource("3_prompt")]
+z_index = 20
+offset_top = -38.0
+offset_bottom = -38.0

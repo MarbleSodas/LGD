@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestResource" format=3]
+
+[ext_resource type="Script" uid="uid://c5eieeoey0imp" path="res://scripts/resources/quest_condition.gd" id="1_cond"]
+[ext_resource type="Script" uid="uid://s1caqb855rf" path="res://scripts/resources/quest_resource.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="Cond_1"]
+script = ExtResource("1_cond")
+condition_type = 1
+target_id = "quest_mycelial_web"
+
+[resource]
+script = ExtResource("2_quest")
+id = "quest_construct_dandeloon"
+sort_order = 200
+title = "Constructing the Dandeloon"
+description = "Build the Dandeloon monument (1,000 Wood, 40 Stone, 1,000,000,000 Dandelion Tufts, 4 Shrooms, 20 Metal Parts)."
+required_buildings = {
+"dandeloon": 1
+}
+npc_id = "glider"
+unlock_conditions = Array[ExtResource("1_cond")]([SubResource("Cond_1")])
+start_dialogue_id = "mycelial_complete"
+reward_dialogue_id = "dandeloon_ending"
+start_unlock_buildables = Array[String](["dandeloon"])
+completion_flags = Array[String](["dandeloon_built"])

@@ -1,0 +1,14 @@
+# Validation prompts for SD 3.5 Medium LoRA training (Kohya sd3_train_network.py)
+# Flags: --w width, --h height, --d seed, --l cfg_scale, --s steps, --n negative_prompt
+
+lgd_pastel_style, front view of a cozy pastel herb greenhouse with rounded glass panes, cream plaster base, muted sage green roof trim, tiny potted seedlings, and a soft wood door, isolated on a plain solid white background --w 1024 --h 768 --d 1001 --l 4.5 --s 28 --n photorealistic, 3d render, gradients, anti-aliasing, blur, dithering, noisy texture, dark shadows, cluttered background, text
+
+lgd_pastel_style, front view of a small blooming lavender bush with soft muted plum flower spikes and rounded sage green leaves, isolated on a plain solid white background --w 1024 --h 1024 --d 1002 --l 4.5 --s 28 --n photorealistic, 3d render, gradients, anti-aliasing, blur, dithering, noisy texture, dark shadows, cluttered background, text
+
+lgd_pastel_style, tilted icon of a tiny glass potion jar filled with pale butter-gold honey and sealed with a warm cork stopper, isolated on a plain solid white background --w 1024 --h 1024 --d 1003 --l 4.5 --s 28 --n photorealistic, 3d render, gradients, anti-aliasing, blur, dithering, noisy texture, dark shadows, cluttered background, text
+
+lgd_pastel_style, full-body front view of a small chibi forest postal fox carrying a warm leather satchel, soft russet fur, cream belly, big low-set dark eyes, short stubby limbs, isolated on a plain solid white background --w 512 --h 1024 --d 1004 --l 4.5 --s 28 --n photorealistic, 3d render, gradients, anti-aliasing, blur, realistic anatomy, long legs, tiny head, dark shadows, text
+
+lgd_pastel_style, seamless top-down ground surface of soft sage green meadow grass with scattered tiny cream daisies and pale pebbles, uniform daylight, no focal object --w 1024 --h 1024 --d 1005 --l 4.2 --s 28 --n photorealistic, 3d render, perspective, horizon, border frame, vignette, drop shadow, dark shadows, text
+
+lgd_pastel_style, front view of a cozy woodland general store exterior with a rounded teal-sage shingle roof, cream plaster walls, striped awning, warm wooden arched door, small glowing shop window with jars, and a tiny wooden beaver sign plaque, isolated on a plain solid white background --w 1024 --h 768 --d 1006 --l 4.5 --s 28 --n photorealistic, 3d render, gradients, anti-aliasing, blur, dithering, noisy texture, dark shadows, cluttered background, text

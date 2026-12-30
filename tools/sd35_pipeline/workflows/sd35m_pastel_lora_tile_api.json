@@ -1,0 +1,131 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd3.5_medium_incl_clips_t5xxlfp8scaled.safetensors"
+    },
+    "_meta": {
+      "title": "SD 3.5 Medium (All-in-One FP8 T5)"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": ["1", 0],
+      "lora_name": "lgd_pastel_style_sd35m.safetensors",
+      "strength_model": 0.8
+    },
+    "_meta": {
+      "title": "LGD Pastel Style LoRA"
+    }
+  },
+  "3": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": ["2", 0],
+      "lora_name": "lgd_pastel_style_sd35m.safetensors",
+      "strength_model": 0.0
+    },
+    "_meta": {
+      "title": "Optional Extra / Biome LoRA"
+    }
+  },
+  "4": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": ["3", 0],
+      "shift": 3.0
+    },
+    "_meta": {
+      "title": "SD 3.5 Flow Matching Shift"
+    }
+  },
+  "5": {
+    "class_type": "SkipLayerGuidanceSD3",
+    "inputs": {
+      "model": ["4", 0],
+      "layers": "7, 8, 9",
+      "scale": 1.5,
+      "start_percent": 0.01,
+      "end_percent": 0.2
+    },
+    "_meta": {
+      "title": "Skip Layer Guidance (Gentle for Tiles)"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncodeSD3",
+    "inputs": {
+      "clip": ["1", 1],
+      "clip_l": "lgd_pastel_style, seamless top-down ground tile, orthographic, flat surface",
+      "clip_g": "lgd_pastel_style, seamless top-down meadow ground surface, uniform daylight, flat pastel tones",
+      "t5xxl": "lgd_pastel_style, seamless top-down orthographic ground surface tile in soft muted pastel colors, sparse subtle surface details evenly distributed across the entire frame, flat uniform daylight, no centered focal object, no border, no vignette",
+      "empty_padding": "none"
+    },
+    "_meta": {
+      "title": "Positive Tile Prompt (Triple Encoder)"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncodeSD3",
+    "inputs": {
+      "clip": ["1", 1],
+      "clip_l": "perspective, horizon, vignette, frame, border, shadow, focal object, 3d, photorealistic, text",
+      "clip_g": "perspective angle, horizon line, centered focal object, dark edges, vignette, frame border, cast shadow, 3d render, photorealistic, noisy dithering",
+      "t5xxl": "perspective view, tilted camera, horizon line, sky, centered focal object, character, building, dark vignette, border frame, cast shadow, 3D bump mapping, photorealistic noise, dithering, smooth airbrush gradients, glossy reflections, text, watermark",
+      "empty_padding": "empty_prompt"
+    },
+    "_meta": {
+      "title": "Negative Tile Prompt (Triple Encoder)"
+    }
+  },
+  "8": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "1024x1024 Tile Canvas"
+    }
+  },
+  "9": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 42026,
+      "steps": 30,
+      "cfg": 4.2,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "sgm_uniform",
+      "denoise": 1.0,
+      "model": ["5", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["8", 0]
+    },
+    "_meta": {
+      "title": "SD 3.5 Tile Sampler"
+    }
+  },
+  "10": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["9", 0],
+      "vae": ["1", 2]
+    },
+    "_meta": {
+      "title": "Decode Latent"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "LGD/sd35_tile",
+      "images": ["10", 0]
+    },
+    "_meta": {
+      "title": "Save Tile PNG"
+    }
+  }
+}

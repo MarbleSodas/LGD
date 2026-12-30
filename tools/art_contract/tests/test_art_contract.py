@@ -186,7 +186,7 @@ class ArtContractTestCase(unittest.TestCase):
 		self.assertEqual(len(contract.ramps), 15)
 		vera = contract.asset_classes["character_vera"]
 		self.assertEqual(vera.frame_size, (32, 64))
-		self.assertEqual(vera.outline_color_hex, "#2E2019")
+		self.assertEqual(vera.outline_color_hex, "#4A372E")
 		self.assertEqual(vera.baseline["outline_y"], 63)
 		self.assertEqual(contract.night_bands, tuple(SYNTHETIC_CONTRACT["night_bands"]))
 
@@ -206,7 +206,7 @@ class ArtContractTestCase(unittest.TestCase):
 		self.assertEqual(result.size, (32, 64))
 		arr = np.asarray(result)
 		self.assertEqual(set(np.unique(arr[:, :, 3]).tolist()), {0, 255})
-		self.assertEqual(tuple(arr[63, 15]), (46, 32, 25, 255))  # #2E2019 ink:3
+		self.assertEqual(tuple(arr[63, 15]), (74, 55, 46, 255))  # #4A372E ink:3
 		allowed = {
 			entry[2]
 			for entry in flatten_ramps(
@@ -214,7 +214,7 @@ class ArtContractTestCase(unittest.TestCase):
 				list(contract.asset_classes["character_vera"].allowed_ramps),
 			)
 		}
-		self.assertTrue(set(stats["opaque_colors"]).issubset(allowed | {"#2E2019"}))
+		self.assertTrue(set(stats["opaque_colors"]).issubset(allowed | {"#4A372E"}))
 		path = self.tmp / "vera_smoke.png"
 		result.save(path)
 		report = validate_asset(

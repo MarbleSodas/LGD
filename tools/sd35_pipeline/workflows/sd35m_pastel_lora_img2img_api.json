@@ -1,0 +1,152 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd3.5_medium_incl_clips_t5xxlfp8scaled.safetensors"
+    },
+    "_meta": {
+      "title": "SD 3.5 Medium (All-in-One FP8 T5)"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": ["1", 0],
+      "lora_name": "lgd_pastel_style_sd35m.safetensors",
+      "strength_model": 0.85
+    },
+    "_meta": {
+      "title": "LGD Pastel Style LoRA"
+    }
+  },
+  "3": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": ["2", 0],
+      "lora_name": "lgd_pastel_style_sd35m.safetensors",
+      "strength_model": 0.0
+    },
+    "_meta": {
+      "title": "Optional Extra / Character LoRA"
+    }
+  },
+  "4": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": ["3", 0],
+      "shift": 3.0
+    },
+    "_meta": {
+      "title": "SD 3.5 Flow Matching Shift"
+    }
+  },
+  "5": {
+    "class_type": "SkipLayerGuidanceSD3",
+    "inputs": {
+      "model": ["4", 0],
+      "layers": "7, 8, 9",
+      "scale": 2.5,
+      "start_percent": 0.01,
+      "end_percent": 0.2
+    },
+    "_meta": {
+      "title": "Skip Layer Guidance (SD 3.5 Structure)"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncodeSD3",
+    "inputs": {
+      "clip": ["1", 1],
+      "clip_l": "lgd_pastel_style, restyled flat pastel game asset, isolated on white background",
+      "clip_g": "lgd_pastel_style, cozy storybook asset, clean silhouette, flat pastel colors, plain solid white background",
+      "t5xxl": "lgd_pastel_style, clean orthographic restyle preserving the exact silhouette and layout of the reference image with soft muted pastel flat color blocks, simple warm brown outlines, and zero noisy shading, isolated on a plain solid white background",
+      "empty_padding": "none"
+    },
+    "_meta": {
+      "title": "Positive Prompt (Triple Encoder)"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncodeSD3",
+    "inputs": {
+      "clip": ["1", 1],
+      "clip_l": "photorealistic, 3d render, gradient, blur, dithering, neon, black outline, cluttered background, text",
+      "clip_g": "photorealistic, 3d render, smooth airbrush gradients, glossy shading, noisy texture, dithering, oversaturated neon, pure black, cluttered scenery, watermark",
+      "t5xxl": "photorealistic photograph, 3D CGI render, soft airbrush gradients, painterly brushstrokes, anti-aliased blurry edges, dithering, halftone dots, noisy surface texture, heavy dark shadows, oversaturated neon colors, harsh pure black outlines, cluttered background, cast shadow on floor, text, logo, watermark, frame border",
+      "empty_padding": "empty_prompt"
+    },
+    "_meta": {
+      "title": "Negative Prompt (Triple Encoder)"
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference.png"
+    },
+    "_meta": {
+      "title": "Load Reference Image"
+    }
+  },
+  "13": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": ["12", 0],
+      "upscale_method": "lanczos",
+      "width": 1024,
+      "height": 1024,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Resize Reference to Canvas"
+    }
+  },
+  "14": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": ["13", 0],
+      "vae": ["1", 2]
+    },
+    "_meta": {
+      "title": "Encode Reference Latent"
+    }
+  },
+  "9": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 42026,
+      "steps": 32,
+      "cfg": 4.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "sgm_uniform",
+      "denoise": 0.5,
+      "model": ["5", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["14", 0]
+    },
+    "_meta": {
+      "title": "SD 3.5 Img2Img Sampler"
+    }
+  },
+  "10": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["9", 0],
+      "vae": ["1", 2]
+    },
+    "_meta": {
+      "title": "Decode Latent"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "LGD/sd35_img2img",
+      "images": ["10", 0]
+    },
+    "_meta": {
+      "title": "Save Draft PNG"
+    }
+  }
+}

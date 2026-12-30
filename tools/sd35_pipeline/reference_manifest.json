@@ -1,0 +1,560 @@
+{
+  "schema": "lgd.sd35_reference_manifest.v1",
+  "name": "LGD Pastel Flat-Color Style Dataset v1",
+  "trigger_token": "lgd_pastel_style",
+  "default_background": "#FFFFFF",
+  "palette_file": "assets/palette/master_palette.json",
+  "excluded_globs": [
+    "assets/objects/buildings/CottageInterior.png",
+    "assets/objects/buildings/cottage/**",
+    "assets/objects/buildings/BuceesStore.png",
+    "assets/objects/buildings/BuceesStoreInterior.png",
+    "assets/objects/buildings/bucees_store/**",
+    "assets/objects/buildings/source_masters/bucees_store_master.png",
+    "assets/sproutlands/**",
+    "assets/player/**",
+    "assets/characters/Glider.png",
+    "assets/characters/glider_*.png",
+    "assets/characters/helper_mouse_*.png"
+  ],
+  "forbidden_caption_terms": [
+    "pixel art",
+    "flat color",
+    "flat colors",
+    "pastel palette",
+    "1px outline",
+    "cocoa outline",
+    "upper-left light"
+  ],
+  "categories": {
+    "buildings": {
+      "num_repeats": 6,
+      "description": "Cozy exterior architecture, noticeboard, barrels, rocks, and workshop props"
+    },
+    "plants": {
+      "num_repeats": 4,
+      "description": "Growth stages for trees, dandelions, and mushrooms"
+    },
+    "items": {
+      "num_repeats": 4,
+      "description": "Gatherable resources and small inventory icons"
+    },
+    "portraits": {
+      "num_repeats": 4,
+      "description": "Dialogue bust portraits for core characters"
+    },
+    "characters": {
+      "num_repeats": 2,
+      "description": "4-direction orthographic character turnaround sprites"
+    },
+    "tiles": {
+      "num_repeats": 4,
+      "description": "Orthographic top-down meadow ground, path, and water tiles"
+    },
+    "ui": {
+      "num_repeats": 3,
+      "description": "Parchment and wooden storybook UI panels and frames"
+    }
+  },
+  "entries": [
+    {
+      "id": "cozy_cottage_full",
+      "category": "buildings",
+      "source": "assets/objects/buildings/CozyCottage.png",
+      "target_size": [1024, 768],
+      "fill_mode": "contain",
+      "subsets": ["style", "architecture"],
+      "caption": "lgd_pastel_style, front view of a whimsical mushroom cottage with a dusty rose spotted dome roof, cream plaster walls, arched wooden door, two round glowing windows, small stone chimney, green base shrubs, and a wooden noticeboard with pinned paper notes on the right, isolated on a plain solid white background"
+    },
+    {
+      "id": "cozy_cottage_house",
+      "category": "buildings",
+      "source": "assets/objects/buildings/CozyCottage.png",
+      "crop": [0, 0, 121, 128],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "architecture"],
+      "caption": "lgd_pastel_style, front view of a small rounded mushroom house with a muted dusty rose spotted dome cap roof, pale green moss tufts, cream gill eaves, arched plank door with round window, two circular warm windows, stone chimney, and tiny mushroom bush by the foundation, isolated on a plain solid white background"
+    },
+    {
+      "id": "cozy_cottage_noticeboard",
+      "category": "buildings",
+      "source": "assets/objects/buildings/CozyCottage.png",
+      "crop": [122, 64, 160, 128],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "architecture", "props"],
+      "caption": "lgd_pastel_style, front view of a small wooden village noticeboard on two timber posts with a sloped shingle roof, green moss patch on the corner, and three pinned parchment paper notices, isolated on a plain solid white background"
+    },
+    {
+      "id": "mushroom_home_icon",
+      "category": "buildings",
+      "source": "assets/objects/buildings/MushroomHome.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "architecture"],
+      "caption": "lgd_pastel_style, compact front view of a miniature mushroom cottage with a rose spotted dome roof, warm cream walls, plank doorway, single round lit window, stone chimney, and two tiny leafy bushes, isolated on a plain solid white background"
+    },
+    {
+      "id": "wooden_barrel",
+      "category": "buildings",
+      "source": "assets/objects/buildings/Barrel.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "props"],
+      "caption": "lgd_pastel_style, front three-quarter view of a sturdy rounded wooden storage barrel with vertical oak staves and two muted blue-gray metal hoops, isolated on a plain solid white background"
+    },
+    {
+      "id": "stone_deposit",
+      "category": "buildings",
+      "source": "assets/objects/buildings/StoneDeposit.png",
+      "target_size": [1024, 512],
+      "fill_mode": "contain",
+      "subsets": ["style", "props"],
+      "caption": "lgd_pastel_style, front view of a wide clustered boulder formation in warm beige-gray stone with faceted flat planes, small patches of soft green moss, and a subtle warm glint on top, isolated on a plain solid white background"
+    },
+    {
+      "id": "processor_machine",
+      "category": "buildings",
+      "source": "assets/objects/buildings/processor/Processor_Full.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "props"],
+      "caption": "lgd_pastel_style, front view of a compact mechanical stone-pressing machine with a sloped bronze-tan base, twin curved clamping arms with warm brass rivets, and a rounded gray stone block held inside, isolated on a plain solid white background"
+    },
+    {
+      "id": "rat_house_prop",
+      "category": "buildings",
+      "source": "assets/objects/buildings/Rat.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "props"],
+      "caption": "lgd_pastel_style, side view facing right of a small soft pale-gray mouse with rounded body, tiny pink ear, dark dot eye, and curled tail, minimal soft shading, isolated on a plain solid white background"
+    },
+    {
+      "id": "tree_sapling",
+      "category": "plants",
+      "source": "assets/objects/plants/Tree.png",
+      "crop": [0, 0, 64, 96],
+      "target_size": [768, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a small young sapling tree with a simple rounded cloud-shaped sage green canopy split into soft value blocks and a short light brown trunk with one tiny twig, isolated on a plain solid white background"
+    },
+    {
+      "id": "tree_young",
+      "category": "plants",
+      "source": "assets/objects/plants/Tree.png",
+      "crop": [64, 0, 128, 96],
+      "target_size": [768, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a medium-sized storybook tree with a rounded three-lobed sage green leaf crown divided into simple crisp light and shade planes and a warm tan trunk with a small side branch, isolated on a plain solid white background"
+    },
+    {
+      "id": "tree_mature",
+      "category": "plants",
+      "source": "assets/objects/plants/Tree.png",
+      "crop": [128, 0, 192, 96],
+      "target_size": [768, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a tall mature deciduous tree with a puffy rounded cloud canopy in soft sage and moss green geometric shade bands and a sturdy warm tan flared trunk with one leafy twig, isolated on a plain solid white background"
+    },
+    {
+      "id": "dandelion_bud",
+      "category": "plants",
+      "source": "assets/objects/plants/Dandelion.png",
+      "crop": [0, 0, 32, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a sprouting dandelion plant with two small rounded basal leaves, an upright sage green stem, and a closed golden bud at the tip, isolated on a plain solid white background"
+    },
+    {
+      "id": "dandelion_bloom",
+      "category": "plants",
+      "source": "assets/objects/plants/Dandelion.png",
+      "crop": [32, 0, 64, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a blooming dandelion flower with a soft puffy butter-yellow blossom head on a slender sage green stem with two basal leaves, isolated on a plain solid white background"
+    },
+    {
+      "id": "dandelion_puff",
+      "category": "plants",
+      "source": "assets/objects/plants/Dandelion.png",
+      "crop": [64, 0, 96, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a ripe white-cream dandelion seed puff on a slender green stem with two small leaves and two tiny golden sparkle glints beside it, isolated on a plain solid white background"
+    },
+    {
+      "id": "mushroom_stage_1",
+      "category": "plants",
+      "source": "assets/objects/plants/Mushroom.png",
+      "crop": [0, 0, 32, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a tiny trio of budding woodland mushrooms with dusty rose caps and cream stems, isolated on a plain solid white background"
+    },
+    {
+      "id": "mushroom_stage_2",
+      "category": "plants",
+      "source": "assets/objects/plants/Mushroom.png",
+      "crop": [32, 0, 64, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a medium cluster of three spotted dusty rose mushrooms with warm cream stalks, isolated on a plain solid white background"
+    },
+    {
+      "id": "mushroom_stage_3",
+      "category": "plants",
+      "source": "assets/objects/plants/Mushroom.png",
+      "crop": [64, 0, 96, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "nature"],
+      "caption": "lgd_pastel_style, front view of a full-grown cluster of three spotted dusty rose mushrooms with thick cream stems and a tiny warm yellow sparkle glint, isolated on a plain solid white background"
+    },
+    {
+      "id": "item_acorn",
+      "category": "items",
+      "source": "assets/objects/items/Acorn.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "icons"],
+      "caption": "lgd_pastel_style, tilted icon of a single plump acorn with a warm tan nut body, textured cocoa brown cap, and short curved stem, isolated on a plain solid white background"
+    },
+    {
+      "id": "item_dandelion_tuft",
+      "category": "items",
+      "source": "assets/objects/items/DandelionTuft.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "icons"],
+      "caption": "lgd_pastel_style, angled icon of a delicate cream dandelion seed tuft on a slender stem with a small brown base and a tiny golden sparkle glint, isolated on a plain solid white background"
+    },
+    {
+      "id": "item_shroom",
+      "category": "items",
+      "source": "assets/objects/items/Shroom.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "icons"],
+      "caption": "lgd_pastel_style, front icon of a single plump woodland mushroom with a muted dusty rose cap, four tiny cream spots, and a short pale cream stem, isolated on a plain solid white background"
+    },
+    {
+      "id": "item_stone",
+      "category": "items",
+      "source": "assets/objects/items/Stone.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "icons"],
+      "caption": "lgd_pastel_style, icon of a single faceted rounded pebble in warm cream-gray and taupe stone planes, isolated on a plain solid white background"
+    },
+    {
+      "id": "item_wood",
+      "category": "items",
+      "source": "assets/objects/items/Wood.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "icons"],
+      "caption": "lgd_pastel_style, diagonal icon of a single tidy cut wooden plank in soft warm caramel brown with minimal grain dashes and visible end rings, isolated on a plain solid white background"
+    },
+    {
+      "id": "portrait_vera",
+      "category": "portraits",
+      "source": "assets/characters/portraits/vera_portrait_64x64.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_vera"],
+      "caption": "lgd_pastel_style, front-facing bust portrait of Vera, a calm young girl with shoulder-length soft dusty-plum hair, rounded bangs, warm peach skin, large gentle dark brown eyes with white glints, faint rosy cheeks, and a cream short-sleeve sleep dress, isolated on a plain solid white background"
+    },
+    {
+      "id": "portrait_glider",
+      "category": "portraits",
+      "source": "assets/characters/portraits/glider_portrait_64x64.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_glider"],
+      "caption": "lgd_pastel_style, front-facing bust portrait of Glider, a small cute sugar glider squirrel with warm gray-taupe fur, a dark forehead stripe, large pink-lined ears, cream belly, big round dark eyes, tiny pink nose and paws, and a curved tail tip, isolated on a plain solid white background"
+    },
+    {
+      "id": "portrait_bucee",
+      "category": "portraits",
+      "source": "assets/characters/portraits/bucee_portrait_64x64.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_bucee"],
+      "caption": "lgd_pastel_style, front-facing bust portrait of Bucee, a friendly beaver carpenter with soft caramel brown fur, rounded ears, round dark glasses, buck teeth, cream undershirt, and sage green overalls with brass buttons, isolated on a plain solid white background"
+    },
+    {
+      "id": "vera_idle_down",
+      "category": "characters",
+      "source": "assets/characters/generated_32x64_v1/vera_idle_sheet_32x64.png",
+      "crop": [0, 0, 32, 64],
+      "target_size": [512, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_vera"],
+      "caption": "lgd_pastel_style, full-body front view of Vera, a chibi young girl with an oversized head, chunky dusty-plum shoulder-length hair, low-set dark eyes, cream bell-shaped sleep dress with tiny botanical hem dots, mitten hands, and bare rounded feet, isolated on a plain solid white background"
+    },
+    {
+      "id": "vera_idle_left",
+      "category": "characters",
+      "source": "assets/characters/generated_32x64_v1/vera_idle_sheet_32x64.png",
+      "crop": [0, 64, 32, 128],
+      "target_size": [512, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_vera"],
+      "caption": "lgd_pastel_style, full-body left-facing side profile of Vera, a chibi young girl with chunky dusty-plum wavy hair, calm dark eye, cream bell-shaped sleep dress, and small bare feet, isolated on a plain solid white background"
+    },
+    {
+      "id": "vera_idle_right",
+      "category": "characters",
+      "source": "assets/characters/generated_32x64_v1/vera_idle_sheet_32x64.png",
+      "crop": [0, 128, 32, 192],
+      "target_size": [512, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_vera"],
+      "caption": "lgd_pastel_style, full-body right-facing side profile of Vera, a chibi young girl with chunky dusty-plum wavy hair, calm dark eye, cream bell-shaped sleep dress, and small bare feet, isolated on a plain solid white background"
+    },
+    {
+      "id": "vera_idle_up",
+      "category": "characters",
+      "source": "assets/characters/generated_32x64_v1/vera_idle_sheet_32x64.png",
+      "crop": [0, 192, 32, 256],
+      "target_size": [512, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_vera"],
+      "caption": "lgd_pastel_style, full-body back view of Vera, a chibi young girl showing chunky dusty-plum hair from behind, cream bell-shaped sleep dress with botanical hem dots, and bare feet, isolated on a plain solid white background"
+    },
+    {
+      "id": "glider_idle_down",
+      "category": "characters",
+      "source": "assets/characters/generated_32x32_glider_v1/glider_idle_sheet_32x32.png",
+      "crop": [0, 0, 32, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_glider"],
+      "caption": "lgd_pastel_style, full-body front view of Glider, a small chibi sugar glider squirrel standing upright with warm gray-taupe fur, cream belly, pink-lined ears, tiny paws, and a curved tail tip, isolated on a plain solid white background"
+    },
+    {
+      "id": "glider_idle_left",
+      "category": "characters",
+      "source": "assets/characters/generated_32x32_glider_v1/glider_idle_sheet_32x32.png",
+      "crop": [0, 32, 32, 64],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_glider"],
+      "caption": "lgd_pastel_style, full-body left-facing side profile of Glider, a small chibi sugar glider squirrel with warm gray-taupe fur, cream belly, pink ear lining, and a curled bushy tail, isolated on a plain solid white background"
+    },
+    {
+      "id": "glider_idle_right",
+      "category": "characters",
+      "source": "assets/characters/generated_32x32_glider_v1/glider_idle_sheet_32x32.png",
+      "crop": [0, 64, 32, 96],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_glider"],
+      "caption": "lgd_pastel_style, full-body right-facing side profile of Glider, a small chibi sugar glider squirrel with warm gray-taupe fur, cream belly, pink ear lining, and a curled bushy tail, isolated on a plain solid white background"
+    },
+    {
+      "id": "glider_idle_up",
+      "category": "characters",
+      "source": "assets/characters/generated_32x32_glider_v1/glider_idle_sheet_32x32.png",
+      "crop": [0, 96, 32, 128],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_glider"],
+      "caption": "lgd_pastel_style, full-body back view of Glider, a small chibi sugar glider squirrel showing the dark dorsal stripe along its warm gray back, wide ears, and curled tail, isolated on a plain solid white background"
+    },
+    {
+      "id": "rat_idle_down",
+      "category": "characters",
+      "source": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "crop": [0, 0, 32, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_rat"],
+      "caption": "lgd_pastel_style, full-body front view of a small helper mouse with warm gray fur, cream belly, round pink-lined ears, thin pink tail, and brown leather backpack straps, isolated on a plain solid white background"
+    },
+    {
+      "id": "rat_idle_left",
+      "category": "characters",
+      "source": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "crop": [0, 32, 32, 64],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_rat"],
+      "caption": "lgd_pastel_style, full-body left-facing side profile of a small helper mouse carrying a chunky brown leather backpack, round ears, and trailing pink tail, isolated on a plain solid white background"
+    },
+    {
+      "id": "rat_idle_right",
+      "category": "characters",
+      "source": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "crop": [0, 64, 32, 96],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_rat"],
+      "caption": "lgd_pastel_style, full-body right-facing side profile of a small helper mouse carrying a chunky brown leather backpack, round ears, and trailing pink tail, isolated on a plain solid white background"
+    },
+    {
+      "id": "rat_idle_up",
+      "category": "characters",
+      "source": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "crop": [0, 96, 32, 128],
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_rat"],
+      "caption": "lgd_pastel_style, full-body back view of a small helper mouse wearing a tidy brown leather backpack with a tiny metal clasp, isolated on a plain solid white background"
+    },
+    {
+      "id": "bucee_turnaround_down",
+      "category": "characters",
+      "source": "assets/characters/generated_32x64_bucee_v1/bucee_turnaround_sheet_32x64.png",
+      "crop": [0, 0, 32, 64],
+      "target_size": [512, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_bucee"],
+      "caption": "lgd_pastel_style, full-body front view of Bucee, a chibi beaver builder with caramel brown fur, round dark glasses, buck teeth, cream shirt, sage green pocketed overalls, and wide paddle tail peeking behind, isolated on a plain solid white background"
+    },
+    {
+      "id": "bucee_turnaround_left",
+      "category": "characters",
+      "source": "assets/characters/generated_32x64_bucee_v1/bucee_turnaround_sheet_32x64.png",
+      "crop": [32, 0, 64, 64],
+      "target_size": [512, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_bucee"],
+      "caption": "lgd_pastel_style, full-body left-facing side profile of Bucee, a chibi beaver builder with caramel brown fur, round dark glasses, cream shirt, sage green overalls, and flat paddle tail behind, isolated on a plain solid white background"
+    },
+    {
+      "id": "bucee_turnaround_right",
+      "category": "characters",
+      "source": "assets/characters/generated_32x64_bucee_v1/bucee_turnaround_sheet_32x64.png",
+      "crop": [64, 0, 96, 64],
+      "target_size": [512, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_bucee"],
+      "caption": "lgd_pastel_style, full-body right-facing side profile of Bucee, a chibi beaver builder with caramel brown fur, round dark glasses, cream shirt, sage green overalls, and flat paddle tail behind, isolated on a plain solid white background"
+    },
+    {
+      "id": "bucee_turnaround_up",
+      "category": "characters",
+      "source": "assets/characters/generated_32x64_bucee_v1/bucee_turnaround_sheet_32x64.png",
+      "crop": [96, 0, 128, 64],
+      "target_size": [512, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "character_bucee"],
+      "caption": "lgd_pastel_style, full-body back view of Bucee, a chibi beaver builder showing caramel brown fur, crossed cream suspenders over sage green overalls, and a flat paddle tail, isolated on a plain solid white background"
+    },
+    {
+      "id": "tile_grass_0",
+      "category": "tiles",
+      "source": "assets/world/Grass_0.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "tile",
+      "subsets": ["style", "environment"],
+      "caption": "lgd_pastel_style, seamless top-down ground surface of soft sage-meadow grass with sparse tiny grass tufts and gentle warm variation, uniform daylight, no focal object"
+    },
+    {
+      "id": "tile_grass_clear",
+      "category": "tiles",
+      "source": "assets/world/Grass_Clear.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "tile",
+      "subsets": ["style", "environment"],
+      "caption": "lgd_pastel_style, seamless top-down ground surface of calm open sage green meadow grass with minimal blade marks, uniform daylight, no focal object"
+    },
+    {
+      "id": "tile_water",
+      "category": "tiles",
+      "source": "assets/world/WaterTile.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "tile",
+      "subsets": ["style", "environment"],
+      "caption": "lgd_pastel_style, seamless top-down water surface in muted seafoam aqua with sparse horizontal pale cream ripple dashes, uniform daylight, no focal object"
+    },
+    {
+      "id": "tile_meadow_patch",
+      "category": "tiles",
+      "source": "assets/world/home_meadow_tileset_32x32.png",
+      "crop": [0, 0, 32, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "tile",
+      "subsets": ["style", "environment"],
+      "caption": "lgd_pastel_style, seamless top-down meadow ground patch in muted sage green with tiny clover blades and scattered pale wildflowers, uniform daylight"
+    },
+    {
+      "id": "tile_water_patch",
+      "category": "tiles",
+      "source": "assets/world/home_meadow_tileset_32x32.png",
+      "crop": [128, 0, 160, 32],
+      "target_size": [1024, 1024],
+      "fill_mode": "tile",
+      "subsets": ["style", "environment"],
+      "caption": "lgd_pastel_style, seamless top-down creek water patch in soft muted aqua blue with subtle horizontal ripple streaks, uniform daylight"
+    },
+    {
+      "id": "tile_dirt_meadow_border",
+      "category": "tiles",
+      "source": "assets/world/home_meadow_tileset_32x32.png",
+      "crop": [0, 32, 64, 96],
+      "target_size": [1024, 1024],
+      "fill_mode": "tile",
+      "subsets": ["style", "environment"],
+      "caption": "lgd_pastel_style, top-down terrain transition showing warm beige sandy dirt path meeting a soft scalloped sage green meadow grass edge, uniform daylight"
+    },
+    {
+      "id": "tile_water_meadow_bank",
+      "category": "tiles",
+      "source": "assets/world/home_meadow_tileset_32x32.png",
+      "crop": [128, 32, 192, 96],
+      "target_size": [1024, 1024],
+      "fill_mode": "tile",
+      "subsets": ["style", "environment"],
+      "caption": "lgd_pastel_style, top-down terrain transition showing soft muted aqua creek water meeting a rounded sage green meadow bank with a thin warm brown shoreline rim, uniform daylight"
+    },
+    {
+      "id": "ui_panel_parchment",
+      "category": "ui",
+      "source": "assets/ui/panel_parchment.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "ui"],
+      "caption": "lgd_pastel_style, orthographic front view of an empty square storybook parchment panel framed by tidy rounded warm tan wood trim with small corner pegs and subtle stitched notches, isolated on a plain solid white background"
+    },
+    {
+      "id": "ui_panel_card",
+      "category": "ui",
+      "source": "assets/ui/panel_card.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "ui"],
+      "caption": "lgd_pastel_style, orthographic front view of a small empty cream card panel with a neat muted wood border frame and rounded corners, isolated on a plain solid white background"
+    },
+    {
+      "id": "ui_panel_dialogue",
+      "category": "ui",
+      "source": "assets/ui/panel_dialogue.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "ui"],
+      "caption": "lgd_pastel_style, orthographic front view of a rectangular empty dialogue box with a warm cream interior, rounded caramel wood frame, corner studs, and tiny green leaf accents at the top corners, isolated on a plain solid white background"
+    },
+    {
+      "id": "ui_portrait_frame",
+      "category": "ui",
+      "source": "assets/ui/portrait_frame.png",
+      "target_size": [1024, 1024],
+      "fill_mode": "contain",
+      "subsets": ["style", "ui"],
+      "caption": "lgd_pastel_style, orthographic front view of an empty square wooden portrait frame with soft warm bevels and rounded corners around a quiet cream center, isolated on a plain solid white background"
+    }
+  ]
+}

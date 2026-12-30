@@ -4,10 +4,10 @@
   "guide_file": "../../../docs/ART_STYLE_GUIDE.md",
   "palette_file": "../../palette/master_palette.json",
   "master": {
-    "palette_version": 1,
+    "palette_version": 2,
     "locked": true,
-    "locked_on": "2026-12-22",
-    "outline": "#2E2019",
+    "locked_on": "2026-12-25",
+    "outline": "#4A372E",
     "ramps": 15,
     "steps_per_ramp": 5,
     "colors": 75,
@@ -120,6 +120,71 @@
       "allowed_ramps": ["meadow", "forest", "stone", "water", "wood", "ink"],
       "outline": {
         "enabled": false
+      }
+    },
+    "portrait_64": {
+      "frame_size": [64, 64],
+      "allowed_ramps": ["skin", "hair", "parchment", "wood", "russet", "rat", "berry", "meadow", "forest", "gold", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      }
+    },
+    "building": {
+      "frame_size": [160, 128],
+      "allowed_ramps": ["parchment", "wood", "berry", "meadow", "forest", "stone", "gold", "water", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      }
+    },
+    "plant_32": {
+      "frame_size": [32, 32],
+      "allowed_ramps": ["meadow", "forest", "berry", "gold", "parchment", "wood", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      }
+    },
+    "tree_64x96": {
+      "frame_size": [64, 96],
+      "allowed_ramps": ["meadow", "forest", "wood", "parchment", "gold", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      }
+    },
+    "prop_32": {
+      "frame_size": [32, 32],
+      "allowed_ramps": ["wood", "stone", "metal", "parchment", "meadow", "gold", "berry", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      }
+    },
+    "prop_64x32": {
+      "frame_size": [64, 32],
+      "allowed_ramps": ["stone", "meadow", "wood", "metal", "parchment", "gold", "ink"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      }
+    },
+    "item_icon": {
+      "frame_size": [32, 32],
+      "allowed_ramps": ["parchment", "wood", "meadow", "forest", "stone", "berry", "gold", "russet", "ink"],
+      "icon_padding": 2,
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
+      }
+    },
+    "ui_panel_48": {
+      "frame_size": [48, 48],
+      "allowed_ramps": ["parchment", "wood", "ink", "gold", "meadow", "metal"],
+      "outline": {
+        "enabled": true,
+        "color": "ink:3"
       }
     }
   }

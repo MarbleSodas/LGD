@@ -1,8 +1,8 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://luqu4uitk51g"]
 
-[ext_resource type="Texture2D" uid="uid://fyxb7jp7efl4" path="res://assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png" id="1_idle"]
-[ext_resource type="Texture2D" uid="uid://d112cnnob5h8p" path="res://assets/characters/generated_32x32_rat_v1/rat_walk_sheet_32x32.png" id="2_walk"]
-[ext_resource type="Texture2D" uid="uid://bue0olktoan3x" path="res://assets/characters/generated_32x32_rat_v1/rat_harvest_sheet_32x32.png" id="3_harvest"]
+[ext_resource type="Texture2D" uid="uid://fyxb7jp7efl4" path="res://assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://d112cnnob5h8p" path="res://assets/characters/generated_32x32_mouse_v1/mouse_walk_sheet_32x32.png" id="2_walk"]
+[ext_resource type="Texture2D" uid="uid://bue0olktoan3x" path="res://assets/characters/generated_32x32_mouse_v1/mouse_harvest_sheet_32x32.png" id="3_harvest"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_harvest_down_0"]
 atlas = ExtResource("3_harvest")

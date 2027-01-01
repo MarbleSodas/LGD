@@ -39,6 +39,17 @@ pub struct UpdateRequest {
 }
 
 @derive(std.Json)
+pub struct OpenAsepriteRequest {
+    pub path: str
+}
+
+@derive(std.Json)
+pub struct OpenAsepriteResponse {
+    pub ok: bool
+    pub message: str
+}
+
+@derive(std.Json)
 pub struct ApiStateResponse {
     pub state: ReviewState
     pub summary: SyncSummary

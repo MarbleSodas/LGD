@@ -146,14 +146,99 @@ fn send_text(fd: std.os.Fd, status: str, content_type: str, text: str) needs { s
     send_response(fd, status, content_type, b.view_of())?
 }
 
-fn is_safe_asset_rel(rel: str) -> bool {
+pub fn is_safe_asset_rel(rel: str) -> bool {
     if rel.contains("..") || rel.contains("\\") || rel.starts_with("/") {
         return false
     }
     rel.starts_with("assets/")
 }
 
-pub fn run_server(repo_root: str, state_path: str, port: u16) needs { std.sys.Fs, std.sys.Net, std.sys.Stdio } fails { std.sys.IoError } {
+pub fn to_native_path(path: str) -> str {
+    if path.len() >= 2 && path.byte(1) == 58 {
+        return path.replace("/", "\\")
+    }
+    path.clone()
+}
+
+fn find_aseprite_exe() -> Option<str> needs { std.sys.Env, std.sys.Fs } fails { std.sys.IoError } {
+    if std.sys.Env.var("ASEPRITE_PATH") is .Some(env_path) {
+        let trimmed = env_path.trim()
+        if !trimmed.is_empty() && std.sys.Fs.exists(trimmed)? {
+            return .Some(trimmed.clone())
+        }
+    }
+    if std.sys.which("aseprite", std.sys.WhichMode.BinaryOnly) is .Some(found) {
+        return .Some(found)
+    }
+    let candidates: Vec<str> = [
+        "C:/aseprite/build/bin/aseprite.exe",
+        "C:/Program Files/Aseprite/Aseprite.exe",
+        "C:/Program Files (x86)/Aseprite/Aseprite.exe",
+        "C:/Program Files (x86)/Steam/steamapps/common/Aseprite/Aseprite.exe",
+        "D:/SteamLibrary/steamapps/common/Aseprite/Aseprite.exe",
+    ]
+    for cand in candidates {
+        if std.sys.Fs.exists(cand)? {
+            return .Some(cand.clone())
+        }
+    }
+    .None
+}
+
+fn open_in_aseprite(root_norm: str, rel: str) -> (str, OpenAsepriteResponse) needs { std.sys.Env, std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
+    if !is_safe_asset_rel(rel) {
+        return ("403 Forbidden", OpenAsepriteResponse {
+            ok: false,
+            message: "Only files under assets/ can be opened in Aseprite.",
+        })
+    }
+    let full = "$root_norm/$rel"
+    if !std.sys.Fs.exists(full)? {
+        return ("404 Not Found", OpenAsepriteResponse {
+            ok: false,
+            message: "Asset not found: $rel",
+        })
+    }
+    let .Some(exe) = find_aseprite_exe()? else {
+        return ("500 Internal Server Error", OpenAsepriteResponse {
+            ok: false,
+            message: "Aseprite executable not found. Add aseprite to PATH or set ASEPRITE_PATH.",
+        })
+    }
+    let cmd = std.sys.command(to_native_path(exe))
+    std.sys.arg(mut cmd, to_native_path(full))
+    let opts = std.sys.SpawnOptions {
+        stdin: std.sys.StdinMode.Null,
+        stdout: std.sys.Stream.Null,
+        stderr: std.sys.Stream.Null,
+        own_group: true,
+        reset_sigpipe: false,
+        detached: true,
+    }
+    let child = std.sys.spawn_io(cmd, opts) catch {
+        err => return ("500 Internal Server Error", OpenAsepriteResponse {
+            ok: false,
+            message: "Failed to launch Aseprite: $err",
+        })
+    }
+    let detach_res = std.sys.IoChild.detach(move child)
+    match move detach_res {
+        .Ok(_) => ("200 OK", OpenAsepriteResponse {
+            ok: true,
+            message: "Opened $rel in Aseprite",
+        }),
+        .Err(std.sys.IoDetachError { child: err_child, error: err }) => {
+            let err_msg = "Failed to detach Aseprite: $err"
+            std.sys.IoChild.abort(move err_child)
+            ("500 Internal Server Error", OpenAsepriteResponse {
+                ok: false,
+                message: err_msg,
+            })
+        },
+    }
+}
+
+pub fn run_server(repo_root: str, state_path: str, port: u16) needs { std.sys.Env, std.sys.Fs, std.sys.Net, std.sys.Process, std.sys.Stdio } fails { std.sys.IoError } {
     let root_norm = normalize_slashes(repo_root)
     if root_norm.ends_with("/") && root_norm.len() > 1 {
         root_norm = root_norm[0..(root_norm.len() - 1)].clone()
@@ -196,7 +281,7 @@ fn handle_client(
     state_path: str,
     mut state: ReviewState,
     mut last_summary: SyncSummary,
-) needs { std.sys.Fs, std.sys.Net } fails { std.sys.IoError } {
+) needs { std.sys.Env, std.sys.Fs, std.sys.Net, std.sys.Process } fails { std.sys.IoError } {
     let .Some(req) = read_http_request(client)? else { return }
 
     if req.method == "GET" && (req.path == "/" || req.path == "/index.html") {
@@ -245,6 +330,23 @@ fn handle_client(
             summary: last_summary,
         })
         send_text(client, "200 OK", "application/json; charset=utf-8", payload)?
+        return
+    }
+
+    if req.method == "POST" && req.path == "/api/open-aseprite" {
+        let open_req = std.json.decode<OpenAsepriteRequest>(req.body) catch {
+            std.json.Bad { .. } => {
+                let err_payload = std.json.encode<OpenAsepriteResponse>(OpenAsepriteResponse {
+                    ok: false,
+                    message: "Invalid JSON request",
+                })
+                send_text(client, "400 Bad Request", "application/json; charset=utf-8", err_payload)?
+                return
+            }
+        }
+        let (status, resp) = open_in_aseprite(root_norm, open_req.path)?
+        let payload = std.json.encode<OpenAsepriteResponse>(resp)
+        send_text(client, status, "application/json; charset=utf-8", payload)?
         return
     }
 

@@ -272,6 +272,27 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    flex-wrap: wrap;
+  }
+  a.aseprite-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-2);
+    background: rgba(142, 202, 230, 0.1);
+    border: 1px solid rgba(142, 202, 230, 0.35);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  a.aseprite-link:hover {
+    background: rgba(142, 202, 230, 0.2);
+    border-color: var(--accent-2);
+    color: var(--text);
   }
   label.check-label {
     display: inline-flex;
@@ -420,6 +441,7 @@
     <button data-zoom="4">4x</button>
     <button data-zoom="8">8x</button>
     <button data-zoom="fit">Fit</button>
+    <button id="lbAseprite" title="Open this sprite in Aseprite">Edit in Aseprite</button>
     <button id="lbClose">Close</button>
   </div>
   <div class="lightbox-stage">
@@ -438,6 +460,7 @@ let categoryFilter = "all";
 let searchQuery = "";
 let pixelated = true;
 let lbNaturalW = 0;
+let lbCurrentRel = "";
 
 function showToast(msg) {
   const el = document.getElementById("toast");
@@ -451,9 +474,25 @@ function assetUrl(rel) {
   return "/asset/" + rel.split("/").map(encodeURIComponent).join("/");
 }
 
+async function openInAseprite(rel) {
+  if (!rel) return;
+  try {
+    const res = await fetch("/api/open-aseprite", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: rel })
+    });
+    const data = await res.json().catch(() => ({ ok: false, message: "Unexpected server response" }));
+    showToast(data.message || (res.ok ? "Opened in Aseprite" : "Failed to open in Aseprite"));
+  } catch (err) {
+    showToast("Failed to reach server to open Aseprite");
+  }
+}
+
 function openLightbox(rel, title) {
   const lb = document.getElementById("lightbox");
   const img = document.getElementById("lbImg");
+  lbCurrentRel = rel;
   document.getElementById("lbTitle").textContent = title + " (" + rel + ")";
   img.style.width = "";
   img.style.maxWidth = "85vw";
@@ -650,6 +689,21 @@ function renderGrid() {
     lbl.appendChild(cb);
     lbl.appendChild(span);
     checkRow.appendChild(lbl);
+
+    const asepriteTarget = item.kind === "artwork" ? item.source_path : item.preview_image;
+    if (asepriteTarget && asepriteTarget.startsWith("assets/")) {
+      const aLink = document.createElement("a");
+      aLink.className = "aseprite-link";
+      aLink.href = "#edit-aseprite";
+      aLink.title = "Open " + asepriteTarget + " in Aseprite";
+      aLink.textContent = "Edit in Aseprite";
+      aLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        openInAseprite(asepriteTarget);
+      });
+      checkRow.appendChild(aLink);
+    }
+
     foot.appendChild(checkRow);
 
     const noteInput = document.createElement("input");
@@ -739,6 +793,9 @@ document.getElementById("searchBox").addEventListener("input", (e) => {
 });
 document.querySelectorAll("#lightbox [data-zoom]").forEach(btn => {
   btn.addEventListener("click", () => applyZoom(btn.dataset.zoom));
+});
+document.getElementById("lbAseprite").addEventListener("click", () => {
+  openInAseprite(lbCurrentRel);
 });
 document.getElementById("lbClose").addEventListener("click", () => {
   document.getElementById("lightbox").classList.remove("open");

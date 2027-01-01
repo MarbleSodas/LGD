@@ -20,50 +20,50 @@
       "category": "Artwork: Characters",
       "title": "Glider Walk Sheet 32x32",
       "source_path": "assets/characters/generated_32x32_glider_v1/glider_walk_sheet_32x32.png",
-      "preview_text": "6 KB",
+      "preview_text": "7 KB",
       "preview_image": "assets/characters/generated_32x32_glider_v1/glider_walk_sheet_32x32.png",
-      "content_hash": "bc3b2a546cce8f1ad56215bcb3f98fa3a12add62d62520d37231a9408a517233",
-      "reviewed": false,
-      "status": "new",
+      "content_hash": "fb3ec0f040c86df354f17900d585104834a473655fe39f31c1a74393fb8da09c",
+      "reviewed": true,
+      "status": "reviewed",
       "notes": ""
     },
     {
-      "id": "art:assets/characters/generated_32x32_rat_v1/rat_harvest_sheet_32x32.png",
+      "id": "art:assets/characters/generated_32x32_mouse_v1/mouse_harvest_sheet_32x32.png",
       "kind": "artwork",
       "category": "Artwork: Characters",
-      "title": "Rat Harvest Sheet 32x32",
-      "source_path": "assets/characters/generated_32x32_rat_v1/rat_harvest_sheet_32x32.png",
-      "preview_text": "4 KB",
-      "preview_image": "assets/characters/generated_32x32_rat_v1/rat_harvest_sheet_32x32.png",
-      "content_hash": "3b41960980da100e2431d40737acbae31021396459891b048f7e0045327c186c",
+      "title": "Mouse Harvest Sheet 32x32",
+      "source_path": "assets/characters/generated_32x32_mouse_v1/mouse_harvest_sheet_32x32.png",
+      "preview_text": "5 KB",
+      "preview_image": "assets/characters/generated_32x32_mouse_v1/mouse_harvest_sheet_32x32.png",
+      "content_hash": "706b5741a609de5fa3673504fae08fa0c543c4280e9fb54c6567922995300d2e",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
-      "id": "art:assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "id": "art:assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png",
       "kind": "artwork",
       "category": "Artwork: Characters",
-      "title": "Rat Idle Sheet 32x32",
-      "source_path": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
-      "preview_text": "4 KB",
-      "preview_image": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
-      "content_hash": "2d4831b66120253b88f0f35c881eb7788a7396be03e10dd6963b4c89f46cbb67",
+      "title": "Mouse Idle Sheet 32x32",
+      "source_path": "assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png",
+      "preview_text": "5 KB",
+      "preview_image": "assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png",
+      "content_hash": "3eb96cc22e0ca3c4fa119beb042190841923e2113320906dc6bda93c77b05d60",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
-      "id": "art:assets/characters/generated_32x32_rat_v1/rat_walk_sheet_32x32.png",
+      "id": "art:assets/characters/generated_32x32_mouse_v1/mouse_walk_sheet_32x32.png",
       "kind": "artwork",
       "category": "Artwork: Characters",
-      "title": "Rat Walk Sheet 32x32",
-      "source_path": "assets/characters/generated_32x32_rat_v1/rat_walk_sheet_32x32.png",
-      "preview_text": "14 KB",
-      "preview_image": "assets/characters/generated_32x32_rat_v1/rat_walk_sheet_32x32.png",
-      "content_hash": "0aba00cf9ee757e7c97ab026c872954152a8b7711aeb151c13db5c98feab1333",
+      "title": "Mouse Walk Sheet 32x32",
+      "source_path": "assets/characters/generated_32x32_mouse_v1/mouse_walk_sheet_32x32.png",
+      "preview_text": "8 KB",
+      "preview_image": "assets/characters/generated_32x32_mouse_v1/mouse_walk_sheet_32x32.png",
+      "content_hash": "f28a6556a56b5f37d7a112067994bd2bf41d186649ddcbcedc129a978fd7fe7c",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -631,11 +631,11 @@
       "category": "Artwork: Placeholders",
       "title": "Barnaby Portrait",
       "source_path": "assets/placeholders/barnaby_portrait.png",
-      "preview_text": "1 KB",
+      "preview_text": "4 KB",
       "preview_image": "assets/placeholders/barnaby_portrait.png",
-      "content_hash": "a51c9864e2ce13780ff2063c2be618c90968749695853d3920db7efc425550f3",
+      "content_hash": "e304bde2c72ecf7af562bf5930301a4d8d2d02b0bd008cde30d896d6a349c4c5",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -644,11 +644,11 @@
       "category": "Artwork: Placeholders",
       "title": "Barnaby Sprite",
       "source_path": "assets/placeholders/barnaby_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/barnaby_sprite.png",
-      "content_hash": "4f2b833548aa62b50b283606cbf10846f8092a6d287168516eef2d971dcdcb84",
+      "content_hash": "a8973d40085816f86873ee3f1fd2ce0250b4ef14d4a150f180ebec8b427bdfac",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -657,11 +657,11 @@
       "category": "Artwork: Placeholders",
       "title": "Bicycle",
       "source_path": "assets/placeholders/bicycle.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/bicycle.png",
-      "content_hash": "2fade609e0271747d6017d64e433769d0e477e25c93c96a2dc6ce63827d66ef9",
+      "content_hash": "1a9b0b8005814cb55943d633103a80de55e43f01f4ebb7eb8da013b42ec74077",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -670,11 +670,11 @@
       "category": "Artwork: Placeholders",
       "title": "Bob Harvester Sprite",
       "source_path": "assets/placeholders/bob_harvester_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "3 KB",
       "preview_image": "assets/placeholders/bob_harvester_sprite.png",
-      "content_hash": "1d8d73f4d954d6e28a700ac4d521ae049622b9e641f6b5bd89168994cc6b37c8",
+      "content_hash": "78ef786ea3c608a00b4a64d698ddac690801c56c5b2eb7541336792c383caefb",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -685,9 +685,9 @@
       "source_path": "assets/placeholders/bob_unit.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/bob_unit.png",
-      "content_hash": "b9ff4f361ad80ed763f54ae209f0051c9aac928ba63ccda8de1787debae1ff25",
+      "content_hash": "845b8c734a5b19d55636312664e83ccd81b077125ebd8e66570e0f86153c506c",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -698,9 +698,9 @@
       "source_path": "assets/placeholders/chamomile_dandelion_tea.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/chamomile_dandelion_tea.png",
-      "content_hash": "10f59571acf2cb104b1ba4ca6bb7a952521a626abdd43b4dd82b845296f082fa",
+      "content_hash": "691ee5a057c4afd70d4936f1e3c4bd853e0347598769734a6356cf5bd0588c25",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -709,11 +709,11 @@
       "category": "Artwork: Placeholders",
       "title": "Dads Note",
       "source_path": "assets/placeholders/dads_note.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/dads_note.png",
-      "content_hash": "851145229b36e7383a9a55a54b6c770421fb7d96193add801e50b8dc0eb002e7",
+      "content_hash": "7dcb4fe3e53304c72c74d70ac79cb1593064efa95e1921dae54164b3897e5928",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -722,11 +722,11 @@
       "category": "Artwork: Placeholders",
       "title": "Dandelion Fiber",
       "source_path": "assets/placeholders/dandelion_fiber.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/dandelion_fiber.png",
-      "content_hash": "a9c83b63712221987578db89649c065a75ca97bc68b7985932e32dbd7d161df3",
+      "content_hash": "1d4f668956dffca356f38c58b0f91606a5f027e9890bcd15c970408672f68b87",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -737,9 +737,9 @@
       "source_path": "assets/placeholders/dandelion_infusion_tea.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/dandelion_infusion_tea.png",
-      "content_hash": "854a44469fa5bc5193e428a1e58027c6e72645b2eb4dd7b52e5a207a24ccf00e",
+      "content_hash": "070d8e7c2a53a973688c98387fbafa8b99bfb4041e3d5f57bcd4be0884c7eca2",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -748,11 +748,11 @@
       "category": "Artwork: Placeholders",
       "title": "Dandelion Seedbed Sprite",
       "source_path": "assets/placeholders/dandelion_seedbed_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "4 KB",
       "preview_image": "assets/placeholders/dandelion_seedbed_sprite.png",
-      "content_hash": "3b2ac3b1cfeb8072ea5a2de5fa0216d2040d8e60aab394c4fa48834356e62ef6",
+      "content_hash": "6de9085369a4001a24aae69d3e36964ee8aa5c3ebb950af0ab28775246680f47",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -761,11 +761,11 @@
       "category": "Artwork: Placeholders",
       "title": "Dandeloon Sprite",
       "source_path": "assets/placeholders/dandeloon_sprite.png",
-      "preview_text": "3 KB",
+      "preview_text": "8 KB",
       "preview_image": "assets/placeholders/dandeloon_sprite.png",
-      "content_hash": "b24b9279c1204b5109c924e12d7689456eb30c745eae70c8549aa9bb9b949fe7",
+      "content_hash": "e849b17525512d046032991f34de3386b70cf3a21becbfba3e8c7a384dfc32c2",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -776,9 +776,9 @@
       "source_path": "assets/placeholders/developer_duck.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/developer_duck.png",
-      "content_hash": "5d967a884994025f13f1a8f5d05e8abe41cd08652e3fbff5b093e0005f456206",
+      "content_hash": "cdf25343dfea0f850510babcab08168c3f524a074e6fe9e4aad4a3dddda47b58",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -789,9 +789,9 @@
       "source_path": "assets/placeholders/echo_petals.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/echo_petals.png",
-      "content_hash": "20213d04764af39c2dc9df3e582cb0617406ba07cc33e9417c0fed644ccb824f",
+      "content_hash": "a03bcbe88c4a5775ba31bd4d743ca26fd5f762df52bc2dd1c675cd00e259f517",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -800,11 +800,11 @@
       "category": "Artwork: Placeholders",
       "title": "Elias Baby Sprite",
       "source_path": "assets/placeholders/elias_baby_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/elias_baby_sprite.png",
-      "content_hash": "2a34b1a8578f79088d537a2aa2de6a74acf5fe40b9014dda04c4fa5b4c1a56d9",
+      "content_hash": "dc51405a3f27daa094f0006d436cf54907519436a6b8940c3eea622b8781afad",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -813,11 +813,11 @@
       "category": "Artwork: Placeholders",
       "title": "Elias Chess Sprite",
       "source_path": "assets/placeholders/elias_chess_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/elias_chess_sprite.png",
-      "content_hash": "4921a9d29622aab8fea4184e20a341063168b5f390124417042442527a684cfc",
+      "content_hash": "252eb234a37415064380e012f34e8ed9e5a40e752534fc6efb1d61e6c4e08556",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -826,11 +826,11 @@
       "category": "Artwork: Placeholders",
       "title": "Elias Kid Sprite",
       "source_path": "assets/placeholders/elias_kid_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/elias_kid_sprite.png",
-      "content_hash": "2c4e17b7ad7ce5742df7f85b11b29a8cda29fccb02a36ce695e4d18ae0db7168",
+      "content_hash": "e13cc119be89f8bedb02f442e16ac58259680c9b8aab94a33eff3ce6c30f11b7",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -839,11 +839,11 @@
       "category": "Artwork: Placeholders",
       "title": "Elias Portrait",
       "source_path": "assets/placeholders/elias_portrait.png",
-      "preview_text": "1 KB",
+      "preview_text": "4 KB",
       "preview_image": "assets/placeholders/elias_portrait.png",
-      "content_hash": "903a494328d156477bbb31fe72cee09bff50e863a5efa25e98c0d0405675b8a5",
+      "content_hash": "382a3b753b8b7e392d1981fac55a55f266a67832c9ce14b3340199aeb4bb42d8",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -852,11 +852,11 @@
       "category": "Artwork: Placeholders",
       "title": "Elias Toddler Sprite",
       "source_path": "assets/placeholders/elias_toddler_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/elias_toddler_sprite.png",
-      "content_hash": "187ceba1623cfda5edbffe927205d1c64e2e423eaa7f08e9c693a09189513c04",
+      "content_hash": "5d8846bc0ff9623993620123aecb67aea6b8c6390609a1fef969e66271ce90e2",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -865,11 +865,11 @@
       "category": "Artwork: Placeholders",
       "title": "Fabricator Sprite",
       "source_path": "assets/placeholders/fabricator_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "4 KB",
       "preview_image": "assets/placeholders/fabricator_sprite.png",
-      "content_hash": "0ec31100274251f40f38ac472ca9c064e3e36f065459fa36578e5eb8d7916005",
+      "content_hash": "40b2c83b43b786d3d2589e92855caa26ba16167fe4898797400b1e05b3919b57",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -880,9 +880,9 @@
       "source_path": "assets/placeholders/field_note.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/field_note.png",
-      "content_hash": "8bc4b27b346bc40c898e4fa103e090261cbbfc58564ea8bdccdf21e2deca4a73",
+      "content_hash": "d23fb48bd8e5da8de4907df83effaedebdf1e477c3d4a89ec2ed96419bbf8b20",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -891,11 +891,11 @@
       "category": "Artwork: Placeholders",
       "title": "Flower Barrel",
       "source_path": "assets/placeholders/flower_barrel.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/flower_barrel.png",
-      "content_hash": "75cf836c3ab27e5636886c376ebd0a14ea8f522cb71f5884fba289810160dc2e",
+      "content_hash": "9faef91170cbd06a26bac21b8f650f8ce7d3a191e398100f2b196ba2999c9b94",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -904,11 +904,11 @@
       "category": "Artwork: Placeholders",
       "title": "Fungal Aqueduct Sprite",
       "source_path": "assets/placeholders/fungal_aqueduct_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "3 KB",
       "preview_image": "assets/placeholders/fungal_aqueduct_sprite.png",
-      "content_hash": "1041a669dc0c08cfc085becca454c358fa636c78db4f328f3641632dd4e1ba7d",
+      "content_hash": "ecf4c17e0dcc90f21e68a6010bb81c88e07dfa709a41f2fe68a8a6e215c78c82",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -917,11 +917,11 @@
       "category": "Artwork: Placeholders",
       "title": "Geode Node Sprite",
       "source_path": "assets/placeholders/geode_node_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "3 KB",
       "preview_image": "assets/placeholders/geode_node_sprite.png",
-      "content_hash": "8c9a735f5a9458005de9fe7b14a120a0c49bbb28cb094fd8efd1c30538769c41",
+      "content_hash": "c4358aaac9b5aa35cd528e7295cf52cb329e91bff3af8112402ead716d588a3b",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -932,9 +932,9 @@
       "source_path": "assets/placeholders/metal_parts.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/metal_parts.png",
-      "content_hash": "8c5f9c1227a39928584d566e3a668539dcf04303ae98c4d7edd13313c6d0d1e1",
+      "content_hash": "8d34dd955ab3895a144ad78892b705832b2bce858fd4f5b024f50a59cb5c8e13",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -943,11 +943,11 @@
       "category": "Artwork: Placeholders",
       "title": "Mossy Granite Sprite",
       "source_path": "assets/placeholders/mossy_granite_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/mossy_granite_sprite.png",
-      "content_hash": "74b4de11f60ae0477ae49a44baa9f4cca403c304c6f1e9490a402594ece3c35c",
+      "content_hash": "fef6b3b6e7cecd93aba38b1e73418620f306e98dc76fa38a26536ca89b6fceb2",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -958,9 +958,9 @@
       "source_path": "assets/placeholders/mouse_hat.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/mouse_hat.png",
-      "content_hash": "e7f49f6f2e187caca58bbee0bdfc11e08a48699a2ac7ce741a75db05f5cfd43a",
+      "content_hash": "2ed01efb454f8088aa1b54da9c3ff18fe47e794295c62739b238546bd6108b07",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -971,9 +971,9 @@
       "source_path": "assets/placeholders/mouse_scarf.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/mouse_scarf.png",
-      "content_hash": "3fc81ab5d677bd2cc9cc8309b2b08584d09b0d119ce2d4244a9fc2d9924fbde5",
+      "content_hash": "7347b16307205e3c921ba8aee66f9fae63d73141c5f9f758e2f3d962cad4d110",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -984,9 +984,9 @@
       "source_path": "assets/placeholders/mushroom_stool.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/mushroom_stool.png",
-      "content_hash": "5b43236e47a816bc28c1a8875c4197a0679cb913a0e0de10a5744c576093fe76",
+      "content_hash": "0c63fcad03393d17cdf08e57acec43ff12bea232301f79a3ef58e9a2c763dec5",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -997,9 +997,9 @@
       "source_path": "assets/placeholders/mycelial_relay.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/mycelial_relay.png",
-      "content_hash": "23972971e6697887303cca33e25a354b15cc3bc0ade330dd0873812f092d47c3",
+      "content_hash": "5efa7ddf612f6b39c215de256736446b6515dda03abc7855247a28b61d7a4c02",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1008,11 +1008,11 @@
       "category": "Artwork: Placeholders",
       "title": "Mycelial Relay Sprite",
       "source_path": "assets/placeholders/mycelial_relay_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "3 KB",
       "preview_image": "assets/placeholders/mycelial_relay_sprite.png",
-      "content_hash": "c9c119c42c79b7e6d44e7d0ade7117ee17c38312d115f9017e536f2e29139de0",
+      "content_hash": "c982a8815f6a317390e4cfea752e418981a8e2bcc1f99acf2c9e70f91b0f04a9",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1023,9 +1023,9 @@
       "source_path": "assets/placeholders/nurses_thermos.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/nurses_thermos.png",
-      "content_hash": "92bce4e976d76feaa6d16577a17bd619bf46364a8d2ce4358a5b28cbff1d92fa",
+      "content_hash": "161ab665aa734d57d25cffc1f1ae39addad332fbc84a401e5d60e2e7e8ac17b6",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1036,9 +1036,9 @@
       "source_path": "assets/placeholders/paper_crown.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/paper_crown.png",
-      "content_hash": "382d3dadf127beac3ab4a487be26ea3dcae4d73bb89be8c8451690d7ebcd4d9f",
+      "content_hash": "3496af7bfb6db77a6849e9a017510104e3c1c3fb06c5aab17d4f91c59fa35631",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1049,9 +1049,9 @@
       "source_path": "assets/placeholders/park_bench.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/park_bench.png",
-      "content_hash": "dc33fa6eceaf3afc201304c3c7d8f3140afb226adc78380fe4d714998986ff97",
+      "content_hash": "0d1133e4215b79ebf2395cea515d1a9cca9dcd7fc7ef54429011d3b45c92d90b",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1062,9 +1062,9 @@
       "source_path": "assets/placeholders/refactor_patch.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/refactor_patch.png",
-      "content_hash": "380b48035b94582dd3626f736609a5b0f0383c4037240f40717f693655a1d572",
+      "content_hash": "0d149705e95ac1bd3b51dcea6609341840160e3a3ec14fdf84440f67f2463393",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1075,9 +1075,9 @@
       "source_path": "assets/placeholders/restful_cushion.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/restful_cushion.png",
-      "content_hash": "7a887f4ce1a96884a06377f96ca21dc40e6e904248c853964436b915faa1002d",
+      "content_hash": "9d49e54b8251943753ae51ba8a8b2ef543a98c221840c7f1edc1bbe2ac5584bf",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1086,11 +1086,11 @@
       "category": "Artwork: Placeholders",
       "title": "Scrap Ore",
       "source_path": "assets/placeholders/scrap_ore.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/scrap_ore.png",
-      "content_hash": "8aed8cc1ca6262b54474913e30dc31718bad634b2b0620ea586ab54a9bc9678d",
+      "content_hash": "23a2e10ee3fce927ebdcc8a35552cee5d18d08073ad9757bf17f10c8e11f1c19",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1101,9 +1101,9 @@
       "source_path": "assets/placeholders/stepping_stones.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/stepping_stones.png",
-      "content_hash": "192144075121d43738654e67c22eb4e8a31ade3cf7431325fe8fbf857c87a769",
+      "content_hash": "06102dbe3d036ecad27bb4360db02a19cd248daa7e5979ea9a6bcf08ce73dac0",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1114,9 +1114,9 @@
       "source_path": "assets/placeholders/stethoscope_charm.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/stethoscope_charm.png",
-      "content_hash": "5861098b593e3d80b2e8e0b5fea8577cdaeef7a1fbb049ad0191c4cc34fcf691",
+      "content_hash": "9b14abeb29f43fbeaa73fce33d7b0326d2c61168d9527dad3fe40a8d02fcaad4",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1127,9 +1127,9 @@
       "source_path": "assets/placeholders/super_wish_nectar.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/super_wish_nectar.png",
-      "content_hash": "5e3d4be25b0854c2ded580e77680aef460f5dc3b430f29a6705594bfc1501c44",
+      "content_hash": "51041d61217a0617b4a73ebdc81a7b8de7fc5302e760f6ab4b6526cbaffa8437",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1140,9 +1140,9 @@
       "source_path": "assets/placeholders/tide_bottle.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/tide_bottle.png",
-      "content_hash": "8e59a3095270dbd4ed8c83d4136fd4ea66cbdeaee65fd31b117b0566176c494e",
+      "content_hash": "6c238dca121b21ea61b4dee33e8acf31907f95f17c04bddc226717734db53b3c",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1151,11 +1151,11 @@
       "category": "Artwork: Placeholders",
       "title": "Tinkerer Portrait",
       "source_path": "assets/placeholders/tinkerer_portrait.png",
-      "preview_text": "1 KB",
+      "preview_text": "4 KB",
       "preview_image": "assets/placeholders/tinkerer_portrait.png",
-      "content_hash": "885fbf54d4d85cf5dc393ef3e06af575fe0db5dcb79b8ebffbb9b91225efc8a5",
+      "content_hash": "80a8d09e3d64c5612bf805c3047d06bcecbd784e803b6f7bc9128ae8db6adcf0",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1164,11 +1164,11 @@
       "category": "Artwork: Placeholders",
       "title": "Tinkerer Sprite",
       "source_path": "assets/placeholders/tinkerer_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/tinkerer_sprite.png",
-      "content_hash": "03e2695a84a57ad273e9c174666e7861cd1256e899ca79ebe44075906182f1ca",
+      "content_hash": "b876b15493fd30ff43b3092583c50c0bd2c18f79fa0b9aa93f4673d8dd27d5a1",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1177,11 +1177,11 @@
       "category": "Artwork: Placeholders",
       "title": "Water Pump Sprite",
       "source_path": "assets/placeholders/water_pump_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "4 KB",
       "preview_image": "assets/placeholders/water_pump_sprite.png",
-      "content_hash": "651d6ffb844bd32eb87bc0fa6402af96645c456974a6f6c2514aaa846578cdc6",
+      "content_hash": "704724bab8527ee415eee93d79079b3a4c55ef005d54df4a2da269410d49224e",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1192,9 +1192,9 @@
       "source_path": "assets/placeholders/welcome_crib.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/welcome_crib.png",
-      "content_hash": "c2ce77381a4fbf7725ebaba717da35a0805392cdf93a479643fc79faab53c3dc",
+      "content_hash": "0cb5ae6a9849582a5909abb8398d83169b292e7ee9614e14b926afad58bce4c8",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1205,9 +1205,9 @@
       "source_path": "assets/placeholders/willow_wrench.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/willow_wrench.png",
-      "content_hash": "071f5144131a236bd8a313e99561129cf6d045584a4d4d94d4abcf78a7827c27",
+      "content_hash": "a594ac4099bceb23fefd3e327e8674ed62a6e59daea712f15dca51d6877e8db4",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1218,9 +1218,9 @@
       "source_path": "assets/placeholders/wish_block.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/wish_block.png",
-      "content_hash": "d4d2de6682e83c17ac6a075768ad0a8f3cba1c9848a4a3639f1208f5c720dc50",
+      "content_hash": "85f2f6d3431ec4e9e8cdc812ba0c50997d54f5d0c246805f59cac342ac5b3f3b",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1229,11 +1229,11 @@
       "category": "Artwork: Placeholders",
       "title": "Wish Fertilizer",
       "source_path": "assets/placeholders/wish_fertilizer.png",
-      "preview_text": "1 KB",
+      "preview_text": "2 KB",
       "preview_image": "assets/placeholders/wish_fertilizer.png",
-      "content_hash": "0689bb87b8b536f54ae11e3fc7c09de56387076e20ece461119de89d4994b44f",
+      "content_hash": "4454ab02650c7b39a73bccb99579d8a7a083d5f8498b9c01be6d964ecc0b84bb",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1244,9 +1244,9 @@
       "source_path": "assets/placeholders/wish_lantern.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/wish_lantern.png",
-      "content_hash": "959beeeaefa45e2cdbcb650ad963352c7de79f433ed8252b5f5ffc4b5a235196",
+      "content_hash": "8fc612be17daef1e926f65ffe6a7918f75a886635efe2910c8cc290aaaf127b2",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1257,9 +1257,9 @@
       "source_path": "assets/placeholders/wish_shard.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/wish_shard.png",
-      "content_hash": "1e6ba05423a493a46641799089bd6af81773913f7f8d2bf501d240f7146595de",
+      "content_hash": "2c8237c377de8bc4ac0aaa6872e111dc3f73d401c3942b619df1cbf32f5c2bf1",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1270,9 +1270,9 @@
       "source_path": "assets/placeholders/wooden_chess_set.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/wooden_chess_set.png",
-      "content_hash": "500ba8fda2e973e7d497e260f2533a3b8317f4c8c7961ce24315e719ef05458c",
+      "content_hash": "d99b337fe672695752f0bae11a9b3e61830908b741a0317d7e6ba3d58becca9c",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1283,9 +1283,9 @@
       "source_path": "assets/placeholders/wooden_fence.png",
       "preview_text": "1 KB",
       "preview_image": "assets/placeholders/wooden_fence.png",
-      "content_hash": "e4cfcae1de64bfd2e01eed6ec729c958fde7d4dfcf927521646fca08d6b8ec68",
+      "content_hash": "595f3b5e4df46777c56faf4c432ea9ddf001be7235310b67949a17869a97c8ab",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1294,11 +1294,11 @@
       "category": "Artwork: Placeholders",
       "title": "World Pickup Sprite",
       "source_path": "assets/placeholders/world_pickup_sprite.png",
-      "preview_text": "1 KB",
+      "preview_text": "3 KB",
       "preview_image": "assets/placeholders/world_pickup_sprite.png",
-      "content_hash": "1e5284679abc073af5c26d465ffac7c002e74255561d93060b7229696d69ff79",
+      "content_hash": "92be281210f71d3d75633eba5a79667afd9a6d75ede5f51f316845f283fa4a11",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1840,11 +1840,11 @@
       "category": "Calendar",
       "title": "Bucee's Arrival",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Event Id: bucee_arrival\nCategory: milestone\nTitle: Bucee's Arrival\nDescription: Dad arrives on the island today with plans for Bucee's Store.",
+      "preview_text": "Event Id: bucee_arrival\nCategory: milestone\nTitle: Bucee's Arrival\nDescription: Bucee arrives on the island today with plans for Bucee's Store.",
       "preview_image": "",
-      "content_hash": "f75718edc011d1bff3a530dded3163f6fff7dd468f8fbcdd0445780e5fb8301d",
-      "reviewed": true,
-      "status": "reviewed",
+      "content_hash": "d7dc04ba30496a09554ca1c7c5d0756a2a56e11143289dfb7fb70c9ac664a41c",
+      "reviewed": false,
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1853,11 +1853,11 @@
       "category": "Calendar",
       "title": "Bucee's Birthday",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Event Id: bucee_birthday\nCategory: birthday\nTitle: Bucee's Birthday\nDescription: Dad's birthday! Bucee keeps holiday hours today.",
+      "preview_text": "Event Id: bucee_birthday\nCategory: birthday\nTitle: Bucee's Birthday\nDescription: Bucee's birthday! Bucee keeps holiday hours today.",
       "preview_image": "",
-      "content_hash": "aecf248f5c9dd48f361e09ce3fdc4d6e7b9ef30f346cde189d423a8e78f20a5d",
-      "reviewed": true,
-      "status": "reviewed",
+      "content_hash": "d42a45d662032f6d97537e5074a2c682e3671f7a2d36c8b0eed217bf84e117f7",
+      "reviewed": false,
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1879,11 +1879,11 @@
       "category": "Calendar",
       "title": "Christmas Day",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Event Id: christmas_day\nCategory: holiday\nTitle: Christmas Day\nDescription: Cozy hearthlight and wish snow fill the sanctuary.",
+      "preview_text": "Event Id: christmas_day\nCategory: holiday\nTitle: Christmas Day\nDescription: Cozy hearthlight and hot chocolate, yum.",
       "preview_image": "",
-      "content_hash": "751680e8074e2d3fce1b3dced6653ff9e38715d07db2efcf5fef5866ad70ea6d",
-      "reviewed": true,
-      "status": "reviewed",
+      "content_hash": "c7aa54750d469658c8b51cc15a63ab7e0f41a1e6b5219fb7865080a536cd329b",
+      "reviewed": false,
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1918,11 +1918,11 @@
       "category": "Calendar",
       "title": "Glider's Birthday",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Event Id: glider_birthday\nCategory: birthday\nTitle: Glider's Birthday\nDescription: Celebrate Mom's birthday with a warm visit at the cottage.",
+      "preview_text": "Event Id: glider_birthday\nCategory: birthday\nTitle: Glider's Birthday\nDescription: Celebrate Glider's birthday with a warm visit at the cottage.",
       "preview_image": "",
-      "content_hash": "210d191e77ae1413b433ec0163bde91bd0c5ea42a6f1a236de7d663d051ca224",
-      "reviewed": true,
-      "status": "reviewed",
+      "content_hash": "fb4b2f58a0aed1c71ba085c20538dfc574b780f3ee2b9c5af2699c1c1083a66e",
+      "reviewed": false,
+      "status": "updated",
       "notes": ""
     },
     {
@@ -1931,11 +1931,11 @@
       "category": "Calendar",
       "title": "Hallow's Eve",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Event Id: hallows_eve\nCategory: holiday\nTitle: Hallow's Eve\nDescription: Lanterns glow warmly along the autumn paths.",
+      "preview_text": "Event Id: hallows_eve\nCategory: holiday\nTitle: Hallow's Eve\nDescription: Lanterns glow warmly like wisps in the autumn breeze.",
       "preview_image": "",
-      "content_hash": "1e181c13bb341af8002798e1c14e1a1b22ac55ca0649b034489b2a229496a9c0",
-      "reviewed": true,
-      "status": "reviewed",
+      "content_hash": "5221b605e7c08a790d0298a237f92cb31c3678677b834612065ddb896a88d2d2",
+      "reviewed": false,
+      "status": "updated",
       "notes": ""
     },
     {
@@ -2178,11 +2178,11 @@
       "category": "Dialogue",
       "title": "Bucee — Dads Note Found",
       "source_path": "resources/dialogues/dads_note_found.tres",
-      "preview_text": "Speaker: Bucee\n\nHey, you spotted one of those tidy notes tucked around the meadow!\n\nBrew a Dandelion Infusion Tea and we'll swap stories about the devlog.",
+      "preview_text": "Speaker: Bucee\n\nWhoa—wait, where did you find that?! I must've left my old dev notes lying around while I was putting the meadow together!\n\nThought I cleaned all of those up before opening shop... Brew a Dandelion Infusion Tea sometime and I'll tell you what I was even trying to build.",
       "preview_image": "",
-      "content_hash": "c296a5edc002a4d0cc971d85ce30d572c2a60e36a2fb6b9b8dfc174571d6324a",
+      "content_hash": "389d1a11a83097aaa0ed44344705e2655a5a79fcd58e0d19432dbf37fcb5c382",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -2412,11 +2412,11 @@
       "category": "Dialogue",
       "title": "Glider — Glider Q2 Start",
       "source_path": "resources/dialogues/glider_q2_start.tres",
-      "preview_text": "Speaker: Glider\n\nYou shouldn't have to do all the harvesting by yourself, Sweetie.\n\nGrow those shrooms until you have 50, then build a Mushroom House! A little helper rat will move right in to help tend your crops.",
+      "preview_text": "Speaker: Glider\n\nYou shouldn't have to do all the harvesting by yourself, Sweetie.\n\nGrow those Shrooms until you have 50, then build a Mushroom Mouse Hut! A little Mouse Helper will move right in to help tend your crops.",
       "preview_image": "",
-      "content_hash": "a68d408143fe890f321aafaa4f7afda48c5a37218f945cf1597c27fa5c60f18b",
+      "content_hash": "b62d39743115fcdffbe5524ff64059abe0eb733da4a6105d4355867000649fad",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -2698,11 +2698,11 @@
       "category": "Dialogue",
       "title": "The Tinkerer — Tinkerer Bob Unlocked",
       "source_path": "resources/dialogues/tinkerer_bob_unlocked.tres",
-      "preview_text": "Speaker: The Tinkerer\n\nYou found the BOB Field Note! Clever little robot, isn't he?\n\nYou can build BOB Units at the Fabricator to clear busy plots automatically.",
+      "preview_text": "Speaker: The Tinkerer\n\nWell now—look at these rough dev notes for 'BOB.' Whoever left this behind during development had a clever start, even if they never finished wiring it up.\n\nI built off their scratchpad and filled in the missing gears. You can craft BOB Units at the Fabricator now to clear busy plots automatically.",
       "preview_image": "assets/placeholders/tinkerer_portrait.png",
-      "content_hash": "04afc5f3be69d68042321450745dedf098db7aa184b49ce4d701b8a67dc09250",
+      "content_hash": "d593e090cfa7242ff4d137b4ab6204e5f6f68960100685a6ff89c0d122a59427",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -2776,11 +2776,11 @@
       "category": "Dialogue",
       "title": "The Tinkerer — Tinkerer Intro",
       "source_path": "resources/dialogues/tinkerer_intro.tres",
-      "preview_text": "Speaker: The Tinkerer\n\nEasy on those six old steps, little sprout. The floorboards are quieter than I am.\n\nYou can call me the Tinkerer. I've been waiting a long, gentle while to finally meet you.\n\nWhenever you bring down Field Notes or spare Metal Parts, we'll build something light together.",
+      "preview_text": "Speaker: The Tinkerer\n\nEasy on those six old steps, little sprout. The floorboards are quieter than I am.\n\nYou can call me the Tinkerer. I've been waiting a long, gentle while to finally meet you.\n\nWhenever you find stray notes or half-finished sketches out in the meadow, bring them down with some spare Metal Parts—I'd love to build off of those ideas with you.",
       "preview_image": "assets/placeholders/tinkerer_portrait.png",
-      "content_hash": "f94b8a134c6648709a012b374ca96bd60c7145269995d5a5501f6b845cf78860",
+      "content_hash": "af041538bf083466c246935561337a083214e2cd606fc382048a775f79800897",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -2802,11 +2802,11 @@
       "category": "Dialogue",
       "title": "The Tinkerer — Tinkerer Stuart Unlocked",
       "source_path": "resources/dialogues/tinkerer_stuart_unlocked.tres",
-      "preview_text": "Speaker: The Tinkerer\n\nAha, the STUART routing sheet! The Mouse Helpers will love this.\n\nYour storage loops just got a whole lot tidier.",
+      "preview_text": "Speaker: The Tinkerer\n\nAha—another half-finished spec sheet left out in the grass! 'STUART,' they called it, with a little margin note to clean it up later.\n\nIt was just a rough diagram, so I built off the idea and wired up the relays myself. Your barrels are all linked up now—your storage loops just got a whole lot tidier.",
       "preview_image": "assets/placeholders/tinkerer_portrait.png",
-      "content_hash": "b35ab7510abfd2ba818ea6da77e7ae7db74b926c2c2a8cb1ef6fcdcee8cbbcdb",
+      "content_hash": "73fa582d5efc888c09d370d4d5b66eceaec036b2f94f649082594b4dd12372c0",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3270,11 +3270,11 @@
       "category": "Journal",
       "title": "Blueprint: BOB",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Entry Id: note_bob\nTab: notes\nTitle: Blueprint: BOB\nSubtitle: Field Note • Automated Harvester\nHint: Find this note while exploring the Outer Wilderness or chatting with the Tinkerer.\nSource: Unlocks the BOB Harvester recipe at the Fabricator and BOB blueprint.",
+      "preview_text": "Entry Id: note_bob\nTab: notes\nTitle: Blueprint: BOB\nSubtitle: Field Note • Automated Harvester\nDescription: A coffee-ringed scratch sheet Bucee seems to have left behind during development: rough specs for 'BOB (Breaker of Buildings),' an unfinished plot-clearing bot with '// TODO: clean up before opening' scribbled in the margin.\nHint: Found out in the Outer Wilderness—looks like a dev note Bucee forgot to clean up.\nSource: Bring to the Tinkerer to build off Bucee's rough concept and unlock the BOB Harvester.",
       "preview_image": "",
-      "content_hash": "f21da2f23d940f2f486837036565ead5d40cf01febec608bc1aa1a781a8cce89",
+      "content_hash": "f18ea0110e11b065534d10ae69a738b1218181f9e92c4caaf8bc5cc3c6c3d949",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3283,11 +3283,11 @@
       "category": "Journal",
       "title": "Dad's Devlog",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Entry Id: note_dads_devlog\nTab: notes\nTitle: Dad's Devlog\nSubtitle: Field Note • Warm Side-Note\nHint: Discoverable around the meadow after Bucee opens shop.\nSource: Part of the Dad's Devlog side arc.",
+      "preview_text": "Entry Id: note_dads_devlog\nTab: notes\nTitle: Dad's Devlog\nSubtitle: Field Note • Warm Side-Note\nDescription: A cream sticky note accidentally left behind during development, complete with a tiny keyboard doodle: \"Kept refactoring until the meadow felt gentle enough for a nap. If you find the duck, tell it hi for me.\"\nHint: Discoverable around the meadow after Bucee opens shop.\nSource: Part of the Dad's Devlog side arc.",
       "preview_image": "",
-      "content_hash": "c021fcdd7566128dc5337b508d50a35a6013bd8c5fa17288265c9c9fb5801cc2",
+      "content_hash": "bbf629aa0a39cbd5e8b09178844de82f6fe0466a84b1da611140c670e412f903",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3296,11 +3296,11 @@
       "category": "Journal",
       "title": "Mycelial Compost Ratio",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Entry Id: note_proc_fertilizer_rich\nTab: notes\nTitle: Mycelial Compost Ratio\nSubtitle: Field Note • Alternate Processor Recipe\nHint: Look beneath the shaded oaks near the eastern clearing.\nSource: Unlocks Processor Recipe: 35 Dandelion Tufts + 1 Shroom -> 4 Wish Fertilizer (8s).",
+      "preview_text": "Entry Id: note_proc_fertilizer_rich\nTab: notes\nTitle: Mycelial Compost Ratio\nSubtitle: Field Note • Alternate Processor Recipe\nDescription: Soil stains mark the corners of a forgotten ratio sheet from Bucee's early tests. Mixing fewer Tufts with a single Shroom stretches every batch into four pouches of Wish Fertilizer.\nHint: Look beneath the shaded oaks near the eastern clearing.\nSource: Unlocks Processor Recipe: 35 Dandelion Tufts + 1 Shroom -> 4 Wish Fertilizer (8s).",
       "preview_image": "",
-      "content_hash": "8a070fdf35a777225062b934cc717e36ba3fd52505e3b2dc89d34528e0ee3b13",
+      "content_hash": "a862c79ab1c0a96db28586d2465b9e8dc928208e2df752f2900d7897aaedcef3",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3309,11 +3309,11 @@
       "category": "Journal",
       "title": "Braided Fiber Shortcut",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Entry Id: note_proc_fiber_bulk\nTab: notes\nTitle: Braided Fiber Shortcut\nSubtitle: Field Note • Alternate Processor Recipe\nHint: Check around Bucee's lumber pile and the western meadow.\nSource: Unlocks Processor Recipe: 8 Dandelion Tufts -> 1 Dandelion Fiber (4s).",
+      "preview_text": "Entry Id: note_proc_fiber_bulk\nTab: notes\nTitle: Braided Fiber Shortcut\nSubtitle: Field Note • Alternate Processor Recipe\nDescription: A margin doodle scribbled on a stray test sheet Bucee forgot to clear out during development—shows a looser braid that saves two Dandelion Tufts per spool of Dandelion Fiber and finishes quicker, too.\nHint: Check around Bucee's lumber pile and the western meadow.\nSource: Unlocks Processor Recipe: 8 Dandelion Tufts -> 1 Dandelion Fiber (4s).",
       "preview_image": "",
-      "content_hash": "f8d8a33693d810a436314186667cba1f908de51263a49a4e39d2b8f8fd1a34dc",
+      "content_hash": "60ba6e871d88cd58dd8cfd76acb524e610cae4850b6e06e86534ed0abcc2c499",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3322,11 +3322,11 @@
       "category": "Journal",
       "title": "Hot-Press Scrap Smelting",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Entry Id: note_proc_metal_efficient\nTab: notes\nTitle: Hot-Press Scrap Smelting\nSubtitle: Field Note • Alternate Processor Recipe\nHint: Found near mossy granite outcrops past the stream.\nSource: Unlocks Processor Recipe: 1 Scrap Ore + 1 Wood -> 1 Metal Parts (8s).",
+      "preview_text": "Entry Id: note_proc_metal_efficient\nTab: notes\nTitle: Hot-Press Scrap Smelting\nSubtitle: Field Note • Alternate Processor Recipe\nDescription: A crisp tuning note in Bucee's tidy block letters, accidentally left behind from early balance tests: pre-warming Scrap Ore with a single piece of Wood cuts raw ore use in half.\nHint: Found near mossy granite outcrops past the stream.\nSource: Unlocks Processor Recipe: 1 Scrap Ore + 1 Wood -> 1 Metal Parts (8s).",
       "preview_image": "",
-      "content_hash": "fad9317ac7083a0522505f35e184f5c15faa140576aff5d58f68dd6797ea7f43",
+      "content_hash": "d0c010bc090f8afd4eee92bd645a6b61ade63d4b1bffaadbed8628ae25350500",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3335,11 +3335,11 @@
       "category": "Journal",
       "title": "Blueprint: STUART",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Entry Id: note_stuart\nTab: notes\nTitle: Blueprint: STUART\nSubtitle: Field Note • Helper Logistics\nHint: Tucked near the Mushroom Cottage workbench once the Tinkerer settles in.\nSource: Unlocks STUART routing notes with the Tinkerer.",
+      "preview_text": "Entry Id: note_stuart\nTab: notes\nTitle: Blueprint: STUART\nSubtitle: Field Note • Helper Logistics\nDescription: Folded graph paper with a hasty flowchart titled 'STUART (Storage That's Universally Available, Right There)' and a crossed-out '// WIP - remove debug notes' scribble—looks like Bucee dropped it while putting the meadow together.\nHint: Found out in the meadow—looks like another leftover dev sketch Bucee forgot to tidy up.\nSource: Bring to the Tinkerer to turn Bucee's rough routing idea into STUART universal storage.",
       "preview_image": "",
-      "content_hash": "665fef1d579f66f794812af9ede6d766506ee752d2f4e63229fc0edea2d0599c",
+      "content_hash": "2055b6e9d28a85c0b5abb6f859823f7420343664e9221a895a54236625f63125",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3374,11 +3374,11 @@
       "category": "Journal",
       "title": "Bucee",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Entry Id: npc_bucee\nTab: people\nTitle: Bucee\nSubtitle: Beaver Shopkeeper • Birthday: Spring 17\nDescription: A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise developer-style notes tucked across the island. Later switches to commuting by bike and metro.\nHint: Arrives in the meadow after you complete Q5: The Processor.\nSource: Weekdays: 2:00 PM – 6:00 PM (3:00 PM – 6:00 PM after Car Sale); Weekends / Holidays / Spring 17: 7:00 AM – 5:00 PM. Keepsake: Refactor Patch (+15% Processor speed).",
+      "preview_text": "Entry Id: npc_bucee\nTab: people\nTitle: Bucee\nSubtitle: Beaver Shopkeeper • Birthday: Spring 17\nDescription: A cheerful beaver with a knack for tidy systems, daily stock rotations, and developer-style scratch notes he accidentally left scattered across the island during development. Later switches to commuting by bike and metro.\nHint: Arrives in the meadow after you complete Q5: The Processor.\nSource: Weekdays: 2:00 PM – 6:00 PM (3:00 PM – 6:00 PM after Car Sale); Weekends / Holidays / Spring 17: 7:00 AM – 5:00 PM. Keepsake: Refactor Patch (+15% Processor speed).",
       "preview_image": "",
-      "content_hash": "b943530c51aa5afa1deaa1197d84b0b8186625d0df70bc13d3c43585b87953af",
+      "content_hash": "cca2533b5eca693b785a20fd05ecde03753d7a0b6f852d7578d341d3380d5f63",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3413,11 +3413,11 @@
       "category": "Journal",
       "title": "The Tinkerer",
       "source_path": "resources/narrative/lgd.game.json",
-      "preview_text": "Entry Id: npc_kevin\nTab: people\nTitle: The Tinkerer\nSubtitle: Basement Tinkerer • Cottage Basement\nDescription: A quiet, almost translucent elder working six steps beneath the Mushroom Cottage. Soft-spoken and endlessly patient, he tends Mouse Helper upgrades, Spore-Pouch Logistics, and delicate workshop plans.\nHint: Read the folded note inside the Mushroom Cottage; the basement opens on Day 11.\nSource: Cottage Basement Workshop (Day 11+).",
+      "preview_text": "Entry Id: npc_kevin\nTab: people\nTitle: The Tinkerer\nSubtitle: Basement Tinkerer • Cottage Basement\nDescription: A quiet, almost translucent elder working six steps beneath the Mushroom Cottage—a basement neither Glider nor Bucee even knows exists. Soft-spoken and endlessly patient, he loves building off stray notes and sketches you bring down to his workshop.\nHint: Read the folded note inside the Mushroom Cottage; the basement opens on Day 11.\nSource: Cottage Basement Workshop (Day 11+).",
       "preview_image": "",
-      "content_hash": "6a87f9ef0166b90846abb364f8023dac93336c8d58c863e55daafd61561c7258",
+      "content_hash": "3865f238b3b8390ae65280bfcf5f375d2dc3498e078c30a53fe99b7c1dad2d3f",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {
@@ -3593,13 +3593,13 @@
       "id": "quest:quest_shrooms_and_helpers",
       "kind": "text",
       "category": "Quest",
-      "title": "Shrooms & Helper Mouse Huts",
+      "title": "Shrooms & Mushroom Mouse Huts",
       "source_path": "resources/quests/quest_shrooms_and_helpers.tres",
-      "preview_text": "NPC: Glider\n\nPlant your shrooms, harvest more as they regrow, and build a Mushroom House (50 Shrooms) to invite a Helper Rat.",
+      "preview_text": "NPC: Glider\n\nPlant your Shrooms, harvest more as they regrow, and build a Mushroom Mouse Hut (50 Shrooms) to invite a Mouse Helper.",
       "preview_image": "",
-      "content_hash": "8e80eec8d70f5d0117ea902e0de0f77120a7aa834828c1469e87a24630d1f464",
+      "content_hash": "2d6db581cdd121f3a221e4203204f7a0ddbf3d31ff7fd4064566fd16e2e4fcf6",
       "reviewed": false,
-      "status": "new",
+      "status": "updated",
       "notes": ""
     },
     {

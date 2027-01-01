@@ -151,3 +151,17 @@ test "apply_item_update toggles reviewed and saves notes" {
     assert state.items[0].status == "reviewed"
     assert state.items[0].notes == "approved"
 }
+
+test "is_safe_asset_rel restricts paths to assets directory" {
+    assert is_safe_asset_rel("assets/ui/panel.png") == true
+    assert is_safe_asset_rel("assets/characters/vera.png") == true
+    assert is_safe_asset_rel("assets/../project.godot") == false
+    assert is_safe_asset_rel("assets\\ui\\panel.png") == false
+    assert is_safe_asset_rel("/assets/ui/panel.png") == false
+    assert is_safe_asset_rel("resources/dialogues/intro.tres") == false
+}
+
+test "to_native_path converts Windows drive paths to backslashes" {
+    assert to_native_path("C:/Coding/LGD/assets/ui/panel.png") == "C:\\Coding\\LGD\\assets\\ui\\panel.png"
+    assert to_native_path("/tmp/assets/ui/panel.png") == "/tmp/assets/ui/panel.png"
+}

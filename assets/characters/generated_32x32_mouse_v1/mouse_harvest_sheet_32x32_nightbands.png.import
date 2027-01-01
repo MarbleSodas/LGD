@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bue0olktoan3x"
-path="res://.godot/imported/rat_harvest_sheet_32x32.png-f6202786d50a5bf6d1f06250cf7cc4bf.ctex"
+uid="uid://bqt43dskgx78h"
+path="res://.godot/imported/mouse_harvest_sheet_32x32_nightbands.png-e9be8c47b67a964bb07c27f6f1a42175.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/generated_32x32_rat_v1/rat_harvest_sheet_32x32.png"
-dest_files=["res://.godot/imported/rat_harvest_sheet_32x32.png-f6202786d50a5bf6d1f06250cf7cc4bf.ctex"]
+source_file="res://assets/characters/generated_32x32_mouse_v1/mouse_harvest_sheet_32x32_nightbands.png"
+dest_files=["res://.godot/imported/mouse_harvest_sheet_32x32_nightbands.png-e9be8c47b67a964bb07c27f6f1a42175.ctex"]
 
 [params]
 

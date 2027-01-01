@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d112cnnob5h8p"
-path="res://.godot/imported/rat_walk_sheet_32x32.png-482a4a6f6c3dcbb3cb81da3340607a99.ctex"
+uid="uid://fyxb7jp7efl4"
+path="res://.godot/imported/mouse_idle_sheet_32x32.png-8defa1399ac5c1ff30308bc3c0a6dc03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/generated_32x32_rat_v1/rat_walk_sheet_32x32.png"
-dest_files=["res://.godot/imported/rat_walk_sheet_32x32.png-482a4a6f6c3dcbb3cb81da3340607a99.ctex"]
+source_file="res://assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png"
+dest_files=["res://.godot/imported/mouse_idle_sheet_32x32.png-8defa1399ac5c1ff30308bc3c0a6dc03.ctex"]
 
 [params]
 

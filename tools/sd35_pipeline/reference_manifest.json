@@ -376,7 +376,7 @@
     {
       "id": "rat_idle_down",
       "category": "characters",
-      "source": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "source": "assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png",
       "crop": [0, 0, 32, 32],
       "target_size": [1024, 1024],
       "fill_mode": "contain",
@@ -386,7 +386,7 @@
     {
       "id": "rat_idle_left",
       "category": "characters",
-      "source": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "source": "assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png",
       "crop": [0, 32, 32, 64],
       "target_size": [1024, 1024],
       "fill_mode": "contain",
@@ -396,7 +396,7 @@
     {
       "id": "rat_idle_right",
       "category": "characters",
-      "source": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "source": "assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png",
       "crop": [0, 64, 32, 96],
       "target_size": [1024, 1024],
       "fill_mode": "contain",
@@ -406,7 +406,7 @@
     {
       "id": "rat_idle_up",
       "category": "characters",
-      "source": "assets/characters/generated_32x32_rat_v1/rat_idle_sheet_32x32.png",
+      "source": "assets/characters/generated_32x32_mouse_v1/mouse_idle_sheet_32x32.png",
       "crop": [0, 96, 32, 128],
       "target_size": [1024, 1024],
       "fill_mode": "contain",

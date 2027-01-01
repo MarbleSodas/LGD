@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://beisgsnx4rkgk"]
 
-[ext_resource type="FontFile" uid="uid://dqtcmyslgqxwj" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="1_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/friendlyscribbles.ttf" id="1_font"]
 [ext_resource type="Texture2D" uid="uid://cwwabd6ply41k" path="res://assets/ui/button_sheet.png" id="2_btn"]
 [ext_resource type="AudioStream" uid="uid://bdq1yvma8vtix" path="res://assets/audio/ui/ui_click.wav" id="3_click"]
 [ext_resource type="AudioStream" uid="uid://e83g54v1hb4s" path="res://assets/audio/ui/ui_hover.wav" id="4_hover"]

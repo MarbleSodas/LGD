@@ -28,6 +28,7 @@ const FIREFLY_PETAL_TILES: Array[Vector2i] = [
 const COTTAGE_FADE_DURATION: float = 0.22
 const COTTAGE_FADE_COLOR: Color = Color(0.14, 0.10, 0.08, 1.0)
 
+const AUTO_SAVE_INTERVAL: float = 60.0
 const SCENE_START_MENU: String = "res://scenes/start_menu/start_menu.tscn"
 const CIRCULAR_LAND_SHADER_CODE: String = """
 shader_type canvas_item;
@@ -74,7 +75,7 @@ var _pond_rects: Array[Rect2i] = []
 var _pond_cells: Array[Vector2i] = []
 var _stream_cells: Array[Vector2i] = []
 
-@onready var ui_layer: GameUI = $UI
+@onready var ui_layer: GameUI = get_node_or_null("UI") as GameUI
 @onready var ysort_root: Node2D = get_node_or_null("YSortRoot") as Node2D
 @onready var player: CharacterBody2D = get_node_or_null("YSortRoot/Hana") as CharacterBody2D
 @onready var glider: Node = get_node_or_null("YSortRoot/Glider")
@@ -98,6 +99,9 @@ var _transition_fade_layer: CanvasLayer = null
 var _transition_fade_rect: ColorRect = null
 var _daytime_modulate: CanvasModulate = null
 var _occlusion_fader: PlayerOcclusionFader = null
+var _world_soundscape: WorldSoundscape = null
+var _ambient_life: AmbientLifeLayer = null
+var auto_save_timer: Timer = null
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -150,6 +154,8 @@ func _ready() -> void:
 			TimeManager.time_changed.connect(_on_time_changed)
 		if not TimeManager.time_system_unlocked.is_connected(_on_time_system_unlocked):
 			TimeManager.time_system_unlocked.connect(_on_time_system_unlocked)
+		if not TimeManager.time_state_loaded.is_connected(_sync_pre_day_autosave):
+			TimeManager.time_state_loaded.connect(_sync_pre_day_autosave)
 		if not TimeManager.event_triggered.is_connected(_on_calendar_event_triggered):
 			TimeManager.event_triggered.connect(_on_calendar_event_triggered)
 	if GameState and not GameState.flag_changed.is_connected(_on_flag_changed):
@@ -159,6 +165,8 @@ func _ready() -> void:
 		planting_system.buildable_placed.connect(_on_buildable_placed)
 	_setup_daytime_lighting()
 	_setup_player_occlusion_fader()
+	_setup_soundscape_and_ambient_life()
+	_setup_pre_day_autosave()
 	call_deferred("_sync_world_pickups")
 	call_deferred("_check_mouse_union_flag")
 
@@ -1228,10 +1236,31 @@ func _setup_player_occlusion_fader() -> void:
 	_occlusion_fader.setup(ysort_root, player)
 
 
+func _setup_soundscape_and_ambient_life() -> void:
+	_world_soundscape = get_node_or_null("WorldSoundscape") as WorldSoundscape
+	if _world_soundscape == null:
+		_world_soundscape = WorldSoundscape.new()
+		_world_soundscape.name = "WorldSoundscape"
+		add_child(_world_soundscape)
+	var ground: TileMapLayer = get_node_or_null("TileMapLayer") as TileMapLayer
+	_world_soundscape.setup(player, ground, _stream_cells, _pond_cells)
+
+	_ambient_life = get_node_or_null("AmbientLifeLayer") as AmbientLifeLayer
+	if _ambient_life == null:
+		_ambient_life = AmbientLifeLayer.new()
+		add_child(_ambient_life)
+	_ambient_life.setup(player)
+
+
 func _update_daytime_lighting() -> void:
+	var inside_any: bool = is_inside_cottage or is_inside_store or is_inside_basement
+	if is_instance_valid(_world_soundscape):
+		_world_soundscape.set_interior(inside_any)
+	if is_instance_valid(_ambient_life):
+		_ambient_life.set_interior(inside_any)
 	if not is_instance_valid(_daytime_modulate):
 		return
-	if is_inside_cottage or is_inside_store or is_inside_basement or not TimeManager or not TimeManager.is_time_active():
+	if inside_any or not TimeManager or not TimeManager.is_time_active():
 		_daytime_modulate.color = Color.WHITE
 	else:
 		_daytime_modulate.color = TimeManager.get_daytime_tint()
@@ -1255,6 +1284,42 @@ func _on_time_changed(_hour: int, _minute: int) -> void:
 
 func _on_time_system_unlocked() -> void:
 	_update_daytime_lighting()
+	_sync_pre_day_autosave()
+
+
+func _setup_pre_day_autosave() -> void:
+	auto_save_timer = get_node_or_null("AutoSaveTimer") as Timer
+	if auto_save_timer == null:
+		auto_save_timer = Timer.new()
+		auto_save_timer.name = "AutoSaveTimer"
+		auto_save_timer.wait_time = AUTO_SAVE_INTERVAL
+		auto_save_timer.one_shot = false
+		auto_save_timer.autostart = false
+		add_child(auto_save_timer)
+	if not auto_save_timer.timeout.is_connected(_on_auto_save):
+		auto_save_timer.timeout.connect(_on_auto_save)
+	_sync_pre_day_autosave()
+
+
+func _sync_pre_day_autosave() -> void:
+	if not is_instance_valid(auto_save_timer):
+		return
+	var should_run: bool = TimeManager == null or not TimeManager.is_time_active()
+	if should_run:
+		if auto_save_timer.is_stopped():
+			auto_save_timer.start(AUTO_SAVE_INTERVAL)
+	elif not auto_save_timer.is_stopped():
+		auto_save_timer.stop()
+
+
+func _on_auto_save() -> void:
+	if TimeManager and TimeManager.is_time_active():
+		if is_instance_valid(auto_save_timer):
+			auto_save_timer.stop()
+		return
+	if GameState.current_world_id != "":
+		SaveManager.save_game(GameState.current_world_id)
+		print("Pre-day-system auto-save completed")
 
 func save_and_quit() -> void:
 	if GameState.current_world_id != "":

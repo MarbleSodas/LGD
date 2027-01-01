@@ -15,16 +15,15 @@ var source_building: Node2D = null
 var is_open: bool = false
 var _tween: Tween
 var _game_ui: GameUI
+var _inventory_panel: Control = null
 
 func _ready() -> void:
 	add_to_group("container_panel")
-	# Initial state: Hidden behind inventory (or offscreen)
-	# We want it to slide out to the left of the inventory panel.
-	# Inventory panel is at [-230, 0] when open.
-	# So we want to end up at [-460, -230].
-	# Start position: [-230, 0] (Hidden behind inventory)
-	panel.offset_left = -PANEL_WIDTH
-	panel.offset_right = 0.0
+	_connect_inventory_panel()
+	var hidden_bounds: Vector2 = _get_hidden_x_bounds()
+	panel.offset_left = hidden_bounds.x
+	panel.offset_right = hidden_bounds.y
+	_sync_vertical_layout()
 
 	visible = false # Hide initially
 	close_button.pressed.connect(close)
@@ -34,6 +33,11 @@ func _ready() -> void:
 		SkeinManager.bind_text(sort_button, "UI_COMMON_SORT")
 		SkeinManager.bind_text(close_button, "UI_COMMON_CLOSE")
 	_game_ui = get_parent() as GameUI
+
+func _exit_tree() -> void:
+	if is_instance_valid(_inventory_panel) and _inventory_panel.has_signal("layout_changed"):
+		if _inventory_panel.layout_changed.is_connected(_sync_vertical_layout):
+			_inventory_panel.layout_changed.disconnect(_sync_vertical_layout)
 
 func _on_sort_pressed() -> void:
 	if current_container:
@@ -52,6 +56,19 @@ func open(container: ContainerInventory, title: String = "Container", building: 
 
 	_populate_container_slots()
 
+	# Ensure Inventory Panel is open first so its layout matches ClockHUD
+	var inventory_panel: Node = _get_inventory_panel()
+	if inventory_panel and inventory_panel.has_method("open"):
+		if not inventory_panel.is_open:
+			inventory_panel.open()
+
+	_connect_inventory_panel()
+	_sync_vertical_layout()
+	var hidden_bounds: Vector2 = _get_hidden_x_bounds()
+	if not visible:
+		panel.offset_left = hidden_bounds.x
+		panel.offset_right = hidden_bounds.y
+
 	visible = true
 	is_open = true
 
@@ -60,30 +77,19 @@ func open(container: ContainerInventory, title: String = "Container", building: 
 	else:
 		push_warning("ContainerPanel: GameUI parent was not found.")
 
-	# Animate slide out to the left
+	# Animate slide out to the left of InventoryPanel
 	if _tween: _tween.kill()
 	_tween = create_tween()
 	_tween.set_ease(Tween.EASE_OUT)
 	_tween.set_trans(Tween.TRANS_CUBIC)
 	_tween.set_parallel(true)
 
-	# Slide to [-456, -226] (Overlap by 4px with inventory at -230)
-	# Panel Width is 230.
-	# Inventory Left is -230.
-	# We want Container Right to be -226.
-	# So Container Left = -226 - 230 = -456.
-	var overlap_offset = 4.0
-	var target_right = -PANEL_WIDTH + overlap_offset
-	var target_left = target_right - PANEL_WIDTH
+	var overlap_offset: float = 4.0
+	var target_right: float = hidden_bounds.x + overlap_offset
+	var target_left: float = target_right - PANEL_WIDTH
 
 	_tween.tween_property(panel, "offset_left", target_left, SLIDE_DURATION)
 	_tween.tween_property(panel, "offset_right", target_right, SLIDE_DURATION)
-
-	# Also ensure Inventory Panel is open
-	var inventory_panel: Node = _get_inventory_panel()
-	if inventory_panel and inventory_panel.has_method("open"):
-		if not inventory_panel.is_open:
-			inventory_panel.open()
 
 func close() -> void:
 	if not is_open: return
@@ -112,10 +118,34 @@ func close() -> void:
 	_tween.set_trans(Tween.TRANS_CUBIC)
 	_tween.set_parallel(true)
 
-	# Slide back to [-230, 0]
-	_tween.tween_property(panel, "offset_left", -PANEL_WIDTH, SLIDE_DURATION)
-	_tween.tween_property(panel, "offset_right", 0.0, SLIDE_DURATION)
+	var hidden_bounds: Vector2 = _get_hidden_x_bounds()
+	_tween.tween_property(panel, "offset_left", hidden_bounds.x, SLIDE_DURATION)
+	_tween.tween_property(panel, "offset_right", hidden_bounds.y, SLIDE_DURATION)
 	_tween.tween_callback(func(): visible = false)
+
+func _connect_inventory_panel() -> void:
+	if is_instance_valid(_inventory_panel):
+		return
+	var inv: Control = _get_inventory_panel() as Control
+	if not inv:
+		return
+	_inventory_panel = inv
+	if _inventory_panel.has_signal("layout_changed") and not _inventory_panel.layout_changed.is_connected(_sync_vertical_layout):
+		_inventory_panel.layout_changed.connect(_sync_vertical_layout)
+
+func _get_hidden_x_bounds() -> Vector2:
+	var inv: Node = _get_inventory_panel()
+	if inv and inv.has_method("get_open_left_offset") and inv.has_method("get_open_right_offset"):
+		return Vector2(float(inv.call("get_open_left_offset")), float(inv.call("get_open_right_offset")))
+	return Vector2(-PANEL_WIDTH, 0.0)
+
+func _sync_vertical_layout() -> void:
+	if not panel:
+		return
+	var inv: Node = _get_inventory_panel()
+	if inv and inv.has_method("get_panel_top_offset") and inv.has_method("get_panel_bottom_offset"):
+		panel.offset_top = float(inv.call("get_panel_top_offset"))
+		panel.offset_bottom = float(inv.call("get_panel_bottom_offset"))
 
 func _get_inventory_panel() -> Node:
 	var inventory_panel: Node = get_tree().get_first_node_in_group("inventory_panel")

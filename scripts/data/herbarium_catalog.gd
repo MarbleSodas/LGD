@@ -55,12 +55,13 @@ static func get_entries() -> Array[Dictionary]:
 			"subtitle": "Field Note • Automated Harvester",
 			"icon_path": "res://assets/placeholders/field_note.png",
 			"description": (
-				"A neat sketch from the Tinkerer describing BOB (Breaker of Buildings), a sturdy "
-				+ "harvester unit that clears plots and helps tidy busy patches of the meadow."
+				"A coffee-ringed scratch sheet Bucee seems to have left behind during development: "
+				+ "rough specs for 'BOB (Breaker of Buildings),' an unfinished plot-clearing bot "
+				+ "with '// TODO: clean up before opening' scribbled in the margin."
 			),
-			"hint": "Find this note while exploring the Outer Wilderness or chatting with the Tinkerer.",
-			"source": "Unlocks the BOB Harvester recipe at the Fabricator and BOB blueprint.",
-			"links": ["npc_kevin"],
+			"hint": "Found out in the Outer Wilderness—looks like a dev note Bucee forgot to clean up.",
+			"source": "Bring to the Tinkerer to build off Bucee's rough concept and unlock the BOB Harvester.",
+			"links": ["npc_bucee", "npc_kevin"],
 		},
 		{
 			"id": "note_stuart",
@@ -69,12 +70,13 @@ static func get_entries() -> Array[Dictionary]:
 			"subtitle": "Field Note • Helper Logistics",
 			"icon_path": "res://assets/placeholders/field_note.png",
 			"description": (
-				"Folded graph paper covered in tiny mouse pawprints. Details STUART, a gentle "
-				+ "storage-routing setup so Mouse Helpers can keep barrels and processors topped up."
+				"Folded graph paper with a hasty flowchart titled 'STUART (Storage That's "
+				+ "Universally Available, Right There)' and a crossed-out '// WIP - remove debug notes' "
+				+ "scribble—looks like Bucee dropped it while putting the meadow together."
 			),
-			"hint": "Tucked near the Mushroom Cottage workbench once the Tinkerer settles in.",
-			"source": "Unlocks STUART routing notes with the Tinkerer.",
-			"links": ["npc_kevin"],
+			"hint": "Found out in the meadow—looks like another leftover dev sketch Bucee forgot to tidy up.",
+			"source": "Bring to the Tinkerer to turn Bucee's rough routing idea into STUART universal storage.",
+			"links": ["npc_bucee", "npc_kevin"],
 		},
 		{
 			"id": "note_proc_fiber_bulk",
@@ -83,8 +85,9 @@ static func get_entries() -> Array[Dictionary]:
 			"subtitle": "Field Note • Alternate Processor Recipe",
 			"icon_path": "res://assets/placeholders/field_note.png",
 			"description": (
-				"A margin doodle showing a looser braid that saves two Dandelion Tufts per spool "
-				+ "of Dandelion Fiber—and finishes a little quicker, too."
+				"A margin doodle scribbled on a stray test sheet Bucee forgot to clear out during "
+				+ "development—shows a looser braid that saves two Dandelion Tufts per spool "
+				+ "of Dandelion Fiber and finishes quicker, too."
 			),
 			"hint": "Check around Bucee's lumber pile and the western meadow.",
 			"source": "Unlocks Processor Recipe: 8 Dandelion Tufts -> 1 Dandelion Fiber (4s).",
@@ -97,8 +100,8 @@ static func get_entries() -> Array[Dictionary]:
 			"subtitle": "Field Note • Alternate Processor Recipe",
 			"icon_path": "res://assets/placeholders/field_note.png",
 			"description": (
-				"A crisp note written in tidy block letters: pre-warming Scrap Ore with a single "
-				+ "piece of Wood cuts raw ore use in half."
+				"A crisp tuning note in Bucee's tidy block letters, accidentally left behind from "
+				+ "early balance tests: pre-warming Scrap Ore with a single piece of Wood cuts raw ore use in half."
 			),
 			"hint": "Found near mossy granite outcrops past the stream.",
 			"source": "Unlocks Processor Recipe: 1 Scrap Ore + 1 Wood -> 1 Metal Parts (8s).",
@@ -111,12 +114,12 @@ static func get_entries() -> Array[Dictionary]:
 			"subtitle": "Field Note • Alternate Processor Recipe",
 			"icon_path": "res://assets/placeholders/field_note.png",
 			"description": (
-				"Soil stains mark the corners of this page. Mixing fewer Tufts with a single Shroom "
-				+ "stretches every batch into four pouches of Wish Fertilizer."
+				"Soil stains mark the corners of a forgotten ratio sheet from Bucee's early tests. "
+				+ "Mixing fewer Tufts with a single Shroom stretches every batch into four pouches of Wish Fertilizer."
 			),
 			"hint": "Look beneath the shaded oaks near the eastern clearing.",
 			"source": "Unlocks Processor Recipe: 35 Dandelion Tufts + 1 Shroom -> 4 Wish Fertilizer (8s).",
-			"links": ["npc_glider"],
+			"links": ["npc_bucee", "npc_glider"],
 		},
 		{
 			"id": "note_dads_devlog",
@@ -125,8 +128,9 @@ static func get_entries() -> Array[Dictionary]:
 			"subtitle": "Field Note • Warm Side-Note",
 			"icon_path": "res://assets/placeholders/dads_note.png",
 			"description": (
-				"A cream sticky note with a tiny keyboard doodle: \"Kept refactoring until the meadow "
-				+ "felt gentle enough for a nap. If you find the duck, tell it hi for me.\""
+				"A cream sticky note accidentally left behind during development, complete with a "
+				+ "tiny keyboard doodle: \"Kept refactoring until the meadow felt gentle enough for a nap. "
+				+ "If you find the duck, tell it hi for me.\""
 			),
 			"hint": "Discoverable around the meadow after Bucee opens shop.",
 			"source": "Part of the Dad's Devlog side arc.",
@@ -168,8 +172,9 @@ static func get_entries() -> Array[Dictionary]:
 			"title": "Bucee",
 			"subtitle": "Beaver Shopkeeper • Birthday: Spring 17",
 			"description": (
-				"A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise "
-				+ "developer-style notes tucked across the island. Later switches to commuting by bike and metro."
+				"A cheerful beaver with a knack for tidy systems, daily stock rotations, and "
+				+ "developer-style scratch notes he accidentally left scattered across the island "
+				+ "during development. Later switches to commuting by bike and metro."
 			),
 			"hint": "Arrives in the meadow after you complete Q5: The Processor.",
 			"source": (
@@ -185,9 +190,9 @@ static func get_entries() -> Array[Dictionary]:
 			"title": "The Tinkerer",
 			"subtitle": "Basement Tinkerer • Cottage Basement",
 			"description": (
-				"A quiet, almost translucent elder working six steps beneath the Mushroom Cottage. "
-				+ "Soft-spoken and endlessly patient, he tends Mouse Helper upgrades, Spore-Pouch Logistics, "
-				+ "and delicate workshop plans."
+				"A quiet, almost translucent elder working six steps beneath the Mushroom Cottage—"
+				+ "a basement neither Glider nor Bucee even knows exists. Soft-spoken and endlessly "
+				+ "patient, he loves building off stray notes and sketches you bring down to his workshop."
 			),
 			"hint": "Read the folded note inside the Mushroom Cottage; the basement opens on Day 11.",
 			"source": "Cottage Basement Workshop (Day 11+).",

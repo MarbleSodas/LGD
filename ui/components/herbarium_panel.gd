@@ -45,6 +45,9 @@ const TAB_DEFS: Array[Dictionary] = [
 
 const DEFAULT_TOAST_TOP_OFFSET: float = 14.0
 const DEFAULT_TOAST_MIN_HEIGHT: float = 40.0
+const DEFAULT_TOAST_RIGHT_OFFSET: float = -12.0
+const DEFAULT_TOAST_WIDTH: float = 276.0
+const TOAST_INVENTORY_GAP: float = 8.0
 
 var is_open: bool = false
 var _current_tab: String = "notes"
@@ -53,6 +56,7 @@ var _history: Array[String] = []
 var _tab_buttons: Dictionary = {} # tab_id -> Button
 var _game_ui: GameUI = null
 var _clock_hud: ClockHUD = null
+var _inventory_panel: Control = null
 var _toast_tween: Tween = null
 var _flip_tween: Tween = null
 var _toast_queue: Array[Dictionary] = []
@@ -81,6 +85,7 @@ func _ready() -> void:
 	_build_bookmark_tabs()
 	_resolve_game_ui()
 	_connect_clock_hud()
+	_connect_inventory_panel()
 	update_toast_position()
 
 	if HerbariumManager:
@@ -100,6 +105,9 @@ func _exit_tree() -> void:
 			_game_ui.set_modal_presentation(false)
 	if is_instance_valid(_clock_hud) and _clock_hud.layout_changed.is_connected(update_toast_position):
 		_clock_hud.layout_changed.disconnect(update_toast_position)
+	if is_instance_valid(_inventory_panel) and _inventory_panel.has_signal("layout_changed"):
+		if _inventory_panel.layout_changed.is_connected(update_toast_position):
+			_inventory_panel.layout_changed.disconnect(update_toast_position)
 	if HerbariumManager:
 		if HerbariumManager.herbarium_unlocked.is_connected(_on_herbarium_unlocked):
 			HerbariumManager.herbarium_unlocked.disconnect(_on_herbarium_unlocked)
@@ -179,8 +187,12 @@ func select_tab(tab_id: String, animate: bool = true) -> void:
 	_selected_entry_id = ""
 
 	if animate and is_open and is_inside_tree() and page_flip_overlay and left_page and right_page:
+		if AudioManager:
+			AudioManager.play_named_ui(&"ui_page_turn", -3.0, 0.04)
 		_play_page_flip(forward, refresh)
 	else:
+		if is_open and AudioManager:
+			AudioManager.play_named_ui(&"ui_page_turn", -3.0, 0.04)
 		refresh()
 
 
@@ -568,12 +580,24 @@ func update_toast_position() -> void:
 	if not discovery_toast:
 		return
 	_connect_clock_hud()
+	_connect_inventory_panel()
 	var top_y: float = DEFAULT_TOAST_TOP_OFFSET
 	if is_instance_valid(_clock_hud) and _clock_hud.visible:
 		top_y = _clock_hud.get_notification_anchor_y()
 	var toast_height: float = maxf(discovery_toast.get_combined_minimum_size().y, DEFAULT_TOAST_MIN_HEIGHT)
 	discovery_toast.offset_top = top_y
 	discovery_toast.offset_bottom = top_y + toast_height
+
+	var right_x: float = DEFAULT_TOAST_RIGHT_OFFSET
+	if is_instance_valid(_inventory_panel) and _inventory_panel.get("is_open") == true:
+		var inv_left: float = (
+			float(_inventory_panel.call("get_open_left_offset"))
+			if _inventory_panel.has_method("get_open_left_offset")
+			else -242.0
+		)
+		right_x = inv_left - TOAST_INVENTORY_GAP
+	discovery_toast.offset_right = right_x
+	discovery_toast.offset_left = right_x - DEFAULT_TOAST_WIDTH
 
 
 func _connect_clock_hud() -> void:
@@ -587,6 +611,19 @@ func _connect_clock_hud() -> void:
 	_clock_hud = hud
 	if not _clock_hud.layout_changed.is_connected(update_toast_position):
 		_clock_hud.layout_changed.connect(update_toast_position)
+
+
+func _connect_inventory_panel() -> void:
+	if is_instance_valid(_inventory_panel):
+		return
+	if not is_inside_tree():
+		return
+	var inv: Control = get_tree().get_first_node_in_group("inventory_panel") as Control
+	if not inv:
+		return
+	_inventory_panel = inv
+	if _inventory_panel.has_signal("layout_changed") and not _inventory_panel.layout_changed.is_connected(update_toast_position):
+		_inventory_panel.layout_changed.connect(update_toast_position)
 
 
 func _play_next_toast() -> void:

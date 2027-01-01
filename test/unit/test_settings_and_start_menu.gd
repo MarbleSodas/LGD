@@ -127,3 +127,15 @@ func test_pause_menu_opens_settings_panel() -> void:
 	assert_true(settings_panel.visible)
 	settings_panel.close()
 	assert_false(settings_panel.visible)
+
+
+func test_interact_prompt_updates_live_on_keybind_change() -> void:
+	var prompt_scene: PackedScene = load("res://ui/components/interact_prompt.tscn")
+	var prompt: Control = prompt_scene.instantiate() as Control
+	add_child_autofree(prompt)
+
+	prompt.set_text("[E] Talk to Glider")
+	assert_eq(prompt.label.text, "[E] Talk to Glider")
+
+	SettingsManager.rebind_action(&"harvest", KEY_G, false)
+	assert_eq(prompt.label.text, "[G] Talk to Glider")

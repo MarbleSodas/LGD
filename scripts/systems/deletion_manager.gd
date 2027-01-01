@@ -121,6 +121,10 @@ func _delete_single(coords: Vector2i) -> void:
 
 	if planting_system.remove_object(coords):
 		_grant_refund_items(refunds, obj_pos)
+		if AudioManager:
+			AudioManager.play_named_sfx(&"delete_refund", -3.0, 0.05)
+		var vfx_parent: Node = get_tree().current_scene if get_tree() and get_tree().current_scene else get_parent()
+		CozyVfx.spawn_delete_burst(vfx_parent, obj_pos)
 		_clear_plant_highlight()
 
 func _collect_refund_items(obj: Node2D) -> Dictionary:
@@ -220,12 +224,19 @@ func _execute_bulk_delete_rect(rect: Rect2i, fallback_pos: Vector2 = Vector2.ZER
 		_cancel_bulk_delete()
 		return false
 
+	var removed_any: bool = false
+	var vfx_parent: Node = get_tree().current_scene if get_tree() and get_tree().current_scene else get_parent()
 	for entry in targets:
 		var obj: Node2D = entry["obj"]
 		if not is_instance_valid(obj):
 			continue
 		if planting_system.remove_object(entry["coords"]):
 			_grant_refund_items(entry["refunds"], entry["pos"])
+			CozyVfx.spawn_delete_burst(vfx_parent, entry["pos"])
+			removed_any = true
+
+	if removed_any and AudioManager:
+		AudioManager.play_named_sfx(&"delete_refund", -3.0, 0.05)
 
 	_cancel_bulk_delete()
 	return true

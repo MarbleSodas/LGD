@@ -409,11 +409,13 @@ func _place_single() -> void:
 		return
 
 	if _consume_materials(1):
-		_spawn_object(tile_coords, snapped_pos)
+		var spawned: Node2D = _spawn_object(tile_coords, snapped_pos)
+		_play_placement_feedback(Registries.active_buildable, spawned, snapped_pos, true)
 
-func _spawn_object(tile_coords: Vector2i, world_pos: Vector2) -> void:
+func _spawn_object(tile_coords: Vector2i, world_pos: Vector2) -> Node2D:
 	var item: BuildableItem = Registries.active_buildable
-	if not item or not item.scene: return
+	if not item or not item.scene:
+		return null
 
 	# Spawn
 	var instance: Node2D = item.scene.instantiate() as Node2D
@@ -431,6 +433,26 @@ func _spawn_object(tile_coords: Vector2i, world_pos: Vector2) -> void:
 	ysort_root.add_child(instance)
 	planting_system.register_object(tile_coords, instance)
 	planting_system.notify_buildable_placed(item.id, tile_coords)
+	return instance
+
+
+func _play_placement_feedback(item: BuildableItem, spawned: Node2D, world_pos: Vector2, play_audio: bool) -> void:
+	if item == null:
+		return
+	var is_plant_like: bool = (
+		(spawned is Plant)
+		or (spawned is DandelionSeedbed)
+		or item.buildable_type == BuildableItem.BuildableType.PLANT
+	)
+	if play_audio and AudioManager:
+		var sfx_id: StringName = &"plant_rustle" if is_plant_like else &"build_thud"
+		AudioManager.play_named_sfx(sfx_id, -3.0, 0.05)
+	var vfx_parent: Node = ysort_root if is_instance_valid(ysort_root) else get_parent()
+	var burst_pos: Vector2 = spawned.global_position if is_instance_valid(spawned) else world_pos
+	if is_plant_like:
+		CozyVfx.spawn_plant_burst(vfx_parent, burst_pos)
+	else:
+		CozyVfx.spawn_build_burst(vfx_parent, burst_pos)
 
 # ------------------------------------------------------------------------------
 # Bulk Logic
@@ -479,8 +501,12 @@ func _place_bulk() -> void:
 	if not _consume_materials(tiles_to_place.size()): return
 
 	# Place
+	var played_bulk_audio: bool = false
 	for coords in tiles_to_place:
-		_spawn_object(coords, tile_map.map_to_local(coords))
+		var pos: Vector2 = tile_map.map_to_local(coords)
+		var spawned: Node2D = _spawn_object(coords, pos)
+		_play_placement_feedback(active_item, spawned, pos, not played_bulk_audio)
+		played_bulk_audio = true
 
 	_cancel_bulk_mode()
 

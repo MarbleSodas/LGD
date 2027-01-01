@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8x72j6q5c2k"]
 
 [ext_resource type="Script" uid="uid://c6j2gym5qrkv" path="res://ui/components/interact_prompt.gd" id="1_script"]
-[ext_resource type="FontFile" uid="uid://ds16mvr7tyx3t" path="res://assets/sproutlands/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixel_font_7_8x14.ttf" id="2_font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
 content_margin_left = 6.0

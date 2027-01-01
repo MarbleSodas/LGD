@@ -33,6 +33,7 @@ var _skein_choices: Array[Dictionary] = []
 var _type_tween: Tween
 var _close_tween: Tween
 var default_portrait: Texture2D
+var _last_blip_char: int = -1
 
 func _ready() -> void:
 	if DialogueManager:
@@ -155,7 +156,8 @@ func _play_slide_in(animate: bool) -> void:
 
 
 func _start_typewriter(text_content: String) -> void:
-	dialogue_label.text = text_content
+	var resolved_text: String = _format_dynamic_keybinds(text_content)
+	dialogue_label.text = resolved_text
 	var parsed_len: int = dialogue_label.get_parsed_text().length()
 	dialogue_label.visible_characters = 0
 
@@ -170,10 +172,52 @@ func _start_typewriter(text_content: String) -> void:
 		dialogue_label.visible_characters = -1
 		_on_typing_finished()
 	else:
+		_last_blip_char = -1
 		_type_tween = create_tween()
 		var duration: float = parsed_len / chars_per_second
-		_type_tween.tween_property(dialogue_label, "visible_characters", parsed_len, duration)
+		_type_tween.tween_method(_on_typewriter_step.bind(dialogue_label.get_parsed_text()), 0, parsed_len, duration)
 		_type_tween.tween_callback(_on_typing_finished)
+
+
+func _format_dynamic_keybinds(text_content: String) -> String:
+	if SettingsManager == null or not text_content.contains("["):
+		return text_content
+	var token_map: Dictionary = {
+		"[J]": &"toggle_herbarium",
+		"[E]": &"harvest",
+		"[Q]": &"toggle_build_menu",
+		"[F]": &"toggle_delete_mode",
+	}
+	# Two-pass via sentinel tokens so rebinding one key onto another default key never collides.
+	var result: String = text_content
+	var idx: int = 0
+	for token in token_map.keys():
+		if result.contains(token):
+			result = result.replace(token, "\u0001%d\u0002" % idx)
+		idx += 1
+	idx = 0
+	for token in token_map.keys():
+		var placeholder: String = "\u0001%d\u0002" % idx
+		if result.contains(placeholder):
+			var action_name: StringName = token_map[token]
+			result = result.replace(placeholder, "[%s]" % SettingsManager.get_action_key_label(action_name))
+		idx += 1
+	return result
+
+
+func _on_typewriter_step(char_count: int, parsed_text: String) -> void:
+	dialogue_label.visible_characters = char_count
+	if char_count <= _last_blip_char or char_count <= 0:
+		return
+	if char_count - _last_blip_char < 3:
+		return
+	var idx: int = mini(char_count - 1, parsed_text.length() - 1)
+	if idx >= 0:
+		var ch: String = parsed_text[idx]
+		if ch != " " and ch != "\n" and ch != "\t":
+			_last_blip_char = char_count
+			if AudioManager:
+				AudioManager.play_named_sfx(&"dialogue_blip", -10.0, 0.07, 0.055)
 
 func close() -> void:
 	if not is_open: return  # Prevent double-close

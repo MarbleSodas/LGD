@@ -79,6 +79,9 @@ func _complete_deposit(rat: RatAssistant) -> void:
 
 	if rat.visuals:
 		rat.visuals.play_deposit_burst()
+	if obj is Node2D and is_instance_valid(obj):
+		CozyVfx.pulse_node_pop(obj as Node2D, 1.08, 0.14)
+	_play_deposit_audio(rat)
 
 	# Try to get next task immediately without going to idle
 	if rat.home_building and rat.home_building.has_method("assign_next_task"):
@@ -87,3 +90,22 @@ func _complete_deposit(rat: RatAssistant) -> void:
 			return
 
 	transition_requested.emit(self, "idle")
+
+
+func _play_deposit_audio(rat: RatAssistant) -> void:
+	if AudioManager == null or not is_instance_valid(rat) or not rat.is_visible_in_tree():
+		return
+	var tree: SceneTree = rat.get_tree()
+	if tree == null:
+		return
+	var player_node: Node2D = tree.get_first_node_in_group("player") as Node2D
+	if is_instance_valid(player_node):
+		if player_node.get("is_in_interior") == true:
+			return
+		var dist: float = rat.global_position.distance_to(player_node.global_position)
+		if dist > 360.0:
+			return
+		var atten_db: float = lerpf(-8.0, -20.0, clampf(dist / 360.0, 0.0, 1.0))
+		AudioManager.play_named_sfx(&"mouse_deposit", atten_db, 0.06, 0.18)
+	else:
+		AudioManager.play_named_sfx(&"mouse_deposit", -10.0, 0.06, 0.18)

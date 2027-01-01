@@ -10,7 +10,7 @@ text = "You shouldn't have to do all the harvesting by yourself, Sweetie."
 
 [sub_resource type="Resource" id="Entry_2"]
 script = ExtResource("2_entry")
-text = "Grow those shrooms until you have 50, then build a Mushroom House! A little helper rat will move right in to help tend your crops."
+text = "Grow those Shrooms until you have 50, then build a Mushroom Mouse Hut! A little Mouse Helper will move right in to help tend your crops."
 
 [resource]
 script = ExtResource("1_res")

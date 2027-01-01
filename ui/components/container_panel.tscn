@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://badxnkgbo7ymi" path="res://ui/components/container_panel.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/panel_parchment.png" id="2_spritesheet"]
-[ext_resource type="FontFile" uid="uid://dqtcmyslgqxwj" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="3_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/friendlyscribbles.ttf" id="3_font"]
 [ext_resource type="Theme" uid="uid://beisgsnx4rkgk" path="res://themes/sproutlands_ui_theme.tres" id="4_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]

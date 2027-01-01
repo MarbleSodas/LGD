@@ -25,15 +25,55 @@ signal harvested(item_id: String, amount: int)
 @export var harvest_time: float = 0.5
 @export var regrows: bool = false
 
+## Idle Sway Configuration (active only when fully grown)
+@export var idle_sway_enabled: bool = false
+@export var idle_sway_skew_radians: float = 0.08
+@export var idle_sway_rotation_radians: float = 0.035
+@export var idle_sway_speed: float = 1.8
+
+const IDLE_SWAY_FADE_IN_RATE: float = 2.5
+
 ## Current growth stage index
 var current_stage: int = 0
 
 ## Timer for growth transitions
 var growth_timer: Timer
 
+var _sway_time: float = 0.0
+var _sway_phase: float = 0.0
+var _sway_weight: float = 0.0
+
 func _ready() -> void:
+	_sway_phase = global_position.x * 0.03 + global_position.y * 0.015 + randf_range(-0.4, 0.4)
+	set_process(false)
 	_setup_timer()
 	_start_growth()
+
+func _process(delta: float) -> void:
+	if not idle_sway_enabled or not is_harvest_ready():
+		_reset_sway()
+		return
+
+	_sway_time += delta * idle_sway_speed
+	_sway_weight = minf(1.0, _sway_weight + delta * IDLE_SWAY_FADE_IN_RATE)
+	var phase: float = _sway_time + _sway_phase
+	var wave: float = sin(phase) * 0.75 + sin(phase * 1.85 + 1.3) * 0.25
+	skew = wave * idle_sway_skew_radians * _sway_weight
+	rotation = wave * idle_sway_rotation_radians * _sway_weight
+
+func _update_sway_state() -> void:
+	if idle_sway_enabled and is_harvest_ready():
+		if not is_processing():
+			_sway_weight = 0.0
+			set_process(true)
+	else:
+		_reset_sway()
+
+func _reset_sway() -> void:
+	_sway_weight = 0.0
+	skew = 0.0
+	rotation = 0.0
+	set_process(false)
 
 func _setup_timer() -> void:
 	growth_timer = Timer.new()
@@ -70,8 +110,10 @@ func _apply_stage(stage_index: int) -> void:
 	if duration > 0.0 and stage_index < growth_stages.size() - 1:
 		# Start timer for next stage
 		growth_timer.start(duration)
+		_update_sway_state()
 	else:
 		# Final stage reached
+		_update_sway_state()
 		harvest_ready.emit()
 
 func _on_growth_timer_timeout() -> void:

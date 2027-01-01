@@ -7,11 +7,11 @@
 
 [sub_resource type="Resource" id="Entry1"]
 script = ExtResource("2_entry")
-text = "You found the BOB Field Note! Clever little robot, isn't he?"
+text = "Well now—look at these rough dev notes for 'BOB.' Whoever left this behind during development had a clever start, even if they never finished wiring it up."
 
 [sub_resource type="Resource" id="Entry2"]
 script = ExtResource("2_entry")
-text = "You can build BOB Units at the Fabricator to clear busy plots automatically."
+text = "I built off their scratchpad and filled in the missing gears. You can craft BOB Units at the Fabricator now to clear busy plots automatically."
 
 [resource]
 script = ExtResource("1_res")

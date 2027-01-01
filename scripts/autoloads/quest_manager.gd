@@ -275,6 +275,9 @@ func _finalize_quest_completion(quest_id: String, quest: QuestResource, log_rewa
 				if not flag_name.is_empty():
 					GameState.set_flag(flag_name, true)
 
+	if AudioManager:
+		AudioManager.play_named_sfx(&"quest_complete", -2.0, 0.02)
+
 	quest_completed.emit(quest_id)
 	quest_updated.emit(quest_id)
 

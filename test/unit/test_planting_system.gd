@@ -337,3 +337,48 @@ func test_from_save_data_restores_old_tiles_and_flattens_loaded_tiles() -> void:
 	# Newly loaded tile flattened
 	assert_eq(_tiles.get_cell_atlas_coords(new_coords), Vector2i(0, 0))
 	assert_eq(_decals.get_cell_source_id(new_coords), -1)
+
+
+func test_dandelion_idle_sway_only_when_fully_grown() -> void:
+	assert_true(_system.plant_item_at(Vector2i(5, 5), "dandelion"))
+	var dandelion: Plant = _system.get_object_at(Vector2i(5, 5)) as Plant
+	assert_not_null(dandelion)
+	assert_true(dandelion.idle_sway_enabled)
+	assert_false(dandelion.is_harvest_ready())
+	assert_false(dandelion.is_processing())
+	assert_eq(dandelion.skew, 0.0)
+	assert_eq(dandelion.rotation, 0.0)
+
+	# Reach final growth stage -> idle sway activates and animates within bounds.
+	dandelion.set_growth_stage(dandelion.growth_stages.size() - 1)
+	assert_true(dandelion.is_harvest_ready())
+	assert_true(dandelion.is_processing())
+
+	var saw_sway: bool = false
+	for _i in range(20):
+		dandelion._process(0.1)
+		assert_lte(absf(dandelion.skew), dandelion.idle_sway_skew_radians + 0.0001)
+		assert_lte(absf(dandelion.rotation), dandelion.idle_sway_rotation_radians + 0.0001)
+		if absf(dandelion.skew) > 0.001 and absf(dandelion.rotation) > 0.001:
+			saw_sway = true
+	assert_true(saw_sway, "Fully grown dandelion should sway in _process")
+
+	# Harvesting regrows from stage 0 and resets sway.
+	var drops: Dictionary = dandelion.harvest()
+	assert_eq(drops.get("item_id", ""), "dandelion_tuft")
+	assert_false(dandelion.is_harvest_ready())
+	assert_false(dandelion.is_processing())
+	assert_eq(dandelion.skew, 0.0)
+	assert_eq(dandelion.rotation, 0.0)
+
+
+func test_mushroom_plant_does_not_enable_idle_sway() -> void:
+	assert_true(_system.plant_item_at(Vector2i(6, 5), "mushroom_plant"))
+	var mushroom: Plant = _system.get_object_at(Vector2i(6, 5)) as Plant
+	assert_not_null(mushroom)
+	assert_false(mushroom.idle_sway_enabled)
+	mushroom.set_growth_stage(mushroom.growth_stages.size() - 1)
+	assert_true(mushroom.is_harvest_ready())
+	assert_false(mushroom.is_processing())
+	assert_eq(mushroom.skew, 0.0)
+	assert_eq(mushroom.rotation, 0.0)

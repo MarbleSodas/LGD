@@ -23,7 +23,7 @@ const GROUP_UI_LAYER: String = "ui_layer"
 const GROUP_PLANTING_SYSTEM: String = "planting_system"
 
 @export var rat_scene: PackedScene = preload("res://scenes/entities/npcs/rat_assistant.tscn")
-const PRIORITY_BADGE_FONT: Font = preload("res://assets/sproutlands/fonts/friendlyscribbles.ttf")
+const PRIORITY_BADGE_FONT: Font = preload("res://assets/fonts/friendlyscribbles.ttf")
 
 # -- Dependencies --
 var planting_system: PlantingSystem

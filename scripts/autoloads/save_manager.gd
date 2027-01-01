@@ -9,6 +9,7 @@ extends Node
 const SAVE_DIR: String = "user://saves/"
 const METADATA_FILE: String = "world.json"
 const SAVE_FILE: String = "save.json"
+const SAVE_BACKUP_FILE: String = "save.json.bak"
 const MAX_WORLDS: int = 10
 
 func _ready() -> void:
@@ -181,30 +182,38 @@ func save_game(world_id: String) -> bool:
 		if build_menu and build_menu.has_method("get_category_states"):
 			save_data["ui_state"]["build_menu_collapsed"] = build_menu.get_category_states()
 			
-	# 3. Write Save File
-	return _save_json(world_dir + "/" + SAVE_FILE, save_data)
+	# 3. Write Save File (preserving previous valid save as .bak)
+	return _save_json(world_dir + "/" + SAVE_FILE, save_data, true)
 
 ## Loads the game state from the specified world
 ## Returns true if save was loaded, false if it's a new world (no save file)
 func load_game(world_id: String) -> bool:
 	var world_dir: String = SAVE_DIR + world_id
 	var file_path: String = world_dir + "/" + SAVE_FILE
-	
-	if not FileAccess.file_exists(file_path):
-		# If save file doesn't exist (new world), that's fine, just init default state
+	var backup_path: String = world_dir + "/" + SAVE_BACKUP_FILE
+	var has_primary: bool = FileAccess.file_exists(file_path)
+	var has_backup: bool = FileAccess.file_exists(backup_path)
+
+	if not has_primary and not has_backup:
+		# If neither save nor backup exists (new world), that's fine, just init default state
 		print("No save file found for %s, starting fresh." % world_id)
 		return false
-		
-	var save_data: Variant = _load_json(file_path)
-	if save_data is Dictionary and save_data.is_empty():
-		return false
-	
-	if not save_data is Dictionary:
-		return false
-		
-	# Apply data
-	_apply_save_data(save_data)
-	return true
+
+	if has_primary:
+		var save_data: Variant = _load_json(file_path)
+		if save_data is Dictionary and not save_data.is_empty():
+			_apply_save_data(save_data)
+			return true
+
+	if has_backup:
+		push_warning("SaveManager: Primary save %s is missing or corrupted; falling back to %s." % [file_path, backup_path])
+		var backup_data: Variant = _load_json(backup_path)
+		if backup_data is Dictionary and not backup_data.is_empty():
+			_apply_save_data(backup_data)
+			return true
+		push_error("SaveManager: Backup save %s is also corrupted or invalid." % backup_path)
+
+	return false
 
 ## Resets all game systems to their default state.
 ## Should be called before starting a new game or loading a save.
@@ -345,7 +354,7 @@ func _load_world_metadata(world_id: String) -> Dictionary:
 		return data
 	return {}
 
-func _save_json(path: String, data: Variant) -> bool:
+func _save_json(path: String, data: Variant, create_backup: bool = false) -> bool:
 	var tmp_path: String = path + ".tmp"
 	var file: FileAccess = FileAccess.open(tmp_path, FileAccess.WRITE)
 	if not file:
@@ -357,11 +366,26 @@ func _save_json(path: String, data: Variant) -> bool:
 
 	var abs_tmp: String = ProjectSettings.globalize_path(tmp_path)
 	var abs_target: String = ProjectSettings.globalize_path(path)
+	if create_backup and FileAccess.file_exists(path) and _is_valid_json_dict(path):
+		var abs_backup: String = ProjectSettings.globalize_path(path + ".bak")
+		var copy_err: Error = DirAccess.copy_absolute(abs_target, abs_backup)
+		if copy_err != OK:
+			push_warning("Failed to create backup save %s.bak (err=%d)" % [path, copy_err])
+
 	var err: Error = DirAccess.rename_absolute(abs_tmp, abs_target)
 	if err != OK:
 		push_error("Failed to rename temp save file %s to %s (err=%d)" % [tmp_path, path, err])
 		return false
 	return true
+
+func _is_valid_json_dict(path: String) -> bool:
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if not file:
+		return false
+	var json: JSON = JSON.new()
+	if json.parse(file.get_as_text()) != OK:
+		return false
+	return json.data is Dictionary and not (json.data as Dictionary).is_empty()
 
 func _load_json(path: String) -> Variant:
 	if not FileAccess.file_exists(path):

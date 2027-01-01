@@ -15,7 +15,7 @@ text = "You can call me the Tinkerer. I've been waiting a long, gentle while to 
 
 [sub_resource type="Resource" id="Entry3"]
 script = ExtResource("2_entry")
-text = "Whenever you bring down Field Notes or spare Metal Parts, we'll build something light together."
+text = "Whenever you find stray notes or half-finished sketches out in the meadow, bring them down with some spare Metal Parts—I'd love to build off of those ideas with you."
 
 [resource]
 script = ExtResource("1_res")

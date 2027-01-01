@@ -279,6 +279,17 @@ def extract_herbarium_entries() -> list[dict[str, str]]:
         rec: dict[str, str] = {}
         for fm in re.finditer(r'"([a-zA-Z0-9_]+)"\s*:\s*"((?:\\.|[^"\\])*)"', block):
             rec[fm.group(1)] = unescape_gd_string(fm.group(2))
+        for pm in re.finditer(
+            r'"([a-zA-Z0-9_]+)"\s*:\s*\((\s*(?:"(?:\\.|[^"\\])*"\s*\+?\s*)+)\)',
+            block,
+            re.S,
+        ):
+            parts = [
+                unescape_gd_string(sm.group(1))
+                for sm in re.finditer(r'"((?:\\.|[^"\\])*)"', pm.group(2))
+            ]
+            if parts:
+                rec[pm.group(1)] = "".join(parts)
         tm = re.search(r'"tab"\s*:\s*(TAB_[A-Z]+)', block)
         if tm and tm.group(1) in tab_consts:
             rec["tab"] = tab_consts[tm.group(1)]
@@ -305,6 +316,17 @@ def extract_calendar_events() -> list[dict[str, str]]:
         rec: dict[str, str] = {}
         for fm in re.finditer(r'"([a-zA-Z0-9_]+)"\s*:\s*"((?:\\.|[^"\\])*)"', block):
             rec[fm.group(1)] = unescape_gd_string(fm.group(2))
+        for pm in re.finditer(
+            r'"([a-zA-Z0-9_]+)"\s*:\s*\((\s*(?:"(?:\\.|[^"\\])*"\s*\+?\s*)+)\)',
+            block,
+            re.S,
+        ):
+            parts = [
+                unescape_gd_string(sm.group(1))
+                for sm in re.finditer(r'"((?:\\.|[^"\\])*)"', pm.group(2))
+            ]
+            if parts:
+                rec[pm.group(1)] = "".join(parts)
         if rec.get("id") and rec.get("title"):
             events.append(rec)
     return events

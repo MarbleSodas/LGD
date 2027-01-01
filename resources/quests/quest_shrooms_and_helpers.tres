@@ -12,8 +12,8 @@ target_id = "quest_getting_started"
 script = ExtResource("2_quest")
 id = "quest_shrooms_and_helpers"
 sort_order = 2
-title = "Shrooms & Helper Mouse Huts"
-description = "Plant your shrooms, harvest more as they regrow, and build a Mushroom House (50 Shrooms) to invite a Helper Rat."
+title = "Shrooms & Mushroom Mouse Huts"
+description = "Plant your Shrooms, harvest more as they regrow, and build a Mushroom Mouse Hut (50 Shrooms) to invite a Mouse Helper."
 required_buildings = {
 "mushroom_house": 1
 }

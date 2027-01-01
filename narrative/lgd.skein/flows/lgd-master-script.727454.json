@@ -1294,7 +1294,7 @@
         "section": "tinkerer_bob_unlocked",
         "sectionFrame": "Cottage Basement — The Tinkerer",
         "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
-        "text": "You can build BOB Units at the Fabricator to clear busy plots automatically."
+        "text": "I built off their scratchpad and filled in the missing gears. You can craft BOB Units at the Fabricator now to clear busy plots automatically."
       },
       "id": "104a4798-6a16-57a4-9500-b185c22c6009",
       "position": {
@@ -1314,7 +1314,7 @@
         "sectionId": "dads_note_found",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
         "startOrder": 51,
-        "text": "Hey, you spotted one of those tidy notes tucked around the meadow!"
+        "text": "Whoa—wait, where did you find that?! I must've left my old dev notes lying around while I was putting the meadow together!"
       },
       "id": "114168c6-8fb2-5fec-af6a-01a4c4de2053",
       "position": {
@@ -1330,7 +1330,7 @@
         "section": "glider_q2_start",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "So, let's get to work on making a home for them, 50 shrooms should do to build a Mushroom House. I'm sure they'll love it!"
+        "text": "So, let's get to work on making a home for them, 50 Shrooms should do to build a Mushroom Mouse Hut. I'm sure they'll love it!"
       },
       "id": "11d8eaf5-0923-5284-961a-47bf936304a3",
       "position": {
@@ -2339,7 +2339,7 @@
         "sectionId": "tinkerer_stuart_unlocked",
         "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
         "startOrder": 24,
-        "text": "Aha, the STUART routing sheet! The Mouse Helpers will love this."
+        "text": "Aha—another half-finished spec sheet left out in the grass! 'STUART,' they called it, with a little margin note to clean it up later."
       },
       "id": "5023f609-1c76-5e46-8245-8781556eb5be",
       "position": {
@@ -2705,7 +2705,7 @@
         "section": "dads_note_found",
         "sectionFrame": "Optional Side Arcs",
         "speakerId": "60d07fd5-4277-5724-a62f-abbffc0466b5",
-        "text": "Brew a Dandelion Infusion Tea and we'll swap stories about the devlog."
+        "text": "Thought I cleaned all of those up before opening shop... Brew a Dandelion Infusion Tea sometime and I'll tell you what I was even trying to build."
       },
       "id": "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3",
       "position": {
@@ -3336,7 +3336,7 @@
         "section": "glider_q3_start",
         "sectionFrame": "Arc 1 — Awakening & Glider",
         "speakerId": "d51eae8d-767c-5c3e-9562-afb8fed770f8",
-        "text": "Once you gather 20 wood, build a Storage Barrel so you and your helper rats have a tidy place to keep supplies. You can assign them by interacting with the mushroom house."
+        "text": "Once you gather 20 Wood, build a Barrel so you and your Mouse Helpers have a tidy place to keep supplies. You can assign them by interacting with the Mushroom Mouse Hut."
       },
       "id": "b7e2a8ef-8243-598e-af76-dee15693187a",
       "position": {
@@ -3650,7 +3650,7 @@
         "sectionId": "tinkerer_bob_unlocked",
         "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
         "startOrder": 23,
-        "text": "You found the BOB Field Note! Clever little robot, isn't he?"
+        "text": "Well now—look at these rough dev notes for 'BOB.' Whoever left this behind during development had a clever start, even if they never finished wiring it up."
       },
       "id": "d093123a-5bca-520c-a05e-0e98a90376a0",
       "position": {
@@ -3970,7 +3970,7 @@
         "section": "tinkerer_stuart_unlocked",
         "sectionFrame": "Cottage Basement — The Tinkerer",
         "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
-        "text": "Your storage loops just got a whole lot tidier."
+        "text": "It was just a rough diagram, so I built off the idea and wired up the relays myself. Your barrels are all linked up now—your storage loops just got a whole lot tidier."
       },
       "id": "eeaeadab-13bb-5863-b556-fa0375561d8d",
       "position": {
@@ -4111,7 +4111,7 @@
         "section": "tinkerer_intro",
         "sectionFrame": "Cottage Basement — The Tinkerer",
         "speakerId": "160fec7b-5663-52eb-8221-9c1707b502cb",
-        "text": "Whenever you bring down Field Notes or spare Metal Parts, we'll build something light together."
+        "text": "Whenever you find stray notes or half-finished sketches out in the meadow, bring them down with some spare Metal Parts—I'd love to build off of those ideas with you."
       },
       "id": "f748b358-d1a1-51e1-8c2e-f071579e6d60",
       "position": {

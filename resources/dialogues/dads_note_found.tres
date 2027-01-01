@@ -7,11 +7,11 @@
 
 [sub_resource type="Resource" id="Entry1"]
 script = ExtResource("2_entry")
-text = "Hey, you spotted one of those tidy notes tucked around the meadow!"
+text = "Whoa—wait, where did you find that?! I must've left my old dev notes lying around while I was putting the meadow together!"
 
 [sub_resource type="Resource" id="Entry2"]
 script = ExtResource("2_entry")
-text = "Brew a Dandelion Infusion Tea and we'll swap stories about the devlog."
+text = "Thought I cleaned all of those up before opening shop... Brew a Dandelion Infusion Tea sometime and I'll tell you what I was even trying to build."
 
 [resource]
 script = ExtResource("1_res")

@@ -58,34 +58,35 @@ companion_docs:
 - [x] Pull remote v0.3 cozy pastel placeholders (`3ff176d`), restore Godot `4.8` feature lock in `project.godot`, and simplify repo (remove orphaned `scenes/barrel.tscn`, deduplicate `QuestManager` completion helper, ignore `build/`, sync Skein export, regenerate `docs/PROJECT_INDEX.md`).
 - [ ] **Lock Reference Viewport:** Run a 1-hour A/B test on 1080p/1440p comparing `1024×512` vs. `960×540` (`2×` on 1080p, `4×` on 4K) per `docs/ART_STYLE_GUIDE.md` §3, and commit to one before further UI polish.
 - [ ] **Update Local Editor to Godot 4.8:** Local CLI is currently `4.7.1` while project/CI target `4.8.0` (needed for Godot 4.8 `Theme` sound hooks).
-- [ ] **Add `.bak` Save Fallback:** Copy previous `save.json` to `save.json.bak` in `SaveManager` before overwriting, with automatic fallback on corrupted JSON + a GUT unit test.
+- [x] **Add `.bak` Save Fallback:** Copy previous `save.json` to `save.json.bak` in `SaveManager` before overwriting, with automatic fallback on corrupted JSON + a GUT unit test.
 
 ---
 
 ### Phase 1 — Audio & Cozy Game Feel *(1–2 weeks)*
 *Goal: Bring the existing playable loop to life with sound and tactile feedback.*
 
-- [ ] **Wire `AudioManager` into Core Gameplay & UI** (with subtle pitch variance `0.95–1.05`):
-  - **UI:** Connect `ui_click.wav`, `ui_hover.wav`, `ui_disabled.wav`, plus panel open/close and Herbarium page-turn sounds.
-  - **World Actions:** Dandelion harvest pop, planting rustle, building placement thud, delete/refund chime, grass/wood footsteps, dialogue text blips, quest completion fanfare.
-  - **Ambience & Music:** 1–2 looping daytime ambient beds (gentle breeze + stream proximity) and 2–3 cozy daytime loops (Title Screen, Home Meadow, Cottage/Basement). *(Use curated commercial/CC0 packs or commission 2–3 tracks to preserve solo-dev bandwidth.)*
-- [ ] **Tactile Cozy Juice:**
-  - Micro-particle bursts on planting, harvesting, and building placement.
-  - Ambient daytime life (floating dandelion seeds, soft leaves, golden-hour summer fireflies).
-  - Subtle audio/visual confirmation when Mouse Helpers deposit into Barrels or Processors.
+- [x] **Wire `AudioManager` into Core Gameplay & UI** (with subtle pitch variance `0.95–1.05`):
+  - **UI:** Connected `ui_click.wav`, `ui_hover.wav`, `ui_disabled.wav`, plus panel open/close (`ui_panel_open.wav`, `ui_panel_close.wav`) and Herbarium page-turn (`ui_page_turn.wav`) sounds.
+  - **World Actions:** Wired dandelion harvest pop, planting rustle, building placement thud, delete/refund chime, grass/wood footsteps, dialogue text blips, quest completion fanfare, and mouse deposit plinks via synthesized placeholders (`tools/generate_phase1_audio.py`) ready for drop-in replacement.
+  - **Ambience & Music:** Wired seamless looping daytime ambient beds (`meadow_breeze.wav` + proximity-blended `stream_water.wav`) and 3 cozy loops (`title_theme.wav`, `meadow_day.wav`, `cottage_cozy.wav`) via `WorldSoundscape`. *(Swap in curated commercial/CC0 or commissioned tracks whenever ready.)*
+- [x] **Tactile Cozy Juice:**
+  - Micro-particle bursts (`CozyVfx`) on planting, harvesting, building placement, and dismantling.
+  - Ambient daytime life (`AmbientLifeLayer`: floating dandelion seeds, soft leaves, golden-hour summer fireflies).
+  - Subtle audio/visual confirmation (deposit particles, container pop tween, and distance-attenuated chime) when Mouse Helpers deposit into Barrels or Processors.
 
 ---
 
 ### Phase 2 — Vertical Slice / Playable Demo: Arc 1 → Bucee's Arrival *(2–4 weeks)*
 *Goal: A complete, self-contained 30–60 minute demo with zero `sproutlands` leftovers and reviewed dialogue.*
 
-- [ ] **Arc 1 & Sanctuary Art Finalization:**
-  - Complete review and polish of Vera, Glider, Bucee, and Mouse Helper animations (`AnimationPlayer` discrete frame tracks per Style Guide §3).
-  - Replace all remaining `assets/sproutlands/` tiles, props, and UI visible in Start Menu, Home Meadow, Mushroom Cottage, and Bucee's Store.
-  - Promote Arc 1 assets out of `assets/placeholders/` into permanent `assets/` paths once reviewed.
+- [x] **Arc 1 & Sanctuary Art & Asset Finalization:**
+  - Verified complete 4-direction idle & walk animations (plus 4-direction harvest for Mouse Helper) for Vera, Glider, Bucee, and Mouse Helper on permanent `assets/characters/` sheets.
+  - Migrated the last 6 `assets/sproutlands/` runtime references (fonts) to `assets/fonts/` — **0** `assets/sproutlands/` references remain across scenes, UI, themes, scripts, resources, and tests.
+  - Verified Arc 1 core entities use permanent `assets/` paths (remaining `assets/placeholders/` assets are Mid-Game/Endgame Batch A & B).
 - [ ] **Arc 1 Content & Dialogue Review:**
-  - Review Intro → *Getting Started* → *Shrooms & Mushroom Mouse Huts* → *Trees & Acorns* → *The Processor* → *Setting Up Shop* and core UI strings in `tools/review_checklist/`.
-  - Verify canonical glossary terms (`docs/GDD.md` §1.3) and dynamic keybind prompts (`SettingsManager.format_action_prompt()`).
+  - [x] Fixed Arc 1 canonical glossary drift (`docs/GDD.md` §1.3: *Mushroom Mouse Hut*, *Mouse Helper*, *Barrel*, *Shrooms*) across Skein master script, compiled `lgd.game.json`, and `.tres` quest/dialogue fallbacks.
+  - [x] Wired dynamic keybind formatting (`SettingsManager.format_action_prompt()`) globally in `InteractPrompt` and `DialogueBox` so all world prompts and dialogue hints update live when keys are rebound.
+  - [ ] Complete human pass through Intro → *Getting Started* → *Shrooms & Mushroom Mouse Huts* → *Trees & Acorns* → *The Processor* → *Setting Up Shop* and core UI strings in `tools/review_checklist/`.
 - [ ] **External Playtest #1 (3–5 Uncoached Testers):**
   - Observe fresh players from Start Menu through Bucee's Store.
   - Fix onboarding friction, unclear quest goals, UI hiccups, and pacing dead spots.

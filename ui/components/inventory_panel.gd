@@ -1,7 +1,13 @@
 extends Control
 
+signal layout_changed
+
 const SLIDE_DURATION: float = 0.2
 const PANEL_WIDTH: float = 230.0
+const RIGHT_MARGIN: float = 12.0
+const DEFAULT_TOP_OFFSET: float = 12.0
+const BOTTOM_MARGIN: float = 16.0
+const CLOCK_GAP: float = 8.0
 const TEA_ITEM_IDS: Array[String] = ["dandelion_infusion_tea", "chamomile_dandelion_tea"]
 const TEA_LABELS: Dictionary = {
 	"dandelion_infusion_tea": "Infusion Tea (+25% Spd)",
@@ -13,24 +19,25 @@ const TEA_LABELS: Dictionary = {
 @onready var sort_button: Button = $Panel/MarginContainer/VBoxContainer/Footer/SortButton
 @onready var cursor_preview: TextureRect = $HeldItemCursor
 @onready var cursor_label: Label = $HeldItemCursor/CountLabel
-@onready var augment_grid: GridContainer = %AugmentGrid
-@onready var tea_buff_label: Label = %TeaBuffLabel
+@onready var buff_bar: PanelContainer = %BuffBar
+@onready var active_buffs_label: Label = %ActiveBuffsLabel
 
 var InventorySlotScene = preload("res://ui/components/inventory_slot.tscn")
 var is_open: bool = false
 var _tween: Tween
-var _augment_buttons: Array[Button] = []
+var _clock_hud: ClockHUD = null
 var _buff_refresh_accum: float = 0.0
 
 func _ready() -> void:
 	add_to_group("inventory_panel")
 	# Initial state: Closed (Off-screen right)
-	panel.offset_left = 0
+	panel.offset_left = 0.0
 	panel.offset_right = PANEL_WIDTH
 
 	_populate_slots()
-	_build_augment_slots()
-	_refresh_augments_and_tea()
+	_refresh_buff_display()
+	_connect_clock_hud()
+	update_layout_position()
 
 	if Inventory:
 		Inventory.slots_expanded.connect(_on_slots_expanded)
@@ -42,8 +49,7 @@ func _ready() -> void:
 			_on_held_item_changed(held.item, held.count)
 
 	if ProgressionManager:
-		ProgressionManager.buff_changed.connect(_refresh_augments_and_tea)
-		ProgressionManager.progression_changed.connect(_refresh_augments_and_tea)
+		ProgressionManager.buff_changed.connect(_refresh_buff_display)
 
 	sort_button.pressed.connect(_on_sort_pressed)
 
@@ -59,6 +65,12 @@ func _ready() -> void:
 	cursor_preview.top_level = true # Render independently from parent hierarchy
 	mouse_filter = MouseFilter.MOUSE_FILTER_IGNORE
 
+func _exit_tree() -> void:
+	if is_instance_valid(_clock_hud) and _clock_hud.layout_changed.is_connected(update_layout_position):
+		_clock_hud.layout_changed.disconnect(update_layout_position)
+	if ProgressionManager and ProgressionManager.buff_changed.is_connected(_refresh_buff_display):
+		ProgressionManager.buff_changed.disconnect(_refresh_buff_display)
+
 func _process(delta: float) -> void:
 	if cursor_preview.visible:
 		cursor_preview.global_position = get_global_mouse_position() - (cursor_preview.size / 2.0)
@@ -66,7 +78,7 @@ func _process(delta: float) -> void:
 		_buff_refresh_accum += delta
 		if _buff_refresh_accum >= 0.5:
 			_buff_refresh_accum = 0.0
-			_refresh_tea_buff_label()
+			_refresh_buff_display()
 
 func _input(event: InputEvent) -> void:
 	if DevModeManager and DevModeManager.is_console_open:
@@ -100,15 +112,18 @@ func toggle() -> void:
 func open() -> void:
 	if is_open: return
 	is_open = true
+	update_layout_position()
+	_refresh_buff_display()
 
 	if _tween: _tween.kill()
 	_tween = create_tween()
 	_tween.set_ease(Tween.EASE_OUT)
 	_tween.set_trans(Tween.TRANS_CUBIC)
 	_tween.set_parallel(true)
-	# Slide in: Left edge becomes -230 (width), Right edge becomes 0 (screen edge)
-	_tween.tween_property(panel, "offset_left", -PANEL_WIDTH, SLIDE_DURATION)
-	_tween.tween_property(panel, "offset_right", 0.0, SLIDE_DURATION)
+	# Slide in aligned with ClockHUD's right margin
+	_tween.tween_property(panel, "offset_left", get_open_left_offset(), SLIDE_DURATION)
+	_tween.tween_property(panel, "offset_right", get_open_right_offset(), SLIDE_DURATION)
+	layout_changed.emit()
 
 func close() -> void:
 	if not is_open: return
@@ -123,9 +138,51 @@ func close() -> void:
 	_tween.set_ease(Tween.EASE_IN)
 	_tween.set_trans(Tween.TRANS_CUBIC)
 	_tween.set_parallel(true)
-	# Slide out: Left edge becomes 0 (screen edge), Right edge becomes 230 (width)
+	# Slide out: Left edge becomes 0 (screen edge), Right edge becomes PANEL_WIDTH
 	_tween.tween_property(panel, "offset_left", 0.0, SLIDE_DURATION)
 	_tween.tween_property(panel, "offset_right", PANEL_WIDTH, SLIDE_DURATION)
+	layout_changed.emit()
+
+
+func get_open_left_offset() -> float:
+	return -(PANEL_WIDTH + RIGHT_MARGIN)
+
+
+func get_open_right_offset() -> float:
+	return -RIGHT_MARGIN
+
+
+func get_panel_top_offset() -> float:
+	return panel.offset_top if panel else DEFAULT_TOP_OFFSET
+
+
+func get_panel_bottom_offset() -> float:
+	return panel.offset_bottom if panel else -BOTTOM_MARGIN
+
+
+func update_layout_position() -> void:
+	if not panel:
+		return
+	_connect_clock_hud()
+	var top_y: float = DEFAULT_TOP_OFFSET
+	if is_instance_valid(_clock_hud) and _clock_hud.visible:
+		top_y = _clock_hud.get_notification_anchor_y(CLOCK_GAP)
+	panel.offset_top = top_y
+	panel.offset_bottom = -BOTTOM_MARGIN
+	layout_changed.emit()
+
+
+func _connect_clock_hud() -> void:
+	if is_instance_valid(_clock_hud):
+		return
+	if not is_inside_tree():
+		return
+	var hud: ClockHUD = get_tree().get_first_node_in_group("clock_hud") as ClockHUD
+	if not hud:
+		return
+	_clock_hud = hud
+	if not _clock_hud.layout_changed.is_connected(update_layout_position):
+		_clock_hud.layout_changed.connect(update_layout_position)
 
 func _populate_slots() -> void:
 	# Clear existing slots
@@ -169,54 +226,12 @@ func _on_sort_pressed() -> void:
 		Inventory.sort_inventory()
 
 
-func _build_augment_slots() -> void:
-	if augment_grid == null:
-		return
-	for child in augment_grid.get_children():
-		child.queue_free()
-	_augment_buttons.clear()
-
-	var slot_count: int = ProgressionManager.MAX_AUGMENT_SLOTS if ProgressionManager else 6
-	for i in range(slot_count):
-		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(31, 31)
-		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		btn.expand_icon = true
-		btn.tooltip_text = "Empty Augment Slot"
-		var idx: int = i
-		btn.pressed.connect(func() -> void: _on_augment_slot_pressed(idx))
-		augment_grid.add_child(btn)
-		_augment_buttons.append(btn)
-
-
-func _refresh_augments_and_tea() -> void:
-	if ProgressionManager and _augment_buttons.size() == ProgressionManager.MAX_AUGMENT_SLOTS:
-		for i in range(_augment_buttons.size()):
-			var btn: Button = _augment_buttons[i]
-			var item_id: String = ""
-			if i < ProgressionManager.augment_slots.size():
-				item_id = ProgressionManager.augment_slots[i]
-			if item_id.is_empty():
-				btn.icon = null
-				btn.text = "·"
-				btn.tooltip_text = "Empty Augment Slot (right-click an Augment to equip)"
-			else:
-				var item: InventoryItem = Registries.get_item(item_id) if Registries else null
-				btn.icon = item.icon if item != null else null
-				btn.text = "" if btn.icon != null else item_id.substr(0, 2).to_upper()
-				if item != null:
-					btn.tooltip_text = "%s\n%s\nClick to unequip." % [item.display_name, item.description]
-				else:
-					btn.tooltip_text = "%s\nClick to unequip." % item_id
-	_refresh_tea_buff_label()
-
-
-func _refresh_tea_buff_label() -> void:
-	if tea_buff_label == null:
+func _refresh_buff_display() -> void:
+	if buff_bar == null or active_buffs_label == null:
 		return
 	if not ProgressionManager or ProgressionManager.active_tea_buffs.is_empty():
-		tea_buff_label.text = "No active tea buff"
-		tea_buff_label.add_theme_color_override("font_color", Color(0.52, 0.43, 0.34, 0.9))
+		buff_bar.visible = false
+		active_buffs_label.text = ""
 		return
 
 	var parts: Array[String] = []
@@ -225,8 +240,8 @@ func _refresh_tea_buff_label() -> void:
 		var mins: float = maxf(0.0, float(ProgressionManager.active_tea_buffs[buff_id_v]))
 		var label: String = String(TEA_LABELS.get(buff_id, buff_id))
 		parts.append("%s: %s" % [label, _format_remaining_time(mins)])
-	tea_buff_label.text = "\n".join(parts)
-	tea_buff_label.add_theme_color_override("font_color", Color(0.24, 0.48, 0.22, 1.0))
+	active_buffs_label.text = "\n".join(parts)
+	buff_bar.visible = true
 
 
 func _format_remaining_time(game_minutes: float) -> String:
@@ -236,35 +251,6 @@ func _format_remaining_time(game_minutes: float) -> String:
 		var rem: int = total_mins % 60
 		return "%dh %02dm" % [hrs, rem] if rem > 0 else "%dh" % hrs
 	return "%dm" % total_mins
-
-
-func _on_augment_slot_pressed(slot_idx: int) -> void:
-	if not ProgressionManager or not Inventory:
-		return
-	if Inventory.is_holding_item():
-		var held: Dictionary = Inventory.get_held_item()
-		var held_item: InventoryItem = held.get("item") as InventoryItem
-		var held_count: int = int(held.get("count", 0))
-		if held_item != null and held_item.category == "Augment":
-			var prev_id: String = ProgressionManager.augment_slots[slot_idx] if slot_idx < ProgressionManager.augment_slots.size() else ""
-			if ProgressionManager.equip_augment(held_item.id, slot_idx):
-				Inventory.clear_held_item_external()
-				if held_count > 1:
-					Inventory.set_held_item_external(held_item, held_count - 1)
-				if not prev_id.is_empty() and Registries:
-					var prev_item: InventoryItem = Registries.get_item(prev_id)
-					if prev_item != null:
-						Inventory.add_item(prev_item, 1)
-				_refresh_augments_and_tea()
-		return
-
-	var removed_id: String = ProgressionManager.unequip_augment(slot_idx)
-	if not removed_id.is_empty() and Registries:
-		var removed_item: InventoryItem = Registries.get_item(removed_id)
-		if removed_item != null:
-			if not Inventory.add_item(removed_item, 1):
-				ProgressionManager.equip_augment(removed_id, slot_idx)
-		_refresh_augments_and_tea()
 
 
 func _try_quick_use_slot_under_mouse() -> bool:
@@ -287,16 +273,10 @@ func _try_quick_use_slot_under_mouse() -> bool:
 		if slot_data == null or slot_data.item == null:
 			return false
 		var item: InventoryItem = slot_data.item
-		if item.category == "Augment":
-			if ProgressionManager.equip_augment(item.id):
-				Inventory.remove_item(slot_idx, 1)
-				_refresh_augments_and_tea()
-				return true
-			return false
 		if item.category == "Consumable" and TEA_ITEM_IDS.has(item.id):
 			if ProgressionManager.activate_tea_buff(item.id):
 				Inventory.remove_item(slot_idx, 1)
-				_refresh_augments_and_tea()
+				_refresh_buff_display()
 				return true
 			return false
 		return false

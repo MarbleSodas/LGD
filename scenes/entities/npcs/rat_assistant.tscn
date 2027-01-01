@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" path="res://resources/animations/rat_sprite_frames.tres" id="2_frames"]
 [ext_resource type="Script" uid="uid://b0vfc1543ymmv" path="res://scripts/rat/rat_visuals.gd" id="3_visuals"]
 [ext_resource type="Script" uid="uid://cd7h111dh7p6u" path="res://scripts/rat/rat_inventory.gd" id="4_inventory"]
-[ext_resource type="FontFile" uid="uid://ds16mvr7tyx3t" path="res://assets/sproutlands/fonts/pixelFont-7-8x14-sproutLands.ttf" id="5_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixel_font_7_8x14.ttf" id="5_font"]
 [ext_resource type="Script" uid="uid://btv7456g47lm" path="res://scripts/components/StateMachine.gd" id="6_fsm"]
 [ext_resource type="Script" uid="uid://dqsrn7y6jyswc" path="res://scripts/rat/states/rat_idle_state.gd" id="7_idle"]
 [ext_resource type="Script" uid="uid://bpiec7hkymbwp" path="res://scripts/rat/states/rat_move_to_source_state.gd" id="8_move"]

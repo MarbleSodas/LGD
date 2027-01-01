@@ -7,11 +7,11 @@
 
 [sub_resource type="Resource" id="Entry1"]
 script = ExtResource("2_entry")
-text = "Aha, the STUART routing sheet! The Mouse Helpers will love this."
+text = "Aha—another half-finished spec sheet left out in the grass! 'STUART,' they called it, with a little margin note to clean it up later."
 
 [sub_resource type="Resource" id="Entry2"]
 script = ExtResource("2_entry")
-text = "Your storage loops just got a whole lot tidier."
+text = "It was just a rough diagram, so I built off the idea and wired up the relays myself. Your barrels are all linked up now—your storage loops just got a whole lot tidier."
 
 [resource]
 script = ExtResource("1_res")

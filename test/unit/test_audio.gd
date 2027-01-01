@@ -78,3 +78,83 @@ func test_music_and_ambience_playback_controls() -> void:
 	assert_true(AudioManager.is_ambience_playing())
 	AudioManager.stop_ambience()
 	assert_false(AudioManager.is_ambience_playing())
+
+
+func test_all_registered_sounds_load() -> void:
+	for sound_id in AudioManager.SOUND_PATHS.keys():
+		var stream: AudioStream = AudioManager.get_sound(sound_id)
+		assert_not_null(stream, "Registered sound '%s' failed to load" % str(sound_id))
+
+
+func test_named_sfx_pitch_variance_and_rate_limit() -> void:
+	var p1: AudioStreamPlayer = AudioManager.play_named_sfx(&"harvest_pop", -2.0, 0.05, 5.0)
+	assert_not_null(p1)
+	assert_eq(p1.bus, "SFX")
+	assert_between(p1.pitch_scale, 0.95, 1.05)
+
+	# Immediate second call within the 5s cooldown should be suppressed.
+	var p2: AudioStreamPlayer = AudioManager.play_named_sfx(&"harvest_pop", -2.0, 0.05, 5.0)
+	assert_null(p2)
+
+	var ui_p: AudioStreamPlayer = AudioManager.play_named_ui(&"ui_page_turn", -3.0, 0.03)
+	assert_not_null(ui_p)
+	assert_eq(ui_p.bus, "UI")
+	assert_between(ui_p.pitch_scale, 0.97, 1.03)
+
+
+func test_named_music_ambience_and_secondary_layer() -> void:
+	AudioManager.play_named_music(&"meadow_day", -10.0, true)
+	assert_true(AudioManager.is_music_playing())
+	AudioManager.play_named_ambience(&"meadow_breeze", -12.0, true)
+	assert_true(AudioManager.is_ambience_playing())
+
+	AudioManager.set_secondary_ambience(&"stream_water", 0.5, -10.0)
+	assert_true(AudioManager._secondary_ambience_player.playing)
+	AudioManager.set_secondary_ambience(&"stream_water", 0.0, -10.0)
+	assert_false(AudioManager._secondary_ambience_player.playing)
+
+
+func test_cozy_vfx_and_ambient_life_layer() -> void:
+	var root := Node2D.new()
+	add_child_autofree(root)
+
+	var harvest_burst := CozyVfx.spawn_harvest_burst(root, Vector2(16, 16), "dandelion_tuft")
+	assert_not_null(harvest_burst)
+	assert_true(harvest_burst.one_shot)
+	assert_true(harvest_burst.emitting)
+
+	var build_burst := CozyVfx.spawn_build_burst(root, Vector2(32, 32))
+	assert_not_null(build_burst)
+
+	var ambient := AmbientLifeLayer.new()
+	root.add_child(ambient)
+	ambient.setup(root)
+	ambient.set_interior(true)
+	assert_false(ambient.visible)
+	ambient.set_interior(false)
+	assert_true(ambient.visible)
+
+
+func test_placement_feedback_handles_plant_and_building_buildables() -> void:
+	var root := Node2D.new()
+	add_child_autofree(root)
+
+	var pm := PlacementManager.new()
+	root.add_child(pm)
+	pm.ysort_root = root
+
+	var plant_item := BuildableItem.new()
+	plant_item.id = "dandelion"
+	plant_item.buildable_type = BuildableItem.BuildableType.PLANT
+	pm._play_placement_feedback(plant_item, null, Vector2(16, 16), true)
+
+	var building_item := BuildableItem.new()
+	building_item.id = "barrel"
+	building_item.buildable_type = BuildableItem.BuildableType.BUILDING
+	pm._play_placement_feedback(building_item, null, Vector2(48, 16), true)
+
+	var particle_count: int = 0
+	for child in root.get_children():
+		if child is CPUParticles2D:
+			particle_count += 1
+	assert_eq(particle_count, 2)

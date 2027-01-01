@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cma5x0ynn64sq"]
 
-[ext_resource type="FontFile" uid="uid://dqtcmyslgqxwj" path="res://assets/sproutlands/fonts/friendlyscribbles.ttf" id="1_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/friendlyscribbles.ttf" id="1_font"]
 [ext_resource type="Script" uid="uid://cg4in8l4v4nmg" path="res://ui/components/floating_text.gd" id="2_script"]
 
 [node name="FloatingText" type="HBoxContainer" unique_id=64430732]

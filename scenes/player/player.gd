@@ -6,17 +6,22 @@ extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+const FOOTSTEP_WALK_INTERVAL: float = 0.34
+const FOOTSTEP_RUN_INTERVAL: float = 0.24
+
 var movement_enabled: bool = true
 var is_in_interior: bool = false
 var facing: String = "down"
+var _footstep_timer: float = 0.0
 
 func _ready() -> void:
 	_update_animation(Vector2.ZERO)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not movement_enabled or (DialogueManager and DialogueManager.is_active()):
 		velocity = Vector2.ZERO
+		_footstep_timer = 0.0
 		move_and_slide()
 		if not is_in_interior:
 			global_position = WorldBounds.clamp_land_position(global_position)
@@ -32,7 +37,8 @@ func _physics_process(_delta: float) -> void:
 	var direction := input_dir.normalized()
 
 	# Determine speed (shift to run), scaled by ProgressionManager augments/buffs
-	var base_speed: float = run_speed if Input.is_action_pressed("sprint") else walk_speed
+	var is_sprinting: bool = Input.is_action_pressed("sprint")
+	var base_speed: float = run_speed if is_sprinting else walk_speed
 	var speed_mult: float = (
 		ProgressionManager.get_player_speed_multiplier()
 		if ProgressionManager != null
@@ -46,9 +52,23 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * speed
 
 	_update_animation(direction)
+	_update_footsteps(delta, direction.length_squared() > 0.0001, is_sprinting)
 	move_and_slide()
 	if not is_in_interior:
 		global_position = WorldBounds.clamp_land_position(global_position)
+
+
+func _update_footsteps(delta: float, is_moving: bool, is_sprinting: bool) -> void:
+	if not is_moving:
+		_footstep_timer = 0.0
+		return
+	_footstep_timer -= delta
+	if _footstep_timer > 0.0:
+		return
+	_footstep_timer = FOOTSTEP_RUN_INTERVAL if is_sprinting else FOOTSTEP_WALK_INTERVAL
+	if AudioManager:
+		var step_id: StringName = &"footstep_wood" if is_in_interior else &"footstep_grass"
+		AudioManager.play_named_sfx(step_id, -9.0, 0.06, 0.12)
 
 func _update_animation(direction: Vector2) -> void:
 	var moving: bool = direction.length_squared() > 0.0001

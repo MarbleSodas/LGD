@@ -40,6 +40,7 @@ func after_each() -> void:
 
 func test_constants() -> void:
 	assert_eq(SaveManager.SAVE_FILE, "save.json")
+	assert_eq(SaveManager.SAVE_BACKUP_FILE, "save.json.bak")
 	assert_eq(SaveManager.METADATA_FILE, "world.json")
 	assert_eq(SaveManager.MAX_WORLDS, 10)
 
@@ -206,3 +207,110 @@ func test_save_updates_last_played_metadata() -> void:
 	var updated: Dictionary = SaveManager._load_world_metadata(world_id)
 	assert_ne(updated.get("last_played"), "2000-01-01T00:00:00")
 	assert_eq(updated.get("name"), "Timestamp")
+
+
+func test_save_creates_bak_backup_on_overwrite() -> void:
+	var world_id: String = _track(SaveManager.create_world("Backup Creation"))
+	var save_path: String = SaveManager.SAVE_DIR + world_id + "/" + SaveManager.SAVE_FILE
+	var bak_path: String = SaveManager.SAVE_DIR + world_id + "/" + SaveManager.SAVE_BACKUP_FILE
+
+	Inventory.add_item(Registries.get_item("wood"), 5)
+	assert_true(SaveManager.save_game(world_id))
+	assert_true(FileAccess.file_exists(save_path))
+	assert_false(FileAccess.file_exists(bak_path), "First save should not create a .bak file yet")
+
+	Inventory.add_item(Registries.get_item("wood"), 7)
+	assert_true(SaveManager.save_game(world_id))
+	assert_true(FileAccess.file_exists(bak_path), "Overwriting save.json should copy previous save to save.json.bak")
+
+
+func test_load_falls_back_to_bak_on_corrupted_primary_save() -> void:
+	var world_id: String = _track(SaveManager.create_world("Corrupted Fallback"))
+	var save_path: String = SaveManager.SAVE_DIR + world_id + "/" + SaveManager.SAVE_FILE
+
+	Inventory.add_item(Registries.get_item("wood"), 5)
+	GameState.set_flag("met_glider", true)
+	assert_true(SaveManager.save_game(world_id))
+
+	Inventory.add_item(Registries.get_item("wood"), 10)
+	assert_true(SaveManager.save_game(world_id))
+
+	var corrupt_file: FileAccess = FileAccess.open(save_path, FileAccess.WRITE)
+	assert_not_null(corrupt_file)
+	corrupt_file.store_string("{corrupted json!!!")
+	corrupt_file.close()
+
+	SaveManager.reset_game_state()
+	assert_true(SaveManager.load_game(world_id))
+	assert_eq(Inventory.count_item("wood"), 5, "Should restore previous save from save.json.bak")
+	assert_true(GameState.get_flag("met_glider"))
+
+
+func test_load_falls_back_to_bak_when_primary_missing() -> void:
+	var world_id: String = _track(SaveManager.create_world("Missing Primary"))
+	var save_path: String = SaveManager.SAVE_DIR + world_id + "/" + SaveManager.SAVE_FILE
+
+	Inventory.add_item(Registries.get_item("shroom"), 4)
+	assert_true(SaveManager.save_game(world_id))
+	Inventory.add_item(Registries.get_item("shroom"), 6)
+	assert_true(SaveManager.save_game(world_id))
+
+	assert_eq(DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path)), OK)
+	SaveManager.reset_game_state()
+	assert_true(SaveManager.load_game(world_id))
+	assert_eq(Inventory.count_item("shroom"), 4)
+
+
+func test_save_does_not_overwrite_good_bak_with_corrupted_primary() -> void:
+	var world_id: String = _track(SaveManager.create_world("Preserve Good Bak"))
+	var save_path: String = SaveManager.SAVE_DIR + world_id + "/" + SaveManager.SAVE_FILE
+	var bak_path: String = SaveManager.SAVE_DIR + world_id + "/" + SaveManager.SAVE_BACKUP_FILE
+
+	Inventory.add_item(Registries.get_item("wood"), 4)
+	assert_true(SaveManager.save_game(world_id))
+	Inventory.add_item(Registries.get_item("wood"), 5)
+	assert_true(SaveManager.save_game(world_id))
+
+	var corrupt_file: FileAccess = FileAccess.open(save_path, FileAccess.WRITE)
+	corrupt_file.store_string("not valid json")
+	corrupt_file.close()
+
+	Inventory.add_item(Registries.get_item("wood"), 6)
+	assert_true(SaveManager.save_game(world_id))
+	var bak_data: Variant = SaveManager._load_json(bak_path)
+	assert_true(bak_data is Dictionary and not (bak_data as Dictionary).is_empty(), "Good .bak should not be overwritten by corrupted primary")
+
+
+func test_pre_day_system_autosave_runs_only_before_time_unlock() -> void:
+	TimeManager.reset()
+	var world_id: String = _track(SaveManager.create_world("Pre Day Autosave"))
+	GameState.set_current_world(world_id, "Pre Day Autosave")
+
+	var world_script: GDScript = load("res://scenes/world/world.gd")
+	var world_node: Node2D = partial_double(world_script).new()
+	stub(world_node, "_ready").to_do_nothing()
+	world_node.set_process(false)
+	world_node.set_process_input(false)
+	add_child_autofree(world_node)
+	world_node._setup_pre_day_autosave()
+
+	assert_not_null(world_node.auto_save_timer)
+	assert_eq(world_node.auto_save_timer.wait_time, world_script.AUTO_SAVE_INTERVAL)
+	assert_false(world_node.auto_save_timer.is_stopped(), "Autosave timer should run before the day system starts")
+
+	Inventory.add_item(Registries.get_item("wood"), 3)
+	world_node._on_auto_save()
+	var save_path: String = SaveManager.SAVE_DIR + world_id + "/" + SaveManager.SAVE_FILE
+	assert_true(FileAccess.file_exists(save_path), "Pre-day autosave should write save.json")
+
+	TimeManager.unlock_time_system()
+	world_node._on_time_system_unlocked()
+	assert_true(world_node.auto_save_timer.is_stopped(), "Autosave timer should stop once the day system starts")
+
+	Inventory.add_item(Registries.get_item("wood"), 9)
+	world_node._on_auto_save()
+	SaveManager.reset_game_state()
+	assert_true(SaveManager.load_game(world_id))
+	assert_eq(Inventory.count_item("wood"), 3, "Periodic autosave must not overwrite save after day system unlocks")
+
+	TimeManager.reset()

@@ -34,6 +34,10 @@ func _ready() -> void:
 
 	_refresh_controls_hint()
 
+	if AudioManager:
+		AudioManager.stop_ambience()
+		AudioManager.play_named_music(&"title_theme", -10.0, false)
+
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):

@@ -182,15 +182,19 @@ func test_world_map_fog_persistence_waymark_and_inventory_augments_winter_tea() 
 	map_panel.clear_waymark()
 	assert_false(waymark.is_waymark_active())
 
-	# InventoryPanel has 6 Augment slots.
+	# ProgressionManager keeps 6 Augment slots (managed in TinkererWorkshopPanel),
+	# while InventoryPanel omits AugmentsSection and shows a compact auto-hiding BuffBar.
 	assert_eq(ProgressionManager.MAX_AUGMENT_SLOTS, 6)
-	assert_eq(inv_panel.augment_grid.get_child_count(), 6)
+	assert_null(inv_panel.get_node_or_null("Panel/MarginContainer/VBoxContainer/AugmentsSection"))
+	assert_false(inv_panel.buff_bar.visible)
 
 	# Tea buff duration: normal = 720 min, Winter = 2x (1440 min).
 	TimeManager.unlock_time_system()
 	TimeManager.set_day(1)
 	assert_true(TimeManager.is_summer())
 	assert_true(ProgressionManager.activate_tea_buff("dandelion_infusion_tea"))
+	assert_true(inv_panel.buff_bar.visible)
+	assert_true(inv_panel.active_buffs_label.text.contains("Infusion Tea"))
 	assert_almost_eq(
 		float(ProgressionManager.active_tea_buffs["dandelion_infusion_tea"]),
 		ProgressionManager.TEA_BUFF_DURATION_MINUTES,

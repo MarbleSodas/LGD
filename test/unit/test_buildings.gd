@@ -825,5 +825,5 @@ func test_mushroom_house_output_badge_uses_ui_font() -> void:
 	assert_not_null(MushroomHouse.PRIORITY_BADGE_FONT)
 	assert_eq(
 		MushroomHouse.PRIORITY_BADGE_FONT.resource_path,
-		"res://assets/sproutlands/fonts/friendlyscribbles.ttf"
+		"res://assets/fonts/friendlyscribbles.ttf"
 	)

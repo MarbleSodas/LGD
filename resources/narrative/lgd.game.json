@@ -1072,10 +1072,10 @@
         "tab": "notes",
         "title": "Blueprint: BOB",
         "subtitle": "Field Note • Automated Harvester",
-        "description": "",
+        "description": "A coffee-ringed scratch sheet Bucee seems to have left behind during development: rough specs for 'BOB (Breaker of Buildings),' an unfinished plot-clearing bot with '// TODO: clean up before opening' scribbled in the margin.",
         "post_elias_description": "",
-        "hint": "Find this note while exploring the Outer Wilderness or chatting with the Tinkerer.",
-        "source": "Unlocks the BOB Harvester recipe at the Fabricator and BOB blueprint.",
+        "hint": "Found out in the Outer Wilderness—looks like a dev note Bucee forgot to clean up.",
+        "source": "Bring to the Tinkerer to build off Bucee's rough concept and unlock the BOB Harvester.",
         "reward_label": ""
       }
     },
@@ -1088,7 +1088,7 @@
         "tab": "notes",
         "title": "Dad's Devlog",
         "subtitle": "Field Note • Warm Side-Note",
-        "description": "",
+        "description": "A cream sticky note accidentally left behind during development, complete with a tiny keyboard doodle: \"Kept refactoring until the meadow felt gentle enough for a nap. If you find the duck, tell it hi for me.\"",
         "post_elias_description": "",
         "hint": "Discoverable around the meadow after Bucee opens shop.",
         "source": "Part of the Dad's Devlog side arc.",
@@ -1104,7 +1104,7 @@
         "tab": "notes",
         "title": "Mycelial Compost Ratio",
         "subtitle": "Field Note • Alternate Processor Recipe",
-        "description": "",
+        "description": "Soil stains mark the corners of a forgotten ratio sheet from Bucee's early tests. Mixing fewer Tufts with a single Shroom stretches every batch into four pouches of Wish Fertilizer.",
         "post_elias_description": "",
         "hint": "Look beneath the shaded oaks near the eastern clearing.",
         "source": "Unlocks Processor Recipe: 35 Dandelion Tufts + 1 Shroom -> 4 Wish Fertilizer (8s).",
@@ -1120,7 +1120,7 @@
         "tab": "notes",
         "title": "Braided Fiber Shortcut",
         "subtitle": "Field Note • Alternate Processor Recipe",
-        "description": "",
+        "description": "A margin doodle scribbled on a stray test sheet Bucee forgot to clear out during development—shows a looser braid that saves two Dandelion Tufts per spool of Dandelion Fiber and finishes quicker, too.",
         "post_elias_description": "",
         "hint": "Check around Bucee's lumber pile and the western meadow.",
         "source": "Unlocks Processor Recipe: 8 Dandelion Tufts -> 1 Dandelion Fiber (4s).",
@@ -1136,7 +1136,7 @@
         "tab": "notes",
         "title": "Hot-Press Scrap Smelting",
         "subtitle": "Field Note • Alternate Processor Recipe",
-        "description": "",
+        "description": "A crisp tuning note in Bucee's tidy block letters, accidentally left behind from early balance tests: pre-warming Scrap Ore with a single piece of Wood cuts raw ore use in half.",
         "post_elias_description": "",
         "hint": "Found near mossy granite outcrops past the stream.",
         "source": "Unlocks Processor Recipe: 1 Scrap Ore + 1 Wood -> 1 Metal Parts (8s).",
@@ -1152,10 +1152,10 @@
         "tab": "notes",
         "title": "Blueprint: STUART",
         "subtitle": "Field Note • Helper Logistics",
-        "description": "",
+        "description": "Folded graph paper with a hasty flowchart titled 'STUART (Storage That's Universally Available, Right There)' and a crossed-out '// WIP - remove debug notes' scribble—looks like Bucee dropped it while putting the meadow together.",
         "post_elias_description": "",
-        "hint": "Tucked near the Mushroom Cottage workbench once the Tinkerer settles in.",
-        "source": "Unlocks STUART routing notes with the Tinkerer.",
+        "hint": "Found out in the meadow—looks like another leftover dev sketch Bucee forgot to tidy up.",
+        "source": "Bring to the Tinkerer to turn Bucee's rough routing idea into STUART universal storage.",
         "reward_label": ""
       }
     },
@@ -1200,7 +1200,7 @@
         "tab": "people",
         "title": "Bucee",
         "subtitle": "Beaver Shopkeeper • Birthday: Spring 17",
-        "description": "A cheerful beaver with a knack for tidy systems, daily stock rotations, and concise developer-style notes tucked across the island. Later switches to commuting by bike and metro.",
+        "description": "A cheerful beaver with a knack for tidy systems, daily stock rotations, and developer-style scratch notes he accidentally left scattered across the island during development. Later switches to commuting by bike and metro.",
         "post_elias_description": "",
         "hint": "Arrives in the meadow after you complete Q5: The Processor.",
         "source": "Weekdays: 2:00 PM – 6:00 PM (3:00 PM – 6:00 PM after Car Sale); Weekends / Holidays / Spring 17: 7:00 AM – 5:00 PM. Keepsake: Refactor Patch (+15% Processor speed).",
@@ -1248,7 +1248,7 @@
         "tab": "people",
         "title": "The Tinkerer",
         "subtitle": "Basement Tinkerer • Cottage Basement",
-        "description": "A quiet, almost translucent elder working six steps beneath the Mushroom Cottage. Soft-spoken and endlessly patient, he tends Mouse Helper upgrades, Spore-Pouch Logistics, and delicate workshop plans.",
+        "description": "A quiet, almost translucent elder working six steps beneath the Mushroom Cottage—a basement neither Glider nor Bucee even knows exists. Soft-spoken and endlessly patient, he loves building off stray notes and sketches you bring down to his workshop.",
         "post_elias_description": "",
         "hint": "Read the folded note inside the Mushroom Cottage; the basement opens on Day 11.",
         "source": "Cottage Basement Workshop (Day 11+).",
@@ -1410,7 +1410,7 @@
       "values": {
         "quest_id": "quest_shrooms_and_helpers",
         "title": "Shrooms & Helper Mouse Huts",
-        "description": "Plant your shrooms, harvest more as they regrow, and build a Mushroom House (50 Shrooms) to invite a Helper Rat."
+        "description": "Plant your Shrooms, harvest more as they regrow, and build a Mushroom Mouse Hut (50 Shrooms) to invite a Mouse Helper."
       }
     },
     "Quest_quest_the_fabricator": {
@@ -3039,7 +3039,7 @@
           "id": "104a4798-6a16-57a4-9500-b185c22c6009",
           "type": "dialogue",
           "speaker": "Tinkerer",
-          "text": "You can build BOB Units at the Fabricator to clear busy plots automatically.",
+          "text": "I built off their scratchpad and filled in the missing gears. You can craft BOB Units at the Fabricator now to clear busy plots automatically.",
           "line": "TINKERER_BOB_UNLOCKED_02",
           "next": [],
           "end": true
@@ -3048,7 +3048,7 @@
           "id": "114168c6-8fb2-5fec-af6a-01a4c4de2053",
           "type": "dialogue",
           "speaker": "Bucee",
-          "text": "Hey, you spotted one of those tidy notes tucked around the meadow!",
+          "text": "Whoa—wait, where did you find that?! I must've left my old dev notes lying around while I was putting the meadow together!",
           "line": "DADS_NOTE_FOUND_01",
           "next": [
             "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3"
@@ -3060,7 +3060,7 @@
           "id": "11d8eaf5-0923-5284-961a-47bf936304a3",
           "type": "dialogue",
           "speaker": "Glider",
-          "text": "So, let's get to work on making a home for them, 50 shrooms should do to build a Mushroom House. I'm sure they'll love it!",
+          "text": "So, let's get to work on making a home for them, 50 Shrooms should do to build a Mushroom Mouse Hut. I'm sure they'll love it!",
           "line": "GLIDER_Q2_START_02",
           "next": [],
           "end": true
@@ -3824,7 +3824,7 @@
           "id": "5023f609-1c76-5e46-8245-8781556eb5be",
           "type": "dialogue",
           "speaker": "Tinkerer",
-          "text": "Aha, the STUART routing sheet! The Mouse Helpers will love this.",
+          "text": "Aha—another half-finished spec sheet left out in the grass! 'STUART,' they called it, with a little margin note to clean it up later.",
           "line": "TINKERER_STUART_UNLOCKED_01",
           "next": [
             "eeaeadab-13bb-5863-b556-fa0375561d8d"
@@ -4101,7 +4101,7 @@
           "id": "72e77c1e-2f93-58aa-b6ca-44abd3dfcff3",
           "type": "dialogue",
           "speaker": "Bucee",
-          "text": "Brew a Dandelion Infusion Tea and we'll swap stories about the devlog.",
+          "text": "Thought I cleaned all of those up before opening shop... Brew a Dandelion Infusion Tea sometime and I'll tell you what I was even trying to build.",
           "line": "DADS_NOTE_FOUND_02",
           "next": [],
           "end": true
@@ -4606,7 +4606,7 @@
           "id": "b7e2a8ef-8243-598e-af76-dee15693187a",
           "type": "dialogue",
           "speaker": "Glider",
-          "text": "Once you gather 20 wood, build a Storage Barrel so you and your helper rats have a tidy place to keep supplies. You can assign them by interacting with the mushroom house.",
+          "text": "Once you gather 20 Wood, build a Barrel so you and your Mouse Helpers have a tidy place to keep supplies. You can assign them by interacting with the Mushroom Mouse Hut.",
           "line": "GLIDER_Q3_START_02",
           "next": [],
           "end": true
@@ -4862,7 +4862,7 @@
           "id": "d093123a-5bca-520c-a05e-0e98a90376a0",
           "type": "dialogue",
           "speaker": "Tinkerer",
-          "text": "You found the BOB Field Note! Clever little robot, isn't he?",
+          "text": "Well now—look at these rough dev notes for 'BOB.' Whoever left this behind during development had a clever start, even if they never finished wiring it up.",
           "line": "TINKERER_BOB_UNLOCKED_01",
           "next": [
             "104a4798-6a16-57a4-9500-b185c22c6009"
@@ -5073,7 +5073,7 @@
           "id": "eeaeadab-13bb-5863-b556-fa0375561d8d",
           "type": "dialogue",
           "speaker": "Tinkerer",
-          "text": "Your storage loops just got a whole lot tidier.",
+          "text": "It was just a rough diagram, so I built off the idea and wired up the relays myself. Your barrels are all linked up now—your storage loops just got a whole lot tidier.",
           "line": "TINKERER_STUART_UNLOCKED_02",
           "next": [],
           "end": true
@@ -5170,7 +5170,7 @@
           "id": "f748b358-d1a1-51e1-8c2e-f071579e6d60",
           "type": "dialogue",
           "speaker": "Tinkerer",
-          "text": "Whenever you bring down Field Notes or spare Metal Parts, we'll build something light together.",
+          "text": "Whenever you find stray notes or half-finished sketches out in the meadow, bring them down with some spare Metal Parts—I'd love to build off of those ideas with you.",
           "line": "TINKERER_INTRO_03",
           "next": [],
           "end": true

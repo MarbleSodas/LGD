@@ -16,18 +16,46 @@ const BUS_SFX: StringName = &"SFX"
 const BUS_UI: StringName = &"UI"
 const BUS_NAMES: Array[StringName] = [BUS_MASTER, BUS_MUSIC, BUS_AMBIENCE, BUS_SFX, BUS_UI]
 
-const SFX_POOL_SIZE: int = 8
+const SFX_POOL_SIZE: int = 12
+const DEFAULT_PITCH_VARIANCE: float = 0.05
+
+const SOUND_PATHS: Dictionary = {
+	&"ui_click": "res://assets/audio/ui/ui_click.wav",
+	&"ui_hover": "res://assets/audio/ui/ui_hover.wav",
+	&"ui_disabled": "res://assets/audio/ui/ui_disabled.wav",
+	&"ui_panel_open": "res://assets/audio/ui/ui_panel_open.wav",
+	&"ui_panel_close": "res://assets/audio/ui/ui_panel_close.wav",
+	&"ui_page_turn": "res://assets/audio/ui/ui_page_turn.wav",
+	&"harvest_pop": "res://assets/audio/sfx/harvest_pop.wav",
+	&"plant_rustle": "res://assets/audio/sfx/plant_rustle.wav",
+	&"build_thud": "res://assets/audio/sfx/build_thud.wav",
+	&"delete_refund": "res://assets/audio/sfx/delete_refund.wav",
+	&"footstep_grass": "res://assets/audio/sfx/footstep_grass.wav",
+	&"footstep_wood": "res://assets/audio/sfx/footstep_wood.wav",
+	&"dialogue_blip": "res://assets/audio/sfx/dialogue_blip.wav",
+	&"quest_complete": "res://assets/audio/sfx/quest_complete.wav",
+	&"mouse_deposit": "res://assets/audio/sfx/mouse_deposit.wav",
+	&"meadow_breeze": "res://assets/audio/ambience/meadow_breeze.wav",
+	&"stream_water": "res://assets/audio/ambience/stream_water.wav",
+	&"title_theme": "res://assets/audio/music/title_theme.wav",
+	&"meadow_day": "res://assets/audio/music/meadow_day.wav",
+	&"cottage_cozy": "res://assets/audio/music/cottage_cozy.wav",
+}
 
 var _music_player: AudioStreamPlayer
 var _ambience_player: AudioStreamPlayer
+var _secondary_ambience_player: AudioStreamPlayer
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _next_sfx_index: int = 0
+var _sound_cache: Dictionary = {}
+var _last_played_msec: Dictionary = {}
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_music_player = _create_player("MusicPlayer", BUS_MUSIC)
 	_ambience_player = _create_player("AmbiencePlayer", BUS_AMBIENCE)
+	_secondary_ambience_player = _create_player("SecondaryAmbiencePlayer", BUS_AMBIENCE)
 	for i in range(SFX_POOL_SIZE):
 		var player := _create_player("SfxPlayer%d" % i, BUS_SFX)
 		_sfx_pool.append(player)
@@ -68,6 +96,91 @@ func play_ui(stream: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1
 	return play_sfx(stream, volume_db, pitch_scale, BUS_UI)
 
 
+## Resolve and cache a registered sound by logical ID.
+func get_sound(sound_id: StringName) -> AudioStream:
+	if _sound_cache.has(sound_id):
+		return _sound_cache[sound_id] as AudioStream
+	var path: String = str(SOUND_PATHS.get(sound_id, ""))
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	var stream: AudioStream = load(path) as AudioStream
+	if stream != null:
+		_sound_cache[sound_id] = stream
+	return stream
+
+
+## Play a registered SFX with optional pitch variance (default +/- 0.05) and cooldown.
+func play_named_sfx(
+	sound_id: StringName,
+	volume_db: float = 0.0,
+	pitch_variance: float = DEFAULT_PITCH_VARIANCE,
+	min_interval_sec: float = 0.0,
+	bus: StringName = BUS_SFX
+) -> AudioStreamPlayer:
+	if min_interval_sec > 0.0:
+		var now_msec: int = Time.get_ticks_msec()
+		var prev_msec: int = int(_last_played_msec.get(sound_id, -1000000))
+		if float(now_msec - prev_msec) < min_interval_sec * 1000.0:
+			return null
+		_last_played_msec[sound_id] = now_msec
+
+	var stream: AudioStream = get_sound(sound_id)
+	if stream == null:
+		return null
+
+	var pitch: float = 1.0
+	if pitch_variance > 0.0:
+		pitch = randf_range(1.0 - pitch_variance, 1.0 + pitch_variance)
+	return play_sfx(stream, volume_db, pitch, bus)
+
+
+## Play a registered UI sound on the UI bus with subtle pitch variance.
+func play_named_ui(
+	sound_id: StringName,
+	volume_db: float = -2.0,
+	pitch_variance: float = 0.03,
+	min_interval_sec: float = 0.0
+) -> AudioStreamPlayer:
+	return play_named_sfx(sound_id, volume_db, pitch_variance, min_interval_sec, BUS_UI)
+
+
+## Play a registered music loop on the Music bus.
+func play_named_music(sound_id: StringName, volume_db: float = -10.0, restart: bool = false) -> void:
+	var stream: AudioStream = get_sound(sound_id)
+	if stream == null:
+		return
+	play_music(stream, volume_db, restart)
+
+
+## Play a registered ambience loop on the Ambience bus.
+func play_named_ambience(sound_id: StringName, volume_db: float = -12.0, restart: bool = false) -> void:
+	var stream: AudioStream = get_sound(sound_id)
+	if stream == null:
+		return
+	play_ambience(stream, volume_db, restart)
+
+
+## Blend a secondary ambience layer (e.g. stream proximity) by a 0..1 linear level.
+func set_secondary_ambience(sound_id: StringName, linear_level: float, max_volume_db: float = -10.0) -> void:
+	if _secondary_ambience_player == null:
+		return
+	var level: float = clampf(linear_level, 0.0, 1.0)
+	if level <= 0.01:
+		if _secondary_ambience_player.playing:
+			_secondary_ambience_player.stop()
+		return
+	var stream: AudioStream = get_sound(sound_id)
+	if stream == null:
+		return
+	var target_db: float = max_volume_db + linear_to_db(level)
+	_play_loop(_secondary_ambience_player, stream, target_db, false)
+
+
+## Stop the secondary ambience layer.
+func stop_secondary_ambience() -> void:
+	_stop_loop(_secondary_ambience_player)
+
+
 func _get_sfx_player() -> AudioStreamPlayer:
 	for player in _sfx_pool:
 		if not player.playing:
@@ -102,9 +215,10 @@ func play_ambience(stream: AudioStream, volume_db: float = 0.0, restart: bool = 
 	_play_loop(_ambience_player, stream, volume_db, restart)
 
 
-## Stop the ambience loop.
+## Stop the ambience loop (and any secondary proximity ambience).
 func stop_ambience() -> void:
 	_stop_loop(_ambience_player)
+	_stop_loop(_secondary_ambience_player)
 
 
 func is_music_playing() -> bool:
@@ -121,12 +235,24 @@ func _play_loop(
 	volume_db: float,
 	restart: bool
 ) -> void:
+	_ensure_stream_loops(stream)
 	if not restart and player.stream == stream and player.playing:
 		player.volume_db = volume_db
 		return
 	player.stream = stream
 	player.volume_db = volume_db
 	player.play()
+
+
+func _ensure_stream_loops(stream: AudioStream) -> void:
+	if stream is AudioStreamWAV:
+		var wav := stream as AudioStreamWAV
+		if wav.loop_mode == AudioStreamWAV.LOOP_DISABLED and not wav.data.is_empty():
+			var bytes_per_sample: int = 2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1
+			var channels: int = 2 if wav.stereo else 1
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = wav.data.size() / (bytes_per_sample * channels)
 
 
 func _stop_loop(player: AudioStreamPlayer) -> void:

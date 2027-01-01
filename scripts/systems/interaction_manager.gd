@@ -320,6 +320,12 @@ func _complete_harvest() -> void:
 	var drops = target.harvest()
 	if drops.is_empty(): return
 
+	var harvested_id: String = str(drops.get("item_id", ""))
+	if AudioManager:
+		AudioManager.play_named_sfx(&"harvest_pop", -3.0, 0.05)
+	var vfx_parent: Node = get_tree().current_scene if get_tree() and get_tree().current_scene else get_parent()
+	CozyVfx.spawn_harvest_burst(vfx_parent, target.global_position, harvested_id)
+
 	# Give Item(s)
 	if Inventory and Registries:
 		var item = Registries.get_item(drops.get("item_id", ""))

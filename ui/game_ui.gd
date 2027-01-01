@@ -23,6 +23,7 @@ extends CanvasLayer
 
 var _dimming_tween: Tween
 var _player: CharacterBody2D
+var _is_modal_active: bool = false
 
 
 func handle_cancel_request() -> bool:
@@ -110,6 +111,11 @@ func close_topmost() -> bool:
 
 
 func set_modal_presentation(active: bool, transition_duration: float = 0.1) -> void:
+	var state_changed: bool = active != _is_modal_active
+	_is_modal_active = active
+	if state_changed and AudioManager:
+		AudioManager.play_named_ui(&"ui_panel_open" if active else &"ui_panel_close", -3.0, 0.03)
+
 	_set_player_movement_enabled(not active)
 
 	if not dimming_layer:

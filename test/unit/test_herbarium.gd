@@ -2,6 +2,7 @@ extends GutTest
 
 const HERBARIUM_PANEL_SCENE: PackedScene = preload("res://ui/components/herbarium_panel.tscn")
 const CLOCK_HUD_SCENE: PackedScene = preload("res://ui/components/clock_hud.tscn")
+const INVENTORY_PANEL_SCENE: PackedScene = preload("res://ui/components/inventory_panel.tscn")
 
 var _panel: HerbariumPanel = null
 
@@ -155,6 +156,49 @@ func test_discovery_toast_stacks_below_visible_clock_hud_without_overlap() -> vo
 	await get_tree().process_frame
 	assert_true(hud.toast_panel.visible)
 	assert_gt(_panel.discovery_toast.offset_top, top_with_clock_only)
+
+
+func test_inventory_panel_stacks_below_clock_hud_and_toast_avoids_overlap() -> void:
+	var hud: ClockHUD = CLOCK_HUD_SCENE.instantiate() as ClockHUD
+	add_child_autofree(hud)
+	var inv_panel: Control = INVENTORY_PANEL_SCENE.instantiate() as Control
+	add_child_autofree(inv_panel)
+	_panel = HERBARIUM_PANEL_SCENE.instantiate() as HerbariumPanel
+	add_child(_panel)
+	await get_tree().process_frame
+
+	# Before time unlocks, ClockHUD is hidden and InventoryPanel uses its default top offset.
+	assert_false(hud.visible)
+	inv_panel.update_layout_position()
+	assert_eq(inv_panel.panel.offset_top, inv_panel.DEFAULT_TOP_OFFSET)
+
+	# Once time unlocks, InventoryPanel positions strictly below ClockPanel.
+	TimeManager.unlock_time_system()
+	hud.toast_panel.visible = false
+	await get_tree().process_frame
+	assert_true(hud.visible)
+	var clock_bottom: float = hud.offset_top + maxf(
+		hud.clock_panel.size.y,
+		hud.clock_panel.get_combined_minimum_size().y
+	)
+	assert_gt(inv_panel.panel.offset_top, clock_bottom)
+
+	# When ClockHUD displays an event toast, InventoryPanel shifts further below it.
+	var top_with_clock_only: float = inv_panel.panel.offset_top
+	hud.show_event_toast("★ Festival", "Celebration in the meadow!")
+	await get_tree().process_frame
+	assert_true(hud.toast_panel.visible)
+	assert_gt(inv_panel.panel.offset_top, top_with_clock_only)
+
+	# Opening InventoryPanel shifts DiscoveryToast horizontally to the left so they never overlap.
+	inv_panel.open()
+	await get_tree().process_frame
+	assert_lt(_panel.discovery_toast.offset_right, inv_panel.get_open_left_offset())
+
+	# Closing InventoryPanel restores DiscoveryToast to the top-right edge.
+	inv_panel.close()
+	await get_tree().process_frame
+	assert_eq(_panel.discovery_toast.offset_right, HerbariumPanel.DEFAULT_TOAST_RIGHT_OFFSET)
 
 
 func test_memory_chapter_claim_expands_inventory_slots_once() -> void:

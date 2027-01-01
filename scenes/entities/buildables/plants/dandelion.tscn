@@ -20,3 +20,4 @@ growth_stages = Array[Dictionary]([{
 }])
 harvest_item_id = "dandelion_tuft"
 regrows = true
+idle_sway_enabled = true

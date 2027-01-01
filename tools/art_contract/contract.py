@@ -27,7 +27,7 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from oklab import hex_to_rgb, nearest_oklab_indices, rgb_to_hex
+from oklab import hex_to_rgb, nearest_oklab_indices, rgb_to_hex, wcag_contrast_ratio
 from palette import (
 	PaletteError,
 	flatten_ramps,
@@ -52,6 +52,7 @@ RESAMPLERS = {
 	"bicubic": Image.Resampling.BICUBIC,
 	"lanczos": Image.Resampling.LANCZOS,
 }
+VALID_RESAMPLERS = (*sorted(RESAMPLERS), "mode")
 PURE_HEXES = {"#000000", "#FFFFFF"}
 
 
@@ -67,11 +68,18 @@ class AssetClassContract:
 	outline_enabled: bool
 	outline_color: tuple[int, int, int] | None
 	outline_color_hex: str | None
+	outline_lit_color: tuple[int, int, int] | None
+	outline_lit_color_hex: str | None
 	alpha_threshold: int
 	resample: str
+	despeckle: bool
 	baseline: dict[str, Any] | None
 	icon_padding: int
 	sheet: dict[str, Any] | None
+	max_colors: int | None = None
+	max_orphans: int | None = None
+	forbid_ink: bool = False
+	oklab_bounds: dict[str, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -283,6 +291,8 @@ def load_contract(contract_path: Path, palette_path: Path | None = None) -> Cont
 		_validate_outline_fields(outline_cfg, name)
 		outline_hex: str | None = None
 		outline_rgb: tuple[int, int, int] | None = None
+		outline_lit_hex: str | None = None
+		outline_lit_rgb: tuple[int, int, int] | None = None
 		if outline_enabled:
 			if "color" not in outline_cfg:
 				raise ContractError(
@@ -293,6 +303,14 @@ def load_contract(contract_path: Path, palette_path: Path | None = None) -> Cont
 			except PaletteError as exc:
 				raise ContractError(str(exc)) from exc
 			outline_hex = rgb_to_hex(outline_rgb)
+			if outline_cfg.get("lit_color"):
+				try:
+					outline_lit_rgb = resolve_outline_color(
+						str(outline_cfg["lit_color"]), ramps
+					)
+				except PaletteError as exc:
+					raise ContractError(str(exc)) from exc
+				outline_lit_hex = rgb_to_hex(outline_lit_rgb)
 
 		class_alpha = raw.get("alpha", {})
 		if not isinstance(class_alpha, dict):
@@ -304,10 +322,36 @@ def load_contract(contract_path: Path, palette_path: Path | None = None) -> Cont
 			)
 
 		resample = str(raw.get("resample", document.get("resample", "box")))
-		if resample not in RESAMPLERS:
+		if resample not in VALID_RESAMPLERS:
 			raise ContractError(
-				f"asset_classes.{name}.resample must be one of {sorted(RESAMPLERS)}"
+				f"asset_classes.{name}.resample must be one of {list(VALID_RESAMPLERS)}"
 			)
+
+		despeckle = bool(raw.get("despeckle", document.get("despeckle", False)))
+
+		max_colors = raw.get("max_colors")
+		if max_colors is not None:
+			max_colors = int(max_colors)
+			if max_colors <= 0:
+				raise ContractError(f"asset_classes.{name}.max_colors must be > 0")
+
+		max_orphans = raw.get("max_orphans")
+		if max_orphans is not None:
+			max_orphans = int(max_orphans)
+			if max_orphans < 0:
+				raise ContractError(f"asset_classes.{name}.max_orphans must be >= 0")
+
+		forbid_ink = bool(raw.get("forbid_ink", False))
+
+		oklab_bounds_raw = raw.get("oklab_bounds")
+		oklab_bounds: dict[str, float] | None = None
+		if oklab_bounds_raw is not None:
+			if not isinstance(oklab_bounds_raw, dict):
+				raise ContractError(f"asset_classes.{name}.oklab_bounds must be an object")
+			oklab_bounds = {}
+			for key in ("min_l", "max_l", "max_c"):
+				if key in oklab_bounds_raw:
+					oklab_bounds[key] = float(oklab_bounds_raw[key])
 
 		baseline = raw.get("baseline")
 		if baseline is not None:
@@ -358,11 +402,18 @@ def load_contract(contract_path: Path, palette_path: Path | None = None) -> Cont
 			outline_enabled=outline_enabled,
 			outline_color=outline_rgb,
 			outline_color_hex=outline_hex,
+			outline_lit_color=outline_lit_rgb,
+			outline_lit_color_hex=outline_lit_hex,
 			alpha_threshold=class_threshold,
 			resample=resample,
+			despeckle=despeckle,
 			baseline=baseline,
 			icon_padding=icon_padding,
 			sheet=sheet,
+			max_colors=max_colors,
+			max_orphans=max_orphans,
+			forbid_ink=forbid_ink,
+			oklab_bounds=oklab_bounds,
 		)
 
 	return Contract(
@@ -443,13 +494,55 @@ def remove_edge_background(image: Image.Image, tolerance: float) -> Image.Image:
 	return result
 
 
+def _resize_rgba_mode(
+	image: Image.Image,
+	target_size: tuple[int, int],
+	alpha_threshold: int = 128,
+) -> Image.Image:
+	"""Naming-first majority-vote downscale (avoids RGB averaging edge fringes)."""
+
+	src = np.asarray(image.convert("RGBA"), dtype=np.uint8)
+	src_h, src_w = src.shape[:2]
+	dst_w, dst_h = target_size
+	if (src_w, src_h) == (dst_w, dst_h):
+		return Image.fromarray(src, mode="RGBA")
+	out = np.zeros((dst_h, dst_w, 4), dtype=np.uint8)
+	y_edges = np.linspace(0, src_h, dst_h + 1, dtype=int)
+	x_edges = np.linspace(0, src_w, dst_w + 1, dtype=int)
+	for dy in range(dst_h):
+		y0, y1 = int(y_edges[dy]), max(int(y_edges[dy + 1]), int(y_edges[dy]) + 1)
+		for dx in range(dst_w):
+			x0, x1 = int(x_edges[dx]), max(int(x_edges[dx + 1]), int(x_edges[dx]) + 1)
+			cell = src[y0:y1, x0:x1]
+			opaque = cell[:, :, 3] >= alpha_threshold
+			if opaque.mean() < 0.5:
+				continue
+			rgb = cell[:, :, :3][opaque].reshape(-1, 3)
+			# Pack RGB into 24-bit int for fast exact mode voting
+			packed = (
+				(rgb[:, 0].astype(np.uint32) << 16)
+				| (rgb[:, 1].astype(np.uint32) << 8)
+				| rgb[:, 2].astype(np.uint32)
+			)
+			values, counts = np.unique(packed, return_counts=True)
+			winner = int(values[int(np.argmax(counts))])
+			out[dy, dx, 0] = (winner >> 16) & 0xFF
+			out[dy, dx, 1] = (winner >> 8) & 0xFF
+			out[dy, dx, 2] = winner & 0xFF
+			out[dy, dx, 3] = 255
+	return Image.fromarray(out, mode="RGBA")
+
+
 def _resize_rgba_premultiplied(
 	image: Image.Image,
 	target_size: tuple[int, int],
 	resample_name: str,
+	alpha_threshold: int = 128,
 ) -> Image.Image:
 	if image.size == target_size:
 		return image.convert("RGBA")
+	if resample_name == "mode":
+		return _resize_rgba_mode(image, target_size, alpha_threshold)
 	arr = np.asarray(image.convert("RGBA"), dtype=np.float64) / 255.0
 	alpha = arr[:, :, 3]
 	premultiplied = np.empty_like(arr)
@@ -487,12 +580,54 @@ def dilate_4(mask: np.ndarray) -> np.ndarray:
 	return dilated
 
 
+def despeckle_4(rgba: np.ndarray) -> tuple[np.ndarray, int]:
+	"""4-neighbor majority despeckle: replace isolated interior pixels whose 3-4
+	orthogonal opaque neighbors all share a single different RGB color."""
+
+	result = rgba.copy()
+	height, width = rgba.shape[:2]
+	if height < 3 or width < 3:
+		return result, 0
+	alpha = rgba[:, :, 3]
+	replaced = 0
+	for y in range(1, height - 1):
+		for x in range(1, width - 1):
+			if alpha[y, x] == 0:
+				continue
+			neighbors = (
+				rgba[y - 1, x],
+				rgba[y + 1, x],
+				rgba[y, x - 1],
+				rgba[y, x + 1],
+			)
+			opaque_rgbs = [
+				(int(n[0]), int(n[1]), int(n[2])) for n in neighbors if n[3] > 0
+			]
+			if len(opaque_rgbs) < 3:
+				continue
+			current = (int(rgba[y, x, 0]), int(rgba[y, x, 1]), int(rgba[y, x, 2]))
+			counts: dict[tuple[int, int, int], int] = {}
+			for color in opaque_rgbs:
+				counts[color] = counts.get(color, 0) + 1
+			best_color, best_count = max(counts.items(), key=lambda item: item[1])
+			if best_count >= 3 and best_color != current:
+				result[y, x, :3] = best_color
+				replaced += 1
+	return result, replaced
+
+
 def apply_outline(
 	rgba: np.ndarray,
 	opaque_mask: np.ndarray,
 	outline_rgb: tuple[int, int, int],
+	lit_outline_rgb: tuple[int, int, int] | None = None,
 ) -> np.ndarray:
-	"""Add a 1 px 4-connected outline to transparent pixels touching content."""
+	"""Add a 1 px 4-connected outline to transparent pixels touching content.
+
+	When lit_outline_rgb is supplied, exterior outline pixels on the upper-left
+	directly lit silhouette edge (opaque neighbor right/below, transparent above/left)
+	receive lit_outline_rgb (directional sel-out).
+	"""
 
 	if not opaque_mask.any():
 		return rgba
@@ -500,6 +635,20 @@ def apply_outline(
 	result = rgba.copy()
 	result[ring, :3] = outline_rgb
 	result[ring, 3] = 255
+	if lit_outline_rgb is not None:
+		h, w = opaque_mask.shape
+		has_above = np.zeros_like(opaque_mask)
+		has_left = np.zeros_like(opaque_mask)
+		has_below = np.zeros_like(opaque_mask)
+		has_right = np.zeros_like(opaque_mask)
+		if h > 1:
+			has_above[1:, :] = opaque_mask[:-1, :]
+			has_below[:-1, :] = opaque_mask[1:, :]
+		if w > 1:
+			has_left[:, 1:] = opaque_mask[:, :-1]
+			has_right[:, :-1] = opaque_mask[:, 1:]
+		lit_ring = ring & (has_below | has_right) & ~has_above & ~has_left
+		result[lit_ring, :3] = lit_outline_rgb
 	return result
 
 
@@ -512,11 +661,12 @@ def process_cell(
 	outline: bool | None = None,
 	alpha_threshold: int | None = None,
 	background_tolerance: float = 0.0,
+	despeckle: bool | None = None,
 ) -> tuple[Image.Image, dict[str, Any]]:
 	"""Run all deterministic contract stages on one frame."""
 
 	resample_name = resample or asset.resample
-	if resample_name not in RESAMPLERS:
+	if resample_name not in VALID_RESAMPLERS:
 		raise ContractError(f"Unknown resample method {resample_name!r}")
 	threshold = asset.alpha_threshold if alpha_threshold is None else int(alpha_threshold)
 	if not 0 <= threshold <= 255:
@@ -524,11 +674,12 @@ def process_cell(
 	outline_enabled = asset.outline_enabled if outline is None else bool(outline)
 	if outline_enabled and asset.outline_color is None:
 		raise ContractError(f"Asset class {asset.name!r} has no outline color")
+	despeckle_enabled = asset.despeckle if despeckle is None else bool(despeckle)
 
 	working = image.convert("RGBA")
 	if background_tolerance and background_tolerance > 0:
 		working = remove_edge_background(working, background_tolerance)
-	working = _resize_rgba_premultiplied(working, asset.frame_size, resample_name)
+	working = _resize_rgba_premultiplied(working, asset.frame_size, resample_name, threshold)
 	arr = np.asarray(working, dtype=np.uint8).copy()
 	opaque_mask = arr[:, :, 3] >= threshold
 	allowed_hexes = allowed_palette_hexes(contract, asset)
@@ -536,12 +687,20 @@ def process_cell(
 
 	out = np.zeros_like(arr)
 	outline_ring_pixels = 0
+	despeckled_pixels = 0
 	if opaque_mask.any():
 		palette_indices = nearest_oklab_indices(arr[opaque_mask, :3], palette_rgb)
 		out[opaque_mask, :3] = palette_rgb[palette_indices]
 		out[opaque_mask, 3] = 255
+	if despeckle_enabled and opaque_mask.any():
+		out, despeckled_pixels = despeckle_4(out)
 	if outline_enabled and opaque_mask.any():
-		out = apply_outline(out, opaque_mask, asset.outline_color or (0, 0, 0))
+		out = apply_outline(
+			out,
+			opaque_mask,
+			asset.outline_color or (0, 0, 0),
+			asset.outline_lit_color,
+		)
 		outline_ring_pixels = int((dilate_4(opaque_mask) & ~opaque_mask).sum())
 
 	result_image = Image.fromarray(out, mode="RGBA")
@@ -555,8 +714,11 @@ def process_cell(
 		"frame_size": [asset.frame_size[0], asset.frame_size[1]],
 		"resample": resample_name,
 		"alpha_threshold": threshold,
+		"despeckle": despeckle_enabled,
+		"despeckled_pixels": despeckled_pixels,
 		"outline_enabled": outline_enabled,
 		"outline_color": asset.outline_color_hex if outline_enabled else None,
+		"outline_lit_color": asset.outline_lit_color_hex if outline_enabled else None,
 		"outline_pixels": outline_ring_pixels,
 		"opaque_colors": sorted(opaque_colors),
 		"opaque_color_count": len(opaque_colors),
@@ -576,6 +738,7 @@ def process_image(
 	outline: bool | None = None,
 	alpha_threshold: int | None = None,
 	background_tolerance: float = 0.0,
+	despeckle: bool | None = None,
 ) -> tuple[Image.Image, dict[str, Any]]:
 	"""Process a single frame or a row-major sheet; cells never bleed outlines."""
 
@@ -591,6 +754,7 @@ def process_image(
 	sheet = Image.new("RGBA", (target_w * cols, target_h * rows), (0, 0, 0, 0))
 	all_colors: set[str] = set()
 	outline_pixels = 0
+	despeckled_pixels = 0
 	for row in range(rows):
 		for col in range(cols):
 			box = (
@@ -608,10 +772,13 @@ def process_image(
 				outline=outline,
 				alpha_threshold=alpha_threshold,
 				background_tolerance=background_tolerance,
+				despeckle=despeckle,
 			)
 			sheet.paste(processed, (col * target_w, row * target_h))
 			all_colors.update(cell_stats["opaque_colors"])
 			outline_pixels += cell_stats["outline_pixels"]
+			despeckled_pixels += cell_stats["despeckled_pixels"]
+	despeckle_enabled = asset.despeckle if despeckle is None else bool(despeckle)
 	stats = {
 		"frame_size": [target_w, target_h],
 		"cols": cols,
@@ -619,9 +786,16 @@ def process_image(
 		"sheet_size": [target_w * cols, target_h * rows],
 		"resample": resample or asset.resample,
 		"alpha_threshold": asset.alpha_threshold if alpha_threshold is None else int(alpha_threshold),
+		"despeckle": despeckle_enabled,
+		"despeckled_pixels": despeckled_pixels,
 		"outline_enabled": asset.outline_enabled if outline is None else bool(outline),
 		"outline_color": (
 			asset.outline_color_hex
+			if (asset.outline_enabled if outline is None else bool(outline))
+			else None
+		),
+		"outline_lit_color": (
+			asset.outline_lit_color_hex
 			if (asset.outline_enabled if outline is None else bool(outline))
 			else None
 		),
@@ -758,6 +932,7 @@ def _cmd_process(args: argparse.Namespace) -> int:
 		outline=False if args.no_outline else None,
 		alpha_threshold=args.alpha_threshold,
 		background_tolerance=args.background_tolerance,
+		despeckle=True if args.despeckle else (False if args.no_despeckle else None),
 	)
 	args.output.parent.mkdir(parents=True, exist_ok=True)
 	result.save(args.output, format="PNG")
@@ -860,6 +1035,37 @@ def _cmd_palette_check(args: argparse.Namespace) -> int:
 	return 0 if not issues else 1
 
 
+def _cmd_wcag_check(args: argparse.Namespace) -> int:
+	ramps: dict[str, list[str]] = {}
+	if args.palette is not None:
+		document = load_palette_document(args.palette)
+		ramps = parse_ramps(document)
+	surface_rgb = resolve_outline_color(args.surface, ramps)
+	ink_rgb = resolve_outline_color(args.ink, ramps)
+	ratio = wcag_contrast_ratio(surface_rgb, ink_rgb)
+	if ratio >= 7.0:
+		grade = "AAA"
+	elif ratio >= 4.5:
+		grade = "AA"
+	elif ratio >= 3.0:
+		grade = "UI_ONLY"
+	else:
+		grade = "FAIL"
+	ok = ratio >= float(args.min_ratio)
+	report = {
+		"surface": args.surface,
+		"surface_hex": rgb_to_hex(surface_rgb),
+		"ink": args.ink,
+		"ink_hex": rgb_to_hex(ink_rgb),
+		"contrast_ratio": round(ratio, 2),
+		"grade": grade,
+		"min_ratio": float(args.min_ratio),
+		"valid": ok,
+	}
+	print(json.dumps(report, indent=2))
+	return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
 	parser = argparse.ArgumentParser(description=__doc__)
 	subparsers = parser.add_subparsers(dest="command", required=True)
@@ -872,10 +1078,13 @@ def build_parser() -> argparse.ArgumentParser:
 	process.add_argument("--asset-class", required=True)
 	process.add_argument("--cols", type=int, default=1)
 	process.add_argument("--rows", type=int, default=1)
-	process.add_argument("--resample", choices=sorted(RESAMPLERS))
+	process.add_argument("--resample", choices=list(VALID_RESAMPLERS))
 	process.add_argument("--alpha-threshold", type=int)
 	process.add_argument("--background-tolerance", type=float, default=0.0)
 	process.add_argument("--no-outline", action="store_true")
+	despeckle_group = process.add_mutually_exclusive_group()
+	despeckle_group.add_argument("--despeckle", action="store_true")
+	despeckle_group.add_argument("--no-despeckle", action="store_true")
 	process.add_argument("--preview", type=Path)
 	process.add_argument("--nightbands", type=Path)
 	process.add_argument("--manifest", type=Path)
@@ -890,6 +1099,15 @@ def build_parser() -> argparse.ArgumentParser:
 	palette_check.add_argument("--expect-steps", type=int)
 	palette_check.add_argument("--expect-colors", type=int)
 	palette_check.set_defaults(func=_cmd_palette_check)
+
+	wcag_check = subparsers.add_parser(
+		"wcag-check", help="compute WCAG 2.2 contrast ratio for a UI surface/ink pair"
+	)
+	wcag_check.add_argument("--palette", type=Path, help="palette JSON for ramp:step tokens")
+	wcag_check.add_argument("--surface", required=True, help="#RRGGBB or ramp:step")
+	wcag_check.add_argument("--ink", required=True, help="#RRGGBB or ramp:step")
+	wcag_check.add_argument("--min-ratio", type=float, default=4.5)
+	wcag_check.set_defaults(func=_cmd_wcag_check)
 	return parser
 
 

@@ -30,7 +30,7 @@ from contract import (
 	load_contract,
 	allowed_palette_hexes,
 )
-from oklab import rgb_to_hex
+from oklab import hex_to_rgb, rgb_to_hex, srgb_to_oklch
 from palette import PaletteError, flatten_ramps
 
 PURE_BLACK = "#000000"
@@ -69,6 +69,28 @@ def _cell(arr: np.ndarray, cols: int, rows: int, row: int, col: int) -> np.ndarr
 	cell_h = height // rows
 	cell_w = width // cols
 	return arr[row * cell_h : (row + 1) * cell_h, col * cell_w : (col + 1) * cell_w]
+
+
+def _count_interior_orphans(cell: np.ndarray) -> int:
+	"""Count isolated 1x1 interior opaque pixels whose 4 orthogonal neighbors are
+	all opaque and all differ in RGB from the pixel."""
+
+	height, width = cell.shape[:2]
+	if height < 3 or width < 3:
+		return 0
+	alpha = cell[:, :, 3] > 0
+	rgb = cell[:, :, :3]
+	center_opaque = alpha[1:-1, 1:-1]
+	all_neighbors_opaque = (
+		alpha[:-2, 1:-1] & alpha[2:, 1:-1] & alpha[1:-1, :-2] & alpha[1:-1, 2:]
+	)
+	c = rgb[1:-1, 1:-1]
+	diff_up = np.any(rgb[:-2, 1:-1] != c, axis=-1)
+	diff_dn = np.any(rgb[2:, 1:-1] != c, axis=-1)
+	diff_lt = np.any(rgb[1:-1, :-2] != c, axis=-1)
+	diff_rt = np.any(rgb[1:-1, 2:] != c, axis=-1)
+	orphans = center_opaque & all_neighbors_opaque & diff_up & diff_dn & diff_lt & diff_rt
+	return int(orphans.sum())
 
 
 def _is_auxiliary_png(path: Path, contract: Contract) -> bool:
@@ -112,6 +134,8 @@ def validate_asset(
 	ramp_hexes = set(allowed_palette_hexes(contract, asset))
 	if asset.outline_enabled and asset.outline_color_hex:
 		ramp_hexes.add(asset.outline_color_hex)
+	if asset.outline_enabled and asset.outline_lit_color_hex:
+		ramp_hexes.add(asset.outline_lit_color_hex)
 
 	# --- Check 1: palette membership + pure black/white prohibition ---------
 	alpha = arr[:, :, 3]
@@ -381,6 +405,100 @@ def validate_asset(
 		"issues": provenance_issues,
 	}
 	issues.extend(provenance_issues)
+
+	# --- Check 7: interior orphan pixel hygiene ------------------------------
+	orphan_count = 0
+	if size_ok:
+		for row in range(rows_n):
+			for col in range(cols_n):
+				orphan_count += _count_interior_orphans(
+					_cell(arr, cols_n, rows_n, row, col)
+				)
+	else:
+		orphan_count = _count_interior_orphans(arr)
+	orphan_ok = True
+	if asset.max_orphans is not None:
+		orphan_ok = orphan_count <= asset.max_orphans
+		if not orphan_ok:
+			issues.append(
+				f"interior orphan pixel count {orphan_count} exceeds "
+				f"max_orphans={asset.max_orphans}"
+			)
+	elif orphan_count > 4:
+		warnings.append(
+			f"high interior orphan pixel count ({orphan_count}); consider --despeckle or manual cleanup"
+		)
+	checks["orphans"] = {
+		"ok": orphan_ok,
+		"count": orphan_count,
+		"max_orphans": asset.max_orphans,
+	}
+
+	# --- Check 8: per-asset color budget -------------------------------------
+	color_budget_ok = True
+	if asset.max_colors is not None:
+		color_budget_ok = len(opaque_colors) <= asset.max_colors
+		if not color_budget_ok:
+			issues.append(
+				f"opaque color count {len(opaque_colors)} exceeds "
+				f"max_colors={asset.max_colors}"
+			)
+	checks["color_budget"] = {
+		"ok": color_budget_ok,
+		"count": len(opaque_colors),
+		"max_colors": asset.max_colors,
+	}
+
+	# --- Check 9: Tier 1 ground hygiene & OKLab bounds -----------------------
+	tier_issues: list[str] = []
+	min_l: float | None = None
+	max_l: float | None = None
+	max_c: float | None = None
+	forbidden_ink_found: list[str] = []
+	if opaque_colors:
+		rgb_samples = np.array([hex_to_rgb(c) for c in sorted(opaque_colors)], dtype=np.uint8)
+		lch = srgb_to_oklch(rgb_samples)
+		min_l = round(float(lch[:, 0].min()), 4)
+		max_l = round(float(lch[:, 0].max()), 4)
+		max_c = round(float(lch[:, 1].max()), 4)
+		if asset.forbid_ink:
+			dark_inks: set[str] = set()
+			ink_ramp = contract.ramps.get("ink") or contract.ramps.get("Ink")
+			if ink_ramp:
+				dark_inks.update(ink_ramp[-2:])
+			master_outline = contract.document.get("master", {}).get("outline")
+			if isinstance(master_outline, str):
+				dark_inks.add(rgb_to_hex(hex_to_rgb(master_outline)))
+			forbidden_ink_found = sorted(opaque_colors & dark_inks)
+			if forbidden_ink_found:
+				tier_issues.append(
+					"universal dark ink forbidden on outline-less ground class: "
+					+ ", ".join(forbidden_ink_found)
+				)
+		if asset.oklab_bounds:
+			if "min_l" in asset.oklab_bounds and min_l < asset.oklab_bounds["min_l"]:
+				tier_issues.append(
+					f"OKLab min lightness {min_l:.4f} below bound {asset.oklab_bounds['min_l']:.4f}"
+				)
+			if "max_l" in asset.oklab_bounds and max_l > asset.oklab_bounds["max_l"]:
+				tier_issues.append(
+					f"OKLab max lightness {max_l:.4f} above bound {asset.oklab_bounds['max_l']:.4f}"
+				)
+			if "max_c" in asset.oklab_bounds and max_c > asset.oklab_bounds["max_c"]:
+				tier_issues.append(
+					f"OKLab max chroma {max_c:.4f} above bound {asset.oklab_bounds['max_c']:.4f}"
+				)
+	checks["tier_hygiene"] = {
+		"ok": not tier_issues,
+		"min_l": min_l,
+		"max_l": max_l,
+		"max_c": max_c,
+		"forbid_ink": asset.forbid_ink,
+		"forbidden_ink_found": forbidden_ink_found,
+		"oklab_bounds": asset.oklab_bounds,
+		"issues": tier_issues,
+	}
+	issues.extend(tier_issues)
 
 	report = {
 		"path": str(path),

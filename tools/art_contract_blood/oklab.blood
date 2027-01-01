@@ -1,0 +1,158 @@
+namespace art_contract_blood
+
+pub struct ArtError {
+    pub msg: str,
+}
+
+@derive(Copy, Eq, Hash)
+pub struct Rgb {
+    pub r: u8,
+    pub g: u8,
+    pub b: u8,
+}
+
+@derive(Copy)
+pub struct OkLab {
+    pub l: f64,
+    pub a: f64,
+    pub b: f64,
+}
+
+@derive(Copy)
+pub struct OkLch {
+    pub l: f64,
+    pub c: f64,
+    pub h: f64,
+}
+
+fn hex_nibble(ch: u8) -> u8 fails { ArtError } {
+    if ch >= 48u8 && ch <= 57u8 {
+        return ch - 48u8
+    }
+    if ch >= 65u8 && ch <= 70u8 {
+        return ch - 65u8 + 10u8
+    }
+    if ch >= 97u8 && ch <= 102u8 {
+        return ch - 97u8 + 10u8
+    }
+    fail ArtError { msg: "invalid hex digit" }
+}
+
+fn nibble_char(n: u8) -> u8 {
+    if n < 10u8 {
+        48u8 + n
+    } else {
+        65u8 + (n - 10u8)
+    }
+}
+
+pub fn hex_to_rgb(raw: str) -> Rgb fails { ArtError } {
+    let s = raw.trim()
+    let start: u64 = if s.len() > 0u64 && s.byte(0u64) == 35u8 { 1u64 } else { 0u64 }
+    let rem = s.len() - start
+    if rem != 6u64 && rem != 8u64 {
+        fail ArtError { msg: "expected 6-digit hex color: $raw" }
+    }
+    let r = (hex_nibble(s.byte(start))? << 4u8) | hex_nibble(s.byte(start + 1u64))?
+    let g = (hex_nibble(s.byte(start + 2u64))? << 4u8) | hex_nibble(s.byte(start + 3u64))?
+    let b = (hex_nibble(s.byte(start + 4u64))? << 4u8) | hex_nibble(s.byte(start + 5u64))?
+    Rgb { r: r, g: g, b: b }
+}
+
+pub fn rgb_to_hex(c: Rgb) -> str {
+    let buf = std.bytes.Bytes.with_capacity(7u64)
+    buf.push_byte(35u8)
+    buf.push_byte(nibble_char((c.r >> 4u8) & 15u8))
+    buf.push_byte(nibble_char(c.r & 15u8))
+    buf.push_byte(nibble_char((c.g >> 4u8) & 15u8))
+    buf.push_byte(nibble_char(c.g & 15u8))
+    buf.push_byte(nibble_char((c.b >> 4u8) & 15u8))
+    buf.push_byte(nibble_char(c.b & 15u8))
+    try { buf.to_str()? } catch { std.Malformed { .. } => "#000000" }
+}
+
+pub fn rgb_pack(c: Rgb) -> u32 {
+    (c.r.to_u32() << 16u32) | (c.g.to_u32() << 8u32) | c.b.to_u32()
+}
+
+pub fn rgb_unpack(v: u32) -> Rgb {
+    Rgb {
+        r: ((v >> 16u32) & 255u32).to_u8(),
+        g: ((v >> 8u32) & 255u32).to_u8(),
+        b: (v & 255u32).to_u8(),
+    }
+}
+
+pub fn srgb_to_linear(channel: u8) -> f64 {
+    let c = channel.to_f64() / 255.0
+    if c <= 0.04045 {
+        c / 12.92
+    } else {
+        std.f64.pow((c + 0.055) / 1.055, 2.4)
+    }
+}
+
+pub fn rgb_to_oklab(c: Rgb) -> OkLab {
+    let r = srgb_to_linear(c.r)
+    let g = srgb_to_linear(c.g)
+    let b = srgb_to_linear(c.b)
+
+    let l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b
+    let m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b
+    let s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b
+
+    let l_root = std.f64.cbrt(l)
+    let m_root = std.f64.cbrt(m)
+    let s_root = std.f64.cbrt(s)
+
+    OkLab {
+        l: 0.2104542553 * l_root + 0.7936177850 * m_root - 0.0040720468 * s_root,
+        a: 1.9779984951 * l_root - 2.4285922050 * m_root + 0.4505937099 * s_root,
+        b: 0.0259040371 * l_root + 0.7827717662 * m_root - 0.8086757660 * s_root,
+    }
+}
+
+pub fn rgb_to_oklch(c: Rgb) -> OkLch {
+    let lab = rgb_to_oklab(c)
+    let chroma = std.f64.hypot(lab.a, lab.b)
+    let rad = std.f64.atan2(lab.b, lab.a)
+    let deg = rad * (180.0 / std.f64.PI)
+    let hue = if deg < 0.0 { deg + 360.0 } else { deg }
+    OkLch { l: lab.l, c: chroma, h: hue }
+}
+
+pub fn nearest_oklab_index(pixel: Rgb, palette_lab: Vec<OkLab>) -> u64 {
+    let p = rgb_to_oklab(pixel)
+    let best_idx: u64 = 0u64
+    let best_dist: f64 = std.f64.INFINITY
+    let n = palette_lab.len()
+    let i: u64 = 0u64
+    while i < n {
+        let q = palette_lab[i]
+        let dl = p.l - q.l
+        let da = p.a - q.a
+        let db = p.b - q.b
+        let dist = dl * dl + da * da + db * db
+        if dist < best_dist {
+            best_dist = dist
+            best_idx = i
+        }
+        i = i + 1u64
+    }
+    best_idx
+}
+
+pub fn relative_luminance(c: Rgb) -> f64 {
+    let r = srgb_to_linear(c.r)
+    let g = srgb_to_linear(c.g)
+    let b = srgb_to_linear(c.b)
+    0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+pub fn wcag_contrast_ratio(a: Rgb, b: Rgb) -> f64 {
+    let la = relative_luminance(a)
+    let lb = relative_luminance(b)
+    let hi = std.f64.max(la, lb)
+    let lo = std.f64.min(la, lb)
+    (hi + 0.05) / (lo + 0.05)
+}

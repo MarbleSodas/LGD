@@ -70,6 +70,8 @@ func _update_slot_icon(slot: int, item: BuildableItem) -> void:
 			slots[slot].set_item(null, 0)  # Clear icon
 
 func _unhandled_input(event: InputEvent) -> void:
+	if DevModeManager and DevModeManager.is_console_open:
+		return
 	if DialogueManager and DialogueManager.is_active(): return
 	
 	# Block if Rat Manager is open

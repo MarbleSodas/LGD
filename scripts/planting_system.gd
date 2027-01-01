@@ -105,8 +105,6 @@ func _setup_managers() -> void:
 	set_mode(Mode.NONE)
 
 func _setup_debug_overlay() -> void:
-	if not OS.is_debug_build():
-		return
 	var overlay := DebugOverlay.new()
 	overlay.name = "DebugOverlay"
 	overlay.setup(self)
@@ -170,6 +168,8 @@ func _process(delta: float) -> void:
 		Mode.NONE: interaction_manager.update(delta)
 
 func _input(event: InputEvent) -> void:
+	if DevModeManager and DevModeManager.is_console_open:
+		return
 	if DialogueManager and DialogueManager.is_active():
 		return
 

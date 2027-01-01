@@ -64,6 +64,34 @@ def srgb_to_oklab(rgb: np.ndarray) -> np.ndarray:
 	return np.stack((lightness, a, b_axis), axis=-1)
 
 
+def srgb_to_oklch(rgb: np.ndarray) -> np.ndarray:
+	"""Convert an (N, 3) array of 0-255 sRGB values to OKLCh (L, C, hue_deg)."""
+
+	lab = srgb_to_oklab(rgb)
+	lightness = lab[:, 0]
+	chroma = np.hypot(lab[:, 1], lab[:, 2])
+	hue = np.mod(np.degrees(np.arctan2(lab[:, 2], lab[:, 1])), 360.0)
+	return np.stack((lightness, chroma, hue), axis=-1)
+
+
+def relative_luminance(rgb: Iterable[int]) -> float:
+	"""Return W3C WCAG 2.2 relative luminance in [0.0, 1.0] for one 0-255 sRGB color."""
+
+	arr = np.asarray(tuple(int(c) for c in rgb), dtype=np.float64)[None, :]
+	linear = _srgb_to_linear(arr)[0]
+	return float(0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2])
+
+
+def wcag_contrast_ratio(rgb_a: Iterable[int], rgb_b: Iterable[int]) -> float:
+	"""Return W3C WCAG 2.2 contrast ratio (L1 + 0.05) / (L2 + 0.05) in [1.0, 21.0]."""
+
+	lum_a = relative_luminance(rgb_a)
+	lum_b = relative_luminance(rgb_b)
+	hi = max(lum_a, lum_b)
+	lo = min(lum_a, lum_b)
+	return (hi + 0.05) / (lo + 0.05)
+
+
 def nearest_oklab_indices(
 	pixels_rgb: np.ndarray,
 	palette_rgb: np.ndarray,

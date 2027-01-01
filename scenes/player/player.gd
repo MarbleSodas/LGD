@@ -38,6 +38,8 @@ func _physics_process(_delta: float) -> void:
 		if ProgressionManager != null
 		else 1.0
 	)
+	if DevModeManager != null:
+		speed_mult *= DevModeManager.get_player_speed_multiplier()
 	var speed: float = base_speed * speed_mult
 
 	# Apply velocity

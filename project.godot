@@ -34,6 +34,7 @@ ProgressionManager="*res://scripts/autoloads/progression_manager.gd"
 TipsManager="*res://scripts/autoloads/tips_manager.gd"
 AudioManager="*res://scripts/autoloads/audio_manager.gd"
 SettingsManager="*res://scripts/autoloads/settings_manager.gd"
+DevModeManager="*res://scripts/autoloads/dev_mode_manager.gd"
 MCPGameBridge="res://addons/godot_mcp/game_bridge/mcp_game_bridge.gd"
 
 [display]

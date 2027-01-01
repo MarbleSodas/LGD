@@ -20,6 +20,7 @@ sys.path.insert(0, str(TOOLS_DIR))
 from contract import (  # noqa: E402
 	ContractError,
 	apply_outline,
+	despeckle_4,
 	dilate_4,
 	load_contract,
 	make_nightbands,
@@ -27,7 +28,13 @@ from contract import (  # noqa: E402
 	process_image,
 	remove_edge_background,
 )
-from oklab import hex_to_rgb, nearest_oklab_indices, srgb_to_oklab  # noqa: E402
+from oklab import (  # noqa: E402
+	hex_to_rgb,
+	nearest_oklab_indices,
+	srgb_to_oklab,
+	srgb_to_oklch,
+	wcag_contrast_ratio,
+)
 from palette import PaletteError, flatten_ramps, parse_ramps, resolve_outline_color  # noqa: E402
 from validate_lgd_art import validate_asset  # noqa: E402
 
@@ -572,6 +579,133 @@ class ArtContractTestCase(unittest.TestCase):
 		completed = subprocess.run(palette_cmd, capture_output=True, text=True, encoding="utf-8")
 		self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
 		self.assertTrue(json.loads(completed.stdout)["valid"])
+
+	def test_despeckle_removes_isolated_confetti_only(self) -> None:
+		arr = np.zeros((7, 7, 4), dtype=np.uint8)
+		arr[1:6, 1:6] = (*hex_to_rgb(SKIN), 255)
+		# One isolated interior speckle
+		arr[3, 3] = (*INK_RGB, 255)
+		cleaned, replaced = despeckle_4(arr)
+		self.assertEqual(replaced, 1)
+		self.assertEqual(tuple(cleaned[3, 3, :3]), hex_to_rgb(SKIN))
+		# Clean 2x2 cluster must be preserved (only 2 neighbors differ)
+		arr2 = np.zeros((7, 7, 4), dtype=np.uint8)
+		arr2[1:6, 1:6] = (*hex_to_rgb(SKIN), 255)
+		arr2[2:4, 2:4] = (*INK_RGB, 255)
+		cleaned2, replaced2 = despeckle_4(arr2)
+		self.assertEqual(replaced2, 0)
+		self.assertEqual(tuple(cleaned2[2, 2, :3]), INK_RGB)
+
+	def test_mode_resampler_votes_without_averaging(self) -> None:
+		contract = load_contract(self.contract_path)
+		asset = contract.asset_classes["tile"]
+		# 16x16 source -> 8x8 tile (2x2 blocks); each 2x2 block has 3 SKIN + 1 INK
+		arr = np.zeros((16, 16, 4), dtype=np.uint8)
+		arr[:, :] = (*hex_to_rgb(SKIN), 255)
+		arr[0::2, 0::2] = (*INK_RGB, 255)
+		result, stats = process_image(
+			Image.fromarray(arr, mode="RGBA"),
+			asset,
+			contract,
+			resample="mode",
+			outline=False,
+		)
+		self.assertEqual(stats["resample"], "mode")
+		out = np.asarray(result)
+		# Majority vote picks SKIN everywhere instead of darkening via RGB average
+		self.assertTrue(np.all(out[:, :, :3] == np.array(hex_to_rgb(SKIN), dtype=np.uint8)))
+
+	def test_directional_sel_out_lifts_upper_left_rim(self) -> None:
+		rgba = np.zeros((8, 8, 4), dtype=np.uint8)
+		rgba[2:6, 2:6] = (*hex_to_rgb(SKIN), 255)
+		mask = rgba[:, :, 3] > 0
+		lit_rgb = hex_to_rgb("#2A2020")
+		outlined = apply_outline(rgba, mask, INK_RGB, lit_outline_rgb=lit_rgb)
+		# Top edge (1, 3) and left edge (3, 1) face upper-left -> lit_rgb
+		self.assertEqual(tuple(outlined[1, 3, :3]), lit_rgb)
+		self.assertEqual(tuple(outlined[3, 1, :3]), lit_rgb)
+		# Bottom edge (6, 3) and right edge (3, 6) stay in universal dark ink
+		self.assertEqual(tuple(outlined[6, 3, :3]), INK_RGB)
+		self.assertEqual(tuple(outlined[3, 6, :3]), INK_RGB)
+
+	def test_wcag_contrast_and_cli(self) -> None:
+		ratio_bw = wcag_contrast_ratio((255, 255, 255), (0, 0, 0))
+		self.assertAlmostEqual(ratio_bw, 21.0, places=2)
+		palette_path = REPO_ROOT / "assets" / "palette" / "master_palette.json"
+		# parchment:1 + ink:3 must pass AAA (>= 7.0)
+		pass_cmd = [
+			sys.executable,
+			str(TOOLS_DIR / "contract.py"),
+			"wcag-check",
+			"--palette",
+			str(palette_path),
+			"--surface",
+			"parchment:1",
+			"--ink",
+			"ink:3",
+			"--min-ratio",
+			"7.0",
+		]
+		completed = subprocess.run(pass_cmd, capture_output=True, text=True, encoding="utf-8")
+		self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+		data = json.loads(completed.stdout)
+		self.assertEqual(data["grade"], "AAA")
+		self.assertTrue(data["valid"])
+		# wood:1 + parchment:0 must fail AA (4.5)
+		fail_cmd = [
+			sys.executable,
+			str(TOOLS_DIR / "contract.py"),
+			"wcag-check",
+			"--palette",
+			str(palette_path),
+			"--surface",
+			"wood:1",
+			"--ink",
+			"parchment:0",
+			"--min-ratio",
+			"4.5",
+		]
+		failed = subprocess.run(fail_cmd, capture_output=True, text=True, encoding="utf-8")
+		self.assertEqual(failed.returncode, 1)
+		self.assertEqual(json.loads(failed.stdout)["grade"], "FAIL")
+
+	def test_validator_orphans_color_budget_and_tier_hygiene(self) -> None:
+		custom = json.loads(json.dumps(SYNTHETIC_CONTRACT))
+		custom["asset_classes"]["strict_ground"] = {
+			"frame_size": [8, 8],
+			"allowed_ramps": ["Ink", "Skin"],
+			"outline": {"enabled": False},
+			"max_colors": 1,
+			"max_orphans": 0,
+			"forbid_ink": True,
+			"oklab_bounds": {"min_l": 0.65, "max_c": 0.12},
+		}
+		custom_path = self.tmp / "strict_contract.json"
+		custom_path.write_text(json.dumps(custom), encoding="utf-8")
+		contract = load_contract(custom_path)
+
+		# Clean single-color light ground passes all new checks
+		good_path = self.tmp / "good_ground.png"
+		good = np.zeros((8, 8, 4), dtype=np.uint8)
+		good[:, :] = (*hex_to_rgb(SKIN), 255)
+		write_rgba(good_path, good)
+		ok_report = validate_asset(good_path, contract, "strict_ground", require_provenance=False)
+		self.assertTrue(ok_report["valid"], ok_report["issues"])
+		self.assertEqual(ok_report["checks"]["orphans"]["count"], 0)
+		self.assertTrue(ok_report["checks"]["color_budget"]["ok"])
+		self.assertTrue(ok_report["checks"]["tier_hygiene"]["ok"])
+
+		# Adding an interior dark ink pixel triggers orphans, max_colors, forbid_ink, and min_l
+		bad_path = self.tmp / "bad_ground.png"
+		bad = good.copy()
+		bad[4, 4] = (*INK_RGB, 255)
+		write_rgba(bad_path, bad)
+		bad_report = validate_asset(bad_path, contract, "strict_ground", require_provenance=False)
+		self.assertFalse(bad_report["valid"])
+		self.assertFalse(bad_report["checks"]["orphans"]["ok"])
+		self.assertFalse(bad_report["checks"]["color_budget"]["ok"])
+		self.assertFalse(bad_report["checks"]["tier_hygiene"]["ok"])
+		self.assertIn(INK, bad_report["checks"]["tier_hygiene"]["forbidden_ink_found"])
 
 
 if __name__ == "__main__":

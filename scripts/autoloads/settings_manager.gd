@@ -5,6 +5,7 @@ extends Node
 
 signal settings_changed
 signal keybind_changed(action_name: StringName)
+signal dev_mode_changed(enabled: bool)
 
 const DEFAULT_SETTINGS_PATH: String = "user://settings.cfg"
 
@@ -51,6 +52,7 @@ var settings_path: String = DEFAULT_SETTINGS_PATH
 var window_mode: String = WINDOW_MODE_WINDOWED
 var vsync_enabled: bool = true
 var text_speed_cps: float = TEXT_SPEED_NORMAL
+var dev_mode_enabled: bool = false
 
 var _bus_volumes: Dictionary = {}
 var _keybinds: Dictionary = {}
@@ -75,6 +77,7 @@ func _init_defaults() -> void:
 	window_mode = WINDOW_MODE_WINDOWED
 	vsync_enabled = true
 	text_speed_cps = TEXT_SPEED_NORMAL
+	dev_mode_enabled = false
 
 
 # ------------------------------------------------------------------------------
@@ -156,6 +159,16 @@ func set_text_speed(chars_per_second: float, persist: bool = true) -> void:
 	text_speed_cps = maxf(chars_per_second, 0.0)
 	if persist:
 		save_settings()
+	settings_changed.emit()
+
+
+func set_dev_mode_enabled(enabled: bool, persist: bool = true) -> void:
+	var changed: bool = dev_mode_enabled != enabled
+	dev_mode_enabled = enabled
+	if persist:
+		save_settings()
+	if changed:
+		dev_mode_changed.emit(dev_mode_enabled)
 	settings_changed.emit()
 
 
@@ -249,6 +262,7 @@ func save_settings() -> Error:
 	cfg.set_value("display", "window_mode", window_mode)
 	cfg.set_value("display", "vsync_enabled", vsync_enabled)
 	cfg.set_value("gameplay", "text_speed_cps", text_speed_cps)
+	cfg.set_value("dev", "dev_mode_enabled", dev_mode_enabled)
 
 	for action_name in _keybinds:
 		cfg.set_value("controls", String(action_name), int(_keybinds[action_name]))
@@ -279,6 +293,8 @@ func load_settings() -> Error:
 	window_mode = loaded_mode if loaded_mode in VALID_WINDOW_MODES else WINDOW_MODE_WINDOWED
 	vsync_enabled = bool(cfg.get_value("display", "vsync_enabled", true))
 	text_speed_cps = maxf(float(cfg.get_value("gameplay", "text_speed_cps", TEXT_SPEED_NORMAL)), 0.0)
+	var prev_dev_mode: bool = dev_mode_enabled
+	dev_mode_enabled = bool(cfg.get_value("dev", "dev_mode_enabled", false))
 
 	for entry in REBINDABLE_ACTIONS:
 		var action_name: StringName = entry["action"]
@@ -290,6 +306,8 @@ func load_settings() -> Error:
 			_keybinds[action_name] = default_key
 
 	apply_all()
+	if dev_mode_enabled != prev_dev_mode:
+		dev_mode_changed.emit(dev_mode_enabled)
 	settings_changed.emit()
 	for action_name in _keybinds:
 		keybind_changed.emit(action_name)
@@ -297,10 +315,13 @@ func load_settings() -> Error:
 
 
 func reset_to_defaults(persist: bool = true) -> void:
+	var prev_dev_mode: bool = dev_mode_enabled
 	_init_defaults()
 	apply_all()
 	if persist:
 		save_settings()
+	if prev_dev_mode != dev_mode_enabled:
+		dev_mode_changed.emit(dev_mode_enabled)
 	for action_name in _keybinds:
 		keybind_changed.emit(action_name)
 	settings_changed.emit()

@@ -95,6 +95,13 @@ func get_quest_state(quest_id: String) -> int:
 func get_quest(quest_id: String) -> QuestResource:
 	return _all_quests.get(quest_id)
 
+func get_all_quest_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for key in _all_quests.keys():
+		ids.append(str(key))
+	ids.sort()
+	return ids
+
 func unlock_quest(quest_id: String) -> void:
 	if get_quest_state(quest_id) == QuestState.LOCKED:
 		_quest_states[quest_id] = QuestState.UNLOCKED
@@ -232,19 +239,36 @@ func complete_quest(quest_id: String) -> bool:
 				)
 				return false
 
-	_quest_states[quest_id] = QuestState.COMPLETED
+	_finalize_quest_completion(quest_id, quest, true)
+	print("Quest Completed: ", quest_id)
+	return true
 
-	# Distribute Rewards & Story Flags
+
+## Force-completes a quest for dev/testing without consuming required items or
+## requiring build objectives, while still granting rewards and story flags.
+func force_complete_quest(quest_id: String) -> bool:
+	if not _all_quests.has(quest_id):
+		return false
+	if get_quest_state(quest_id) == QuestState.COMPLETED:
+		return true
+
+	_finalize_quest_completion(quest_id, _all_quests[quest_id], false)
+	return true
+
+
+func _finalize_quest_completion(quest_id: String, quest: QuestResource, log_rewards: bool) -> void:
+	_quest_states[quest_id] = QuestState.COMPLETED
 	if quest:
 		for reward_id in quest.rewards:
 			var count: int = int(quest.rewards[reward_id])
-			var item: InventoryItem = Registries.get_item(reward_id)
-			if item:
+			var item: InventoryItem = Registries.get_item(reward_id) if Registries else null
+			if item and Inventory:
 				var added: int = Inventory.add_item_quantity(item, count)
-				if added < count:
-					push_warning("QuestManager: Inventory full, could not add full reward " + reward_id)
-				print("Quest Reward: ", reward_id, " x", count)
-			else:
+				if log_rewards:
+					if added < count:
+						push_warning("QuestManager: Inventory full, could not add full reward " + reward_id)
+					print("Quest Reward: ", reward_id, " x", count)
+			elif log_rewards:
 				push_error("QuestManager: Unknown reward item " + reward_id)
 		if GameState:
 			for flag_name in quest.completion_flags:
@@ -253,8 +277,6 @@ func complete_quest(quest_id: String) -> bool:
 
 	quest_completed.emit(quest_id)
 	quest_updated.emit(quest_id)
-	print("Quest Completed: ", quest_id)
-	return true
 
 func is_quest_active(quest_id: String) -> bool:
 	return get_quest_state(quest_id) == QuestState.ACTIVE

@@ -1,0 +1,400 @@
+namespace art_contract_blood
+
+fn parse_u64_arg(s: str, flag: str) -> u64 fails { ArtError } {
+    try {
+        std.num.parse_u64(s)?
+    } catch {
+        std.Malformed { .. } => fail ArtError { msg: "invalid integer for $flag: $s" },
+        std.Overflow => fail ArtError { msg: "integer overflow for $flag: $s" },
+    }
+}
+
+fn parse_f64_arg(s: str, flag: str) -> f64 fails { ArtError } {
+    try {
+        std.num.parse_f64(s)?
+    } catch {
+        std.Malformed { .. } => fail ArtError { msg: "invalid number for $flag: $s" },
+    }
+}
+
+fn write_line(s: str) needs { std.sys.Stdio } fails { ArtError } {
+    try {
+        std.sys.Stdio.write_out("$s\n")?
+    } catch {
+        std.sys.IoError { .. } => fail ArtError { msg: "stdout write failed" }
+    }
+}
+
+fn cmd_wcag_check(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } fails { ArtError } {
+    let palette_path: Option<str> = .None
+    let surface: Option<str> = .None
+    let ink: Option<str> = .None
+    let min_ratio = 4.5
+    let i: u64 = 1u64
+    while i < args.len() {
+        let a = args[i].clone()
+        if a == "--palette" && i + 1u64 < args.len() {
+            palette_path = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--surface" && i + 1u64 < args.len() {
+            surface = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--ink" && i + 1u64 < args.len() {
+            ink = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--min-ratio" && i + 1u64 < args.len() {
+            min_ratio = parse_f64_arg(args[i + 1u64].clone(), "--min-ratio")?
+            i = i + 2u64
+        } else {
+            i = i + 1u64
+        }
+    }
+    let surf_tok = surface ?? fail ArtError { msg: "wcag-check requires --surface" }
+    let ink_tok = ink ?? fail ArtError { msg: "wcag-check requires --ink" }
+
+    let empty_pal = PaletteDoc {
+        name: "",
+        version: "",
+        locked: false,
+        locked_on: "",
+        outline: .None,
+        ramp_names: Vec.new<str>(),
+        ramps: Map.new<str, Vec<Rgb>>(),
+    }
+    let pal = if palette_path is .Some(pp) { load_palette_file(pp)? } else { empty_pal }
+    let srgb = resolve_color_token(surf_tok.clone(), pal)?
+    let irgb = resolve_color_token(ink_tok.clone(), pal)?
+    let ratio = wcag_contrast_ratio(srgb, irgb)
+    let grade = if ratio >= 7.0 {
+        "AAA"
+    } else if ratio >= 4.5 {
+        "AA"
+    } else if ratio >= 3.0 {
+        "UI_ONLY"
+    } else {
+        "FAIL"
+    }
+    let ok = ratio >= min_ratio
+
+    let w = std.json.Writer.new()
+    w.begin_object()
+    w.field_str("surface", surf_tok)
+    w.field_str("surface_hex", rgb_to_hex(srgb))
+    w.field_str("ink", ink_tok)
+    w.field_str("ink_hex", rgb_to_hex(irgb))
+    w.field_f64("contrast_ratio", std.f64.round_ties_even(ratio * 100.0) / 100.0)
+    w.field_str("grade", grade)
+    w.field_f64("min_ratio", min_ratio)
+    w.field_bool("valid", ok)
+    w.end_object()
+    write_line(w.finish())?
+    if !ok {
+        fail ArtError { msg: "WCAG contrast ratio below minimum" }
+    }
+}
+
+fn cmd_palette_check(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } fails { ArtError } {
+    let palette_path: Option<str> = .None
+    let expect_ramps: Option<u64> = .None
+    let expect_steps: Option<u64> = .None
+    let expect_colors: Option<u64> = .None
+    let i: u64 = 1u64
+    while i < args.len() {
+        let a = args[i].clone()
+        if a == "--palette" && i + 1u64 < args.len() {
+            palette_path = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--expect-ramps" && i + 1u64 < args.len() {
+            expect_ramps = .Some(parse_u64_arg(args[i + 1u64].clone(), "--expect-ramps")?)
+            i = i + 2u64
+        } else if a == "--expect-steps" && i + 1u64 < args.len() {
+            expect_steps = .Some(parse_u64_arg(args[i + 1u64].clone(), "--expect-steps")?)
+            i = i + 2u64
+        } else if a == "--expect-colors" && i + 1u64 < args.len() {
+            expect_colors = .Some(parse_u64_arg(args[i + 1u64].clone(), "--expect-colors")?)
+            i = i + 2u64
+        } else {
+            i = i + 1u64
+        }
+    }
+    let pp = palette_path ?? fail ArtError { msg: "palette-check requires --palette" }
+    let pal = load_palette_file(pp.clone())?
+
+    let issues = Vec.new<str>()
+    let seen = Set.new<u32>()
+    let total_colors: u64 = 0u64
+    let r: u64 = 0u64
+    while r < pal.ramp_names.len() {
+        let rname = pal.ramp_names[r].clone()
+        if pal.ramps.get_view(rname.clone()) is .Some(steps) {
+            if expect_steps is .Some(es) {
+                if steps.len() != es {
+                    issues.push("ramp $rname has ${steps.len()} steps, expected ${es}")
+                }
+            }
+            let s: u64 = 0u64
+            while s < steps.len() {
+                let packed = rgb_pack(steps[s])
+                if packed == 0u32 || packed == 0xFFFFFFu32 {
+                    issues.push("ramp $rname step ${s} uses forbidden pure black/white")
+                }
+                if !seen.insert(packed) {
+                    issues.push("duplicate color in ramp $rname step ${s}")
+                }
+                total_colors = total_colors + 1u64
+                s = s + 1u64
+            }
+        }
+        r = r + 1u64
+    }
+    if expect_ramps is .Some(er) {
+        if pal.ramp_names.len() != er {
+            issues.push("palette has ${pal.ramp_names.len()} ramps, expected ${er}")
+        }
+    }
+    if expect_colors is .Some(ec) {
+        if seen.len() != ec {
+            issues.push("palette has ${seen.len()} unique colors, expected ${ec}")
+        }
+    }
+    let valid = issues.is_empty()
+
+    let w = std.json.Writer.new()
+    w.begin_object()
+    w.field_str("palette", pp)
+    w.field_str("name", pal.name)
+    w.field_str("version", pal.version)
+    w.field_bool("locked", pal.locked)
+    w.field_u64("ramp_count", pal.ramp_names.len())
+    w.field_u64("color_count", total_colors)
+    w.field_u64("unique_colors", seen.len())
+    w.field_bool("valid", valid)
+    w.end_object()
+    write_line(w.finish())?
+    if !valid {
+        fail ArtError { msg: "palette check failed" }
+    }
+}
+
+fn cmd_process(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } fails { ArtError } {
+    let pos = Vec.new<str>()
+    let contract_path: Option<str> = .None
+    let palette_path: Option<str> = .None
+    let asset_class: Option<str> = .None
+    let cols: u64 = 1u64
+    let rows: u64 = 1u64
+    let resample: Option<str> = .None
+    let outline: Option<bool> = .None
+    let alpha: Option<u8> = .None
+    let bg_tol = 0.0
+    let despeckle: Option<bool> = .None
+    let preview_path: Option<str> = .None
+    let preview_scale: u64 = 4u64
+
+    let i: u64 = 1u64
+    while i < args.len() {
+        let a = args[i].clone()
+        if a == "--contract" && i + 1u64 < args.len() {
+            contract_path = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--palette" && i + 1u64 < args.len() {
+            palette_path = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--asset-class" && i + 1u64 < args.len() {
+            asset_class = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--cols" && i + 1u64 < args.len() {
+            cols = parse_u64_arg(args[i + 1u64].clone(), "--cols")?
+            i = i + 2u64
+        } else if a == "--rows" && i + 1u64 < args.len() {
+            rows = parse_u64_arg(args[i + 1u64].clone(), "--rows")?
+            i = i + 2u64
+        } else if a == "--resample" && i + 1u64 < args.len() {
+            resample = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--alpha-threshold" && i + 1u64 < args.len() {
+            alpha = .Some(parse_u64_arg(args[i + 1u64].clone(), "--alpha-threshold")?.to_u8())
+            i = i + 2u64
+        } else if a == "--background-tolerance" && i + 1u64 < args.len() {
+            bg_tol = parse_f64_arg(args[i + 1u64].clone(), "--background-tolerance")?
+            i = i + 2u64
+        } else if a == "--no-outline" {
+            outline = .Some(false)
+            i = i + 1u64
+        } else if a == "--despeckle" {
+            despeckle = .Some(true)
+            i = i + 1u64
+        } else if a == "--no-despeckle" {
+            despeckle = .Some(false)
+            i = i + 1u64
+        } else if a == "--preview" && i + 1u64 < args.len() {
+            preview_path = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--preview-scale" && i + 1u64 < args.len() {
+            preview_scale = parse_u64_arg(args[i + 1u64].clone(), "--preview-scale")?
+            i = i + 2u64
+        } else {
+            pos.push(a)
+            i = i + 1u64
+        }
+    }
+    if pos.len() < 2u64 {
+        fail ArtError { msg: "process requires <input.png> <output.png>" }
+    }
+    let cp = contract_path ?? fail ArtError { msg: "process requires --contract" }
+    let ac = asset_class ?? fail ArtError { msg: "process requires --asset-class" }
+    let contract = load_contract_file(cp, palette_path)?
+    let spec = if contract.classes.get_view(ac.clone()) is .Some(s) {
+        s
+    } else {
+        fail ArtError { msg: "unknown asset class: $ac" }
+    }
+
+    let src = read_png_file(pos[0u64].clone())?
+    let (result, stats) = process_sheet(
+        src,
+        spec,
+        contract.palette,
+        cols,
+        rows,
+        resample,
+        outline,
+        alpha,
+        bg_tol,
+        despeckle,
+    )?
+    write_png_file(pos[1u64].clone(), result)?
+    if preview_path is .Some(pp) {
+        let prev = resize_nearest(result, result.width * preview_scale, result.height * preview_scale)
+        write_png_file(pp, prev)?
+    }
+
+    let w = std.json.Writer.new()
+    w.begin_object()
+    w.field_bool("ok", true)
+    w.field_str("output", pos[1u64].clone())
+    w.field_u64("width", stats.sheet_w)
+    w.field_u64("height", stats.sheet_h)
+    w.field_u64("opaque_color_count", stats.opaque_color_count)
+    w.field_u64("outline_pixels", stats.outline_pixels)
+    w.field_u64("despeckled_pixels", stats.despeckled_pixels)
+    w.end_object()
+    write_line(w.finish())?
+}
+
+fn cmd_validate(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio } fails { ArtError } {
+    let pos = Vec.new<str>()
+    let contract_path: Option<str> = .None
+    let palette_path: Option<str> = .None
+    let asset_class: Option<str> = .None
+    let cols: Option<u64> = .None
+    let rows: Option<u64> = .None
+    let quiet = false
+
+    let i: u64 = 1u64
+    while i < args.len() {
+        let a = args[i].clone()
+        if a == "--contract" && i + 1u64 < args.len() {
+            contract_path = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--palette" && i + 1u64 < args.len() {
+            palette_path = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--asset-class" && i + 1u64 < args.len() {
+            asset_class = .Some(args[i + 1u64].clone())
+            i = i + 2u64
+        } else if a == "--cols" && i + 1u64 < args.len() {
+            cols = .Some(parse_u64_arg(args[i + 1u64].clone(), "--cols")?)
+            i = i + 2u64
+        } else if a == "--rows" && i + 1u64 < args.len() {
+            rows = .Some(parse_u64_arg(args[i + 1u64].clone(), "--rows")?)
+            i = i + 2u64
+        } else if a == "--quiet" {
+            quiet = true
+            i = i + 1u64
+        } else {
+            pos.push(a)
+            i = i + 1u64
+        }
+    }
+    if pos.is_empty() {
+        fail ArtError { msg: "validate requires <image.png>" }
+    }
+    let cp = contract_path ?? fail ArtError { msg: "validate requires --contract" }
+    let ac = asset_class ?? fail ArtError { msg: "validate requires --asset-class" }
+    let contract = load_contract_file(cp, palette_path)?
+    let spec = if contract.classes.get_view(ac.clone()) is .Some(s) {
+        s
+    } else {
+        fail ArtError { msg: "unknown asset class: $ac" }
+    }
+
+    let all_ok = true
+    let idx: u64 = 0u64
+    while idx < pos.len() {
+        let img_path = pos[idx].clone()
+        let img = read_png_file(img_path.clone())?
+        let rep = validate_image(img, spec, contract.palette, cols, rows)
+        if !rep.valid {
+            all_ok = false
+        }
+        if quiet {
+            let status = if rep.valid { "PASS" } else { "FAIL" }
+            write_line("$status $img_path")?
+            let k: u64 = 0u64
+            while k < rep.issues.len() {
+                write_line("  - ${rep.issues[k]}")?
+                k = k + 1u64
+            }
+        } else {
+            let w = std.json.Writer.new()
+            w.begin_object()
+            w.field_str("path", img_path)
+            w.field_bool("valid", rep.valid)
+            w.field_u64("width", rep.width)
+            w.field_u64("height", rep.height)
+            w.field_u64("opaque_color_count", rep.opaque_color_count)
+            w.field_u64("orphan_count", rep.orphan_count)
+            w.field_f64("min_l", std.f64.round_ties_even(rep.min_l * 10000.0) / 10000.0)
+            w.field_f64("max_l", std.f64.round_ties_even(rep.max_l * 10000.0) / 10000.0)
+            w.field_f64("max_c", std.f64.round_ties_even(rep.max_c * 10000.0) / 10000.0)
+            w.field_u64("issue_count", rep.issues.len())
+            w.field_u64("warning_count", rep.warnings.len())
+            w.end_object()
+            write_line(w.finish())?
+        }
+        idx = idx + 1u64
+    }
+    if !all_ok {
+        fail ArtError { msg: "validation failed" }
+    }
+}
+
+pub fn main() fails { ArtError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.is_empty() {
+            write_line("usage: art_contract_blood <process|validate|palette-check|wcag-check> [args...]")?
+            return ()
+        }
+        let sub = args[0u64].clone()
+        try {
+            if sub == "process" {
+                cmd_process(args)?
+            } else if sub == "validate" {
+                cmd_validate(args)?
+            } else if sub == "palette-check" {
+                cmd_palette_check(args)?
+            } else if sub == "wcag-check" {
+                cmd_wcag_check(args)?
+            } else {
+                fail ArtError { msg: "unknown subcommand: $sub" }
+            }
+        } catch {
+            ArtError { msg } => {
+                std.sys.Stdio.eprintln("error: $msg")
+                fail ArtError { msg: msg }
+            }
+        }
+    }
+}

@@ -199,6 +199,84 @@ class Sd35PipelineTestCase(unittest.TestCase):
 				else:
 					self.assertIn("8", wf)
 
+	def test_comfy_input_default_and_lora_auto_bypass(self) -> None:
+		import argparse
+		import generate_sd35_asset as gen
+
+		self.assertEqual(gen.DEFAULT_COMFY_INPUT, Path(r"C:\ai-studio\input"))
+
+		args = argparse.Namespace(
+			server="http://127.0.0.1:8188",
+			checkpoint=gen.DEFAULT_CHECKPOINT,
+			style_lora=gen.DEFAULT_STYLE_LORA,
+			style_strength=0.85,
+			extra_lora=None,
+			extra_strength=0.0,
+			trigger=gen.DEFAULT_TRIGGER,
+		)
+		server_info = {
+			"checkpoints": [gen.DEFAULT_CHECKPOINT],
+			"loras": ["pixel-art-xl.safetensors"],
+		}
+		gen.reconcile_live_models(args, server_info)
+		self.assertEqual(args.style_lora, "none")
+		self.assertEqual(args.style_strength, 0.0)
+		self.assertEqual(args.trigger, "")
+
+		# Explicit missing custom LoRA must raise
+		bad_args = argparse.Namespace(
+			server="http://127.0.0.1:8188",
+			checkpoint=gen.DEFAULT_CHECKPOINT,
+			style_lora="missing_custom_lora.safetensors",
+			style_strength=0.8,
+			extra_lora=None,
+			extra_strength=0.0,
+			trigger="",
+		)
+		with self.assertRaises(RuntimeError):
+			gen.reconcile_live_models(bad_args, server_info)
+
+	def test_v04_style_prompts_present(self) -> None:
+		import generate_sd35_asset as gen
+
+		_, _, t5_char, neg_char = gen.build_prompt_payload("Vera", "character", trigger="")
+		self.assertIn("10:30", t5_char)
+		self.assertIn("mitten hands", t5_char)
+		self.assertIn("pillow shading", neg_char)
+
+		_, _, t5_tile, neg_tile = gen.build_prompt_payload("meadow grass", "ground_tile", trigger="")
+		self.assertIn("outline-less", t5_tile)
+		self.assertIn("dark outlines", neg_tile)
+
+	def test_blood_postprocess_backend_parity(self) -> None:
+		import generate_sd35_asset as gen
+		import numpy as np
+
+		if not gen.DEFAULT_BLOOD_BIN.is_file():
+			self.skipTest("art_contract_blood.exe not built")
+
+		with tempfile.TemporaryDirectory() as tmp:
+			out_dir = Path(tmp)
+			src = out_dir / "draft.png"
+			im = Image.new("RGBA", (128, 128), (255, 255, 255, 255))
+			for y in range(28, 100):
+				for x in range(28, 100):
+					im.putpixel((x, y), (207, 160, 114, 255))
+			im.save(src)
+
+			res_blood = gen.run_postprocess(
+				src, out_dir / "blood", "prop_32", gen.DEFAULT_CONTRACT, backend="blood"
+			)
+			res_py = gen.run_postprocess(
+				src, out_dir / "py", "prop_32", gen.DEFAULT_CONTRACT, backend="python"
+			)
+			self.assertEqual(res_blood["backend"], "blood")
+			self.assertEqual(res_blood["validation_exit_code"], 0)
+			self.assertEqual(res_py["validation_exit_code"], 0)
+			a = np.array(Image.open(res_blood["native_png"]))
+			b = np.array(Image.open(res_py["native_png"]))
+			self.assertTrue(np.array_equal(a, b))
+
 
 if __name__ == "__main__":
 	unittest.main()

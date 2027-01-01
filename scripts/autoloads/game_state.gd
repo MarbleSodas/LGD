@@ -47,6 +47,10 @@ func has_flag(flag_name: String) -> bool:
 	return get_flag(flag_name)
 
 
+func get_all_flags() -> Dictionary:
+	return _story_flags.duplicate(true)
+
+
 func reset_progress() -> void:
 	_story_flags.clear()
 

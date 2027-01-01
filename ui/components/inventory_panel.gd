@@ -69,6 +69,8 @@ func _process(delta: float) -> void:
 			_refresh_tea_buff_label()
 
 func _input(event: InputEvent) -> void:
+	if DevModeManager and DevModeManager.is_console_open:
+		return
 	if DialogueManager and DialogueManager.is_active(): return
 	if event.is_action_pressed("toggle_inventory"):
 		if Inventory and Inventory.is_holding_item():

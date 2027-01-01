@@ -175,7 +175,7 @@ func _update_missing_resources_display(pos: Vector2) -> void:
 		missing_resources_ui.global_position = pos + Vector2(-missing_resources_ui.size.x / 2, tile_size.y * 0.6)
 		return
 
-	if item.build_costs.is_empty():
+	if item.build_costs.is_empty() or (DevModeManager and DevModeManager.is_free_build_active()):
 		missing_resources_ui.visible = false
 		last_missing_key = ""
 		return
@@ -334,6 +334,8 @@ func _consume_material(material_id: String, count: int) -> bool:
 
 
 func _can_afford_placement(count: int) -> bool:
+	if DevModeManager and DevModeManager.is_free_build_active():
+		return true
 	var item: BuildableItem = Registries.active_buildable
 	if not item or item.build_costs.is_empty():
 		return true
@@ -345,6 +347,8 @@ func _can_afford_placement(count: int) -> bool:
 	return true
 
 func _consume_materials(count: int) -> bool:
+	if DevModeManager and DevModeManager.is_free_build_active():
+		return true
 	var item: BuildableItem = Registries.active_buildable
 	if not item or item.build_costs.is_empty():
 		return true

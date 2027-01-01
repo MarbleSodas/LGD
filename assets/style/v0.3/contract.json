@@ -40,6 +40,7 @@
     "character_vera": {
       "frame_size": [32, 64],
       "allowed_ramps": ["skin", "hair", "parchment", "ink", "berry", "meadow"],
+      "max_colors": 16,
       "outline": {
         "enabled": true,
         "color": "ink:3"
@@ -60,6 +61,7 @@
     "character_glider": {
       "frame_size": [32, 64],
       "allowed_ramps": ["russet", "parchment", "wood", "gold", "ink"],
+      "max_colors": 16,
       "outline": {
         "enabled": true,
         "color": "ink:3"
@@ -80,6 +82,7 @@
     "character_rat": {
       "frame_size": [32, 64],
       "allowed_ramps": ["rat", "wood", "metal", "ink"],
+      "max_colors": 16,
       "outline": {
         "enabled": true,
         "color": "ink:3"
@@ -100,6 +103,7 @@
     "character_father": {
       "frame_size": [32, 64],
       "allowed_ramps": ["wood", "russet", "parchment", "skin", "ink"],
+      "max_colors": 16,
       "outline": {
         "enabled": true,
         "color": "ink:3"
@@ -117,7 +121,8 @@
     },
     "ground_tile": {
       "frame_size": [32, 32],
-      "allowed_ramps": ["meadow", "forest", "stone", "water", "wood", "ink"],
+      "allowed_ramps": ["meadow", "forest", "stone", "water", "wood"],
+      "forbid_ink": true,
       "outline": {
         "enabled": false
       }

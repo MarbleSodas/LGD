@@ -26,15 +26,19 @@ from urllib.request import Request, urlopen
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS_DIR = Path(__file__).with_name("workflows")
 DEFAULT_CONTRACT = REPO_ROOT / "assets" / "style" / "v0.3" / "contract.json"
-DEFAULT_COMFY_INPUT = Path(r"C:\ai-studio\ComfyUI_windows_portable\ComfyUI\input")
+DEFAULT_BLOOD_BIN = REPO_ROOT / "build" / "art_contract_blood.exe"
+DEFAULT_COMFY_INPUT = Path(r"C:\ai-studio\input")
+DEFAULT_COMFY_OUTPUT = Path(r"C:\ai-studio\output")
 DEFAULT_CHECKPOINT = "sd3.5_medium_incl_clips_t5xxlfp8scaled.safetensors"
 DEFAULT_STYLE_LORA = "lgd_pastel_style_sd35m.safetensors"
+DEFAULT_TRIGGER = "lgd_pastel_style"
 
 DEFAULT_NEGATIVE_BASE = (
 	"photorealistic photograph, 3D CGI render, soft airbrush gradients, painterly brushstrokes, "
-	"anti-aliased blurry edges, dithering, halftone dots, noisy surface texture, heavy dark shadows, "
-	"oversaturated neon colors, harsh pure black outlines, cluttered background, cast shadow on floor, "
-	"text, logo, watermark, frame border"
+	"anti-aliased blurry edges, dithering, halftone dots, noisy surface texture, pillow shading, "
+	"parallel color banding, muddy gray shadows, heavy dark shadows, oversaturated neon colors, "
+	"harsh pure black outlines, pure white highlights, glossy plastic sheen, cluttered background, "
+	"cast shadow on floor, text, logo, watermark, frame border"
 )
 
 ROLE_PRESETS: dict[str, dict[str, Any]] = {
@@ -42,8 +46,8 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (1280, 1024),
 		"asset_class": "building",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "cozy storybook building exterior, front view, centered, solid white background",
-		"t5_suffix": "front orthographic view, rounded cozy proportions, tidy storybook details, muted flat color planes, centered with clean white margin, isolated on a plain solid white background",
+		"clip_tags": "cozy pastel storybook building exterior, front orthographic view, upper-left warm light, material-colored outlines, centered, solid white background",
+		"t5_suffix": "front orthographic view, rounded cozy storybook proportions, tidy hand-maintained details, warm muted pastel flat color clusters, constant upper-left 10:30 warm key light with cool plum-teal shadows, thin material-colored dark wood and foliage outlines, zero ground cast shadow, centered with clean white margin, isolated on a plain solid white background",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
@@ -51,8 +55,8 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (1024, 1024),
 		"asset_class": "plant_32",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "small plant sprite, front view, centered, solid white background",
-		"t5_suffix": "front view, compact rounded silhouette, simple readable leaf and petal shapes, centered with clean padding, isolated on a plain solid white background",
+		"clip_tags": "cozy pastel small plant sprite, front view, upper-left warm light, material-colored outline, centered, solid white background",
+		"t5_suffix": "front view, compact rounded silhouette, simple readable chunky leaf and petal clusters, warm muted pastel tones, constant upper-left 10:30 warm key light with cool sage-teal shadows, thin deep-green material-colored outline, zero ground cast shadow, centered with clean padding, isolated on a plain solid white background",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
@@ -60,8 +64,8 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (768, 1024),
 		"asset_class": "tree_64x96",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "storybook tree sprite, front view, rounded cloud canopy, solid white background",
-		"t5_suffix": "front view, rounded puffy cloud canopy divided into crisp soft light and shade bands over a simple flared wooden trunk, isolated on a plain solid white background",
+		"clip_tags": "cozy pastel storybook tree sprite, front view, rounded cloud canopy, upper-left warm light, material-colored outline, solid white background",
+		"t5_suffix": "front view, rounded puffy cloud canopy divided into bold matte pastel light and cool forest-teal shade clusters over a simple flared warm-wood trunk, constant upper-left 10:30 warm key light, thin material-colored deep forest and wood outlines, zero ground cast shadow, isolated on a plain solid white background",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
@@ -69,8 +73,8 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (1024, 1024),
 		"asset_class": "item_icon",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "single game item icon, centered, clean silhouette, solid white background",
-		"t5_suffix": "single centered inventory icon with clear chunky silhouette, minimal focal details, clean padding on all sides, isolated on a plain solid white background",
+		"clip_tags": "single cozy pastel game item icon, centered, chunky silhouette, warm dark cocoa outline, upper-left light, solid white background",
+		"t5_suffix": "single centered inventory icon with clear chunky readable silhouette, warm muted pastel flat color clusters, constant upper-left 10:30 warm key light with cool shadows, crisp thin warm dark cocoa-brown exterior outline slightly softer on upper-left lit edge, minimal focal details, clean padding on all sides, zero cast shadow, isolated on a plain solid white background",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
@@ -78,8 +82,8 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (1024, 1024),
 		"asset_class": "prop_32",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "single cozy world prop, front view, centered, solid white background",
-		"t5_suffix": "front three-quarter view of a single tidy world prop, compact readable silhouette, isolated on a plain solid white background",
+		"clip_tags": "single cozy pastel world prop, front view, upper-left warm light, material-colored outline, centered, solid white background",
+		"t5_suffix": "front three-quarter view of a single tidy hand-maintained world prop, compact readable silhouette, warm muted pastel flat color clusters, constant upper-left 10:30 warm key light with cool plum-teal shadows, thin material-colored dark outline, zero ground cast shadow, isolated on a plain solid white background",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
@@ -87,8 +91,8 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (1024, 512),
 		"asset_class": "prop_64x32",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "wide low world prop, front view, centered, solid white background",
-		"t5_suffix": "front view of a wide low terrain prop filling the horizontal frame cleanly, isolated on a plain solid white background",
+		"clip_tags": "wide low cozy pastel world prop, front view, upper-left warm light, material-colored outline, centered, solid white background",
+		"t5_suffix": "front view of a wide low terrain prop filling the horizontal frame cleanly, warm muted pastel flat color clusters, constant upper-left 10:30 warm key light with cool shadows, thin material-colored dark outline, zero ground cast shadow, isolated on a plain solid white background",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
@@ -96,9 +100,9 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (512, 1024),
 		"asset_class": "character_vera",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "full-body chibi character, oversized head, stubby limbs, solid white background",
-		"t5_suffix": "full-body orthographic sprite with chibi proportions, oversized rounded head, big low-set eyes, compact torso, short stubby limbs, simplified mitten hands, isolated on a plain solid white background",
-		"extra_negative": "realistic anatomy, 7-head proportions, long legs, tiny head, thin limbs, detailed fingers, wispy hair strands",
+		"clip_tags": "full-body cozy pastel chibi character, oversized rounded head, stubby limbs, warm cocoa outline, upper-left warm light, solid white background",
+		"t5_suffix": "full-body orthographic sprite with 2.3-head chibi proportions, oversized rounded head (44 percent of height), big low-set dark eyes with single upper-left cream glint, compact torso, short chunky limbs, simplified mitten hands, chunky rounded hair locks, warm muted pastel flat color clusters, constant upper-left 10:30 warm key light with cool plum shadows, crisp thin warm dark cocoa-brown exterior outline slightly softer on upper-left lit edge, zero ground cast shadow, isolated on a plain solid white background",
+		"extra_negative": "realistic anatomy, 7-head proportions, long legs, tiny head, thin limbs, detailed fingers, wispy hair strands, sharp anime chin, harsh black inner lines",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
@@ -106,8 +110,8 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (1024, 1024),
 		"asset_class": "portrait_64",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "front-facing chibi bust portrait, centered, calm expression, solid white background",
-		"t5_suffix": "front-facing dialogue bust portrait, head and shoulders centered cleanly with rounded shapes, expressive calm dark eyes with single light glint, isolated on a plain solid white background",
+		"clip_tags": "front-facing cozy pastel chibi bust portrait, centered, calm expression, warm cocoa outline, upper-left warm light, solid white background",
+		"t5_suffix": "front-facing dialogue bust portrait, oversized rounded head and shoulders centered cleanly with chunky storybook shapes, expressive calm dark eyes with single upper-left cream glint, warm muted pastel flat color clusters, constant upper-left 10:30 warm key light with cool plum shadows, thin warm dark cocoa-brown exterior outline, isolated on a plain solid white background",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
@@ -115,9 +119,9 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (1024, 1024),
 		"asset_class": "ground_tile",
 		"workflow": "sd35m_pastel_lora_tile_api.json",
-		"clip_tags": "seamless top-down ground surface, orthographic, uniform daylight",
-		"t5_suffix": "seamless top-down orthographic ground tile, evenly distributed subtle surface details, flat uniform daylight, no centered focal object, no border, no vignette",
-		"extra_negative": "perspective view, tilted camera, horizon line, centered focal object, dark vignette, border frame, cast shadow",
+		"clip_tags": "seamless top-down ground surface, orthographic, calm low-contrast pastel, outline-less, no dark ink",
+		"t5_suffix": "seamless top-down orthographic ground tile, 80 percent calm flat mid-light pastel base with sparse subtle low-contrast surface clusters, gentle upper-left daylight, completely outline-less with zero dark ink lines, no centered focal object, no border, no vignette",
+		"extra_negative": "perspective view, tilted camera, horizon line, dark outlines, brown outlines, thick borders, centered focal object, dark vignette, border frame, cast shadow, busy noise, high contrast",
 		"slg_scale": 1.5,
 		"cfg": 4.2,
 	},
@@ -125,20 +129,79 @@ ROLE_PRESETS: dict[str, dict[str, Any]] = {
 		"size": (1024, 1024),
 		"asset_class": "ui_panel_48",
 		"workflow": "sd35m_pastel_lora_txt2img_api.json",
-		"clip_tags": "empty orthographic parchment ui panel, wooden frame, solid white background",
-		"t5_suffix": "flat orthographic front view of an empty storybook parchment UI panel with tidy rounded warm wood trim, quiet flat cream center, zero text, isolated on a plain solid white background",
-		"extra_negative": "text, letters, numbers, drop shadow, glossy metal, sci-fi bevel",
+		"clip_tags": "empty orthographic storybook parchment ui panel, honey wood frame, warm cocoa border, solid white background",
+		"t5_suffix": "flat orthographic front view of an empty storybook parchment UI panel with tidy rounded warm honey-wood trim, crisp thin warm dark cocoa outer border, quiet flat warm cream center, constant upper-left warm light, zero text, zero cast shadow, isolated on a plain solid white background",
+		"extra_negative": "text, letters, numbers, drop shadow, glossy metal, sci-fi bevel, busy center pattern",
 		"slg_scale": 2.5,
 		"cfg": 4.5,
 	},
 }
 
 
-def request_json(url: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+def request_json(url: str, payload: dict[str, Any] | None = None) -> Any:
 	data = None if payload is None else json.dumps(payload).encode("utf-8")
 	request = Request(url, data=data, headers={"Content-Type": "application/json"})
 	with urlopen(request, timeout=30) as response:
 		return json.loads(response.read())
+
+
+def inspect_comfy_server(server: str) -> dict[str, Any]:
+	"""Query a live ComfyUI server for system stats, checkpoints, and LoRAs."""
+	base = server.rstrip("/")
+	stats = request_json(f"{base}/system_stats")
+	checkpoints = list(request_json(f"{base}/models/checkpoints"))
+	loras = list(request_json(f"{base}/models/loras"))
+	devices = stats.get("devices", [])
+	gpu_name = devices[0].get("name", "unknown") if devices else "unknown"
+	return {
+		"server": base,
+		"comfyui_version": stats.get("system", {}).get("comfyui_version", "unknown"),
+		"gpu": gpu_name,
+		"checkpoints": checkpoints,
+		"loras": loras,
+		"default_checkpoint_ready": DEFAULT_CHECKPOINT in checkpoints,
+		"default_style_lora_ready": DEFAULT_STYLE_LORA in loras,
+	}
+
+
+def reconcile_live_models(args: argparse.Namespace, server_info: dict[str, Any]) -> None:
+	"""Validate checkpoint and auto-bypass the default style LoRA if not yet installed."""
+	checkpoints = set(server_info.get("checkpoints", []))
+	loras = set(server_info.get("loras", []))
+
+	if args.checkpoint not in checkpoints:
+		available = ", ".join(sorted(checkpoints)) or "(none)"
+		raise RuntimeError(
+			f"Checkpoint {args.checkpoint!r} is not installed on {args.server}. "
+			f"Available checkpoints: {available}"
+		)
+
+	use_style_lora = bool(args.style_lora) and args.style_lora.lower() != "none" and args.style_strength != 0.0
+	if use_style_lora and args.style_lora not in loras:
+		if args.style_lora == DEFAULT_STYLE_LORA:
+			print(
+				f"[LGD ComfyUI] Style LoRA {DEFAULT_STYLE_LORA!r} is not installed yet; "
+				"bypassing LoRA node and running base SD 3.5 Medium with v0.4 style prompts.",
+				file=sys.stderr,
+			)
+			args.style_lora = "none"
+			args.style_strength = 0.0
+			if args.trigger == DEFAULT_TRIGGER:
+				args.trigger = ""
+		else:
+			available = ", ".join(sorted(loras)) or "(none)"
+			raise RuntimeError(
+				f"Style LoRA {args.style_lora!r} is not installed on {args.server}. "
+				f"Available LoRAs: {available}"
+			)
+
+	use_extra_lora = bool(args.extra_lora) and args.extra_lora.lower() != "none" and args.extra_strength != 0.0
+	if use_extra_lora and args.extra_lora not in loras:
+		available = ", ".join(sorted(loras)) or "(none)"
+		raise RuntimeError(
+			f"Extra LoRA {args.extra_lora!r} is not installed on {args.server}. "
+			f"Available LoRAs: {available}"
+		)
 
 
 def stage_reference(reference_path: Path, input_dir: Path) -> str:
@@ -273,12 +336,76 @@ def resolve_workflow(args: argparse.Namespace, seed: int) -> tuple[dict[str, Any
 	return workflow, workflow_path, meta
 
 
-def run_postprocess(raw_png: Path, out_dir: Path, asset_class: str, contract_path: Path) -> dict[str, Any]:
+def run_postprocess(
+	raw_png: Path,
+	out_dir: Path,
+	asset_class: str,
+	contract_path: Path,
+	*,
+	despeckle: bool = True,
+	resample: str | None = None,
+	backend: str = "auto",
+	blood_bin: Path = DEFAULT_BLOOD_BIN,
+) -> dict[str, Any]:
+	out_dir.mkdir(parents=True, exist_ok=True)
 	stem = raw_png.stem
-	contract_py = REPO_ROOT / "tools" / "art_contract" / "contract.py"
-	validate_py = REPO_ROOT / "tools" / "art_contract" / "validate_lgd_art.py"
 	native_png = out_dir / f"{stem}_{asset_class}.png"
 	preview_png = out_dir / f"{stem}_{asset_class}_preview4x.png"
+
+	resolved_backend = backend
+	if resolved_backend == "auto":
+		resolved_backend = "blood" if blood_bin.is_file() else "python"
+
+	if resolved_backend == "blood":
+		if not blood_bin.is_file():
+			raise FileNotFoundError(
+				f"Blood post-processor binary not found: {blood_bin}. "
+				"Build it with: cd tools/art_contract_blood && blood build --release --offline -o ..\\..\\build\\art_contract_blood.exe"
+			)
+		cmd = [
+			str(blood_bin),
+			"process",
+			str(raw_png),
+			str(native_png),
+			"--contract",
+			str(contract_path),
+			"--asset-class",
+			asset_class,
+			"--preview",
+			str(preview_png),
+		]
+		if despeckle:
+			cmd.append("--despeckle")
+		if resample:
+			cmd.extend(["--resample", resample])
+		if asset_class != "ground_tile":
+			cmd.extend(["--background-tolerance", "10"])
+
+		subprocess.run(cmd, check=True)
+		val_proc = subprocess.run(
+			[
+				str(blood_bin),
+				"validate",
+				str(native_png),
+				"--contract",
+				str(contract_path),
+				"--asset-class",
+				asset_class,
+			],
+			check=False,
+			capture_output=True,
+			text=True,
+		)
+		return {
+			"backend": "blood",
+			"native_png": str(native_png.resolve()),
+			"preview_png": str(preview_png.resolve()),
+			"validation_exit_code": val_proc.returncode,
+			"validation_stdout": val_proc.stdout.strip(),
+		}
+
+	contract_py = REPO_ROOT / "tools" / "art_contract" / "contract.py"
+	validate_py = REPO_ROOT / "tools" / "art_contract" / "validate_lgd_art.py"
 	night_png = out_dir / f"{stem}_{asset_class}_nightbands.png"
 	contract_manifest = out_dir / f"{stem}_{asset_class}.contract.json"
 
@@ -299,6 +426,10 @@ def run_postprocess(raw_png: Path, out_dir: Path, asset_class: str, contract_pat
 		"--nightbands",
 		str(night_png),
 	]
+	if despeckle:
+		cmd.append("--despeckle")
+	if resample:
+		cmd.extend(["--resample", resample])
 	if asset_class != "ground_tile":
 		cmd.extend(["--background-tolerance", "10"])
 
@@ -318,6 +449,7 @@ def run_postprocess(raw_png: Path, out_dir: Path, asset_class: str, contract_pat
 		text=True,
 	)
 	return {
+		"backend": "python",
 		"native_png": str(native_png.resolve()),
 		"preview_png": str(preview_png.resolve()),
 		"nightbands_png": str(night_png.resolve()),
@@ -329,10 +461,11 @@ def run_postprocess(raw_png: Path, out_dir: Path, asset_class: str, contract_pat
 
 def parse_args() -> argparse.Namespace:
 	parser = argparse.ArgumentParser(description=__doc__)
-	parser.add_argument("prompt", help="Subject description (trigger & flat-pastel framing are added automatically)")
+	parser.add_argument("prompt", nargs="?", default=None, help="Subject description (trigger & flat-pastel framing are added automatically)")
+	parser.add_argument("--check", action="store_true", help="Inspect live ComfyUI server readiness (models, LoRAs, GPU) and exit")
 	parser.add_argument("--role", choices=sorted(ROLE_PRESETS), default="building")
 	parser.add_argument("--asset-class", default=None, help="Override contract.json asset class")
-	parser.add_argument("--trigger", default="lgd_pastel_style")
+	parser.add_argument("--trigger", default=DEFAULT_TRIGGER)
 	parser.add_argument("--negative", default="")
 	parser.add_argument("--checkpoint", default=DEFAULT_CHECKPOINT)
 	parser.add_argument("--style-lora", default=DEFAULT_STYLE_LORA)
@@ -352,9 +485,12 @@ def parse_args() -> argparse.Namespace:
 	parser.add_argument("--workflow", type=Path, default=None)
 	parser.add_argument("--server", default="http://127.0.0.1:8188")
 	parser.add_argument("--comfy-input-dir", type=Path, default=DEFAULT_COMFY_INPUT)
-	parser.add_argument("--output-dir", type=Path, required=True)
+	parser.add_argument("--output-dir", type=Path, default=None)
 	parser.add_argument("--contract", type=Path, default=DEFAULT_CONTRACT)
 	parser.add_argument("--postprocess", action="store_true")
+	parser.add_argument("--postprocess-backend", default="auto", choices=["auto", "blood", "python"], help="Post-processor engine (auto prefers native build/art_contract_blood.exe when present)")
+	parser.add_argument("--no-despeckle", action="store_true", help="Disable 4-neighbor despeckle during --postprocess")
+	parser.add_argument("--postprocess-resample", default=None, choices=["box", "nearest", "bilinear", "bicubic", "lanczos", "mode"])
 	parser.add_argument("--timeout", type=int, default=300)
 	parser.add_argument("--dry-run", action="store_true")
 	return parser.parse_args()
@@ -362,8 +498,22 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
 	args = parse_args()
+	if args.check:
+		info = inspect_comfy_server(args.server)
+		print(json.dumps(info, indent=2))
+		return 0 if info["default_checkpoint_ready"] else 1
+
+	if not args.prompt:
+		raise ValueError("prompt is required unless --check is passed")
+	if args.output_dir is None:
+		raise ValueError("--output-dir is required unless --check is passed")
 	if not 0.0 <= args.denoise <= 1.0:
 		raise ValueError("--denoise must be between 0 and 1")
+
+	if not args.dry_run:
+		server_info = inspect_comfy_server(args.server)
+		reconcile_live_models(args, server_info)
+
 	seed = args.seed if args.seed is not None else random.randrange(2**31)
 	workflow, _wf_path, meta = resolve_workflow(args, seed=seed)
 
@@ -423,7 +573,15 @@ def main() -> int:
 	if args.postprocess:
 		for raw_png in saved:
 			post_results.append(
-				run_postprocess(raw_png, args.output_dir, meta["asset_class"], args.contract)
+				run_postprocess(
+					raw_png,
+					args.output_dir,
+					meta["asset_class"],
+					args.contract,
+					despeckle=not args.no_despeckle,
+					resample=args.postprocess_resample,
+					backend=args.postprocess_backend,
+				)
 			)
 
 	manifest = {

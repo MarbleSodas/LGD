@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://ui/components/dandeloon_ending_panel.tscn" id="23_dandeloon_ending"]
 [ext_resource type="PackedScene" path="res://ui/components/world_map_panel.tscn" id="24_world_map"]
 [ext_resource type="PackedScene" path="res://ui/components/waymark_hud.tscn" id="25_waymark_hud"]
+[ext_resource type="PackedScene" path="res://ui/components/dev_console.tscn" id="26_dev_console"]
 
 [node name="UI" type="CanvasLayer" unique_id=2083994405 groups=["ui_layer"]]
 script = ExtResource("1_game_ui")
@@ -160,6 +161,9 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="DialogueBox" parent="." unique_id=843050865 instance=ExtResource("12_dialogue_box")]
+visible = false
+
+[node name="DevConsole" parent="." instance=ExtResource("26_dev_console")]
 visible = false
 
 [editable path="Hotbar/HBoxContainer/Slot0"]

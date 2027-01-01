@@ -10,6 +10,9 @@ __pycache__/
 # Generated art review previews
 art_review/
 
+# Local native tool builds
+build/
+
 # OS / editor junk
 .DS_Store
 .obsidian/

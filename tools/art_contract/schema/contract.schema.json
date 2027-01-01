@@ -28,7 +28,11 @@
       "additionalProperties": false
     },
     "resample": {
-      "enum": ["box", "nearest", "bilinear", "bicubic", "lanczos"]
+      "enum": ["box", "nearest", "bilinear", "bicubic", "lanczos", "mode"]
+    },
+    "despeckle": {
+      "type": "boolean",
+      "description": "Enable 4-neighbor majority despeckle after OKLab quantization."
     },
     "alpha": {
       "type": "object",
@@ -74,7 +78,12 @@
             "enabled": { "type": "boolean" },
             "color": {
               "type": "string",
-              "description": "#RRGGBB or ramp_name:<zero-based step>; locked ink outline is ink:3 = #2E2019.",
+              "description": "#RRGGBB or ramp_name:<zero-based step>; locked v2 ink outline is ink:3 = #4A372E.",
+              "pattern": "^(#[0-9A-Fa-f]{6}|[A-Za-z0-9_]+:[0-9]+)$"
+            },
+            "lit_color": {
+              "type": "string",
+              "description": "Optional upper-left directional sel-out color (#RRGGBB or ramp_name:<step>, OKLab L <= 0.50).",
               "pattern": "^(#[0-9A-Fa-f]{6}|[A-Za-z0-9_]+:[0-9]+)$"
             },
             "connectivity": { "const": 4 },
@@ -102,7 +111,20 @@
           "uniqueItems": true
         },
         "resample": {
-          "enum": ["box", "nearest", "bilinear", "bicubic", "lanczos"]
+          "enum": ["box", "nearest", "bilinear", "bicubic", "lanczos", "mode"]
+        },
+        "despeckle": { "type": "boolean" },
+        "max_colors": { "type": "integer", "minimum": 1 },
+        "max_orphans": { "type": "integer", "minimum": 0 },
+        "forbid_ink": { "type": "boolean" },
+        "oklab_bounds": {
+          "type": "object",
+          "properties": {
+            "min_l": { "type": "number", "minimum": 0, "maximum": 1 },
+            "max_l": { "type": "number", "minimum": 0, "maximum": 1 },
+            "max_c": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "additionalProperties": false
         },
         "alpha": {
           "type": "object",

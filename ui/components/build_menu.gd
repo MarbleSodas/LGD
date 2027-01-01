@@ -49,6 +49,8 @@ func _ready() -> void:
 			SkeinManager.bind_text(search_bar, "UI_BUILD_SEARCH", "", "placeholder_text")
 
 func _input(event: InputEvent) -> void:
+	if DevModeManager and DevModeManager.is_console_open:
+		return
 	if search_bar and search_bar.has_focus():
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			# Check if click is outside search bar

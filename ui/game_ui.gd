@@ -17,6 +17,7 @@ extends CanvasLayer
 @onready var dandeloon_ending_panel: Control = get_node_or_null("DandeloonEndingPanel") as Control
 @onready var world_map_panel: Control = get_node_or_null("WorldMapPanel") as Control
 @onready var waymark_hud: Control = get_node_or_null("WaymarkHUD") as Control
+@onready var dev_console: Control = get_node_or_null("DevConsole") as Control
 @onready var pause_menu: Control = $PauseMenu
 @onready var dimming_layer: ColorRect = $DimmingLayer
 
@@ -36,6 +37,10 @@ func handle_cancel_request() -> bool:
 
 
 func close_topmost() -> bool:
+	if _is_open(dev_console):
+		dev_console.call("close")
+		return true
+
 	if DialogueManager and DialogueManager.is_active():
 		DialogueManager.close_dialogue()
 		return true

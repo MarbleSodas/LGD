@@ -1,0 +1,140 @@
+namespace art_contract_blood
+
+fn set_px(mut img: ImageRgba, x: u64, y: u64, r: u8, g: u8, b: u8, a: u8) {
+    let pi = (y * img.width + x) * 4u64
+    img.pixels[pi] = r
+    img.pixels[pi + 1u64] = g
+    img.pixels[pi + 2u64] = b
+    img.pixels[pi + 3u64] = a
+}
+
+fn get_px(img: ImageRgba, x: u64, y: u64) -> (u8, u8, u8, u8) {
+    let pi = (y * img.width + x) * 4u64
+    (img.pixels[pi], img.pixels[pi + 1u64], img.pixels[pi + 2u64], img.pixels[pi + 3u64])
+}
+
+test "oklab and wcag metrics" {
+    let white = hex_to_rgb("#FFFFFF")?
+    let black = hex_to_rgb("#000000")?
+    let ratio = wcag_contrast_ratio(white, black)
+    assert ratio > 20.99 && ratio < 21.01
+
+    let parch = hex_to_rgb("#FAF0D7")?
+    let ink3 = hex_to_rgb("#4A372E")?
+    let r_aaa = wcag_contrast_ratio(parch, ink3)
+    assert r_aaa > 9.8 && r_aaa < 9.95
+
+    let wood1 = hex_to_rgb("#CFA072")?
+    let cream = hex_to_rgb("#FFFBF0")?
+    let r_fail = wcag_contrast_ratio(wood1, cream)
+    assert r_fail < 2.35
+
+    let lch = rgb_to_oklch(ink3)
+    assert lch.l > 0.35 && lch.l < 0.36
+    assert rgb_to_hex(ink3) == "#4A372E"
+}
+
+test "png lossless round trip" {
+    let img = image_new(4u64, 4u64)
+    set_px(mut img, 0u64, 0u64, 250u8, 240u8, 215u8, 255u8)
+    set_px(mut img, 3u64, 2u64, 74u8, 55u8, 46u8, 255u8)
+    set_px(mut img, 1u64, 3u64, 152u8, 196u8, 123u8, 128u8)
+    let encoded = encode_png_bytes(img)
+    let decoded = decode_png_bytes(encoded.view_of())?
+    assert decoded.width == 4u64
+    assert decoded.height == 4u64
+    assert get_px(decoded, 0u64, 0u64) == (250u8, 240u8, 215u8, 255u8)
+    assert get_px(decoded, 3u64, 2u64) == (74u8, 55u8, 46u8, 255u8)
+    assert get_px(decoded, 1u64, 3u64) == (152u8, 196u8, 123u8, 128u8)
+    assert get_px(decoded, 2u64, 2u64) == (0u8, 0u8, 0u8, 0u8)
+}
+
+test "edge background removal preserves enclosed hole" {
+    let img = image_new(5u64, 5u64)
+    let y: u64 = 0u64
+    while y < 5u64 {
+        let x: u64 = 0u64
+        while x < 5u64 {
+            set_px(mut img, x, y, 255u8, 0u8, 255u8, 255u8)
+            x = x + 1u64
+        }
+        y = y + 1u64
+    }
+    // 3x3 ring of opaque content surrounding a magenta interior hole at (2,2)
+    let ry: u64 = 1u64
+    while ry <= 3u64 {
+        let rx: u64 = 1u64
+        while rx <= 3u64 {
+            if rx != 2u64 || ry != 2u64 {
+                set_px(mut img, rx, ry, 240u8, 200u8, 160u8, 255u8)
+            }
+            rx = rx + 1u64
+        }
+        ry = ry + 1u64
+    }
+    let cut = remove_edge_background(img, 8.0)
+    assert get_px(cut, 0u64, 0u64) == (0u8, 0u8, 0u8, 0u8)
+    assert get_px(cut, 1u64, 1u64) == (240u8, 200u8, 160u8, 255u8)
+    // Enclosed hole remains opaque
+    assert get_px(cut, 2u64, 2u64) == (255u8, 0u8, 255u8, 255u8)
+}
+
+test "despeckle removes isolated confetti only" {
+    let img = image_new(7u64, 7u64)
+    let y: u64 = 1u64
+    while y < 6u64 {
+        let x: u64 = 1u64
+        while x < 6u64 {
+            set_px(mut img, x, y, 242u8, 200u8, 160u8, 255u8)
+            x = x + 1u64
+        }
+        y = y + 1u64
+    }
+    set_px(mut img, 3u64, 3u64, 20u8, 16u8, 24u8, 255u8)
+    let (cleaned, rep) = despeckle_4(img)
+    assert rep == 1u64
+    assert get_px(cleaned, 3u64, 3u64) == (242u8, 200u8, 160u8, 255u8)
+}
+
+test "mode resampler votes without averaging" {
+    let img = image_new(8u64, 8u64)
+    let y: u64 = 0u64
+    while y < 8u64 {
+        let x: u64 = 0u64
+        while x < 8u64 {
+            if (x % 2u64 == 0u64) && (y % 2u64 == 0u64) {
+                set_px(mut img, x, y, 20u8, 16u8, 24u8, 255u8)
+            } else {
+                set_px(mut img, x, y, 242u8, 200u8, 160u8, 255u8)
+            }
+            x = x + 1u64
+        }
+        y = y + 1u64
+    }
+    let out = resize_mode(img, 4u64, 4u64, 128u8)
+    assert get_px(out, 0u64, 0u64) == (242u8, 200u8, 160u8, 255u8)
+    assert get_px(out, 3u64, 3u64) == (242u8, 200u8, 160u8, 255u8)
+}
+
+test "directional sel out lifts upper left rim" {
+    let img = image_new(8u64, 8u64)
+    let y: u64 = 2u64
+    while y < 6u64 {
+        let x: u64 = 2u64
+        while x < 6u64 {
+            set_px(mut img, x, y, 242u8, 200u8, 160u8, 255u8)
+            x = x + 1u64
+        }
+        y = y + 1u64
+    }
+    let dark = Rgb { r: 74u8, g: 55u8, b: 46u8 }
+    let lit = Rgb { r: 102u8, g: 81u8, b: 70u8 }
+    let (outlined, ring) = apply_outline(img, dark, Option.Some(lit))
+    assert ring == 16u64
+    // Top edge and left edge face upper-left -> lit
+    assert get_px(outlined, 3u64, 1u64) == (102u8, 81u8, 70u8, 255u8)
+    assert get_px(outlined, 1u64, 3u64) == (102u8, 81u8, 70u8, 255u8)
+    // Bottom edge and right edge stay dark
+    assert get_px(outlined, 3u64, 6u64) == (74u8, 55u8, 46u8, 255u8)
+    assert get_px(outlined, 6u64, 3u64) == (74u8, 55u8, 46u8, 255u8)
+}

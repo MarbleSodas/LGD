@@ -45,9 +45,13 @@ func _ready() -> void:
 
 func setup(system: PlantingSystem) -> void:
 	planting_system = system
-	is_enabled = OS.is_debug_build() and _should_start_enabled()
+	is_enabled = _is_overlay_allowed() and _should_start_enabled()
 	visible = is_enabled
 	queue_redraw()
+
+
+func _is_overlay_allowed() -> bool:
+	return OS.is_debug_build() or (DevModeManager != null and DevModeManager.is_dev_mode_enabled())
 
 
 func _should_start_enabled() -> bool:
@@ -57,7 +61,7 @@ func _should_start_enabled() -> bool:
 
 
 func set_enabled(value: bool) -> void:
-	is_enabled = value and OS.is_debug_build()
+	is_enabled = value and _is_overlay_allowed()
 	visible = is_enabled
 	queue_redraw()
 
@@ -67,7 +71,9 @@ func toggle() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not OS.is_debug_build():
+	if not _is_overlay_allowed():
+		return
+	if DevModeManager != null and DevModeManager.is_console_open:
 		return
 	if event is InputEventKey:
 		var key_event := event as InputEventKey

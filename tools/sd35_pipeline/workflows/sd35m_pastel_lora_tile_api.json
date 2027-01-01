@@ -57,9 +57,9 @@
     "class_type": "CLIPTextEncodeSD3",
     "inputs": {
       "clip": ["1", 1],
-      "clip_l": "lgd_pastel_style, seamless top-down ground tile, orthographic, flat surface",
-      "clip_g": "lgd_pastel_style, seamless top-down meadow ground surface, uniform daylight, flat pastel tones",
-      "t5xxl": "lgd_pastel_style, seamless top-down orthographic ground surface tile in soft muted pastel colors, sparse subtle surface details evenly distributed across the entire frame, flat uniform daylight, no centered focal object, no border, no vignette",
+      "clip_l": "lgd_pastel_style, seamless top-down ground tile, orthographic, calm low-contrast pastel, outline-less, no dark ink",
+      "clip_g": "lgd_pastel_style, seamless top-down meadow ground surface, uniform daylight, 80 percent calm flat pastel base, zero dark outlines",
+      "t5xxl": "lgd_pastel_style, seamless top-down orthographic ground surface tile in warm muted pastel colors, 80 percent calm flat mid-light base with sparse subtle low-contrast clusters evenly distributed across the entire frame, gentle upper-left daylight, completely outline-less with zero dark ink lines, no centered focal object, no border, no vignette",
       "empty_padding": "none"
     },
     "_meta": {
@@ -70,9 +70,9 @@
     "class_type": "CLIPTextEncodeSD3",
     "inputs": {
       "clip": ["1", 1],
-      "clip_l": "perspective, horizon, vignette, frame, border, shadow, focal object, 3d, photorealistic, text",
-      "clip_g": "perspective angle, horizon line, centered focal object, dark edges, vignette, frame border, cast shadow, 3d render, photorealistic, noisy dithering",
-      "t5xxl": "perspective view, tilted camera, horizon line, sky, centered focal object, character, building, dark vignette, border frame, cast shadow, 3D bump mapping, photorealistic noise, dithering, smooth airbrush gradients, glossy reflections, text, watermark",
+      "clip_l": "perspective, horizon, vignette, frame, border, dark outline, brown outline, shadow, focal object, 3d, photorealistic, text",
+      "clip_g": "perspective angle, horizon line, centered focal object, dark outlines, ink outlines, dark edges, vignette, frame border, cast shadow, 3d render, photorealistic, noisy dithering, high contrast",
+      "t5xxl": "perspective view, tilted camera, horizon line, sky, centered focal object, character, building, dark outlines, brown outlines, ink outlines, dark vignette, border frame, cast shadow, 3D bump mapping, photorealistic noise, dithering, pillow shading, smooth airbrush gradients, glossy reflections, busy high-contrast clutter, text, watermark",
       "empty_padding": "empty_prompt"
     },
     "_meta": {

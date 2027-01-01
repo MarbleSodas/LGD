@@ -1,0 +1,5 @@
+Package {
+    name: "art_contract_blood"
+    version: "0.1.0"
+    entry: "art_contract_blood.main"
+}

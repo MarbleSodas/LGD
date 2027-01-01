@@ -57,9 +57,9 @@
     "class_type": "CLIPTextEncodeSD3",
     "inputs": {
       "clip": ["1", 1],
-      "clip_l": "lgd_pastel_style, restyled flat pastel game asset, isolated on white background",
-      "clip_g": "lgd_pastel_style, cozy storybook asset, clean silhouette, flat pastel colors, plain solid white background",
-      "t5xxl": "lgd_pastel_style, clean orthographic restyle preserving the exact silhouette and layout of the reference image with soft muted pastel flat color blocks, simple warm brown outlines, and zero noisy shading, isolated on a plain solid white background",
+      "clip_l": "lgd_pastel_style, restyled flat warm pastel game asset, upper-left warm light, isolated on white background",
+      "clip_g": "lgd_pastel_style, cozy storybook asset, clean silhouette, flat warm pastel clusters, upper-left 10:30 warm light, plain solid white background",
+      "t5xxl": "lgd_pastel_style, clean orthographic restyle preserving the exact silhouette and layout of the reference image with warm muted pastel flat color clusters, constant upper-left 10:30 warm key light with cool plum-teal shadows, thin warm cocoa-brown or material-colored outlines, zero noisy shading, zero ground cast shadow, isolated on a plain solid white background",
       "empty_padding": "none"
     },
     "_meta": {
@@ -70,9 +70,9 @@
     "class_type": "CLIPTextEncodeSD3",
     "inputs": {
       "clip": ["1", 1],
-      "clip_l": "photorealistic, 3d render, gradient, blur, dithering, neon, black outline, cluttered background, text",
-      "clip_g": "photorealistic, 3d render, smooth airbrush gradients, glossy shading, noisy texture, dithering, oversaturated neon, pure black, cluttered scenery, watermark",
-      "t5xxl": "photorealistic photograph, 3D CGI render, soft airbrush gradients, painterly brushstrokes, anti-aliased blurry edges, dithering, halftone dots, noisy surface texture, heavy dark shadows, oversaturated neon colors, harsh pure black outlines, cluttered background, cast shadow on floor, text, logo, watermark, frame border",
+      "clip_l": "photorealistic, 3d render, gradient, blur, dithering, pillow shading, banding, neon, black outline, cluttered background, text",
+      "clip_g": "photorealistic, 3d render, smooth airbrush gradients, glossy shading, noisy texture, dithering, pillow shading, muddy gray shadows, oversaturated neon, pure black, cluttered scenery, watermark",
+      "t5xxl": "photorealistic photograph, 3D CGI render, soft airbrush gradients, painterly brushstrokes, anti-aliased blurry edges, dithering, halftone dots, noisy surface texture, pillow shading, parallel color banding, muddy gray shadows, heavy dark shadows, oversaturated neon colors, harsh pure black outlines, pure white highlights, cluttered background, cast shadow on floor, text, logo, watermark, frame border",
       "empty_padding": "empty_prompt"
     },
     "_meta": {

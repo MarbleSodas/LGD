@@ -1,18 +1,18 @@
-# LGD Art Contract Tooling (v0.3)
+# LGD Art Contract Tooling (v0.4)
 
 Palette-agnostic deterministic post-processor and validator for the locked
-**LGD Art & Style Guide v0.3** contract (75 colors = 15 five-step ramps,
-32x64 actors, 32x32 tiles/icons, binary alpha, uniform 1 px 4-connected
-outline).
+**LGD Art & Style Guide v0.4** contract (75 colors = 15 five-step ramps in
+Master Palette v2, 32x64 actors, 32x32 tiles/icons, binary alpha, 4-neighbor
+majority despeckle, uniform or directional sel-out 1 px 4-connected outline,
+Tier 1 ground hygiene, and WCAG 2.2 UI contrast verification).
 
-The real palette and contract now come from the pulled repository:
+The real palette and contract come from the repository:
 
 - `assets/palette/master_palette.json` (plus `.png` / `.gpl`), locked
-  `2026-12-22`, version `1`, 15 named lowercase ramps x 5 steps, ink outline
-  `#2E2019`.
-- `docs/ART_STYLE_GUIDE.md` (v0.3, decisions D1-D6 locked).
-- `assets/style/v0.3/contract.json` (asset classes and validator rules derived
-  from the guide and `docs/prompts/vera_walk_sheet_prompt.md`).
+  `2026-12-25`, version `2`, 15 named lowercase ramps x 5 steps, ink outline
+  `#4A372E` (`ink:3`) and deep anchor `#3A2B24` (`ink:4`).
+- `docs/ART_STYLE_GUIDE.md` (v0.4, decisions D1-D8 locked).
+- `assets/style/v0.3/contract.json` (asset classes and validator rules).
 
 The tools never embed palette hex values; they read colors from the palette
 JSON at run time.
@@ -211,6 +211,21 @@ Processing options:
 
 - `--no-outline` bypasses the outline stage (also defined per class as
   `outline.enabled: false`, e.g. ground tiles).
+- `--despeckle` / `--no-despeckle` enables or disables 4-neighbor majority
+  despeckle after OKLab quantization (strips isolated 1x1 AI confetti without
+  blurring boundaries).
+- `--resample mode` performs naming-first majority-vote downscaling (ideal for
+  pseudo-pixel / macro-pixel drafts to avoid RGB-averaged edge fringes).
+- `outline.lit_color` in `contract.json` enables directional selective
+  outlining (upper-left lit silhouette pixels use `lit_color`, e.g. `ink:1`,
+  while bottom/right/occluded edges stay in `outline.color`).
+- `wcag-check` computes exact WCAG 2.2 contrast ratios for UI token pairs:
+
+```powershell
+python tools\art_contract\contract.py wcag-check `
+  --palette assets\palette\master_palette.json `
+  --surface parchment:1 --ink ink:3 --min-ratio 4.5
+```
 - `--background-tolerance N` removes only flat background connected to the
   image border (Euclidean RGB tolerance; 0 disables). Enclosed holes are kept.
   With `#FF00FF` art masters, `8` is a safe starting tolerance; verify the
@@ -246,6 +261,14 @@ locked palette:
 6. **Provenance**: for generated paths (or `--require-provenance`), requires
    the sibling `<stem>_nightbands.png` and a sibling `README.md` or contract /
    manifest JSON. Auxiliary `_preview4x` / `_nightbands` PNGs skip this check.
+7. **Orphans**: counts isolated 1x1 interior opaque pixels whose 4 orthogonal
+   neighbors are all opaque and differ in RGB. Fails above `max_orphans` when
+   configured, or warns above 4.
+8. **Color budget**: when `max_colors` is configured on an asset class (e.g.
+   `16` for characters), fails if opaque colors exceed the budget.
+9. **Tier hygiene**: reports OKLab `min_l`, `max_l`, and `max_c`; enforces
+   `forbid_ink: true` (zero universal dark ink on outline-less Tier 1 ground
+   tiles) and optional `oklab_bounds` (`min_l`, `max_l`, `max_c`).
 
 ## 5. Tests
 

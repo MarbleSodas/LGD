@@ -22,8 +22,8 @@ Create a single high-resolution pixel-art character sprite sheet (a source maste
   • warm soft skin
   • a simple cream/off-white sleep dress: short sleeves, knee-length, gentle A-line shape, minimal soft folds, plain hem (no logos, no text, no modern buttons)
   • bare feet (simple and minimal)
-  • she must be the brightest, cleanest figure in the scene: cream dress (#FFF8E7 / #F5E3BE / #E2C48D), skin (#FFE6CC / #F4CBA4 / #DCA57B), hair (#7A6A88 highlight / #5E5070 / #463C58 / #332C44 deepest).
-  • CHIBI proportions: a big rounded head (~40–45% of her drawn height, wider than her shoulders), big wide-set eyes set low on the face (~55–60% down the head), a tiny 1-px mouth, no nose (or one shadow pixel), a compact short torso, short stubby limbs, simplified rounded mitten hands (3–4 px, no separate fingers), small rounded bare feet, and 2–4 chunky rounded hair locks framing the face.
+  • she must be the brightest, cleanest figure in the scene (Master Palette v2): cream dress (#FFFBF0 / #FAF0D7 / #EDD8B0), skin (#FFF0DF / #FADDC0 / #E8BE9B), hair (#A392B3 highlight / #867599 / #6B5C80 / #524666 / #3D344E deepest).
+  • CHIBI proportions (48 px standing budget inside the 32×64 cell): 13 px top headroom, oversized rounded head (~21 px = 43.8% of standing height, 2.29 heads tall, wider than shoulders), big wide-set 2×2 or 2×3 px eyes set low on the face (lower 40% of head) with a single 1×1 px warm-cream highlight (#FFFBF0), tiny rose-brown mouth (never dark ink), no front nose, compact 15 px torso, short chunky limbs (≥ 3 px thick, no 1 px thin limbs), 3×3 or 3×4 px rounded mitten hands (no separate fingers), 12 px stubby legs with small rounded bare feet, and 2–4 chunky rounded hair locks framing the face.
 Do NOT copy the reference image's layout, borders, outlines, or extra red rim pixels. Use only the character design and general chunky storybook feel.
 
 ==================================================
@@ -39,8 +39,8 @@ Do NOT copy the reference image's layout, borders, outlines, or extra red rim pi
   Row 4 = UP    (back view, facing away)
 - Columns are animation frames 0,1,2,3 from left to right (one seamless 4-frame walk loop per direction).
 - In EVERY cell, Vera fits completely inside her cell with at least a 1 logical-pixel (8 master px) clear margin on all sides; no hair, dress, foot, outline, or shadow crosses a cell boundary.
-- In EVERY cell, Vera is horizontally centered on the cell's vertical centerline, and her feet sit on the same baseline near the bottom of the cell, with her feet/outline ending 1–2 logical pixels above the cell's bottom edge.
-- Character height: about 52–56 logical pixels tall inside the 64-pixel-tall cell (the sprite occupies 1 tile wide × 2 tiles tall visually, leaving room for the outline and contact shadow). Head is oversized per style: chunky, friendly, roughly 2 to 2.5 heads tall.
+- In EVERY cell, Vera is horizontally centered on the cell's vertical centerline, and her feet sit flat on the same baseline (y = 60 in final 32×64 px, leaving a 3 px contact shadow zone at y = 61..63).
+- Character height: 48 logical pixels tall standing inside the 64-pixel-tall cell (13 px top headroom for hair bounce, 21 px head+hair, 15 px torso, 12 px stubby legs = 2.29 heads tall).
 
 ==================================================
 3. STYLE & PIXEL-ART RENDERING RULES
@@ -51,9 +51,9 @@ Do NOT copy the reference image's layout, borders, outlines, or extra red rim pi
   • every logical pixel is a crisp hard-edged square aligned to the 8×8 master pixel grid; NO anti-aliasing, NO blur, NO soft brushes, NO gradient fills, NO dithering, NO noise, NO sub-pixel offsets, NO mixed pixel sizes, NO "oil painting" smoothing
   • flat colour fills with 2–4 discrete value bands per material (skin, hair, dress) — no continuous shading
   • detail budget: 3–5 colour clusters on the whole character; keep it clean and readable at small size; avoid 1-pixel checker noise
-- Outline: a UNIFORM 1-logical-pixel (8 master px) coloured outline around the entire silhouette and major shape breaks (hair vs dress, arms vs torso) in ink #2E2019 (or the darkest step of the relevant ramp). Same 1-pixel weight everywhere — never thicker, never missing, never pure black. Only the outer silhouette plus essential interior separations (e.g., hair mass over dress, sleeve edge, face/neck boundary) get an outline; do not outline every pixel.
-- Shading/light: one warm key light from the UPPER-LEFT. Highlights warm cream/yellow-tinted on the upper-left of hair, head, shoulders, dress; cool plum-tinted low-saturation shadows on the lower-right (hair shadow #332C44/#241F31, skin shadow #B87F60, dress shadow #E2C48D/#C29A63). No cast shadows onto the background.
-- Face: readable at 1× — two simple 2–3 logical-pixel eyes in dark ink (#2E2019/#3B2A20) with a single tiny highlight pixel if needed, minimal 1-pixel mouth, soft brows; expression calm, gentle, slightly curious. In the UP row the face is not visible at all (back of head/hair only).
+- Outline (three-tier hybrid spec): a 1-logical-pixel (8 master px) coloured exterior outline in ink #4A372E (deepest anchor #3A2B24) on bottom, right, and occluded silhouette edges, with upper-left directly lit crown/shoulder outer pixels optionally stepped 1–2 shades lighter (#665146, still dark enough to read cleanly). Interior seams use colored/broken local shadow hues rather than heavy dark ink (use #4A372E inside only at sharp 3D depth overlaps such as chin over neck or bangs over brow). Never stack two adjacent outlines side-by-side, never use pure black, and never leave L-corner doubles or jagged curves.
+- Shading/light: one warm key light from the UPPER-LEFT (10:30 o'clock). Highlights warm cream/yellow-tinted on the upper-left of hair, head, shoulders, dress; cool plum-tinted low-saturation shadows on the lower-right (hair shadow #524666/#3D344E, skin shadow #CC9A7C/#A67862, dress shadow #EDD8B0/#D6B889). Bold clean clusters (≥ 4–6 px), zero pillow shading, zero parallel banding, zero dithering, zero cast shadows onto the background.
+- Face: readable at 1× — two 2×2 or 2×3 logical-pixel eyes in dark ink (#4A372E/#3A2B24) with a single 1×1 warm-cream highlight (#FFFBF0) in the upper-left, optional 2×1 px rose blush (#EBABA8), minimal 1–2 px soft rose-brown mouth (never dark ink), soft brows; expression calm, gentle, slightly curious. In the UP row the face is not visible at all (back of head/hair only).
 - Silhouette: rounded, soft, readable; chunky oversized head and hands; no sharp angular shapes. Hair has a clear, memorable silhouette with soft wave tips and one or two small locks.
 - Grounding: a small, tight cool contact shadow directly under her feet (2–3 logical pixels tall, plum/ink tone at edge of the soles and shifted slightly lower-right) — identical size and placement in every frame and never crossing cell borders.
 
@@ -123,8 +123,8 @@ Output only the finished sprite sheet image.
 ## Post-processing notes (outside the prompt)
 
 1. Save the raw output under `assets/characters/generated_32x64_v1/source_masters/vera_walk_master.png` (`.gdignore` in `source_masters/`).
-2. Key out `#FF00FF` to hard alpha (threshold, no feathering).
-3. Nearest-neighbour downscale by 8× to 128×256 (cells = 32×64); verify grid alignment on the 32×64 cells and bottom-center feet.
-4. Quantise strictly to `assets/palette/master_palette.json` (no stray colours; `#2E2019` outline).
-5. Check at 1× on 1024×512 and validate against `docs/ART_STYLE_GUIDE.md` §16 checklist.
-6. Record generator/date/prompt provenance and cell layout in the folder README.
+2. Key out `#FF00FF` to hard binary alpha (`--background-tolerance 8`, no feathering).
+3. Downscale cleanly to 128×256 (cells = 32×64) using naming-first majority voting (`--resample mode`) or premultiplied box reduction (`--resample box`) via `tools/art_contract/contract.py process --despeckle` so edges stay crisp with zero dithering and zero isolated orphan confetti.
+4. Quantise strictly in OKLab to `assets/palette/master_palette.json` (`character_vera` allowed ramps, ≤ 16 colors, `#4A372E` exterior outline).
+5. Polish faces, jaggies, L-corners, and directional sel-out by hand in Aseprite; run `python tools/art_contract/validate_lgd_art.py` and check at 1× against `docs/ART_STYLE_GUIDE.md` §16.2 rubric.
+6. Record generator/date/prompt provenance and cell layout in the folder README; drive uneven holds in Godot via `AnimationPlayer` (not `AnimatedSprite2D`).

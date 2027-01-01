@@ -106,12 +106,34 @@ func _load_inventory_items() -> void:
 func get_item(id: String) -> InventoryItem:
 	return _inventory_items.get(id)
 
+func get_all_item_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for key in _inventory_items.keys():
+		ids.append(str(key))
+	ids.sort()
+	return ids
+
 # ------------------------------------------------------------------------------
 # Buildable Item Logic (formerly Registries)
 # ------------------------------------------------------------------------------
 
 func get_buildable(id: String) -> BuildableItem:
 	return _buildable_items.get(id)
+
+func get_all_buildable_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for key in _buildable_items.keys():
+		ids.append(str(key))
+	ids.sort()
+	return ids
+
+func unlock_all_buildables() -> int:
+	var newly_unlocked: int = 0
+	for id in get_all_buildable_ids():
+		if not is_unlocked(id):
+			unlock_item(id)
+			newly_unlocked += 1
+	return newly_unlocked
 
 func _load_buildables() -> void:
 	var dir: DirAccess = DirAccess.open(BUILDABLES_PATH)

@@ -46,6 +46,10 @@ func _start_growth() -> void:
 		push_warning("Plant has no growth stages configured!")
 		return
 
+	if DevModeManager != null and DevModeManager.is_instant_grow_active():
+		_apply_stage(growth_stages.size() - 1)
+		return
+
 	_apply_stage(0)
 
 func _apply_stage(stage_index: int) -> void:
